@@ -63,3 +63,8 @@ yarn-error.log*
 
 # internal notes
 /soc2.md
+
+# Cloudflare
+.open-next
+.wrangler
+.dev.vars*
