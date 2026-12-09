@@ -999,14 +999,20 @@ function resolveClient(): UmamiPrismaClient {
   return created;
 }
 
-const client = new Proxy({} as UmamiPrismaClient, {
-  get(_target, property) {
-    const resolved = resolveClient();
-    const value = Reflect.get(resolved, property);
+const isWorkersRuntime =
+  typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers';
 
-    return typeof value === 'function' ? value.bind(resolved) : value;
-  },
-});
+// Only the Workers runtime needs the per-request proxy; Node keeps upstream's plain client.
+const client = isWorkersRuntime
+  ? new Proxy({} as UmamiPrismaClient, {
+      get(_target, property) {
+        const resolved = resolveClient();
+        const value = Reflect.get(resolved, property);
+
+        return typeof value === 'function' ? value.bind(resolved) : value;
+      },
+    })
+  : ((globalThis[PRISMA] || getClient()) as UmamiPrismaClient);
 
 export default {
   client,
