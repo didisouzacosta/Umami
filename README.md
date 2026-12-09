@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/didisouzacosta/umami-cloudflare"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare" /></a>
+  <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/didisouzacosta/Umami"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare" /></a>
 </p>
 
 ---
@@ -142,8 +142,8 @@ Cada push na branch principal da sua cópia faz build e deploy de novo (Workers 
 ## Instalar na mão
 
 ```bash
-git clone https://github.com/didisouzacosta/umami-cloudflare.git
-cd umami-cloudflare
+git clone https://github.com/didisouzacosta/Umami.git
+cd Umami
 npx pnpm@12.3.4 install
 
 # 1. Hyperdrive apontando para o seu Postgres (pule se criou pelo painel, com o PlanetScale)
@@ -318,7 +318,7 @@ parecidos). Troque o que está entre `<>`.
 
 ```text
 Quero instalar o Umami (analytics) na minha conta da Cloudflare usando o fork
-https://github.com/didisouzacosta/umami-cloudflare. Leia o README.md e o CLOUDFLARE.md dele antes de
+https://github.com/didisouzacosta/Umami. Leia o README.md e o CLOUDFLARE.md dele antes de
 qualquer coisa e siga a seção "Instalar na mão", passo a passo, me mostrando cada comando antes de rodar.
 
 Dados:
@@ -351,7 +351,7 @@ Regras:
 ```text
 Quero medir este site com o meu Umami, que está em https://<analytics.suaempresa.com.br>.
 O Website ID é <uuid> (Umami → Settings → Websites). Documentação da integração: README de
-https://github.com/didisouzacosta/umami-cloudflare, seção "Integrar: site (web)".
+https://github.com/didisouzacosta/Umami, seção "Integrar: site (web)".
 
 Faça:
 1. Descubra o framework do projeto e ponha o script do Umami uma vez só, no layout base que todas as
@@ -374,7 +374,7 @@ Faça:
 ```text
 Quero medir este app com o meu Umami, que está em https://<analytics.suaempresa.com.br>.
 O Website ID do app é <uuid>. Não existe SDK oficial: o app manda POST para /api/send.
-O formato está no README de https://github.com/didisouzacosta/umami-cloudflare, seção
+O formato está no README de https://github.com/didisouzacosta/Umami, seção
 "Integrar: app (iOS, Android e outros)". Leia antes.
 
 Faça:
