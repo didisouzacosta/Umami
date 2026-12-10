@@ -18,7 +18,9 @@ It is served at `https://analytics.adrianosouzacosta.com.br`, behind Cloudflare 
 | `wrangler.jsonc` | Custom domain only (workers.dev and preview URLs off, so Access cannot be bypassed), placement next to the database (`aws:us-east-1`), the sign-in rate limiter, `CLIENT_IP_HEADER=cf-connecting-ip` (Umami otherwise trusts a client-sent `True-Client-IP` first), logs and traces. |
 | `src/components/icons.ts` | Exports the icons the app uses instead of `export * from 'lucide-react'`, which kept every icon in the server bundle. |
 | `cloudflare/stubs/` | Server-only stand-ins aliased in `next.config.ts`: inert `redis`, `kafkajs` and `@clickhouse/client` (not used on Cloudflare; Umami builds a Redis client at import time), and a `lucide-react` with only the icons in use, because `@umami/react-zen` re-exports the whole package at runtime. Run `node cloudflare/stubs/generate-lucide-react.mjs` after using a new icon. |
+| `src/lib/mail/` | E-mail, which upstream does not send: `sendMail()` over the shared Mailer (`MAILER` service binding, `MAILER_PROJECT`), the Cloudflare Email Service (`EMAIL` `send_email` binding, sender in `MAIL_FROM`), or the console outside production. `MAIL_PROVIDER` forces one. In production without a binding it returns `not_configured` and sends nothing. |
 | `package.json` (`build:cf`, `preview:cf`, `deploy:cf`) | Build and deploy scripts. |
+| `.github/workflows/cloudflare.yml` | CI on `develop` and pull requests; on `main` it also migrates and deploys with `wrangler.adriano.jsonc` (needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, `DIRECT_DATABASE_URL` for migrations). |
 
 The gzipped bundle is about 3.7 MB, so the Workers Paid plan is required (Free allows 3 MB).
 

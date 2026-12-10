@@ -52,8 +52,13 @@
   "vars": {
     "DISABLE_TELEMETRY": "1",
     // A Cloudflare manda o cf-connecting-ip; o cliente pode mandar True-Client-IP, que o Umami leria primeiro.
-    "CLIENT_IP_HEADER": "cf-connecting-ip"
+    "CLIENT_IP_HEADER": "cf-connecting-ip",
+    // E-mail (código de acesso e recuperação, src/lib/mail): descomente com o remetente, depois de pôr o
+    // domínio dele em Email Sending (Compute → Email Service → Email Sending).
+    // "MAIL_FROM": "Umami <umami@analytics.suaempresa.com.br>"
   },
+  // Envio pelo Cloudflare Email Service. Descomente junto com o MAIL_FROM acima.
+  // "send_email": [{ "name": "EMAIL" }],
   // Segredos (o botão pede os dois; na mão, `wrangler secret put` ou `wrangler deploy --secrets-file`):
   //   DATABASE_URL  postgresql://hyperdrive.invalid/postgres (sem senha de propósito: o Umami só lê o
   //                 esquema; as consultas vão pelo Hyperdrive, que guarda a senha do banco)

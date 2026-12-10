@@ -26,6 +26,12 @@
     {
       "binding": "WORKER_SELF_REFERENCE",
       "service": "umami"
+    },
+    // E-mail (código de acesso e recuperação) pelo Mailer compartilhado (src/lib/mail). O projeto
+    // "umami" precisa existir em PROJECTS no wrangler.jsonc do Mailer.
+    {
+      "binding": "MAILER",
+      "service": "mailer"
     }
   ],
   // Umami connects to Postgres through Hyperdrive. Replace the id after creating the
@@ -55,7 +61,9 @@
   "vars": {
     "DISABLE_TELEMETRY": "1",
     // Cloudflare sets cf-connecting-ip; clients can send True-Client-IP, which Umami reads first.
-    "CLIENT_IP_HEADER": "cf-connecting-ip"
+    "CLIENT_IP_HEADER": "cf-connecting-ip",
+    // Chave do projeto no Mailer (src/lib/mail).
+    "MAILER_PROJECT": "umami"
   },
   // Secrets, set with `wrangler secret put` or `wrangler deploy --secrets-file`:
   //   DATABASE_URL  any URL with the postgresql scheme and no credentials, such as

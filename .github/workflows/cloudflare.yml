@@ -53,7 +53,7 @@ jobs:
       # O lint do repositório inteiro tem erros herdados do upstream (regras novas do Biome);
       # aqui só o código próprio do fork.
       - name: Lint (código do fork)
-        run: pnpm exec biome lint cloudflare
+        run: pnpm exec biome lint cloudflare src/lib/mail
       - run: pnpm test
       - run: pnpm build
 
