@@ -1,15 +1,18 @@
 import { z } from 'zod';
+import { normalizeEmail } from '@/lib/mail/address';
 import { parseRequest } from '@/lib/request';
 import { badRequest, json, notFound, ok, unauthorized } from '@/lib/response';
 import { userEmailParam, userRoleParam } from '@/lib/schema';
 import { canDeleteUser, canUpdateUser, canViewUser } from '@/permissions';
 import {
+  deleteMagicLinkTokens,
   deleteUser,
   getUser,
   getUserByEmail,
   getUserByUsername,
   updateUser,
 } from '@/queries/prisma';
+import { userConflictResponse } from '../conflict';
 
 export async function GET(request: Request, { params }: { params: Promise<{ userId: string }> }) {
   const { auth, error } = await parseRequest(request);
@@ -87,9 +90,26 @@ export async function POST(request: Request, { params }: { params: Promise<{ use
     }
   }
 
-  const updated = await updateUser(userId, data);
+  // Links já enviados ao e-mail antigo deixam de valer quando o e-mail muda.
+  const emailChanged = !!data.email && normalizeEmail(data.email) !== user.email;
 
-  return json(updated);
+  try {
+    const updated = await updateUser(userId, data);
+
+    if (emailChanged) {
+      await deleteMagicLinkTokens(userId);
+    }
+
+    return json(updated);
+  } catch (e) {
+    const conflict = userConflictResponse(e);
+
+    if (conflict) {
+      return conflict;
+    }
+
+    throw e;
+  }
 }
 
 export async function DELETE(

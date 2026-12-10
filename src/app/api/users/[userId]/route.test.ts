@@ -2,7 +2,13 @@ import { beforeEach, expect, test, vi } from 'vitest';
 import type { z } from 'zod';
 import { parseRequest } from '@/lib/request';
 import { canUpdateUser } from '@/permissions';
-import { getUser, getUserByEmail, getUserByUsername, updateUser } from '@/queries/prisma';
+import {
+  deleteMagicLinkTokens,
+  getUser,
+  getUserByEmail,
+  getUserByUsername,
+  updateUser,
+} from '@/queries/prisma';
 import { POST } from './route';
 
 vi.mock('@/lib/request', () => ({ parseRequest: vi.fn() }));
@@ -12,6 +18,7 @@ vi.mock('@/permissions', () => ({
   canViewUser: vi.fn(),
 }));
 vi.mock('@/queries/prisma', () => ({
+  deleteMagicLinkTokens: vi.fn(),
   deleteUser: vi.fn(),
   getUser: vi.fn(),
   getUserByEmail: vi.fn(),
@@ -38,7 +45,10 @@ function postAs(user: { id: string; isAdmin: boolean }, body: Record<string, any
 }
 
 beforeEach(() => {
-  vi.mocked(updateUser).mockClear();
+  vi.mocked(updateUser)
+    .mockReset()
+    .mockImplementation(async (_id: string, data: any) => data);
+  vi.mocked(deleteMagicLinkTokens).mockClear();
   vi.mocked(getUserByEmail).mockReset().mockResolvedValue(null);
   vi.mocked(getUserByUsername).mockReset().mockResolvedValue(null);
   vi.mocked(canUpdateUser).mockReset().mockResolvedValue(true);
@@ -133,4 +143,38 @@ test('an unknown user is not found', async () => {
 
   expect(response.status).toBe(404);
   expect(updateUser).not.toHaveBeenCalled();
+});
+
+// Links já enviados ao e-mail antigo não podem continuar valendo depois da troca.
+test('changing the email drops the magic links sent to the old address', async () => {
+  vi.mocked(getUser).mockResolvedValueOnce({ id: 'user-1', email: 'old@example.com' } as any);
+
+  await postAs(ADMIN, { email: 'New@Example.com' });
+
+  expect(deleteMagicLinkTokens).toHaveBeenCalledWith('user-1');
+});
+
+test('saving the same email keeps pending magic links', async () => {
+  vi.mocked(getUser).mockResolvedValueOnce({ id: 'user-1', email: 'same@example.com' } as any);
+
+  await postAs(ADMIN, { email: ' Same@Example.com ', username: 'user' });
+
+  expect(deleteMagicLinkTokens).not.toHaveBeenCalled();
+});
+
+test('a unique-index race on the email answers 400, not 500', async () => {
+  vi.mocked(updateUser).mockRejectedValueOnce(
+    Object.assign(new Error('Unique constraint failed'), {
+      code: 'P2002',
+      meta: { target: ['email'] },
+    }),
+  );
+
+  const response = await postAs(ADMIN, { email: 'race@example.com' });
+
+  expect(response.status).toBe(400);
+  await expect(response.json()).resolves.toMatchObject({
+    error: { message: 'Email already in use' },
+  });
+  expect(deleteMagicLinkTokens).not.toHaveBeenCalled();
 });

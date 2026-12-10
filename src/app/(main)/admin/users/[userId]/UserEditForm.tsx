@@ -30,7 +30,11 @@ export function UserEditForm({ userId, onSave }: { userId: string; onSave?: () =
   };
 
   return (
-    <Form onSubmit={handleSubmit} error={getErrorMessage(error)} values={user}>
+    <Form
+      onSubmit={handleSubmit}
+      error={getErrorMessage(error)}
+      values={{ ...user, email: user.email ?? '' }}
+    >
       <FormField name="username" label={t(labels.username)}>
         <TextField data-test="input-username" />
       </FormField>

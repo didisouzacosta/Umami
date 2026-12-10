@@ -144,3 +144,43 @@ test('POST rejects an email that is already in use', async () => {
   expect(mocks.getUserByEmail).toHaveBeenCalledWith('maria@example.com', { showDeleted: true });
   expect(mocks.createUser).not.toHaveBeenCalled();
 });
+
+test('POST answers 400 when a concurrent create wins the unique index', async () => {
+  mocks.createUser.mockRejectedValueOnce(
+    Object.assign(new Error('Unique constraint failed'), {
+      code: 'P2002',
+      meta: { target: ['email'] },
+    }),
+  );
+
+  const response = await create({ username: 'maria', email: 'maria@example.com', role: 'user' });
+
+  expect(response.status).toBe(400);
+  await expect(response.json()).resolves.toMatchObject({
+    error: { message: 'Email already in use' },
+  });
+});
+
+test('POST maps a username race to the username message', async () => {
+  mocks.createUser.mockRejectedValueOnce(
+    Object.assign(new Error('Unique constraint failed'), {
+      code: 'P2002',
+      meta: { target: ['username'] },
+    }),
+  );
+
+  const response = await create({ username: 'maria', email: 'maria@example.com', role: 'user' });
+
+  expect(response.status).toBe(400);
+  await expect(response.json()).resolves.toMatchObject({
+    error: { message: 'User already exists' },
+  });
+});
+
+test('POST does not swallow other database errors', async () => {
+  mocks.createUser.mockRejectedValueOnce(new Error('connection lost'));
+
+  await expect(
+    create({ username: 'maria', email: 'maria@example.com', role: 'user' }),
+  ).rejects.toThrow('connection lost');
+});

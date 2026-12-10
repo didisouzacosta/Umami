@@ -94,6 +94,11 @@ export async function updateUserEmail(userId: string, email: string | null) {
   });
 }
 
+/** Apaga os Magic Links ainda não usados do usuário (por exemplo, quando o e-mail muda). */
+export async function deleteMagicLinkTokens(userId: string) {
+  return prisma.client.magicLinkToken.deleteMany({ where: { userId, usedAt: null } });
+}
+
 export async function getUsers(
   criteria: UserFindManyArgs,
   filters: QueryFilters = {},

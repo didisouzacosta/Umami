@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import {
   createUser,
+  deleteMagicLinkTokens,
   deleteUser,
   getUserByEmail,
   getUserByUsername,
@@ -262,5 +263,15 @@ describe('deleteUser em CLOUD_MODE', () => {
     await deleteUser('u1');
 
     expect(tokenDeleteManyMock).toHaveBeenCalledWith({ where: { userId: 'u1' } });
+  });
+});
+
+describe('deleteMagicLinkTokens', () => {
+  test('apaga os tokens ainda não usados do usuário', async () => {
+    tokenDeleteManyMock.mockReset().mockResolvedValue({ count: 2 });
+
+    await deleteMagicLinkTokens('u1');
+
+    expect(tokenDeleteManyMock).toHaveBeenCalledWith({ where: { userId: 'u1', usedAt: null } });
   });
 });

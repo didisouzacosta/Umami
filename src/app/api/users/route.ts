@@ -7,6 +7,7 @@ import { badRequest, json, unauthorized } from '@/lib/response';
 import { userEmailParam, userRoleParam } from '@/lib/schema';
 import { canCreateUser } from '@/permissions';
 import { createUser, getUserByEmail, getUserByUsername } from '@/queries/prisma';
+import { userConflictResponse } from './conflict';
 
 // UMI-4.6: criar usuário pede nome e e-mail. Ninguém entra por senha: a coluna `password`
 // recebe um valor aleatório que ninguém conhece.
@@ -40,13 +41,23 @@ export async function POST(request: Request) {
     return badRequest({ message: 'Email already in use' });
   }
 
-  const user = await createUser({
-    id: id || uuid(),
-    username: username.toLowerCase(),
-    email,
-    password: randomPasswordHash(),
-    role: role ?? ROLES.user,
-  });
+  try {
+    const user = await createUser({
+      id: id || uuid(),
+      username: username.toLowerCase(),
+      email,
+      password: randomPasswordHash(),
+      role: role ?? ROLES.user,
+    });
 
-  return json(user);
+    return json(user);
+  } catch (e) {
+    const conflict = userConflictResponse(e);
+
+    if (conflict) {
+      return conflict;
+    }
+
+    throw e;
+  }
 }
