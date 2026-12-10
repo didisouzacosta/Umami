@@ -80,7 +80,7 @@ Antes de qualquer código:
 ### 3. Layout (só quando a tarefa tem interface)
 
 - O layout é feito **na execução**, como uma subtarefa própria, e não no grooming.
-- Desenhe no Figma, usando apenas componentes e tokens do design system (`.claude/redesign/design-system.md`).
+- **Todo layout é criado pelo MCP do FigCraft instalado localmente** (servidor `figcraft-app`), usando apenas componentes e tokens do design system (`.claude/redesign/design-system.md`). Se o FigCraft não estiver disponível na sessão, pare e avise o dono: o layout não é feito por outro caminho.
 - Cubra os estados: carregando, vazio, erro, com dados, e os modais e menus que a tela abre.
 - Cubra os tamanhos 375, 768 e 1440 px e os temas claro e escuro.
 - **O dono aprova o layout antes da implementação.** Sem aprovação, a tarefa não avança. Registre o link do quadro aprovado na tarefa.

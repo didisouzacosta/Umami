@@ -39,7 +39,7 @@ Com as decisões tomadas:
 
 - Reescreva a tarefa com uma seção **Grooming (data)**: conceito revisado, decisões, riscos, fora de escopo.
 - Escreva **critérios de aceite verificáveis** e o **plano de testes** (unitário; comparação visual de 95% ou mais quando houver tela; manual). O app não tem testes de interface.
-- **Quebre em subtarefas pequenas** (relação `subtask`): cada uma pode ser revisada sozinha e fecha com um commit. Quando houver tela, o **layout é uma subtarefa à parte**, feita na execução, antes da implementação da tela. Dependências entre elas viram `blocks`.
+- **Quebre em subtarefas pequenas** (relação `subtask`): cada uma pode ser revisada sozinha e fecha com um commit. Quando houver tela, o **layout é uma subtarefa à parte**, feita na execução pelo MCP do FigCraft local (`figcraft-app`), antes da implementação da tela. Dependências entre elas viram `blocks`.
 - Atualize as tarefas afetadas, com um comentário ou uma relação `related`.
 - Mova para `to-do`.
 
