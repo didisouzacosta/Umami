@@ -488,7 +488,6 @@
     "not-found": "Não encontrado",
     "nothing-selected": "Nada selecionado.",
     "page-not-found": "Página não encontrada.",
-    "password-change-required": "Vamos proteger a sua conta. Substitua a senha predefinida por uma à sua escolha.",
     "reset-website": "Para repor este website, escreva {confirmation} na caixa abaixo para confirmar.",
     "reset-website-warning": "Todas as estatísticas deste site serão eliminadas, mas o seu código de rastreamento permanecerá intacto.",
     "saved": "Guardado com sucesso.",
@@ -687,6 +686,17 @@
     "email-subject": "A sua ligação de acesso ao Umami",
     "email-intro": "Utilize a ligação abaixo para iniciar sessão no Umami. Expira em {minutes} minutos e só pode ser utilizada uma vez.",
     "email-action": "Iniciar sessão no Umami",
-    "email-ignore": "Se não pediu esta ligação, pode ignorar este e-mail."
+    "email-ignore": "Se não pediu esta ligação, pode ignorar este e-mail.",
+    "send-link": "Enviar ligação",
+    "check-email-title": "Verifique o seu e-mail",
+    "check-email-description": "Se {email} tiver acesso ao Umami, a ligação para iniciar sessão já está a caminho.",
+    "link-expiry": "A ligação é válida durante {minutes} minutos e só pode ser utilizada uma vez.",
+    "send-again": "Enviar novamente",
+    "use-another-email": "Utilizar outro e-mail",
+    "sign-in-title": "Iniciar sessão no Umami",
+    "sign-in-description": "Confirme para iniciar sessão neste navegador.",
+    "invalid-title": "Ligação inválida ou expirada",
+    "invalid-description": "Cada ligação é válida durante {minutes} minutos e só pode ser utilizada uma vez. Peça uma nova para iniciar sessão.",
+    "request-new-link": "Pedir nova ligação"
   }
 }

@@ -488,7 +488,6 @@
     "not-found": "Não encontrado",
     "nothing-selected": "Nada selecionado.",
     "page-not-found": "Página não encontrada.",
-    "password-change-required": "Vamos proteger sua conta. Substitua a senha padrão por uma senha sua.",
     "reset-website": "Se você tiver certeza de que deseja redefinir este site, digite {confirmation} na caixa de entrada abaixo para confirmar.",
     "reset-website-warning": "Todos os dados estatísticos deste site serão excluídos, mas seu código de rastreamento permanecerá o mesmo.",
     "saved": "Salvo com sucesso.",
@@ -687,6 +686,17 @@
     "email-subject": "Seu link de acesso ao Umami",
     "email-intro": "Use o link abaixo para entrar no Umami. Ele expira em {minutes} minutos e só pode ser usado uma vez.",
     "email-action": "Entrar no Umami",
-    "email-ignore": "Se você não pediu este link, pode ignorar este e-mail."
+    "email-ignore": "Se você não pediu este link, pode ignorar este e-mail.",
+    "send-link": "Enviar link",
+    "check-email-title": "Confira seu e-mail",
+    "check-email-description": "Se {email} tiver acesso ao Umami, o link para entrar já está a caminho.",
+    "link-expiry": "O link vale por {minutes} minutos e só pode ser usado uma vez.",
+    "send-again": "Enviar de novo",
+    "use-another-email": "Usar outro e-mail",
+    "sign-in-title": "Entrar no Umami",
+    "sign-in-description": "Confirme para entrar neste navegador.",
+    "invalid-title": "Link inválido ou expirado",
+    "invalid-description": "Cada link vale por {minutes} minutos e só pode ser usado uma vez. Peça um novo para entrar.",
+    "request-new-link": "Pedir novo link"
   }
 }

@@ -488,7 +488,6 @@
     "not-found": "Không tìm thấy",
     "nothing-selected": "Chưa chọn gì.",
     "page-not-found": "Không tìm thấy trang.",
-    "password-change-required": "Hãy bảo mật tài khoản của bạn. Vui lòng thay mật khẩu mặc định bằng mật khẩu của riêng bạn.",
     "reset-website": "Để đặt lại website này, nhập {confirmation} vào ô bên dưới để xác nhận.",
     "reset-website-warning": "Tất cả số liệu thống kê của website này sẽ bị xóa, nhưng mã theo dõi sẽ vẫn giữ nguyên.",
     "saved": "Đã lưu thành công.",
@@ -687,6 +686,17 @@
     "email-subject": "Liên kết đăng nhập Umami của bạn",
     "email-intro": "Dùng liên kết bên dưới để đăng nhập vào Umami. Liên kết hết hạn sau {minutes} phút và chỉ dùng được một lần.",
     "email-action": "Đăng nhập vào Umami",
-    "email-ignore": "Nếu bạn không yêu cầu, bạn có thể bỏ qua email này."
+    "email-ignore": "Nếu bạn không yêu cầu, bạn có thể bỏ qua email này.",
+    "send-link": "Gửi liên kết",
+    "check-email-title": "Kiểm tra email của bạn",
+    "check-email-description": "Nếu {email} có quyền truy cập Umami, liên kết đăng nhập đang được gửi đến.",
+    "link-expiry": "Liên kết có hiệu lực trong {minutes} phút và chỉ dùng được một lần.",
+    "send-again": "Gửi lại",
+    "use-another-email": "Dùng email khác",
+    "sign-in-title": "Đăng nhập vào Umami",
+    "sign-in-description": "Xác nhận để đăng nhập trên trình duyệt này.",
+    "invalid-title": "Liên kết không hợp lệ hoặc đã hết hạn",
+    "invalid-description": "Mỗi liên kết có hiệu lực trong {minutes} phút và chỉ dùng được một lần. Hãy yêu cầu liên kết mới để đăng nhập.",
+    "request-new-link": "Yêu cầu liên kết mới"
   }
 }

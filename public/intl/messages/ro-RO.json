@@ -488,7 +488,6 @@
     "not-found": "Negăsit",
     "nothing-selected": "Nimic selectat.",
     "page-not-found": "Pagina nu a fost găsită.",
-    "password-change-required": "Hai să îți securizăm contul. Te rugăm să înlocuiești parola implicită cu una proprie.",
     "reset-website": "Pentru a reseta acest website, scrie {confirmation} În câmpul de mai jos pentru a confirma.",
     "reset-website-warning": "Toate statisticile pentru acest site web vor fi șterse, dar codul de urmărire va rămâne intact.",
     "saved": "Salvat cu succes.",
@@ -687,6 +686,17 @@
     "email-subject": "Linkul tău de autentificare în Umami",
     "email-intro": "Folosește linkul de mai jos pentru a te autentifica în Umami. Expiră în {minutes} minute și poate fi folosit o singură dată.",
     "email-action": "Autentifică-te în Umami",
-    "email-ignore": "Dacă nu ai cerut acest link, poți ignora acest e-mail."
+    "email-ignore": "Dacă nu ai cerut acest link, poți ignora acest e-mail.",
+    "send-link": "Trimite linkul",
+    "check-email-title": "Verifică-ți emailul",
+    "check-email-description": "Dacă {email} are acces la Umami, linkul de autentificare este pe drum.",
+    "link-expiry": "Linkul este valabil {minutes} minute și poate fi folosit o singură dată.",
+    "send-again": "Trimite din nou",
+    "use-another-email": "Folosește alt email",
+    "sign-in-title": "Autentifică-te în Umami",
+    "sign-in-description": "Confirmă pentru a te autentifica în acest browser.",
+    "invalid-title": "Link invalid sau expirat",
+    "invalid-description": "Fiecare link este valabil {minutes} minute și poate fi folosit o singură dată. Solicită unul nou pentru a te autentifica.",
+    "request-new-link": "Solicită un link nou"
   }
 }

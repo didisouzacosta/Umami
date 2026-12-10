@@ -488,7 +488,6 @@
     "not-found": "नहीं मिला",
     "nothing-selected": "कुछ भी चयनित नहीं है।",
     "page-not-found": "पृष्ठ नहीं मिला।",
-    "password-change-required": "आइए आपके खाते को सुरक्षित करें। कृपया डिफ़ॉल्ट पासवर्ड को अपने स्वयं के पासवर्ड से बदलें।",
     "reset-website": "इस वेबसाइट को रीसेट करने के लिए, नीचे बॉक्स में {confirmation} टाइप करें।",
     "reset-website-warning": "All statistics for this website will be deleted, but your tracking code will remain intact.",
     "saved": "सफलतापूर्वक संचित कर लिया गया है।",
@@ -687,6 +686,17 @@
     "email-subject": "Umami में साइन इन करने का आपका लिंक",
     "email-intro": "Umami में साइन इन करने के लिए नीचे दिए गए लिंक का इस्तेमाल करें। यह {minutes} मिनट में समाप्त हो जाएगा और केवल एक बार इस्तेमाल किया जा सकता है।",
     "email-action": "Umami में साइन इन करें",
-    "email-ignore": "अगर आपने यह अनुरोध नहीं किया है, तो इस ईमेल को अनदेखा करें।"
+    "email-ignore": "अगर आपने यह अनुरोध नहीं किया है, तो इस ईमेल को अनदेखा करें।",
+    "send-link": "लिंक भेजें",
+    "check-email-title": "अपना ईमेल देखें",
+    "check-email-description": "अगर {email} के पास Umami का ऐक्सेस है, तो साइन इन करने का लिंक आ रहा है।",
+    "link-expiry": "लिंक {minutes} मिनट तक मान्य है और केवल एक बार इस्तेमाल किया जा सकता है।",
+    "send-again": "फिर से भेजें",
+    "use-another-email": "कोई दूसरा ईमेल इस्तेमाल करें",
+    "sign-in-title": "Umami में साइन इन करें",
+    "sign-in-description": "इस ब्राउज़र में साइन इन करने के लिए पुष्टि करें।",
+    "invalid-title": "लिंक अमान्य है या उसकी समय-सीमा खत्म हो गई है",
+    "invalid-description": "हर लिंक {minutes} मिनट तक मान्य होता है और केवल एक बार इस्तेमाल किया जा सकता है। साइन इन करने के लिए नया लिंक मांगें।",
+    "request-new-link": "नया लिंक मांगें"
   }
 }

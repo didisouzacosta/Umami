@@ -488,7 +488,6 @@
     "not-found": "찾을 수 없음",
     "nothing-selected": "선택된 항목이 없습니다.",
     "page-not-found": "페이지를 찾을 수 없음",
-    "password-change-required": "계정을 안전하게 보호하세요. 기본 비밀번호를 본인만의 비밀번호로 변경해 주세요.",
     "reset-website": "이 웹사이트를 초기화하려면 아래 상자에 {confirmation}을(를) 입력하세요.",
     "reset-website-warning": "이 웹사이트의 모든 통계가 삭제되지만 설정은 그대로 유지됩니다.",
     "saved": "저장했습니다.",
@@ -687,6 +686,17 @@
     "email-subject": "Umami 로그인 링크",
     "email-intro": "아래 링크를 눌러 Umami에 로그인하세요. 링크는 {minutes}분 후에 만료되며 한 번만 사용할 수 있습니다.",
     "email-action": "Umami에 로그인",
-    "email-ignore": "요청하지 않으셨다면 이 이메일은 무시하셔도 됩니다."
+    "email-ignore": "요청하지 않으셨다면 이 이메일은 무시하셔도 됩니다.",
+    "send-link": "링크 보내기",
+    "check-email-title": "이메일을 확인하세요",
+    "check-email-description": "{email} 계정에 Umami 접근 권한이 있으면 로그인 링크가 곧 도착합니다.",
+    "link-expiry": "링크는 {minutes}분 동안 유효하며 한 번만 사용할 수 있습니다.",
+    "send-again": "다시 보내기",
+    "use-another-email": "다른 이메일 사용",
+    "sign-in-title": "Umami에 로그인",
+    "sign-in-description": "이 브라우저에서 로그인하려면 확인하세요.",
+    "invalid-title": "유효하지 않거나 만료된 링크",
+    "invalid-description": "각 링크는 {minutes}분 동안 유효하며 한 번만 사용할 수 있습니다. 로그인하려면 새 링크를 요청하세요.",
+    "request-new-link": "새 링크 요청"
   }
 }

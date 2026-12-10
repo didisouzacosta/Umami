@@ -488,7 +488,6 @@
     "not-found": "Δεν βρέθηκε",
     "nothing-selected": "Τίποτα δεν έχει επιλεγεί.",
     "page-not-found": "Η σελίδα δεν βρέθηκε.",
-    "password-change-required": "Ας ασφαλίσουμε τον λογαριασμό σας. Αντικαταστήστε τον προεπιλεγμένο κωδικό πρόσβασης με έναν δικό σας.",
     "reset-website": "Για να επαναφέρετε αυτόν τον ιστότοπο, πληκτρολογήστε {confirmation} στο παρακάτω πεδίο.",
     "reset-website-warning": "All statistics for this website will be deleted, but your tracking code will remain intact.",
     "saved": "Αποθηκεύτηκε επιτυχώς.",
@@ -687,6 +686,17 @@
     "email-subject": "Ο σύνδεσμος σύνδεσής σας στο Umami",
     "email-intro": "Χρησιμοποιήστε τον παρακάτω σύνδεσμο για να συνδεθείτε στο Umami. Λήγει σε {minutes} λεπτά και μπορεί να χρησιμοποιηθεί μόνο μία φορά.",
     "email-action": "Σύνδεση στο Umami",
-    "email-ignore": "Αν δεν το ζητήσατε εσείς, μπορείτε να αγνοήσετε αυτό το email."
+    "email-ignore": "Αν δεν το ζητήσατε εσείς, μπορείτε να αγνοήσετε αυτό το email.",
+    "send-link": "Αποστολή συνδέσμου",
+    "check-email-title": "Ελέγξτε το email σας",
+    "check-email-description": "Αν το {email} έχει πρόσβαση στο Umami, ένας σύνδεσμος σύνδεσης είναι καθ’ οδόν.",
+    "link-expiry": "Ο σύνδεσμος ισχύει για {minutes} λεπτά και μπορεί να χρησιμοποιηθεί μόνο μία φορά.",
+    "send-again": "Αποστολή ξανά",
+    "use-another-email": "Χρήση άλλου email",
+    "sign-in-title": "Σύνδεση στο Umami",
+    "sign-in-description": "Επιβεβαιώστε για να συνδεθείτε σε αυτό το πρόγραμμα περιήγησης.",
+    "invalid-title": "Μη έγκυρος ή ληγμένος σύνδεσμος",
+    "invalid-description": "Κάθε σύνδεσμος ισχύει για {minutes} λεπτά και μπορεί να χρησιμοποιηθεί μόνο μία φορά. Ζητήστε νέο για να συνδεθείτε.",
+    "request-new-link": "Αίτηση νέου συνδέσμου"
   }
 }

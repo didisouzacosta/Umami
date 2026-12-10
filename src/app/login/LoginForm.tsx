@@ -1,81 +1,89 @@
 import {
+  Button,
   Column,
   Form,
   FormButtons,
   FormField,
   FormSubmitButton,
   Heading,
-  Icon,
-  PasswordField,
+  LoadingButton,
+  Text,
   TextField,
 } from '@umami/react-zen';
-import { useRouter } from 'next/navigation';
-import { useMessages, useUpdateQuery } from '@/components/hooks';
-import { Logo } from '@/components/svg';
-import { setClientAuthToken } from '@/lib/client';
-import { consumeReturnUrl } from '@/lib/return-url';
-import { setUser } from '@/store/app';
+import { useState } from 'react';
+import { useLocale, useMessages, useUpdateQuery } from '@/components/hooks';
+import { magicLinkMessages } from '@/components/messages';
+import { TOKEN_TTL_MINUTES } from '@/lib/magic-link/ttl';
+import { LOGIN_CONTENT_WIDTH, LoginHeader } from './LoginHeader';
+import { buildMagicLinkRequest } from './magic-link-flow';
 
+// Pede o Magic Link (UMI-4.5). A API responde sempre 200, exista a conta ou não, então a tela
+// "Confira seu e-mail" é a mesma para todos.
 export function LoginForm() {
-  const { t, labels, getErrorMessage } = useMessages();
-  const router = useRouter();
-  const { mutateAsync, error } = useUpdateQuery('/auth/login');
+  const { t, labels, messages } = useMessages();
+  const { locale } = useLocale();
+  const { mutateAsync, error, isPending, reset } = useUpdateQuery('/auth/magic-link');
+  const [email, setEmail] = useState('');
+  const [sent, setSent] = useState(false);
 
-  const handleSubmit = async (data: any) => {
-    await mutateAsync(data, {
-      onSuccess: async (response: any) => {
-        if (response.requiresTwoFactor) {
-          sessionStorage.setItem('umami.partial-token', response.partialToken);
-          router.push('/login/two-factor');
-          return;
-        }
-        setClientAuthToken(response.token);
-        setUser(response.user);
-        router.push(consumeReturnUrl() ?? '/');
-      },
-    });
+  const send = async (value: string) => {
+    try {
+      await mutateAsync(buildMagicLinkRequest(value, locale));
+      setEmail(value.trim());
+      setSent(true);
+    } catch {
+      // O erro fica no estado da mutação e aparece no formulário, com o e-mail preenchido.
+      setEmail(value);
+      setSent(false);
+    }
+  };
+
+  const handleUseAnotherEmail = () => {
+    reset();
+    setEmail('');
+    setSent(false);
   };
 
   return (
     <Column justifyContent="center" alignItems="center" gap="6">
-      <Icon size="lg">
-        <Logo />
-      </Icon>
-      <Heading>umami</Heading>
-      <Form
-        onSubmit={handleSubmit}
-        error={getErrorMessage(error)}
-        defaultValues={{ username: '', password: '' }}
-        style={{ minWidth: 300 }}
-      >
-        <FormField
-          label={t(labels.username)}
-          data-test="input-username"
-          name="username"
-          rules={{ required: t(labels.required) }}
+      <LoginHeader />
+      {sent ? (
+        <Column gap="4" style={{ width: LOGIN_CONTENT_WIDTH }}>
+          <Heading size="xl">{t(magicLinkMessages.checkEmailTitle)}</Heading>
+          <Text>{t(magicLinkMessages.checkEmailDescription, { email })}</Text>
+          <Text color="muted">
+            {t(magicLinkMessages.linkExpiry, { minutes: TOKEN_TTL_MINUTES })}
+          </Text>
+          <LoadingButton variant="outline" isLoading={isPending} onPress={() => send(email)}>
+            {t(magicLinkMessages.sendAgain)}
+          </LoadingButton>
+          <Button variant="quiet" onPress={handleUseAnotherEmail}>
+            {t(magicLinkMessages.useAnotherEmail)}
+          </Button>
+        </Column>
+      ) : (
+        <Form
+          key={email}
+          onSubmit={(data: { email: string }) => send(data.email)}
+          error={error ? t(messages.error) : undefined}
+          defaultValues={{ email }}
+          style={{ width: LOGIN_CONTENT_WIDTH }}
         >
-          <TextField autoComplete="username" autoFocus />
-        </FormField>
-
-        <FormField
-          label={t(labels.password)}
-          data-test="input-password"
-          name="password"
-          rules={{ required: t(labels.required) }}
-        >
-          <PasswordField autoComplete="current-password" />
-        </FormField>
-        <FormButtons>
-          <FormSubmitButton
-            data-test="button-submit"
-            variant="primary"
-            style={{ flex: 1 }}
-            isDisabled={false}
+          <FormField
+            label={t(labels.email)}
+            data-test="input-email"
+            name="email"
+            rules={{ required: t(labels.required) }}
           >
-            {t(labels.login)}
-          </FormSubmitButton>
-        </FormButtons>
-      </Form>
+            <TextField type="email" autoComplete="email" autoFocus />
+          </FormField>
+          <FormButtons>
+            <FormSubmitButton data-test="button-submit" variant="primary" style={{ flex: 1 }}>
+              {t(magicLinkMessages.sendLink)}
+            </FormSubmitButton>
+          </FormButtons>
+        </Form>
+      )}
     </Column>
   );
 }

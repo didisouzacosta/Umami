@@ -488,7 +488,6 @@
     "not-found": "Nie znaleziono",
     "nothing-selected": "Nic nie wybrano.",
     "page-not-found": "Strona nie znaleziona.",
-    "password-change-required": "Zabezpieczmy Twoje konto. Zastąp domyślne hasło własnym.",
     "reset-website": "Aby zresetować tę witrynę, wpisz {confirmation} w polu poniżej, aby potwierdzić.",
     "reset-website-warning": "Wszystkie statystyki tej witryny zostaną usunięte, ale kod śledzenia pozostanie nienaruszony.",
     "saved": "Zapisano pomyślnie.",
@@ -687,6 +686,17 @@
     "email-subject": "Twój link do logowania w Umami",
     "email-intro": "Użyj poniższego linku, aby zalogować się do Umami. Wygaśnie za {minutes} minut i można go użyć tylko raz.",
     "email-action": "Zaloguj się do Umami",
-    "email-ignore": "Jeśli ta prośba nie pochodzi od Ciebie, możesz zignorować tę wiadomość."
+    "email-ignore": "Jeśli ta prośba nie pochodzi od Ciebie, możesz zignorować tę wiadomość.",
+    "send-link": "Wyślij link",
+    "check-email-title": "Sprawdź skrzynkę e-mail",
+    "check-email-description": "Jeśli {email} ma dostęp do Umami, link do logowania jest już w drodze.",
+    "link-expiry": "Link jest ważny przez {minutes} minut i można go użyć tylko raz.",
+    "send-again": "Wyślij ponownie",
+    "use-another-email": "Użyj innego adresu e-mail",
+    "sign-in-title": "Zaloguj się do Umami",
+    "sign-in-description": "Potwierdź, aby zalogować się w tej przeglądarce.",
+    "invalid-title": "Nieprawidłowy lub wygasły link",
+    "invalid-description": "Każdy link jest ważny przez {minutes} minut i można go użyć tylko raz. Poproś o nowy, aby się zalogować.",
+    "request-new-link": "Poproś o nowy link"
   }
 }

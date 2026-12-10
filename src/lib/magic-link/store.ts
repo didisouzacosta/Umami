@@ -5,8 +5,9 @@ import { Prisma } from '@/generated/prisma/client';
 import { ROLES } from '@/lib/constants';
 import { uuid } from '@/lib/crypto';
 import prisma from '@/lib/prisma';
+import { TOKEN_TTL_MINUTES } from './ttl';
 
-export const TOKEN_TTL_MINUTES = 15;
+export { TOKEN_TTL_MINUTES };
 export const MAX_TOKENS_PER_WINDOW = 3;
 export const WINDOW_MINUTES = 15;
 

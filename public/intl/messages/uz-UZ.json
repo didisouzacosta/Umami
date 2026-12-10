@@ -488,7 +488,6 @@
     "not-found": "Topilmadi",
     "nothing-selected": "Hech narsa tanlanmagan.",
     "page-not-found": "Sahifa topilmadi",
-    "password-change-required": "Keling, hisobingizni himoya qilamiz. Iltimos, standart parolni o‘zingizning parolingiz bilan almashtiring.",
     "reset-website": "Bu veb-saytni qayta tiklash uchun tasdiqlash uchun pastdagi qutiga **{confirmation}** yozing.",
     "reset-website-warning": "Bu veb-sayt uchun barcha statistik ma'lumotlar oʻchiriladi, lekin sozlamalaringiz saqlanib qoladi.",
     "saved": "Saqlandi.",
@@ -687,6 +686,17 @@
     "email-subject": "Umamiga kirish havolangiz",
     "email-intro": "Umamiga kirish uchun quyidagi havoladan foydalaning. U {minutes} daqiqadan keyin eskiradi va faqat bir marta ishlatilishi mumkin.",
     "email-action": "Umamiga kirish",
-    "email-ignore": "Agar buni siz soʻramagan boʻlsangiz, ushbu xatga eʼtibor bermasangiz ham boʻladi."
+    "email-ignore": "Agar buni siz soʻramagan boʻlsangiz, ushbu xatga eʼtibor bermasangiz ham boʻladi.",
+    "send-link": "Havolani yuborish",
+    "check-email-title": "Elektron pochtangizni tekshiring",
+    "check-email-description": "Agar {email} Umamiga kirish huquqiga ega bo‘lsa, kirish havolasi yo‘lda.",
+    "link-expiry": "Havola {minutes} daqiqa amal qiladi va faqat bir marta ishlatilishi mumkin.",
+    "send-again": "Qayta yuborish",
+    "use-another-email": "Boshqa elektron pochtadan foydalanish",
+    "sign-in-title": "Umamiga kirish",
+    "sign-in-description": "Ushbu brauzerda kirish uchun tasdiqlang.",
+    "invalid-title": "Havola yaroqsiz yoki muddati o‘tgan",
+    "invalid-description": "Har bir havola {minutes} daqiqa amal qiladi va faqat bir marta ishlatilishi mumkin. Kirish uchun yangisini so‘rang.",
+    "request-new-link": "Yangi havola so‘rash"
   }
 }

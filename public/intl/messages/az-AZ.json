@@ -488,7 +488,6 @@
     "not-found": "Tapılmadı",
     "nothing-selected": "Heç nə seçilməyib.",
     "page-not-found": "Səhifə tapılmadı",
-    "password-change-required": "Gəlin hesabınızı qoruyaq. Zəhmət olmasa, standart parolu öz parolunuzla əvəz edin.",
     "reset-website": "Bu veb saytı sıfırlamaq üçün təsdiqləmək məqsədilə aşağıdakı xanaya {confirmation} yazın.",
     "reset-website-warning": "Bu veb saytın bütün statistikası silinəcək, lakin parametrləriniz qalacaq.",
     "saved": "Yadda saxlanıldı.",
@@ -687,6 +686,17 @@
     "email-subject": "Umami-yə giriş linkiniz",
     "email-intro": "Umami-yə daxil olmaq üçün aşağıdakı linkdən istifadə edin. Link {minutes} dəqiqəyə etibarsız olur və yalnız bir dəfə istifadə edilə bilər.",
     "email-action": "Umami-yə daxil ol",
-    "email-ignore": "Bunu siz istəməmisinizsə, bu e-məktubu nəzərə almaya bilərsiniz."
+    "email-ignore": "Bunu siz istəməmisinizsə, bu e-məktubu nəzərə almaya bilərsiniz.",
+    "send-link": "Linki göndər",
+    "check-email-title": "E-poçtunuzu yoxlayın",
+    "check-email-description": "{email} ünvanının Umami-yə girişi varsa, giriş linki artıq yoldadır.",
+    "link-expiry": "Link {minutes} dəqiqə etibarlıdır və yalnız bir dəfə istifadə edilə bilər.",
+    "send-again": "Yenidən göndər",
+    "use-another-email": "Başqa e-poçt istifadə et",
+    "sign-in-title": "Umami-yə daxil ol",
+    "sign-in-description": "Bu brauzerdə daxil olmaq üçün təsdiqləyin.",
+    "invalid-title": "Link etibarsızdır və ya vaxtı bitib",
+    "invalid-description": "Hər link {minutes} dəqiqə etibarlıdır və yalnız bir dəfə istifadə edilə bilər. Daxil olmaq üçün yenisini istəyin.",
+    "request-new-link": "Yeni link istə"
   }
 }

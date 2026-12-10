@@ -488,7 +488,6 @@
     "not-found": "Nicht gefunden",
     "nothing-selected": "Nichts ausgewählt.",
     "page-not-found": "Seite nicht gefunden.",
-    "password-change-required": "Lass uns dein Konto absichern. Bitte ersetze das Standardpasswort durch ein eigenes.",
     "reset-website": "Um diese Website zurückzusetzen, geben Sie zur Bestätigung {confirmation} in das Feld unten ein.",
     "reset-website-warning": "Alle Daten für diese Website werden gelöscht, jedoch bleibt der Tracking Code bestehen.",
     "saved": "Erfolgreich gespeichert.",
@@ -687,6 +686,17 @@
     "email-subject": "Ihr Anmeldelink für Umami",
     "email-intro": "Melden Sie sich über den Link unten bei Umami an. Er läuft in {minutes} Minuten ab und kann nur einmal verwendet werden.",
     "email-action": "Bei Umami anmelden",
-    "email-ignore": "Wenn Sie das nicht angefordert haben, können Sie diese E-Mail ignorieren."
+    "email-ignore": "Wenn Sie das nicht angefordert haben, können Sie diese E-Mail ignorieren.",
+    "send-link": "Link senden",
+    "check-email-title": "Prüfen Sie Ihr E-Mail-Postfach",
+    "check-email-description": "Wenn {email} Zugriff auf Umami hat, ist ein Anmeldelink unterwegs.",
+    "link-expiry": "Der Link ist {minutes} Minuten gültig und kann nur einmal verwendet werden.",
+    "send-again": "Erneut senden",
+    "use-another-email": "Andere E-Mail-Adresse verwenden",
+    "sign-in-title": "Bei Umami anmelden",
+    "sign-in-description": "Bestätigen Sie, um sich in diesem Browser anzumelden.",
+    "invalid-title": "Ungültiger oder abgelaufener Link",
+    "invalid-description": "Jeder Link ist {minutes} Minuten gültig und kann nur einmal verwendet werden. Fordern Sie einen neuen an, um sich anzumelden.",
+    "request-new-link": "Neuen Link anfordern"
   }
 }

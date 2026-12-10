@@ -488,7 +488,6 @@
     "not-found": "Nenájdené",
     "nothing-selected": "Nič nie je vybrané.",
     "page-not-found": "Stránka sa nenašla.",
-    "password-change-required": "Zabezpečme váš účet. Nahraďte, prosím, predvolené heslo vlastným.",
     "reset-website": "Na resetovanie tohto webu zadajte {confirmation} do poľa nižšie.",
     "reset-website-warning": "All statistics for this website will be deleted, but your tracking code will remain intact.",
     "saved": "Úspešne uložené.",
@@ -687,6 +686,17 @@
     "email-subject": "Váš odkaz na prihlásenie do Umami",
     "email-intro": "Pomocou odkazu nižšie sa prihlásite do Umami. Platnosť vyprší o {minutes} minút a dá sa použiť iba raz.",
     "email-action": "Prihlásiť sa do Umami",
-    "email-ignore": "Ak ste o to nežiadali, môžete tento e-mail ignorovať."
+    "email-ignore": "Ak ste o to nežiadali, môžete tento e-mail ignorovať.",
+    "send-link": "Odoslať odkaz",
+    "check-email-title": "Skontrolujte e-mail",
+    "check-email-description": "Ak má {email} prístup do Umami, odkaz na prihlásenie je na ceste.",
+    "link-expiry": "Odkaz platí {minutes} minút a dá sa použiť iba raz.",
+    "send-again": "Odoslať znova",
+    "use-another-email": "Použiť iný e-mail",
+    "sign-in-title": "Prihlásiť sa do Umami",
+    "sign-in-description": "Potvrďte prihlásenie v tomto prehliadači.",
+    "invalid-title": "Neplatný alebo expirovaný odkaz",
+    "invalid-description": "Každý odkaz platí {minutes} minút a dá sa použiť iba raz. Na prihlásenie si vyžiadajte nový.",
+    "request-new-link": "Vyžiadať nový odkaz"
   }
 }

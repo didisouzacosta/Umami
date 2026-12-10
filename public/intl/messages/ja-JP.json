@@ -488,7 +488,6 @@
     "not-found": "見つかりません",
     "nothing-selected": "何も選択されていません。",
     "page-not-found": "ページが見つかりません",
-    "password-change-required": "アカウントを保護しましょう。デフォルトのパスワードをご自身のパスワードに変更してください。",
     "reset-website": "このWebサイトをリセットするには、下のフォームに「{confirmation}」と入力してください。",
     "reset-website-warning": "このWebサイトの統計情報はすべて削除されますが、設定はそのまま残ります。",
     "saved": "保存されました。",
@@ -687,6 +686,17 @@
     "email-subject": "Umami のログインリンク",
     "email-intro": "下のリンクから Umami にログインしてください。リンクの有効期限は {minutes} 分で、1 回だけ使用できます。",
     "email-action": "Umami にログイン",
-    "email-ignore": "心当たりがない場合は、このメールを無視してください。"
+    "email-ignore": "心当たりがない場合は、このメールを無視してください。",
+    "send-link": "リンクを送信",
+    "check-email-title": "メールを確認してください",
+    "check-email-description": "{email} に Umami へのアクセス権があれば、まもなくログインリンクが届きます。",
+    "link-expiry": "リンクの有効期限は {minutes} 分で、1 回だけ使用できます。",
+    "send-again": "再送信",
+    "use-another-email": "別のメールアドレスを使用",
+    "sign-in-title": "Umami にログイン",
+    "sign-in-description": "このブラウザでログインするには、確認してください。",
+    "invalid-title": "リンクが無効か期限切れです",
+    "invalid-description": "各リンクの有効期限は {minutes} 分で、1 回だけ使用できます。ログインするには新しいリンクをリクエストしてください。",
+    "request-new-link": "新しいリンクをリクエスト"
   }
 }

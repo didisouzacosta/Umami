@@ -488,7 +488,6 @@
     "not-found": "Niet gevonden",
     "nothing-selected": "Niets geselecteerd.",
     "page-not-found": "Pagina niet gevonden.",
-    "password-change-required": "Laten we je account beveiligen. Vervang het standaardwachtwoord door je eigen wachtwoord.",
     "reset-website": "Typ {confirmation} in het veld hieronder om te bevestigen dat je de website wilt resetten.",
     "reset-website-warning": "Alle bijhorende statistieken van deze website worden verwijderd, maar jouw volgcode blijft gelden.",
     "saved": "Opslaan succesvol.",
@@ -687,6 +686,17 @@
     "email-subject": "Je inloglink voor Umami",
     "email-intro": "Gebruik de link hieronder om in te loggen bij Umami. Hij verloopt over {minutes} minuten en kan maar één keer worden gebruikt.",
     "email-action": "Inloggen bij Umami",
-    "email-ignore": "Heb je dit niet aangevraagd? Dan kun je deze e-mail negeren."
+    "email-ignore": "Heb je dit niet aangevraagd? Dan kun je deze e-mail negeren.",
+    "send-link": "Link versturen",
+    "check-email-title": "Controleer je e-mail",
+    "check-email-description": "Als {email} toegang heeft tot Umami, is er een inloglink onderweg.",
+    "link-expiry": "De link is {minutes} minuten geldig en kan maar één keer worden gebruikt.",
+    "send-again": "Opnieuw versturen",
+    "use-another-email": "Ander e-mailadres gebruiken",
+    "sign-in-title": "Inloggen bij Umami",
+    "sign-in-description": "Bevestig om in te loggen in deze browser.",
+    "invalid-title": "Ongeldige of verlopen link",
+    "invalid-description": "Elke link is {minutes} minuten geldig en kan maar één keer worden gebruikt. Vraag een nieuwe aan om in te loggen.",
+    "request-new-link": "Nieuwe link aanvragen"
   }
 }

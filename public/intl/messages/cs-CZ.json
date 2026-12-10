@@ -488,7 +488,6 @@
     "not-found": "Nenalezeno",
     "nothing-selected": "Nic není vybráno.",
     "page-not-found": "Stránka nenalezena.",
-    "password-change-required": "Zabezpečme váš účet. Nahraďte prosím výchozí heslo vlastním.",
     "reset-website": "Pro resetování tohoto webu zadejte {confirmation} do pole níže.",
     "reset-website-warning": "All statistics for this website will be deleted, but your tracking code will remain intact.",
     "saved": "Úspěšně uloženo.",
@@ -687,6 +686,17 @@
     "email-subject": "Váš odkaz pro přihlášení do Umami",
     "email-intro": "Pomocí odkazu níže se přihlásíte do Umami. Platnost vyprší za {minutes} minut a lze jej použít jen jednou.",
     "email-action": "Přihlásit se do Umami",
-    "email-ignore": "Pokud jste o to nežádali, můžete tento e-mail ignorovat."
+    "email-ignore": "Pokud jste o to nežádali, můžete tento e-mail ignorovat.",
+    "send-link": "Odeslat odkaz",
+    "check-email-title": "Zkontrolujte e-mail",
+    "check-email-description": "Pokud má {email} přístup do Umami, odkaz pro přihlášení je na cestě.",
+    "link-expiry": "Odkaz platí {minutes} minut a lze jej použít jen jednou.",
+    "send-again": "Odeslat znovu",
+    "use-another-email": "Použít jiný e-mail",
+    "sign-in-title": "Přihlásit se do Umami",
+    "sign-in-description": "Potvrďte přihlášení v tomto prohlížeči.",
+    "invalid-title": "Neplatný nebo prošlý odkaz",
+    "invalid-description": "Každý odkaz platí {minutes} minut a lze jej použít jen jednou. Pro přihlášení si vyžádejte nový.",
+    "request-new-link": "Vyžádat nový odkaz"
   }
 }
