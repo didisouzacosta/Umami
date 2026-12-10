@@ -3311,7 +3311,7 @@ export const operations = {
     path: '/api/auth/login',
     pathParams: [],
     queryParams: [],
-    hasBody: true,
+    hasBody: false,
   },
   logout: {
     operationId: 'logout',
@@ -3325,6 +3325,14 @@ export const operations = {
     operationId: 'record',
     method: 'post',
     path: '/api/record',
+    pathParams: [],
+    queryParams: [],
+    hasBody: true,
+  },
+  requestMagicLink: {
+    operationId: 'requestMagicLink',
+    method: 'post',
+    path: '/api/auth/magic-link',
     pathParams: [],
     queryParams: [],
     hasBody: true,
@@ -3488,6 +3496,14 @@ export const operations = {
     pathParams: [],
     queryParams: [],
     hasBody: false,
+  },
+  verifyMagicLink: {
+    operationId: 'verifyMagicLink',
+    method: 'post',
+    path: '/api/auth/magic-link/verify',
+    pathParams: [],
+    queryParams: [],
+    hasBody: true,
   },
   verifyTwoFactor: {
     operationId: 'verifyTwoFactor',
@@ -5412,12 +5428,13 @@ export abstract class GeneratedUmamiClient {
   }
 
   /**
-   * Log in
-   * Authenticates a user with a username and password. Users with two-factor authentication receive a short-lived partial token to complete sign-in.
+   * Log in (removed)
+   * @deprecated See the operation description for migration details.
+   * Password sign-in was removed: this endpoint always responds 410 Gone. Sign in with a magic link, or authenticate scripts with an API key.
    * `POST /api/auth/login`
    */
   login(
-    input: OperationInput<'login'>,
+    input?: OperationInput<'login'>,
     options?: RequestOptions,
   ): Promise<OperationOutput<'login'>> {
     return this.execute('login', input, options);
@@ -5445,6 +5462,18 @@ export abstract class GeneratedUmamiClient {
     options?: RequestOptions,
   ): Promise<OperationOutput<'record'>> {
     return this.execute('record', input, options);
+  }
+
+  /**
+   * Request a magic link
+   * Emails a single-use sign-in link, valid for 15 minutes, to the account with this address. The response is the same whether or not the account exists.
+   * `POST /api/auth/magic-link`
+   */
+  requestMagicLink(
+    input: OperationInput<'requestMagicLink'>,
+    options?: RequestOptions,
+  ): Promise<OperationOutput<'requestMagicLink'>> {
+    return this.execute('requestMagicLink', input, options);
   }
 
   /**
@@ -5679,6 +5708,18 @@ export abstract class GeneratedUmamiClient {
     options?: RequestOptions,
   ): Promise<OperationOutput<'verify'>> {
     return this.execute('verify', input, options);
+  }
+
+  /**
+   * Sign in with a magic link
+   * Spends the single-use token from a magic link and signs the user in. Users with two-factor authentication receive a short-lived partial token to complete sign-in.
+   * `POST /api/auth/magic-link/verify`
+   */
+  verifyMagicLink(
+    input: OperationInput<'verifyMagicLink'>,
+    options?: RequestOptions,
+  ): Promise<OperationOutput<'verifyMagicLink'>> {
+    return this.execute('verifyMagicLink', input, options);
   }
 
   /**

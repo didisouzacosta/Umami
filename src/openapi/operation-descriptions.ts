@@ -78,9 +78,19 @@ export const operationDescriptions: Record<string, OperationDescription> = {
       'Returns a paginated, searchable list of websites across users and teams for administration.',
   },
   'POST /api/auth/login': {
-    summary: 'Log in',
+    summary: 'Log in (removed)',
     description:
-      'Authenticates a user with a username and password. Users with two-factor authentication receive a short-lived partial token to complete sign-in.',
+      'Password sign-in was removed: this endpoint always responds 410 Gone. Sign in with a magic link, or authenticate scripts with an API key.',
+  },
+  'POST /api/auth/magic-link': {
+    summary: 'Request a magic link',
+    description:
+      'Emails a single-use sign-in link, valid for 15 minutes, to the account with this address. The response is the same whether or not the account exists.',
+  },
+  'POST /api/auth/magic-link/verify': {
+    summary: 'Sign in with a magic link',
+    description:
+      'Spends the single-use token from a magic link and signs the user in. Users with two-factor authentication receive a short-lived partial token to complete sign-in.',
   },
   'POST /api/auth/logout': {
     summary: 'Log out',
