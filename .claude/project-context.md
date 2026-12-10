@@ -65,6 +65,11 @@ Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md
 
 **E-mail (`src/lib/mail`, só do fork):** binding `MAILER` (Mailer compartilhado, projeto em `MAILER_PROJECT`, padrão `umami`) ou binding `EMAIL` (`send_email` do Email Service) com o remetente em `MAIL_FROM`. `MAIL_PROVIDER` força um deles (`mailer`, `cloudflare`, `log`). Fora de produção, sem binding, o provedor é o `log` (a mensagem sai no console); em produção sem binding, `sendMail` devolve `not_configured`. Em produção nunca loga destinatário, assunto ou corpo; o `log` de desenvolvimento mostra o corpo (para ler o código) e o destinatário mascarado.
 
+**Magic Link (`src/lib/magic-link`, só do fork):**
+- `APP_URL` é obrigatória em produção: o link do e-mail é montado só a partir dela, nunca do host do pedido.
+- `ADMIN_EMAIL` é um segredo do Worker (`wrangler secret put ADMIN_EMAIL`), nunca no repositório. Ele libera o primeiro acesso do admin mais antigo.
+- Os textos do e-mail ficam no namespace `magicLink` de `public/intl/messages`.
+
 **Provedor de e-mail novo:** a porta (`src/lib/mail/index.ts`) não conhece provedor nenhum. Cada provedor é um adaptador em `src/lib/mail/providers/`, uma fábrica `{ name, allowedInProduction, create(env) }`. O `create` recebe o ambiente inteiro (bindings e variáveis), lê só a própria configuração e devolve `null` quando ela falta. Para acrescentar um: crie o arquivo com o teste unitário ao lado e acrescente uma linha na lista de `providers/index.ts` (a ordem da lista é a prioridade sem `MAIL_PROVIDER`). Quem envia importa só `sendMail` e os tipos de `@/lib/mail`. Se o provedor escolhido falhar, a porta devolve `send_failed` sem tentar o próximo. Detalhes e exemplo em `CLOUDFLARE.md` ("Adding an e-mail provider").
 
 **Telas que não existem neste fork:** Search Console e Google Ads (só Cloud), SSO (precisa de Redis), cobrança e placeholders de upgrade. Não entram no redesign.

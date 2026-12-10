@@ -17,7 +17,11 @@ Fork do **Umami** (analytics sem cookie, Next.js 16 + React 19 + `@umami/react-z
 - **Não mudar funcionalidade sem pedido explícito.** No redesign, a função de cada tela é o critério de aceite: rotas, APIs, queries, permissões e estado na URL ficam iguais.
 - **TDD sempre, só com testes unitários:** o teste vem antes do código e precisa falhar antes de passar. O app não tem testes de interface: a tela é conferida no fim da implementação por comparação visual com o layout aprovado (95% ou mais), localmente e nunca no CI.
 - **Worktree terminada é apagada na hora:** `git worktree remove`, `git worktree prune` e a branch local integrada também. Nada fica ocupando disco. Detalhes em `.claude/development-workflow.md`.
-- **Trabalho na `develop`; `main` é produção.** O push na `main` publica sozinho (GitHub Actions). A `develop` só é promovida quando está 100% funcional no local e o dono pede.
+- **Uma branch por tarefa, PR mergeado na `develop`; `main` é produção.**
+  - Toda tarefa nasce numa branch própria e termina num PR para a `develop`, mergeado.
+  - A `develop` não tem CI: testes, lint e build rodam localmente antes do PR.
+  - O push na `main` publica sozinho (GitHub Actions).
+  - A `develop` só é promovida quando está 100% funcional no local e o dono pede.
 - **Tarefas pequenas, com grooming:** toda demanda vira tarefa no Kaneo e passa pela skill `grooming` (conceito revisado, decisões com o dono, subtarefas pequenas, layout à parte quando houver tela) antes de qualquer execução. Depois segue o ciclo de `.claude/development-workflow.md`.
 - **Tokens, não valores soltos.** Cores, espaçamentos, raios e tipografia vêm do design system (`--zen-*` e os tokens do redesign). Nada de hex ou medida solta nas telas.
 - **Todo texto visível passa pelo i18n** (`useMessages`, `components/messages.ts`; 54 idiomas em `public/intl/messages`).
