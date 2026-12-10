@@ -13,6 +13,12 @@ export const MAX_ATTEMPTS = 2;
 /** Espera antes da nova tentativa. */
 export const RETRY_DELAY_MS = 15_000;
 
+/**
+ * Startup acima disso gera aviso (sem reprovar): fica bem abaixo do limite de 1 s e acima da faixa
+ * normal (300 a 450 ms antes da UMI-24), para uma dependência que engorde o bundle aparecer no PR.
+ */
+export const STARTUP_WARNING_MS = 600;
+
 // ESC montado à parte: o Biome não aceita caractere de controle literal numa regex.
 const ANSI = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, 'g');
 const CPU_LIMIT = /startup exceeded CPU time limit/i;
@@ -71,4 +77,13 @@ export function retrySummary(attempts) {
     '',
     ...lines,
   ].join('\n');
+}
+
+/**
+ * Aviso de startup alto para o log e o resumo do job, ou null quando está dentro do esperado.
+ * @param {number | null} startupMs
+ */
+export function startupWarning(startupMs) {
+  if (startupMs === null || startupMs <= STARTUP_WARNING_MS) return null;
+  return `Startup do Worker em ${startupMs} ms, acima do alerta de ${STARTUP_WARNING_MS} ms (o limite da Cloudflare é 1 s). Veja se alguma dependência nova entrou no bundle do servidor (UMI-24).`;
 }
