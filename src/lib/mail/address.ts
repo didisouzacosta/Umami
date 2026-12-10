@@ -32,3 +32,8 @@ export function parseAddress(value: string | undefined): Address | null {
 export function maskEmail(email: string): string {
   return email.replace(/^(.{1,2}).*(@.+)$/, '$1***$2');
 }
+
+/** Forma única de gravar e buscar um e-mail: sem espaços nas pontas e em minúsculas. */
+export function normalizeEmail(email: string): string {
+  return email.trim().toLowerCase();
+}
