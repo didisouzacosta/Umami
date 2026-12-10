@@ -1,0 +1,94 @@
+# Contexto técnico do projeto
+
+Fork do Umami **v3.5.1** (`didisouzacosta/Umami`, branch `main`) rodando na Cloudflare. Caminhos relativos a `src/`, salvo indicação. As regras de negócio de cada área ficam em [`docs/`](docs/). O mapa de todas as telas fica em [`redesign/screen-map.md`](redesign/screen-map.md).
+
+## 1. Stack
+
+| Camada | O quê |
+|---|---|
+| App | Next.js 16 (App Router), React 19, TypeScript (o build ignora erros de tipo: `ignoreBuildErrors`) |
+| UI | `@umami/react-zen` ^0.255 (componentes sobre react-aria; tokens `--zen-*`; utilitários estilo Tailwind em `className`). Não há Tailwind instalado. Fonte Inter (`next/font`). Ícones `lucide-react` |
+| Gráficos | Chart.js 4 (`components/charts/`), cores em `lib/constants.ts` (`THEME_COLORS`, `CHART_COLORS`) e `lib/colors.ts` |
+| Estado | zustand (`store/`), TanStack Query (staleTime 60 s, sem retry). O estado de tela (período, filtros, `view`, `session`, `replay`, `page`, `search`) vive **na URL** |
+| i18n | `next-intl`; 54 idiomas em `public/intl/messages/*.json` (`en-US` é a base); chaves em `components/messages.ts` |
+| Banco | Postgres via Prisma 7 + `@prisma/adapter-pg`. No Worker, um client por requisição pelo Hyperdrive (`lib/prisma.ts`) |
+| Lint | Biome 2 (`biome.json`): 2 espaços, 100 colunas, aspas simples |
+| Testes | Vitest (jsdom), Playwright (e2e e API) |
+| Deploy | OpenNext (`@opennextjs/cloudflare`) → um Worker; Wrangler |
+
+## 2. Cloudflare (o que é deste fork)
+
+Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md`](../README.md).
+
+- Worker `umami` em `https://analytics.adrianosouzacosta.com.br`, só no domínio próprio (workers.dev e prévias desligados), atrás do **Cloudflare Access**. Só a coleta é pública: `/script.js`, `/api/send` e `/api/batch` (ver `CLOUDFLARE.md`).
+- `cloudflare/worker.ts`: grava os cabeçalhos `cf-*` de localização a partir de `request.cf`, limita o login e o 2FA a 10 por minuto por IP e a coleta a 300 por minuto por IP.
+- Postgres (PlanetScale) pelo Hyperdrive, **com cache desligado**. Sem ClickHouse, Kafka nem Redis: `cloudflare/stubs/` os substitui por stubs inertes.
+- **Ícones:** `components/icons.ts` exporta só os ícones usados, e `cloudflare/stubs/lucide-react.js` só embarca esses no servidor. Ao usar um ícone novo, rode `node cloudflare/stubs/generate-lucide-react.mjs`, senão a tela quebra no Worker.
+- **Bundle:** cerca de 3,7 MB gzip, exige o Workers Paid. Cada MB a mais aumenta o arranque a frio. Evite dependências novas pesadas.
+- Diferenças do upstream em `src/`: só `components/icons.ts`, `lib/detect.ts` e `lib/prisma.ts`. **O fork não muda nenhuma tela.**
+
+## 3. Estrutura de pastas
+
+| Pasta | Conteúdo |
+|---|---|
+| `app/(main)/` | Painel logado: `App.tsx` (shell e modais bloqueantes), `SideNav`, `TopNav`, `MobileNav`, e as áreas `websites/`, `boards/`, `dashboard/`, `links/`, `pixels/`, `settings/`, `admin/`, `teams/` |
+| `app/login`, `app/logout`, `app/sso` | Autenticação |
+| `app/share/[slug]` | Páginas públicas compartilhadas |
+| `app/(collect)/p`, `app/(collect)/q` | Pixel e link curto (coleta) |
+| `app/api/` | 147 rotas de API (mais 13 compat em `app/(compat)`) |
+| `components/common/` | Contêineres (`PageBody` com max 1320 px, `PageHeader`, `Panel`, `GridRow`), `DataGrid`, `Empty`, confirmações |
+| `components/input/` | Filtros, seletor de datas, selects, `DialogButton`, `UserButton`, `TeamsButton` |
+| `components/metrics/`, `components/charts/` | MetricsBar, tabelas de métricas, mapa, gráficos |
+| `components/modals/` | Modais globais (troca de senha obrigatória, 2FA) |
+| `permissions/` | Regras de acesso por entidade |
+| `queries/` | Consultas (Prisma/SQL) |
+| `tracker/`, `recorder/` | `script.js` e `recorder.js` |
+| `lib/` | Auth, JWT, config, constantes, datas, filtros |
+
+## 4. Autenticação e permissões
+
+- JWT assinado com `APP_SECRET`, enviado como `Authorization: Bearer`, guardado no `localStorage` (`umami.auth`), sessão de 30 dias, invalidado quando a senha muda. Detalhes em [`docs/auth.md`](docs/auth.md).
+- Papéis globais: `admin`, `user`, `view-only`. Papéis de time: `team-owner`, `team-manager`, `team-member`, `team-view-only`. Um `view-only` global nunca ganha escrita por papel de time. A UI esconde botões com as mesmas regras, **mas quem decide é a API** (`permissions/*.ts`).
+- O contexto de time é o prefixo `/teams/{teamId}/…`, um rewrite para a mesma rota. `renderUrl()` mantém o prefixo.
+
+## 5. Variáveis que mudam a UI
+
+| Variável | Efeito | No fork |
+|---|---|---|
+| `CLOUD_MODE` | Esconde login, settings e admin; mostra Search Console, Google Ads e os gates de plano | **desligada** |
+| `DISABLE_LOGIN` / `DISABLE_UI` | Tira o login / tira todas as telas | desligadas |
+| `PRIVATE_MODE`, `DISABLE_UPDATES` | Escondem o aviso de versão nova | conferir no `wrangler.jsonc` |
+| `DISABLE_TELEMETRY` | Sem telemetria | ligada |
+| `ENABLE_TEST_CONSOLE` | Habilita `/console/{id}` | desligada |
+| `TWO_FACTOR_ENCRYPTION_KEY` | Sem ela, o 2FA aparece como "não configurado" | conferir |
+| `LINKS_URL`, `PIXELS_URL` | Host dos links curtos e pixels | padrão (`/q`, `/p`) |
+
+**Telas que não existem neste fork:** Search Console e Google Ads (só Cloud), SSO (precisa de Redis), cobrança e placeholders de upgrade. Não entram no redesign.
+
+## 6. Testes
+
+- **Unitários:** `pnpm test` (Vitest; gera o Prisma client antes). 196 arquivos e 1559 testes (09/12/2026). UI em `*.test.tsx` ao lado do componente.
+- **E2E:** `pnpm test:e2e` (Playwright, `tests/e2e`, sobe o `pnpm dev`). `testIdAttribute: 'data-test'`. **Os atributos `data-test` precisam sobreviver ao redesign.** Hoje existem `input-username`, `input-password`, `button-submit`, `button-profile`, `input-name`, `input-domain`, `text-field-websiteId`, `button-delete`, `link-button-edit`, `link-button-delete` e `dropdown-item-{viewOnly,user,admin}`.
+- **API:** `pnpm test:api` (Docker, `docker-compose.test.yml`, servidor em `:3100`).
+- O e2e precisa de um Postgres local (`DATABASE_URL` no `.env`).
+
+## 7. Comandos
+
+O pnpm 12 é o gerenciador (`packageManager`).
+
+```bash
+pnpm install
+pnpm dev               # next dev (precisa de .env com DATABASE_URL)
+pnpm test              # vitest
+pnpm test:e2e          # playwright
+pnpm lint              # biome lint
+pnpm check:messages    # chaves de i18n faltando
+pnpm build             # build da Cloudflare (OpenNext/webpack); é o que o deploy usa
+pnpm run deploy        # migrações + deploy do Worker (produção!)
+```
+
+## 8. Upstream
+
+- `git fetch upstream && git rebase upstream/master` traz as versões novas. Depois rode `pnpm install`, `pnpm test`, `pnpm build` e `node cloudflare/stubs/generate-lucide-react.mjs`.
+- No rebase de 09/12/2026, o upstream trouxe um teste (`lib/prisma.test.ts`) que obrigou a limitar o proxy por requisição do Prisma ao runtime dos Workers.
+- O upstream tem uma branch `redesign` em andamento. Veja os riscos em [`redesign/plan.md`](redesign/plan.md).

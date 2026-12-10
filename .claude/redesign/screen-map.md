@@ -1,0 +1,152 @@
+# Mapa de telas e tarefas do redesign
+
+Cada linha é uma tarefa no Kaneo (projeto **Umami · Redesign do painel**, `UMR`). O título da tarefa começa com o código da etapa (ex.: `E2.1`), e a tabela traz também o número no Kaneo (`UMR-n`). As relações "bloqueia" da cadeia principal (E0 → E1.1 → E2.1 → E3.1 → E4.1/E6.1, e E1.1 → E7.1/E7.7) estão no Kaneo; as demais dependências estão na seção "Depende de" de cada tarefa. A tarefa traz o contexto, como chegar, o que a tela faz, os critérios de aceite (a função original) e como testar. As regras de cada área ficam nos docs de [`../docs/`](../docs/).
+
+**Ordem:** E0 → E1 → E2.1 (o login é a primeira tela de ponta a ponta) → as demais etapas, uma tela por vez. Dentro de uma etapa, a ordem da tabela é a sugerida.
+
+## Fluxo do usuário (como as telas se encadeiam)
+
+```
+/  ──sem token──▶ /login ──2FA──▶ /login/two-factor
+                     │                    │
+                     └────────┬───────────┘
+                              ▼
+          [modais bloqueantes: senha padrão / 2FA obrigatório]
+                              ▼
+                 /websites (ou /teams/{id}/websites)
+   ┌──────────────┬───────────┼────────────┬──────────────┬─────────────┐
+   ▼              ▼           ▼            ▼              ▼             ▼
+/dashboard     /boards   /websites/{id}  /links        /pixels     menu do usuário
+(painel        (lista,   (painel do      (lista,       (lista,     ├ /settings/* (preferências,
+ pessoal)       board,    site + 23       analytics,    analytics,  │  perfil, times, segurança,
+                design,   seções)         edição)       edição)     │  chaves de API)
+                edição)       │                                     ├ /admin/* (usuários, sites,
+                              └▶ /websites/{id}/settings            │  times, segurança)
+                                 (dados, código, replay,            ├ idioma / tema
+                                  shares, perigo)                   └ /logout ──▶ /login
+Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de página
+```
+
+**Recuperação de senha não existe** no Umami (nem cadastro ou assistente de setup). Criá-la seria funcionalidade nova, fora do escopo do redesign. Ver [`../docs/auth.md`](../docs/auth.md).
+
+## E0 · Design system
+
+| Código | Tarefa | Entrega |
+|---|---|---|
+| E0.1 · UMR-1 | Diagnóstico do visual atual e decisões do design system | Tabela "onde estamos", decisões técnicas e criação do arquivo Figma |
+| E0.2 · UMR-2 | Fundação: tokens de cor, tipografia, espaçamento, raios, sombras e movimento | `--zen-*` mapeados nos tokens do Sentinel (claro e escuro); fontes; teste de contraste |
+| E0.3 · UMR-3 | Componentes base | Botões, campos, selects, checkbox, switch, segmented, badges, tags e avatar |
+| E0.4 · UMR-4 | Superfícies e dados | Card, métrica, tabela/DataGrid, paginação, abas, lista de descrição, vazio e skeleton |
+| E0.5 · UMR-5 | Feedback e sobreposições | Alerta, toast, modal, confirmação (inclusive a digitada), menu, tooltip e gaveta |
+| E0.6 · UMR-6 | Componentes de analytics | Seletor de período, filtros, chips, gráficos (Chart.js), mapa e barra de métricas |
+| E0.7 · UMR-7 | Regras de layout, galeria e teste de padrões | Largura máxima, grid, breakpoints, galeria dev e teste que barra valores soltos |
+
+## E1 · Estrutura do app
+
+| Código | Tarefa | Telas / peças | Doc |
+|---|---|---|---|
+| E1.1 · UMR-8 | Shell do app | SideNav (principal, site, settings, admin), TopNav, breadcrumb, MobileNav, PageBody/PageHeader | `shell-and-navigation.md` |
+| E1.2 · UMR-9 | Menu do usuário e troca de time | UserButton (idioma, tema, admin, sair), TeamsButton | `shell-and-navigation.md` |
+| E1.3 · UMR-10 | Modais bloqueantes do primeiro acesso | PasswordChangeRequiredModal, TwoFactorSetupModal obrigatório | `auth.md` |
+| E1.4 · UMR-11 | Aviso de versão, erro e 404 | UpdateNotice, `not-found.tsx`, `(main)/error.tsx`, ErrorBoundary | `shell-and-navigation.md` |
+
+## E2 · Autenticação
+
+| Código | Tarefa | URL | Doc |
+|---|---|---|---|
+| E2.1 · UMR-12 | Login (ponta a ponta; remove o login antigo) | `/login` | `auth.md` |
+| E2.2 · UMR-13 | Login com 2FA | `/login/two-factor` | `auth.md` |
+| E2.3 · UMR-14 | Telas de transição | `/`, `/logout`, `/sso` | `auth.md` |
+
+## E3 · Sites
+
+| Código | Tarefa | URL | Doc |
+|---|---|---|---|
+| E3.1 · UMR-15 | Lista de sites e "Add website" | `/websites` | `websites.md` |
+| E3.2 · UMR-16 | Configurações do site: dados gerais e código de rastreio | `/websites/{id}/settings` | `websites.md` |
+| E3.3 · UMR-17 | Configurações do site: replay e heatmap | idem | `websites.md` |
+| E3.4 · UMR-18 | Configurações do site: compartilhamentos | idem | `websites.md`, `sharing.md` |
+| E3.5 · UMR-19 | Configurações do site: transferir, resetar e excluir | idem | `websites.md` |
+
+## E4 · Painel do site
+
+| Código | Tarefa | URL (`/websites/{id}` + …) | Doc |
+|---|---|---|---|
+| E4.1 · UMR-20 | Cabeçalho do site e controles | todas as seções | `website-analytics.md` |
+| E4.2 · UMR-21 | Visão geral: métricas, gráfico, anotações e drill-down | (overview) | `website-analytics.md` |
+| E4.3 · UMR-22 | Visão geral: painéis, mapa, tráfego semanal e visão expandida | (overview) | `website-analytics.md` |
+| E4.4 · UMR-23 | Tempo real | `/realtime` | `website-analytics.md` |
+| E4.5 · UMR-24 | Comparação de períodos | `/compare` | `website-analytics.md` |
+| E4.6 · UMR-25 | Eventos | `/events` | `website-analytics.md` |
+| E4.7 · UMR-26 | Sessões | `/sessions` | `website-analytics.md` |
+| E4.8 · UMR-27 | Perfil da sessão (página e modal) | `/sessions/{id}`, `?session=` | `website-analytics.md` |
+
+## E5 · Análises do site
+
+| Código | Tarefa | URL | Doc |
+|---|---|---|---|
+| E5.1 · UMR-28 | Breakdown | `/breakdown` | `reports.md` |
+| E5.2 · UMR-29 | Metas | `/goals` | `reports.md` |
+| E5.3 · UMR-30 | Funis | `/funnels` | `reports.md` |
+| E5.4 · UMR-31 | Jornadas | `/journeys` | `reports.md` |
+| E5.5 · UMR-32 | Retenção | `/retention` | `reports.md` |
+| E5.6 · UMR-33 | UTM | `/utm` | `reports.md` |
+| E5.7 · UMR-34 | Receita | `/revenue` | `reports.md` |
+| E5.8 · UMR-35 | Atribuição | `/attribution` | `reports.md` |
+| E5.9 · UMR-36 | Desempenho | `/performance` | `reports.md` |
+| E5.10 · UMR-37 | Erros: lista | `/errors` | `reports.md` |
+| E5.11 · UMR-38 | Erros: detalhe | `/errors/{issueId}` | `reports.md` |
+| E5.12 · UMR-39 | Gravações: lista e salvas | `/replays` | `reports.md` |
+| E5.13 · UMR-40 | Gravações: player | `/replays/{id}`, `?replay=` | `reports.md` |
+| E5.14 · UMR-41 | Mapas de calor | `/heatmaps` | `reports.md` |
+| E5.15 · UMR-42 | Segmentos | `/segments` | `reports.md` |
+| E5.16 · UMR-43 | Coortes | `/cohorts` | `reports.md` |
+
+## E6 · Links, pixels, boards e painel pessoal
+
+| Código | Tarefa | URL | Doc |
+|---|---|---|---|
+| E6.1 · UMR-44 | Links: lista | `/links` | `links-pixels-boards.md` |
+| E6.2 · UMR-45 | Links: analytics | `/links/{id}` | idem |
+| E6.3 · UMR-46 | Links: edição e compartilhamento | `/links/{id}/edit` | idem |
+| E6.4 · UMR-47 | Pixels: lista | `/pixels` | idem |
+| E6.5 · UMR-48 | Pixels: analytics | `/pixels/{id}` | idem |
+| E6.6 · UMR-49 | Pixels: edição e compartilhamento | `/pixels/{id}/edit` | idem |
+| E6.7 · UMR-50 | Boards: lista | `/boards` | idem |
+| E6.8 · UMR-51 | Boards: visualização | `/boards/{id}` | idem |
+| E6.9 · UMR-52 | Boards: editor de layout e seleção de componentes | `/boards/{id}/design` | idem |
+| E6.10 · UMR-53 | Boards: edição de dados e compartilhamento | `/boards/{id}/edit` | idem |
+| E6.11 · UMR-54 | Painel pessoal: visualização e edição | `/dashboard`, `/dashboard/edit` | idem |
+
+## E7 · Configurações, times e admin
+
+| Código | Tarefa | URL | Doc |
+|---|---|---|---|
+| E7.1 · UMR-55 | Preferências | `/settings/preferences` | `settings-teams-admin.md` |
+| E7.2 · UMR-56 | Perfil | `/settings/profile` | idem |
+| E7.3 · UMR-57 | Segurança: senha e 2FA | `/settings/security` | idem, `auth.md` |
+| E7.4 · UMR-58 | Chaves de API | `/settings/api-keys` | idem |
+| E7.5 · UMR-59 | Times: lista, criar e entrar | `/settings/teams`, `/teams` | idem |
+| E7.6 · UMR-60 | Time: configurações e membros | `/settings/teams/{id}`, `/admin/teams/{id}` | idem |
+| E7.7 · UMR-61 | Admin: usuários | `/admin/users` | idem |
+| E7.8 · UMR-62 | Admin: detalhe do usuário | `/admin/users/{id}` | idem |
+| E7.9 · UMR-63 | Admin: sites | `/admin/websites` | idem |
+| E7.10 · UMR-64 | Admin: times | `/admin/teams` | idem |
+| E7.11 · UMR-65 | Admin: segurança | `/admin/security` | idem |
+
+## E8 · Compartilhamento
+
+| Código | Tarefa | URL | Doc |
+|---|---|---|---|
+| E8.1 · UMR-66 | Share de site | `/share/{slug}/…` | `sharing.md` |
+| E8.2 · UMR-67 | Share de board, link e pixel | `/share/{slug}` | `sharing.md` |
+
+## E9 · Limpeza
+
+| Código | Tarefa |
+|---|---|
+| E9.1 · UMR-68 | Restos do visual antigo, exceções do teste de padrões zeradas, código morto, axe (WCAG 2.2 AA) e conferência em 375, 768 e 1440 |
+
+## Fora do redesign (não existem no fork)
+
+Search Console e Google Ads (só Cloud), placeholders de upgrade e cobrança (só Cloud), `/console/{id}` (só com `ENABLE_TEST_CONSOLE`), `/settings/websites` (órfã) e SSO (precisa de Redis; a tela de transição entra na E2.3 só para não ficar com o visual antigo).

@@ -1,6 +1,6 @@
 # Umami on Cloudflare Workers
 
-This branch (`cloudflare`, based on Umami v3.5.0, with `next` raised from 16.4.2 to 16.4.6 for its security advisories) runs Umami as a single Worker, built with
+This fork (`didisouzacosta/Umami`, branch `main`, rebased on upstream `master` at Umami v3.5.1) runs Umami as a single Worker, built with
 OpenNext. Postgres is reached through Hyperdrive. ClickHouse, Kafka and Redis are not used.
 
 It is served at `https://analytics.adrianosouzacosta.com.br`, behind Cloudflare Access.

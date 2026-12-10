@@ -1,0 +1,20 @@
+# Compartilhamento (páginas públicas)
+
+| URL | Arquivo | O que faz |
+|---|---|---|
+| `/share/{slug}/[[...path]]` | `share/[slug]/layout.tsx` (`ShareProvider`), `share/[slug]/[[...path]]/SharePage.tsx`, `ShareNav`, `ShareFooter`, `ShareBranding` | Share de **site**: `ShareNav` (240 px, ou 60 px recolhida, guardado em `share:navCollapsed`), menu no celular, `WebsiteHeader` sem ações e a página da seção. Share de **board**, **pixel** ou **link**: `BoardViewPage`, `PixelPage` ou `LinkPage` sem ações, com `ShareFooter` |
+
+## Regras
+
+- O share de site tem nome, seções liberadas (14 ids em `settings/constants.ts`, `SHARE_NAV_ITEMS`: overview, events, sessions, realtime, performance, compare, breakdown, goals, funnels, journeys, retention, utm, revenue, attribution), `allowFilter` (padrão verdadeiro) e tema (system, light ou dark).
+- A URL pública é `{origin}{BASE_PATH}/share/{slug}`. O token vem de `/api/share/{slug}` e só vale para as seções e entidades do share.
+- Um caminho para seção não liberada volta para a raiz do share. Com uma seção só, redireciona direto para ela. Se o 1º segmento do caminho for um domínio, ele é ignorado.
+- O tema do share é forçado por `parameters.theme` (`initTheme`).
+- Replays, heatmaps, segments, cohorts, errors e integrações **não são compartilháveis**. Em share não aparecem Add goal/funnel, excluir sessão nem replays no perfil, e o filtro some se `allowFilter === false`.
+- Board, link e pixel usam o share simples (`components/share/Simple*`). O footer de marca branca só aparece com `whiteLabel`.
+- Listar e criar shares exige acesso próprio do usuário logado.
+- **No fork, `/share/*` está atrás do Cloudflare Access**: só funciona para quem passa no Access, a menos que um caminho seja liberado (ver `CLOUDFLARE.md`).
+
+## Testes existentes
+
+`SharePage.test.tsx`, `SharesTable.test.tsx` e o teste de API `shares`.

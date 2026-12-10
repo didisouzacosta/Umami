@@ -1,0 +1,46 @@
+# AGENTS.md — Umami (fork Cloudflare)
+
+Fork do **Umami** (analytics sem cookie, Next.js 16 + React 19 + `@umami/react-zen` + Prisma/Postgres) que roda inteiro na **Cloudflare**: um Worker (OpenNext) em `analytics.adrianosouzacosta.com.br`, atrás do Cloudflare Access, com Postgres pelo Hyperdrive. Uso interno do Adriano. Licença MIT (mantenha o `LICENSE`).
+
+## Leia antes de mexer
+
+1. [`.claude/project-briefing.md`](.claude/project-briefing.md): o que é, objetivos, fora de escopo, licença e relação com o upstream.
+2. [`.claude/project-context.md`](.claude/project-context.md): stack, arquitetura, Cloudflare, auth, permissões, variáveis, testes e comandos.
+3. [`.claude/development-workflow.md`](.claude/development-workflow.md): **a rotina obrigatória de toda tarefa** (análise → tarefa → layout → TDD → implementação → code review → segurança → aprovação → fechamento).
+4. [`.claude/docs/`](.claude/docs/): regras de negócio por área (auth, navegação, sites, painel do site, relatórios, links/pixels/boards, configurações/times/admin, compartilhamento, coleta).
+5. Redesign: [`.claude/redesign/plan.md`](.claude/redesign/plan.md) e [`.claude/redesign/screen-map.md`](.claude/redesign/screen-map.md), com a referência visual do Sentinel em [`.claude/redesign/sentinel-reference.md`](.claude/redesign/sentinel-reference.md).
+6. Infra da Cloudflare: [`CLOUDFLARE.md`](CLOUDFLARE.md) e [`README.md`](README.md).
+7. Tarefas: Kaneo, workspace *Personal*: **Umami · Redesign do painel** (`UMR`) e **Umami · Analytics** (`UMI`).
+
+## Princípios
+
+- **Não mudar funcionalidade sem pedido explícito.** No redesign, a função de cada tela é o critério de aceite: rotas, APIs, queries, permissões e estado na URL ficam iguais.
+- **TDD sempre:** o teste vem antes do código e precisa falhar antes de passar.
+- **Tokens, não valores soltos.** Cores, espaçamentos, raios e tipografia vêm do design system (`--zen-*` e os tokens do redesign). Nada de hex ou medida solta nas telas.
+- **Todo texto visível passa pelo i18n** (`useMessages`, `components/messages.ts`; 54 idiomas em `public/intl/messages`).
+- **Segurança acima de conveniência:** nenhum segredo no repositório, nenhum dado pessoal em log, nada que abra caminho no Access. A coleta (`script.js`, `/api/send`, `/api/batch`) nunca pode quebrar.
+- **Conflito mínimo com o upstream:** mudanças concentradas e isoladas (tema num arquivo, componentes próprios em pasta própria).
+
+## Pegadinhas deste fork
+
+- Ícone lucide novo → `node cloudflare/stubs/generate-lucide-react.mjs`, senão a tela quebra no Worker.
+- O bundle do Worker beira o limite: não adicione dependências pesadas.
+- Os atributos `data-test` são usados pelo e2e e precisam continuar existindo.
+- `pnpm deploy` é um comando do pnpm; o deploy do projeto é `pnpm run deploy` (e vai para **produção**).
+
+## Comandos
+
+```bash
+pnpm install
+pnpm dev             # precisa de .env com DATABASE_URL (Postgres local)
+pnpm test            # vitest
+pnpm test:e2e        # playwright
+pnpm lint            # biome
+pnpm check:messages  # i18n
+pnpm build           # build da Cloudflare
+pnpm run deploy      # produção: migrações + deploy do Worker
+```
+
+## Definição de pronto
+
+Está em [`.claude/development-workflow.md`](.claude/development-workflow.md#definição-de-pronto). Resumo: testes primeiro e passando, lint e build ok, tela igual ao layout aprovado (375, 768 e 1440 px, claro e escuro), `/code-review` e `/security-review` sem achados, docs de `.claude/` atualizados e tarefa do Kaneo comentada e em `done`.

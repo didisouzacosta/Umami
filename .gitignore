@@ -37,10 +37,11 @@ pm2.yml
 *.log
 .vscode
 .tool-versions
-.claude
+# Claude: keep the shared project context (.claude/*.md, docs, redesign) tracked
+.claude/settings.local.json
+.claude/worktrees/
 .agents
 tmpclaude*
-CLAUDE.md
 nul
 
 # debug

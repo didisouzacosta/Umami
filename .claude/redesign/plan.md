@@ -1,0 +1,69 @@
+# Plano do redesign do painel
+
+> Kaneo: projeto **Umami · Redesign do painel** (`UMR`). Mapa das telas: [`screen-map.md`](screen-map.md). Referência visual: [`sentinel-reference.md`](sentinel-reference.md). Design system (criado na etapa 0): [`design-system.md`](design-system.md). Ciclo de cada tarefa: [`../development-workflow.md`](../development-workflow.md).
+
+## 1. Objetivo
+
+Repaginar **todas** as telas do painel na mesma linha visual do painel do Sentinel. Isso inclui conteúdo centralizado com largura máxima, sidebar com seções, submenus claros, modais e confirmações padronizados, toasts, estados de carregando, vazio e erro, e uso confortável no celular. **Nenhuma funcionalidade muda.**
+
+## 2. Regras do redesign
+
+1. **Função intocada.** Nada muda em rotas, APIs, queries, permissões, regras de negócio ou textos de produto (salvo ajuste de copy aprovado). O critério de aceite de toda tela é **fazer exatamente o que faz hoje**.
+2. **Design system primeiro.** Nenhuma tela é redesenhada antes do design system estar aprovado no Figma e disponível no código (etapa 0).
+3. **Layout aprovado antes do código.** Cada tela tem quadros no Figma (375, 768 e 1440 px, claro e escuro, com os estados e modais) aprovados pelo Adriano.
+4. **Uma tela por vez, de ponta a ponta.** Layout, testes, implementação, revisão, aprovação, commit. **O código visual antigo daquela tela sai no mesmo commit.**
+5. **Tokens, não valores soltos.** Cores, espaçamentos, raios, sombras e tipografia saem dos tokens. Um teste de padrões (como o do Sentinel) falha se uma tela usar hex, `style` com cor ou medida solta, `confirm()` ou `alert()`. Ele tem uma lista de exceções que **só pode encolher** e termina vazia.
+6. **Conflito mínimo com o upstream.** O tema fica nos tokens `--zen-*` em um único arquivo de tema. Os componentes de layout novos ficam em uma pasta própria (`src/components/ds/`). As telas são trocadas inteiras, nunca remendadas linha a linha.
+7. **i18n preservado.** Todo texto visível continua vindo dos arquivos de idioma (`useMessages`). Nada de texto fixo no componente.
+
+## 3. Estratégia técnica
+
+| Tema | Decisão | Por quê |
+|---|---|---|
+| Base de componentes | Manter o `@umami/react-zen` e aplicar a identidade do Sentinel pelos tokens `--zen-*` | É a menor mudança possível. As telas continuam funcionando enquanto são trocadas, e o conflito com o upstream fica pequeno |
+| Tema | Tokens semânticos do Sentinel (canvas, surface, raised, subtle, border, fg, accent, status), claro e escuro, mapeados nos `--zen-*` | A mesma linha visual sem copiar o código Vue do Sentinel |
+| Componentes próprios | `src/components/ds/`: AppShell, Sidebar, TopBar, PageHeader, PageContainer, SectionNav, Card, Stat, EmptyState, Alert, ConfirmDialog, Toaster, Skeleton | Onde o react-zen não cobre o padrão do Sentinel. Os nomes batem com os componentes do Figma |
+| Largura do conteúdo | `max-width` de 1152 px centralizado; telas de formulário com 768 px; padding de 16 px no celular e 24 px a partir de 640 px | É a regra do Sentinel, que o Adriano quer manter |
+| Navegação | Sidebar fixa de 240 px a partir de 1024 px; abaixo disso, gaveta de 288 px. Seções da sidebar por contexto (site, configurações, admin) | Substitui a navegação atual do Umami pela do Sentinel |
+| Fontes | Inter (já usada) e JetBrains Mono para ids, códigos e scripts | É a mesma tipografia do Sentinel |
+| Ícones | `lucide-react` (já usado). Ícone novo → rodar `node cloudflare/stubs/generate-lucide-react.mjs` | O Worker só embarca os ícones listados no stub |
+| Gráficos | Manter a biblioteca atual e mudar só as cores, a grade e o tooltip pelos tokens | Os gráficos são função (dados), não visual |
+| Layout | Figma: arquivo **"Umami · Redesign do painel"**, com as páginas Fundação, Componentes, Telas, Interações e Celular | É o mesmo processo do Sentinel |
+
+## 4. Etapas
+
+Cada etapa vira uma ou mais tarefas no Kaneo, e cada tarefa segue o ciclo da rotina de desenvolvimento.
+
+| # | Etapa | Entrega |
+|---|---|---|
+| 0 | **Design system** | Diagnóstico do visual atual; tokens claro e escuro mapeados nos `--zen-*`; tipografia, espaçamento, raios, sombras e movimento; componentes no Figma e no código (botões, inputs, selects, checkbox e switch, badges, cards, tabelas, abas, menus, modais, confirmação, toasts, alertas, empty state, skeleton, paginação, filtros, seletor de datas, gráficos); regras de layout (largura máxima, grid, breakpoints); galeria de componentes; teste de padrões |
+| 1 | **Estrutura do app** | AppShell (sidebar, top bar, breadcrumb, gaveta no celular), PageHeader, PageContainer, menu do usuário (tema, idioma, sair) |
+| 2 | **Autenticação** | Login, 2FA, logout, SSO (ver o mapa). **O login é a primeira tela de ponta a ponta**: implementa e arranca o código velho do login |
+| 3 | **Entrada e sites** | Lista de sites (vazio e com dados), criar e editar site, código de rastreio |
+| 4 | **Painel do site** | Visão geral (métricas, gráfico, tabelas), filtros, período, comparação, tempo real |
+| 5 | **Análises do site** | Eventos, sessões, gravações, mapa de calor, relatórios (funil, jornada, retenção, UTM, metas, atribuição, receita, desempenho, breakdown, etc.), conforme o mapa |
+| 6 | **Links, pixels e boards** | Se ativos no fork, conforme o mapa |
+| 7 | **Configurações** | Perfil, preferências, sites, equipes, usuários e admin |
+| 8 | **Compartilhamento e público** | Páginas compartilhadas e de erro (404) |
+| 9 | **Limpeza** | Remove os restos do visual antigo, zera a lista de exceções do teste de padrões, roda o axe (WCAG 2.2 AA) em claro e escuro e confere 375, 768 e 1440 |
+
+A ordem exata e as tarefas de cada etapa estão no [`screen-map.md`](screen-map.md).
+
+## 5. Ciclo de cada tela (resumo)
+
+Análise da tela atual (o que faz, como chega, permissões, estados) → tarefa no Kaneo com critérios de aceite → layout no Figma aprovado → teste que trava o comportamento atual (vermelho/verde) → implementação com o design system → remoção do código visual antigo → `pnpm test`, `pnpm lint` e `pnpm build` → capturas em 375 e 1440, claro e escuro → `/code-review` → `/security-review` → aprovação do Adriano → commit → tarefa em `done`.
+
+## 6. Riscos
+
+| Risco | Mitigação |
+|---|---|
+| O upstream lança o redesign dele (branch `redesign`, ativa) e gera conflito em todas as telas | Tema isolado em um arquivo, componentes próprios em `src/components/ds/` e telas trocadas inteiras. Antes de cada etapa, olhar o que o upstream mudou nas mesmas telas. Rebase frequente e pequeno |
+| Mudar comportamento sem perceber | Teste que trava o comportamento atual antes de mexer, e e2e do fluxo crítico (login, painel do site) |
+| O bundle do Worker cresce (limite de CPU no arranque) | Sem bibliotecas novas pesadas; ícones pelo stub; medir o tamanho do bundle no build de cada etapa |
+| O react-zen não aceita algum padrão do Sentinel | Componente próprio em `src/components/ds/`, nunca um fork do react-zen |
+| Texto sem tradução | Toda string nova passa pelo `useMessages` e pelo `pnpm check:messages` |
+| Acessibilidade regride | Foco visível, teclado e contraste AA conferidos em cada tela; axe na etapa 9 |
+
+## 7. Pronto quando
+
+Todas as tarefas do `UMR` em `done`; nenhuma tela com o visual antigo; teste de padrões sem exceções; testes, lint e build passando; e o painel no ar, conferido pelo Adriano em 375, 768 e 1440 px, claro e escuro.
