@@ -260,8 +260,9 @@ export interface paths {
     get?: never;
     put?: never;
     /**
-     * Log in
-     * @description Authenticates a user with a username and password. Users with two-factor authentication receive a short-lived partial token to complete sign-in.
+     * Log in (removed)
+     * @deprecated
+     * @description Password sign-in was removed: this endpoint always responds 410 Gone. Sign in with a magic link, or authenticate scripts with an API key.
      */
     post: operations['login'];
     delete?: never;
@@ -284,6 +285,46 @@ export interface paths {
      * @description Ends the current authentication session by removing its stored token when Redis-backed sessions are enabled.
      */
     post: operations['logout'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/magic-link': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Request a magic link
+     * @description Emails a single-use sign-in link, valid for 15 minutes, to the account with this address. The response is the same whether or not the account exists.
+     */
+    post: operations['requestMagicLink'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/magic-link/verify': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Sign in with a magic link
+     * @description Spends the single-use token from a magic link and signs the user in. Users with two-factor authentication receive a short-lived partial token to complete sign-in.
+     */
+    post: operations['verifyMagicLink'];
     delete?: never;
     options?: never;
     head?: never;
@@ -3154,12 +3195,6 @@ export interface components {
       /** @description ID of the associated team. */
       teamId?: string | null;
     };
-    LoginRequest: {
-      /** @description Umami password. */
-      password: string;
-      /** @description Umami username. */
-      username: string;
-    };
     LoginResponse:
       | {
           /** @description Temporary login token used to complete two-factor authentication. */
@@ -3196,12 +3231,23 @@ export interface components {
       id: string;
       /** @description Whether the user has administrator privileges. */
       isAdmin: boolean;
+      passwordChangeRequired: boolean;
       /** @description Permission role assigned to the user. */
       role: string;
       /** @description Teams associated with the user. */
       teams: components['schemas']['LoginTeam'][];
       /** @description Username of the account. */
       username: string;
+    };
+    MagicLinkRequest: {
+      /** @description Email address of the account. */
+      email: string;
+      /** @description Locale of the sign-in page (e.g. `pt-BR`), used for the email text. */
+      locale?: string;
+    };
+    MagicLinkVerifyRequest: {
+      /** @description Token from the magic link. */
+      token: string;
     };
     MetricRow: {
       t?: string;
@@ -5157,23 +5203,10 @@ export interface operations {
       path?: never;
       cookie?: never;
     };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['LoginRequest'];
-      };
-    };
+    requestBody?: never;
     responses: {
-      /** @description Authenticated successfully. */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['LoginResponse'];
-        };
-      };
-      /** @description Bad request. */
-      400: {
+      /** @description Password sign-in was removed. */
+      410: {
         headers: {
           [name: string]: unknown;
         };
@@ -5181,45 +5214,9 @@ export interface operations {
           /**
            * @example {
            *       "error": {
-           *         "code": "bad-request",
-           *         "message": "Bad request.",
-           *         "status": 400
-           *       }
-           *     }
-           */
-          'application/json': components['schemas']['ApiError'];
-        };
-      };
-      /** @description Unauthorized. */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          /**
-           * @example {
-           *       "error": {
-           *         "code": "unauthorized",
-           *         "message": "Unauthorized.",
-           *         "status": 401
-           *       }
-           *     }
-           */
-          'application/json': components['schemas']['ApiError'];
-        };
-      };
-      /** @description Service unavailable. */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          /**
-           * @example {
-           *       "error": {
-           *         "code": "service-unavailable",
-           *         "message": "Service unavailable.",
-           *         "status": 503
+           *         "code": "password-login-removed",
+           *         "message": "Password sign-in was removed. Sign in with a magic link, or use an API key.",
+           *         "status": 410
            *       }
            *     }
            */
@@ -5264,6 +5261,126 @@ export interface operations {
            *         "code": "unauthorized",
            *         "message": "Unauthorized.",
            *         "status": 401
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+    };
+  };
+  requestMagicLink: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MagicLinkRequest'];
+      };
+    };
+    responses: {
+      /** @description The request was accepted. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Ok'];
+        };
+      };
+      /** @description Bad request. */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "bad-request",
+           *         "message": "Bad request.",
+           *         "status": 400
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+    };
+  };
+  verifyMagicLink: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MagicLinkVerifyRequest'];
+      };
+    };
+    responses: {
+      /** @description Signed in, or the TOTP step is required. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LoginResponse'];
+        };
+      };
+      /** @description Bad request. */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "bad-request",
+           *         "message": "Bad request.",
+           *         "status": 400
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+      /** @description The link is invalid, expired or was already used. */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "magic-link-invalid",
+           *         "message": "Unauthorized",
+           *         "status": 401
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+      /** @description Service unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "service-unavailable",
+           *         "message": "Service unavailable.",
+           *         "status": 503
            *       }
            *     }
            */
