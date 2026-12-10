@@ -109,4 +109,8 @@ jobs:
         run: node cloudflare/migrate.mjs
       - name: Deploy
         if: steps.gate.outputs.ready == 'true'
+        env:
+          # O deploy do OpenNext sobe antes um proxy local do Hyperdrive e exige uma string local
+          # (CLOUDFLARE.md, passo 5). Não é usada pelo Worker publicado nem é segredo.
+          CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: postgresql://deploy:deploy@127.0.0.1:5432/deploy
         run: pnpm exec opennextjs-cloudflare deploy --config wrangler.adriano.jsonc
