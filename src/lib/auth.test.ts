@@ -221,7 +221,7 @@ describe('checkAuth api keys', () => {
   });
 
   test('does not treat a jwt as an api key', async () => {
-    parseSecureTokenMock.mockReturnValue({ userId: 'user-1' } as any);
+    parseSecureTokenMock.mockReturnValue({ userId: 'user-1', pwd: hash(PASSWORD_HASH) } as any);
     mockUser();
 
     const result = await checkAuth(authedRequest());
@@ -279,13 +279,26 @@ describe('checkAuth password fingerprint', () => {
     expect(result?.user?.id).toBe('user-1');
   });
 
-  test('authorizes a legacy stateless token that does not include a password fingerprint', async () => {
+  test('rejects a stateless token that does not include a password fingerprint', async () => {
+    // Without the fingerprint, neither migration 28 nor "sign out everywhere" could end it.
     parseSecureTokenMock.mockReturnValue({ userId: 'user-1' } as any);
     mockUser();
 
     const result = await checkAuth(authedRequest());
 
-    expect(result?.user?.id).toBe('user-1');
+    expect(result).toBeNull();
+  });
+
+  test('rejects a Redis session stored without a password fingerprint', async () => {
+    redisMock.enabled = true;
+    parseSecureTokenMock.mockReturnValue({ authKey: 'auth:session-key' } as any);
+    redisMock.client.get.mockResolvedValue({ userId: 'user-1' });
+    mockUser();
+
+    const result = await checkAuth(authedRequest());
+
+    expect(result).toBeNull();
+    expect(redisMock.client.expire).not.toHaveBeenCalled();
   });
 
   test('rejects a stateless token whose fingerprint predates a password change', async () => {
@@ -622,7 +635,11 @@ describe('checkAuth required 2FA setup', () => {
   });
 
   test('keeps a setup that was started but not confirmed restricted', async () => {
-    parseSecureTokenMock.mockReturnValue({ userId: 'user-1', twoFactorSetup: true } as any);
+    parseSecureTokenMock.mockReturnValue({
+      userId: 'user-1',
+      pwd: hash(PASSWORD_HASH),
+      twoFactorSetup: true,
+    } as any);
     mockUser();
     prismaMocks.findTwoFactorAuth.mockResolvedValue({ isEnabled: false });
 
@@ -632,7 +649,11 @@ describe('checkAuth required 2FA setup', () => {
   });
 
   test('lifts the restriction on the same token once 2FA is enabled', async () => {
-    parseSecureTokenMock.mockReturnValue({ userId: 'user-1', twoFactorSetup: true } as any);
+    parseSecureTokenMock.mockReturnValue({
+      userId: 'user-1',
+      pwd: hash(PASSWORD_HASH),
+      twoFactorSetup: true,
+    } as any);
     mockUser();
     prismaMocks.findTwoFactorAuth.mockResolvedValue({ isEnabled: true });
 
