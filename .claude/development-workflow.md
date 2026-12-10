@@ -11,8 +11,9 @@ Gerenciador de tarefas: **Kaneo**, workspace *Personal*.
 
 | Branch | Para quê | O que o GitHub Actions faz (`.github/workflows/cloudflare.yml`) |
 |---|---|---|
-| `develop` | **Todo o trabalho acontece aqui.** Cada tarefa (ou subtarefa) fecha com um commit na `develop`. | Testes, lint do código do fork e build da Cloudflare |
-| `main` | Produção. Só recebe a `develop` promovida. | O mesmo e, se passar, migrations + deploy em `analytics.adrianosouzacosta.com.br` |
+| branch da tarefa | Cada tarefa (ou subtarefa) nasce numa branch própria, criada a partir da `develop` (ex.: `umi-4-2-magic-link-core`). | Nada |
+| `develop` | **Integração.** Só recebe PRs das branches de tarefa, mergeados. Nada de commit direto. | Nada: a verificação é local (testes, lint dos arquivos tocados e build), antes do PR |
+| `main` | Produção. Só recebe a `develop` promovida. | PRs para a `main`: testes, lint do código do fork e build. Push: o mesmo e, se passar, migrations + deploy em `analytics.adrianosouzacosta.com.br` |
 
 - **Promover `develop` → `main` só quando a `develop` estiver 100% funcional no local** (testes, build e conferência nas telas) e o dono pedir. A promoção é um merge *fast-forward* (`git checkout main && git merge --ff-only develop && git push`), e o push da `main` publica sozinho.
 - Nunca commit direto na `main`, exceto documentação pedida pelo dono.
@@ -22,7 +23,7 @@ Gerenciador de tarefas: **Kaneo**, workspace *Personal*.
   3. apagar a branch local se ela já foi integrada (`git branch -d <branch>`);
   4. conferir que a pasta saiu de `.claude/worktrees`.
 
-  Sessão com worktree é arquivada ao terminar, porque arquivar também limpa a worktree dela. Nenhuma worktree fica ocupando disco. Quando não há motivo para isolar, prefira trabalhar direto na `develop`, sem worktree.
+  Sessão com worktree é arquivada ao terminar, porque arquivar também limpa a worktree dela. Nenhuma worktree fica ocupando disco. Quando não há motivo para isolar, crie a branch da tarefa na própria pasta, sem worktree.
 - Segredos do deploy ficam só no GitHub (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `DIRECT_DATABASE_URL`); sem eles o deploy é pulado.
 
 ## Colunas do Kaneo e o que significam
@@ -35,7 +36,7 @@ Gerenciador de tarefas: **Kaneo**, workspace *Personal*.
 | In Review | `in-review` | a implementação acabou e está no code review e na análise de segurança |
 | Testing | `testing` | as revisões passaram; falta o teste manual nas telas e a aprovação do dono |
 | Blocked | `blocked` | depende de algo fora da tarefa; o motivo fica num comentário |
-| Done | `done` | aprovada, com commit na `develop` (e publicada quando a `develop` for promovida) |
+| Done | `done` | aprovada, com o PR mergeado na `develop` (e publicada quando a `develop` for promovida) |
 
 ## O ciclo
 
@@ -115,7 +116,10 @@ Antes de qualquer código:
 
 ### 9. Fechamento
 
-- Commit na `develop`, com mensagem que explica o porquê e cita a tarefa (ex.: `UMI-7`). Uma tarefa (ou subtarefa) por commit, com antes e depois na tarefa. Push da `develop` para o CI conferir.
+- Commit na branch da tarefa, com mensagem que explica o porquê e cita a tarefa (ex.: `UMI-7`).
+- **PR para a `develop`:** push da branch e `gh pr create --repo didisouzacosta/Umami --base develop`. Sem `--repo`, o `gh` aponta para o upstream.
+- **Merge do PR:** a `develop` não tem CI, então testes, lint e build rodam localmente antes. Depois do merge, a branch é apagada (remota e local) e a `develop` local é atualizada.
+- Se a branch foi criada numa worktree, a worktree é apagada na hora (ver "Branches e publicação").
 - Na tarefa: comentário com o que foi feito, o commit, as capturas e qualquer pendência ou dependência descoberta (que vira tarefa nova, se for o caso).
 - Move para `done`.
 - Se a mudança alterou uma regra, uma tela ou o fluxo, atualize o doc correspondente em `.claude/` no mesmo commit.
@@ -124,7 +128,8 @@ Antes de qualquer código:
 ## Definição de pronto
 
 - [ ] Testes unitários escritos antes e passando (`pnpm test`). Nenhum teste de interface novo.
-- [ ] Lint dos arquivos tocados e `pnpm build` passam; o CI da `develop` está verde.
+- [ ] Lint dos arquivos tocados e `pnpm build` passam localmente.
+- [ ] PR da branch da tarefa mergeado na `develop`, e a branch apagada.
 - [ ] Tela com 95% ou mais de similaridade com o layout aprovado em 375, 768 e 1440 px, claro e escuro (comparação local, fora do CI).
 - [ ] Critérios de aceite da tarefa conferidos (no redesign, a função original da tela).
 - [ ] `/code-review` e `/security-review` sem achados abertos.
