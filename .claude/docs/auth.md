@@ -105,7 +105,10 @@ A autenticação é só por **Magic Link, sem senha**. As decisões estão na UM
   - **Wrangler:** `APP_URL=https://analytics.adrianosouzacosta.com.br` em `wrangler.adriano.jsonc`, comentada no `wrangler.jsonc`. `ADMIN_EMAIL` documentado nos dois como segredo do Worker (`wrangler secret put ADMIN_EMAIL --config wrangler.adriano.jsonc`), sem valor no repositório. O deploy do GitHub Actions não precisa de nada novo: segredos do Worker sobrevivem ao deploy.
   - `CLOUDFLARE.md` e `README.md` sem usuário padrão nem login por senha: primeiro acesso pelo `ADMIN_EMAIL`, seções "Sign-in (Magic Link)" e "API test suite".
   - **Pendência (anterior à UMI-4):** o `checkAuth` (`src/lib/auth.ts`) só confere a impressão `pwd` quando o token a tem (`payload.pwd && …`). Um token antigo sem `pwd` não cai com a migração 28 nem com "Sair de todos os aparelhos".
-- **A UMI-4 terminou com a UMI-4.7;** a `develop` pode ser promovida para a `main` quando o dono pedir.
+- **A UMI-4 terminou com a UMI-4.7.** Antes de promover a `develop` para a `main` (sempre a pedido do dono), produção precisa conseguir mandar o link, senão ninguém entra no painel:
+  - UMI-3.3 feita: projeto `umami` no Mailer e domínio do remetente em Email Sending;
+  - segredo `ADMIN_EMAIL` gravado no Worker (`wrangler secret put ADMIN_EMAIL --config wrangler.adriano.jsonc`);
+  - `APP_URL` no `wrangler.adriano.jsonc` (já está).
 - **A UMI-4.2 manda o link sempre para o e-mail gravado no banco,** nunca para o texto digitado.
 
 ## Regras
