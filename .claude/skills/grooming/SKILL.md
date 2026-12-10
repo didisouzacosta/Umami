@@ -23,17 +23,15 @@ Responda por escrito, em poucas linhas:
 - **Segurança:** modelo de ameaça da mudança (quem ataca, o quê, como); dados pessoais; o que passa a ser público.
 - **Impacto:** outras tarefas (UMI e UMR), docs e testes que mudam junto.
 
-## 3. Decisões em rodadas
+## 3. Decisões com o dono: /grill-me
 
-Monte uma árvore de decisões: cada decisão abre as que dependem dela. A cada rodada, pergunte só a **fronteira**, as decisões cujos pré-requisitos já estão resolvidos. Pergunte todas elas de uma vez, numeradas, cada uma com a sua recomendação, escritas de modo que "sim" aceite a recomendação:
+As decisões são tomadas com a skill **`grilling`** (a mesma do `/grill-me`): chame `Skill` com `grilling` e siga as regras dela. Elas são:
 
-```
-❓ **Q1** - **<título>**: <pergunta, com as opções>
+- **Árvore de decisões em rodadas.** Cada rodada pergunta toda a fronteira, numerada, com uma recomendação em cada pergunta, escrita de modo que "sim" aceite a recomendação.
+- **Fatos são trabalho seu.** Pesquise em subagentes e nunca pergunte ao dono o que dá para descobrir no código.
+- **Fim.** A sessão só termina quando a fronteira esvazia e o dono confirma que o entendimento é comum.
 
-➡️ <recomendação>
-```
-
-Espere as respostas. Elas mudam a árvore: recalcule a fronteira e faça a próxima rodada. Uma pergunta que depende de outra ainda aberta fica para a rodada seguinte. O grooming acaba quando a fronteira esvazia e nada fica assumido em silêncio.
+Leve para a primeira rodada o que saiu da revisão do conceito (etapa 2): os riscos e as alternativas viram perguntas.
 
 ## 4. Gravar no Kaneo
 

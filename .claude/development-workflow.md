@@ -60,7 +60,7 @@ Antes de qualquer código:
 ### 2b. Grooming (obrigatório)
 
 - **Nenhuma tarefa é executada sem grooming.** Rode a skill `grooming` (`.claude/skills/grooming/SKILL.md`).
-- Ela revisa o conceito da tarefa (problema real, alternativa mais simples, princípios, segurança, impacto) e leva as decisões ao dono em rodadas de perguntas, cada uma com uma recomendação.
+- Ela revisa o conceito da tarefa (problema real, alternativa mais simples, princípios, segurança, impacto) e leva as decisões ao dono com o `/grill-me` (skill `grilling`): rodadas de perguntas, cada uma com uma recomendação.
 - Depois grava no Kaneo: seção "Grooming", critérios de aceite verificáveis, plano de testes e subtarefas pequenas (layout à parte quando houver tela).
 - A execução só começa depois que o dono confirma o resultado do grooming.
 
