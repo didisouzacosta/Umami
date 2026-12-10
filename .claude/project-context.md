@@ -14,7 +14,7 @@ Fork do Umami **v3.5.1** (`didisouzacosta/Umami`, branch `main`) rodando na Clou
 | Banco | Postgres via Prisma 7 + `@prisma/adapter-pg`. No Worker, um client por requisição pelo Hyperdrive (`lib/prisma.ts`) |
 | Lint | Biome 2 (`biome.json`): 2 espaços, 100 colunas, aspas simples |
 | Testes | Vitest (unitários); Playwright só nos testes de API (`tests/api`) e na comparação visual (`scripts/visual-compare.mjs`). **Sem testes de interface** (regra do fork) |
-| Deploy | OpenNext (`@opennextjs/cloudflare`) → um Worker; Wrangler. Automático pelo GitHub Actions no push da `main` (`.github/workflows/cloudflare.yml`); a `develop` não tem CI (verificação local) |
+| Deploy | OpenNext (`@opennextjs/cloudflare`) → um Worker; Wrangler. Automático pelo GitHub Actions no push da `main` (`.github/workflows/cloudflare.yml`): migra e depois publica. O PR de promoção roda **Testes e build** (`pnpm verify`), **Ensaio de deploy** (versão sem tráfego + migrações pendentes) e **Scan for secrets**, obrigatórios pela proteção da `main`. A `develop` não tem CI: `pnpm verify` local antes de todo PR. Regra das migrações em `.claude/development-workflow.md` |
 
 ## 2. Cloudflare (o que é deste fork)
 
