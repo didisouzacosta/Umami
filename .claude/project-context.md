@@ -13,7 +13,7 @@ Fork do Umami **v3.5.1** (`didisouzacosta/Umami`, branch `main`) rodando na Clou
 | i18n | `next-intl`; 54 idiomas em `public/intl/messages/*.json` (`en-US` é a base); chaves em `components/messages.ts` |
 | Banco | Postgres via Prisma 7 + `@prisma/adapter-pg`. No Worker, um client por requisição pelo Hyperdrive (`lib/prisma.ts`) |
 | Lint | Biome 2 (`biome.json`): 2 espaços, 100 colunas, aspas simples |
-| Testes | Vitest (jsdom), Playwright (e2e e API) |
+| Testes | Vitest (unitários); Playwright só nos testes de API. **Sem testes de interface** (regra do fork) |
 | Deploy | OpenNext (`@opennextjs/cloudflare`) → um Worker; Wrangler. Automático pelo GitHub Actions no push da `main` (`.github/workflows/cloudflare.yml`); a `develop` só roda CI |
 
 ## 2. Cloudflare (o que é deste fork)
@@ -70,9 +70,12 @@ Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md
 ## 6. Testes
 
 - **Unitários:** `pnpm test` (Vitest; gera o Prisma client antes). 196 arquivos e 1559 testes (09/12/2026). UI em `*.test.tsx` ao lado do componente.
-- **E2E:** `pnpm test:e2e` (Playwright, `tests/e2e`, sobe o `pnpm dev`). `testIdAttribute: 'data-test'`. **Os atributos `data-test` precisam sobreviver ao redesign.** Hoje existem `input-username`, `input-password`, `button-submit`, `button-profile`, `input-name`, `input-domain`, `text-field-websiteId`, `button-delete`, `link-button-edit`, `link-button-delete` e `dropdown-item-{viewOnly,user,admin}`.
-- **API:** `pnpm test:api` (Docker, `docker-compose.test.yml`, servidor em `:3100`).
-- O e2e precisa de um Postgres local (`DATABASE_URL` no `.env`).
+- **Sem testes de interface (regra do fork):**
+  - Nada de teste novo que renderiza tela ou componente, nem e2e.
+  - Os 42 `*.test.tsx` do upstream ficam até uma mudança nossa quebrar um deles; aí ele é apagado, não reescrito.
+  - A suíte `tests/e2e` sai na UMI-4.7, porque toda ela entra por senha.
+  - A tela é conferida por comparação visual com o layout aprovado (95% ou mais), localmente e fora do CI. Ver `.claude/development-workflow.md`.
+- **API:** `pnpm test:api` (Docker, `docker-compose.test.yml`, servidor em `:3100`). Na UMI-4.7 passa a entrar por API key no lugar da senha.
 
 ## 7. Comandos
 
@@ -82,7 +85,6 @@ O pnpm 12 é o gerenciador (`packageManager`).
 pnpm install
 pnpm dev               # next dev (precisa de .env com DATABASE_URL)
 pnpm test              # vitest
-pnpm test:e2e          # playwright
 pnpm lint              # biome lint
 pnpm check:messages    # chaves de i18n faltando
 pnpm build             # build da Cloudflare (OpenNext/webpack); é o que o deploy usa

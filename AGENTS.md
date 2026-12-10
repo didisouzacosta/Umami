@@ -15,7 +15,7 @@ Fork do **Umami** (analytics sem cookie, Next.js 16 + React 19 + `@umami/react-z
 ## Princípios
 
 - **Não mudar funcionalidade sem pedido explícito.** No redesign, a função de cada tela é o critério de aceite: rotas, APIs, queries, permissões e estado na URL ficam iguais.
-- **TDD sempre:** o teste vem antes do código e precisa falhar antes de passar.
+- **TDD sempre, só com testes unitários:** o teste vem antes do código e precisa falhar antes de passar. O app não tem testes de interface: a tela é conferida no fim da implementação por comparação visual com o layout aprovado (95% ou mais), localmente e nunca no CI.
 - **Trabalho na `develop`; `main` é produção.** O push na `main` publica sozinho (GitHub Actions). A `develop` só é promovida quando está 100% funcional no local e o dono pede.
 - **Tarefas pequenas, com grooming:** toda demanda vira tarefa no Kaneo e passa pela skill `grooming` (conceito revisado, decisões com o dono, subtarefas pequenas, layout à parte quando houver tela) antes de qualquer execução. Depois segue o ciclo de `.claude/development-workflow.md`.
 - **Tokens, não valores soltos.** Cores, espaçamentos, raios e tipografia vêm do design system (`--zen-*` e os tokens do redesign). Nada de hex ou medida solta nas telas.
@@ -27,7 +27,7 @@ Fork do **Umami** (analytics sem cookie, Next.js 16 + React 19 + `@umami/react-z
 
 - Ícone lucide novo → `node cloudflare/stubs/generate-lucide-react.mjs`, senão a tela quebra no Worker.
 - O bundle do Worker beira o limite: não adicione dependências pesadas.
-- Os atributos `data-test` são usados pelo e2e e precisam continuar existindo.
+- Os testes de interface do upstream (`*.test.tsx`) não são reescritos: quando uma mudança nossa quebrar um deles, ele é apagado. Não crie novos.
 - `pnpm deploy` é um comando do pnpm; o deploy do projeto é `pnpm run deploy` (e vai para **produção**).
 
 ## Comandos
@@ -36,7 +36,6 @@ Fork do **Umami** (analytics sem cookie, Next.js 16 + React 19 + `@umami/react-z
 pnpm install
 pnpm dev             # precisa de .env com DATABASE_URL (Postgres local)
 pnpm test            # vitest
-pnpm test:e2e        # playwright
 pnpm lint            # biome
 pnpm check:messages  # i18n
 pnpm build           # build da Cloudflare
@@ -45,4 +44,4 @@ pnpm run deploy      # produção: migrações + deploy do Worker (normalmente q
 
 ## Definição de pronto
 
-Está em [`.claude/development-workflow.md`](.claude/development-workflow.md#definição-de-pronto). Resumo: testes primeiro e passando, lint e build ok, tela igual ao layout aprovado (375, 768 e 1440 px, claro e escuro), `/code-review` e `/security-review` sem achados, docs de `.claude/` atualizados e tarefa do Kaneo comentada e em `done`.
+Está em [`.claude/development-workflow.md`](.claude/development-workflow.md#definição-de-pronto). Resumo: testes primeiro e passando, lint e build ok, tela com 95% ou mais de similaridade com o layout aprovado (375, 768 e 1440 px, claro e escuro), `/code-review` e `/security-review` sem achados, docs de `.claude/` atualizados e tarefa do Kaneo comentada e em `done`.

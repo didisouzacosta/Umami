@@ -38,8 +38,8 @@ Leve para a primeira rodada o que saiu da revisão do conceito (etapa 2): os ris
 Com as decisões tomadas:
 
 - Reescreva a tarefa com uma seção **Grooming (data)**: conceito revisado, decisões, riscos, fora de escopo.
-- Escreva **critérios de aceite verificáveis** e o **plano de testes** (unitário, e2e, manual).
-- **Quebre em subtarefas pequenas** (relação `subtask`): cada uma pode ser revisada sozinha e fecha com um commit. Quando houver tela, o **layout é uma subtarefa à parte**, antes da execução. Dependências entre elas viram `blocks`.
+- Escreva **critérios de aceite verificáveis** e o **plano de testes** (unitário; comparação visual de 95% ou mais quando houver tela; manual). O app não tem testes de interface.
+- **Quebre em subtarefas pequenas** (relação `subtask`): cada uma pode ser revisada sozinha e fecha com um commit. Quando houver tela, o **layout é uma subtarefa à parte**, feita na execução, antes da implementação da tela. Dependências entre elas viram `blocks`.
 - Atualize as tarefas afetadas, com um comentário ou uma relação `related`.
 - Mova para `to-do`.
 
