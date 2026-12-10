@@ -682,5 +682,11 @@
     "rangeTooLong": "より短い期間を選択してください",
     "rangeTooLongDescription": "Google Ads のレポートは一度に最大 2 年間までです。",
     "manageIntegrations": "連携を管理"
+  },
+  "magicLink": {
+    "email-subject": "Umami のログインリンク",
+    "email-intro": "下のリンクから Umami にログインしてください。リンクの有効期限は {minutes} 分で、1 回だけ使用できます。",
+    "email-action": "Umami にログイン",
+    "email-ignore": "心当たりがない場合は、このメールを無視してください。"
   }
 }

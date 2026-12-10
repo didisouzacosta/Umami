@@ -682,5 +682,11 @@
     "rangeTooLong": "Daha kısa bir tarih aralığı seçin",
     "rangeTooLongDescription": "Google Ads raporları tek seferde en fazla iki yılı kapsar.",
     "manageIntegrations": "Entegrasyonları yönet"
+  },
+  "magicLink": {
+    "email-subject": "Umami giriş bağlantınız",
+    "email-intro": "Umami'ye giriş yapmak için aşağıdaki bağlantıyı kullanın. Bağlantı {minutes} dakika içinde geçersiz olur ve yalnızca bir kez kullanılabilir.",
+    "email-action": "Umami'ye giriş yap",
+    "email-ignore": "Bu isteği siz yapmadıysanız bu e-postayı yok sayabilirsiniz."
   }
 }

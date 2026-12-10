@@ -682,5 +682,11 @@
     "rangeTooLong": "請選擇較短的日期範圍",
     "rangeTooLongDescription": "Google Ads 報表每次最多涵蓋兩年。",
     "manageIntegrations": "管理整合"
+  },
+  "magicLink": {
+    "email-subject": "你的 Umami 登入連結",
+    "email-intro": "請使用下方連結登入 Umami。此連結將在 {minutes} 分鐘後失效，且只能使用一次。",
+    "email-action": "登入 Umami",
+    "email-ignore": "如果這不是你本人的請求，請忽略此郵件。"
   }
 }

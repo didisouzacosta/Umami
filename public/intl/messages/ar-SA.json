@@ -682,5 +682,11 @@
     "rangeTooLong": "اختر فترة زمنية أقصر",
     "rangeTooLongDescription": "تغطي تقارير Google Ads سنتين كحد أقصى في كل مرة.",
     "manageIntegrations": "إدارة عمليات التكامل"
+  },
+  "magicLink": {
+    "email-subject": "رابط تسجيل الدخول إلى Umami",
+    "email-intro": "استخدم الرابط أدناه لتسجيل الدخول إلى Umami. تنتهي صلاحيته بعد {minutes} دقيقة ولا يمكن استخدامه إلا مرة واحدة.",
+    "email-action": "تسجيل الدخول إلى Umami",
+    "email-ignore": "إذا لم تطلب ذلك، يمكنك تجاهل هذه الرسالة."
   }
 }

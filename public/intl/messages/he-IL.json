@@ -682,5 +682,11 @@
     "rangeTooLong": "בחרו טווח תאריכים קצר יותר",
     "rangeTooLongDescription": "דוחות Google Ads מכסים לכל היותר שנתיים בכל פעם.",
     "manageIntegrations": "ניהול אינטגרציות"
+  },
+  "magicLink": {
+    "email-subject": "קישור הכניסה שלך ל-Umami",
+    "email-intro": "השתמשו בקישור שלמטה כדי להיכנס ל-Umami. הוא יפוג בעוד {minutes} דקות ואפשר להשתמש בו פעם אחת בלבד.",
+    "email-action": "כניסה ל-Umami",
+    "email-ignore": "אם לא ביקשת זאת, אפשר להתעלם מהודעה זו."
   }
 }

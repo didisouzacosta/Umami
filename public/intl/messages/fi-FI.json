@@ -682,5 +682,11 @@
     "rangeTooLong": "Valitse lyhyempi ajanjakso",
     "rangeTooLongDescription": "Google Ads -raportit kattavat enintään kaksi vuotta kerrallaan.",
     "manageIntegrations": "Hallinnoi integraatioita"
+  },
+  "magicLink": {
+    "email-subject": "Umamin kirjautumislinkkisi",
+    "email-intro": "Kirjaudu Umamiin alla olevalla linkillä. Se vanhenee {minutes} minuutissa ja toimii vain kerran.",
+    "email-action": "Kirjaudu Umamiin",
+    "email-ignore": "Jos et pyytänyt tätä, voit jättää tämän viestin huomiotta."
   }
 }

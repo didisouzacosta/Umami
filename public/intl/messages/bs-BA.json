@@ -682,5 +682,11 @@
     "rangeTooLong": "Odaberite kraći datumski raspon",
     "rangeTooLongDescription": "Izvještaji Google Adsa obuhvataju najviše dvije godine odjednom.",
     "manageIntegrations": "Upravljaj integracijama"
+  },
+  "magicLink": {
+    "email-subject": "Vaš link za prijavu na Umami",
+    "email-intro": "Koristite link ispod za prijavu na Umami. Ističe za {minutes} minuta i može se koristiti samo jednom.",
+    "email-action": "Prijava na Umami",
+    "email-ignore": "Ako ovo niste zatražili, možete zanemariti ovaj e-mail."
   }
 }

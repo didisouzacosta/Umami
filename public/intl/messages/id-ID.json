@@ -682,5 +682,11 @@
     "rangeTooLong": "Pilih rentang tanggal yang lebih pendek",
     "rangeTooLongDescription": "Laporan Google Ads mencakup paling lama dua tahun dalam satu waktu.",
     "manageIntegrations": "Kelola integrasi"
+  },
+  "magicLink": {
+    "email-subject": "Tautan masuk Umami Anda",
+    "email-intro": "Gunakan tautan di bawah untuk masuk ke Umami. Tautan ini kedaluwarsa dalam {minutes} menit dan hanya dapat digunakan sekali.",
+    "email-action": "Masuk ke Umami",
+    "email-ignore": "Jika Anda tidak memintanya, abaikan saja email ini."
   }
 }

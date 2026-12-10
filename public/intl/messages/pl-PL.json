@@ -682,5 +682,11 @@
     "rangeTooLong": "Wybierz krótszy zakres dat",
     "rangeTooLongDescription": "Raporty Google Ads obejmują maksymalnie dwa lata naraz.",
     "manageIntegrations": "Zarządzaj integracjami"
+  },
+  "magicLink": {
+    "email-subject": "Twój link do logowania w Umami",
+    "email-intro": "Użyj poniższego linku, aby zalogować się do Umami. Wygaśnie za {minutes} minut i można go użyć tylko raz.",
+    "email-action": "Zaloguj się do Umami",
+    "email-ignore": "Jeśli ta prośba nie pochodzi od Ciebie, możesz zignorować tę wiadomość."
   }
 }

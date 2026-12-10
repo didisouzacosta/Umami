@@ -682,5 +682,11 @@
     "rangeTooLong": "Qisqaroq sana oraligʻini tanlang",
     "rangeTooLongDescription": "Google Ads hisobotlari bir vaqtda koʻpi bilan ikki yilni qamrab oladi.",
     "manageIntegrations": "Integratsiyalarni boshqarish"
+  },
+  "magicLink": {
+    "email-subject": "Umamiga kirish havolangiz",
+    "email-intro": "Umamiga kirish uchun quyidagi havoladan foydalaning. U {minutes} daqiqadan keyin eskiradi va faqat bir marta ishlatilishi mumkin.",
+    "email-action": "Umamiga kirish",
+    "email-ignore": "Agar buni siz soʻramagan boʻlsangiz, ushbu xatga eʼtibor bermasangiz ham boʻladi."
   }
 }

@@ -682,5 +682,11 @@
     "rangeTooLong": "Pasirinkite trumpesnį laikotarpį",
     "rangeTooLongDescription": "Google Ads ataskaitos vienu metu apima ne daugiau kaip dvejus metus.",
     "manageIntegrations": "Tvarkyti integracijas"
+  },
+  "magicLink": {
+    "email-subject": "Jūsų Umami prisijungimo nuoroda",
+    "email-intro": "Naudokite toliau pateiktą nuorodą, kad prisijungtumėte prie Umami. Ji nustos galioti po {minutes} minučių ir gali būti panaudota tik vieną kartą.",
+    "email-action": "Prisijungti prie Umami",
+    "email-ignore": "Jei to neprašėte, galite nekreipti dėmesio į šį laišką."
   }
 }
