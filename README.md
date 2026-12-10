@@ -80,7 +80,8 @@ flowchart LR
 | Assets | Arquivos estáticos servidos direto da borda, sem acordar o Worker | `assets` no `wrangler.jsonc` |
 | Hyperdrive | Guarda a senha do banco e mantém o pool de conexões perto dele | `hyperdrive` no `wrangler.jsonc` |
 | Postgres | Onde ficam sites, usuários e eventos | Fora da Cloudflare (qualquer Postgres 12+ acessível pela internet) |
-| Rate limit | Login (senha e 2FA): 10 por minuto por IP. Coleta: 300 eventos por minuto por IP (aproximado) | `ratelimits` no `wrangler.jsonc`, `cloudflare/worker.ts` |
+| Rate limit | Login (Magic Link e 2FA): 10 por minuto por IP. Coleta: 300 eventos por minuto por IP (aproximado) | `ratelimits` no `wrangler.jsonc`, `cloudflare/worker.ts`, `cloudflare/rate-limit.ts` |
+| E-mail | Manda o Magic Link (não há senha): Mailer compartilhado (`MAILER`) ou Cloudflare Email Service (`EMAIL` + `MAIL_FROM`) | `src/lib/mail`, [CLOUDFLARE.md](CLOUDFLARE.md) |
 | Cloudflare Access | Tranca o painel e a API; deixa só os caminhos de coleta abertos | Painel da Cloudflare (Zero Trust), veja [Segurança](#segurança) |
 
 ## Como funciona
@@ -95,7 +96,9 @@ flowchart LR
 4. **Banco.** As consultas saem do Worker para o Hyperdrive, que reaproveita conexões abertas com o
    Postgres. O `DATABASE_URL` do Worker não tem senha (`postgresql://hyperdrive.invalid/postgres`): o
    Prisma só lê o tipo do banco, e quem guarda a senha é o Hyperdrive.
-5. **Painel.** Você abre o domínio, passa pelo Cloudflare Access e entra com o usuário do Umami.
+5. **Painel.** Você abre o domínio, passa pelo Cloudflare Access e entra no Umami pelo **Magic Link**:
+   digita o e-mail, recebe um link de uso único (vale 15 minutos) e clica em "Entrar". Não existe senha.
+   Quem ligou o 2FA digita o código do app autenticador em seguida.
 
 Latência: o Worker roda perto do visitante e o banco fica numa região só. Com pouco tráfego, boa parte
 dos pedidos acorda um Worker frio (1 a 1,5 s), mas ninguém espera por isso: o script manda em segundo
@@ -135,7 +138,11 @@ plano. Para o painel ficar mais rápido, ponha o Worker perto do banco com `plac
      migrations antes de publicar, toda vez.
    - **Uma vez, do seu computador:** `DATABASE_URL="postgresql://usuario:senha@host:5432/banco" npx pnpm@12.3.4 db:migrate`
      dentro da sua cópia.
-5. Siga [Depois do deploy](#depois-do-deploy-obrigatório) **na hora**.
+5. **Primeiro acesso e e-mail** (o botão ainda não pede estes): `npx wrangler secret put ADMIN_EMAIL`
+   com o seu e-mail, e na sua cópia do `wrangler.jsonc` descomente `APP_URL` (o endereço do painel),
+   `MAIL_FROM` e `send_email`. Sem e-mail configurado, nenhum link sai e ninguém entra. Veja
+   [Depois do deploy](#depois-do-deploy-obrigatório).
+6. Siga [Depois do deploy](#depois-do-deploy-obrigatório) **na hora**.
 
 Cada push na branch principal da sua cópia faz build e deploy de novo (Workers Builds).
 
@@ -157,6 +164,9 @@ DATABASE_URL="postgresql://usuario:senha@host:5432/banco" npx pnpm@12.3.4 db:mig
 cp .dev.vars.example .dev.vars        # só para rodar local
 npx wrangler secret put APP_SECRET    # cole o resultado de: openssl rand -hex 32
 npx wrangler secret put DATABASE_URL  # cole: postgresql://hyperdrive.invalid/postgres
+npx wrangler secret put ADMIN_EMAIL   # o seu e-mail: o primeiro acesso do admin (nunca no repositório)
+#    No wrangler.jsonc, descomente APP_URL (endereço do painel, base do link do e-mail),
+#    MAIL_FROM e send_email (remetente num domínio em Email Sending): é por e-mail que se entra.
 
 # 4. Build e deploy
 npx pnpm@12.3.4 build
@@ -176,10 +186,16 @@ Rodar no seu computador: [CLOUDFLARE.md, "Local run"](CLOUDFLARE.md#local-run).
 
 ## Depois do deploy (obrigatório)
 
-O Umami nasce com o usuário **`admin` / senha `umami`**. Enquanto isso não muda, qualquer pessoa que
-achar o endereço entra no painel.
+Este fork não tem senha nem usuário padrão: entra-se só pelo **Magic Link**, um
+link de uso único que chega por e-mail (vale 15 minutos; um pedido novo invalida o anterior). O
+admin que as migrations criam nasce sem e-mail, e quem o libera é o segredo `ADMIN_EMAIL`.
 
-1. **Troque a senha agora.** Entre com `admin` / `umami`, vá em Settings → Profile e troque. Ligue o 2FA.
+1. **Primeiro acesso.** Confira que o Worker tem o segredo `ADMIN_EMAIL`, a variável `APP_URL` (o
+   endereço do painel, `https://…`) e um jeito de mandar e-mail (`send_email` com `MAIL_FROM`, ou o
+   Mailer). Abra `/login`, digite o `ADMIN_EMAIL` e clique no link que chegar: você entra como o
+   admin, e o e-mail fica gravado nele. Daí em diante esse e-mail é o do admin; o `ADMIN_EMAIL` só vale
+   enquanto nenhum usuário tem esse e-mail. Ligue o 2FA (Settings → Security). Os outros usuários você
+   cria em Admin → Users, com nome e e-mail.
 2. **Ponha um domínio.** Workers → `umami` → Settings → Domains & Routes → Add → Custom domain
    (ex.: `analytics.suaempresa.com.br`).
 3. **Ponha o Cloudflare Access na frente** (Zero Trust → Access → Applications), com duas aplicações
@@ -205,7 +221,8 @@ O que já vem no código:
 
 | Camada | O que faz |
 |---|---|
-| Rate limit do login | 10 tentativas por minuto por IP em `/api/auth/login` e `/api/2fa/verify` (devolve 429) |
+| Login só por Magic Link | Sem senha: `POST /api/auth/login` responde 410. O link é de uso único, vale 15 minutos e é montado só a partir da `APP_URL`; a resposta é a mesma para e-mail cadastrado ou não; no máximo 3 links por e-mail a cada 15 minutos |
+| Rate limit do login | 10 tentativas por minuto por IP em `/api/auth/magic-link`, `/api/auth/magic-link/verify` e `/api/2fa/verify` (devolve 429) |
 | Rate limit da coleta | 300 eventos por minuto por IP em `/api/send` e `/api/batch` (devolve 429, antes de chegar ao banco) |
 | `CLIENT_IP_HEADER=cf-connecting-ip` | O IP vem da Cloudflare; cabeçalhos como `True-Client-IP` mandados pelo visitante são ignorados |
 | `DATABASE_URL` sem senha | A senha do banco fica só no Hyperdrive, nunca nos segredos do Worker nem no código |
@@ -247,7 +264,9 @@ O que **não** ligar:
 
 No próprio Umami e no banco:
 
-- Troque a senha padrão, ligue o 2FA e dê o papel *view-only* a quem só lê relatórios.
+- Ligue o 2FA (pode ser obrigatório para todos em Admin → Security) e dê o papel *view-only*
+  a quem só lê relatórios. "Sair de todos os aparelhos" (Settings → Security) derruba as sessões abertas.
+- Scripts e integrações usam **API key** (Settings → API keys), não sessão.
 - No script de cada site, preencha `data-domains` para não contar visitas de cópias do seu site.
 - No banco, o usuário do Hyperdrive só precisa ler e gravar dados (as migrations rodam com outro
   usuário, pela URL direta), com senha forte e backup ligado.
@@ -341,7 +360,8 @@ Regras:
 5. Crie no Cloudflare Access as duas aplicações (painel com Allow para os e-mails acima; coleta com
    Bypass nos caminhos do README) e uma regra de rate limiting no WAF para /api/send e /api/batch.
 6. No fim, confira: /script.js responde 200 sem login, o domínio pede o login do Access, e o
-   workers.dev está desligado. Me lembre de trocar a senha admin/umami e ligar o 2FA.
+   workers.dev está desligado. Me lembre de pôr o segredo ADMIN_EMAIL (eu mesmo colo o valor),
+   a APP_URL e o envio de e-mail, entrar pelo Magic Link e ligar o 2FA.
 7. Me entregue um resumo com o que foi criado (Worker, Hyperdrive, apps do Access, regra do WAF)
    e onde está cada coisa.
 ```
@@ -435,7 +455,8 @@ wrangler.empresa.jsonc    exemplo: copie o pessoal e troque name, domínio, id d
 
 Em cada cópia, troque também o `service` do `WORKER_SELF_REFERENCE` pelo `name` novo, e crie um script
 no `package.json` como `"deploy:cf:empresa": "node cloudflare/migrate.mjs && opennextjs-cloudflare deploy --config wrangler.empresa.jsonc"`.
-Os segredos são por Worker: `npx wrangler secret put APP_SECRET --config wrangler.empresa.jsonc`.
+Os segredos são por Worker: `npx wrangler secret put APP_SECRET --config wrangler.empresa.jsonc` (e o
+mesmo para `DATABASE_URL` e `ADMIN_EMAIL`). A `APP_URL` vai em `vars`, com o domínio daquela instalação.
 
 Também dá para ter um Umami só, com uma equipe (Settings → Teams) para cada lado. Separar em duas
 instalações vale quando os dados da empresa não podem morar junto com os pessoais.
@@ -444,7 +465,8 @@ instalações vale quando os dados da empresa não podem morar junto com os pess
 
 - Evento com `ip` no payload (mandado do servidor) fica sem localização: não há base MaxMind no Worker.
 - O passo `build:prisma:client` (usado pelas imagens Docker) não funciona com o runtime `cloudflare`;
-  o `build` daqui não usa.
+  o `build` daqui não usa. Por isso a imagem Docker não monta, e o `pnpm test:api` roda contra o
+  `pnpm dev` (veja [CLOUDFLARE.md, "API test suite"](CLOUDFLARE.md#api-test-suite)).
 - O `build` deste fork é o da Cloudflare. O build do Umami para Node continua em `pnpm build:node`.
 - Sem Redis nem ClickHouse: tudo vai para o Postgres, o que atende bem até milhões de eventos por mês.
 

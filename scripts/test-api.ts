@@ -1,12 +1,12 @@
 /* eslint-disable no-console */
 /**
- * Orchestrates a Playwright suite against a disposable Compose stack:
+ * Orchestrates the API suite against a disposable Compose stack:
  *
  *   1. docker compose up (builds the umami image, starts Postgres [+ ClickHouse])
  *   2. waits for /api/heartbeat
  *   3. runs Playwright against the container: the API suite (tests/api,
- *      playwright.api.config.ts), or with --e2e the browser suite (tests/e2e,
- *      playwright.config.ts)
+ *      playwright.api.config.ts). It signs in by Magic Link with tokens planted in
+ *      the `db` service, so it gets the Compose project name (UMAMI_TEST_COMPOSE_PROJECT)
  *   4. dumps container logs on failure
  *   5. tears the stack down (unless --keep)
  *
@@ -22,13 +22,8 @@ import { assertDisposableTarget } from '../tests/api/paths';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const COMPOSE_FILE = 'docker-compose.test.yml';
-// Read before parseArgs because the stack identity below depends on it. The e2e
-// suite gets its own project and port: it replaces the admin password, which
-// would break the API suite (it logs in with the default) on a shared stack.
-const E2E = process.argv.slice(2).includes('--e2e');
-const PROJECT_NAME =
-  process.env.COMPOSE_PROJECT_NAME || (E2E ? 'umami-e2e-test' : 'umami-api-test');
-const PORT = process.env.UMAMI_TEST_PORT || (E2E ? '3200' : '3100');
+const PROJECT_NAME = process.env.COMPOSE_PROJECT_NAME || 'umami-api-test';
+const PORT = process.env.UMAMI_TEST_PORT || '3100';
 // docker-compose.test.yml publishes the app on UMAMI_TEST_PORT.
 process.env.UMAMI_TEST_PORT = PORT;
 const BASE_URL = process.env.PLAYWRIGHT_BASE_URL || `http://localhost:${PORT}`;
@@ -36,7 +31,7 @@ const BASE_URL = process.env.PLAYWRIGHT_BASE_URL || `http://localhost:${PORT}`;
 // built, started, or torn down for it.
 const EXTERNAL_TARGET = !!process.env.PLAYWRIGHT_BASE_URL;
 const HEARTBEAT_TIMEOUT_MS = 180_000;
-const DOWN_COMMAND = E2E ? 'pnpm test:e2e:docker --down' : 'pnpm test:api:down';
+const DOWN_COMMAND = 'pnpm test:api:down';
 // Mirrors RUNTIME_DIR in tests/api/paths.ts (one state dir per target host).
 const LOG_FILE = path.join(
   ROOT_DIR,
@@ -47,26 +42,26 @@ const LOG_FILE = path.join(
 
 const HELP = `
 Usage: pnpm test:api [options] [-- playwright args]
-       pnpm test:e2e:docker [options] [-- playwright args]
 
 Options:
-  --e2e               Run the browser suite (tests/e2e) instead of the API suite.
-                      Uses its own stack (project umami-e2e-test, port 3200)
   --clickhouse        Run against Postgres + ClickHouse (analytics stored in ClickHouse)
   --keep              Leave the containers running after the tests finish
   --no-build          Skip the image build (use the existing UMAMI_TEST_IMAGE)
   --up-only           Start the stack, wait for readiness, and exit (see --keep)
   --down              Tear down the stack and exit
   --grep <expr>       Only run matching tests (implies --coverage-report)
-  --coverage-report   Print endpoint coverage without failing the run (API suite only)
+  --coverage-report   Print endpoint coverage without failing the run
   -h, --help          Show this help
 
 Environment:
-  UMAMI_TEST_PORT     Host port for the app (default 3100, or 3200 with --e2e)
+  UMAMI_TEST_PORT     Host port for the app (default 3100)
+  UMAMI_TEST_DB_PORT  Loopback port for the stack's Postgres (default 55432)
   UMAMI_TEST_IMAGE    Image tag to build/run (default umami-test:local)
-  COMPOSE_PROJECT_NAME  Compose project name (default umami-api-test, or umami-e2e-test)
+  COMPOSE_PROJECT_NAME  Compose project name (default umami-api-test)
   PLAYWRIGHT_BASE_URL  Test an already-running server instead of starting the
-                      Compose stack (pass --clickhouse if it stores analytics there)
+                      Compose stack (pass --clickhouse if it stores analytics there).
+                      Its database must be the stack's \`db\` service: the suite plants
+                      Magic Link tokens there (docker compose up -d db; UMAMI_TEST_DB_PORT)
   API_ALLOW_DESTRUCTIVE=1  Required for non-loopback PLAYWRIGHT_BASE_URL targets: the suite
                       recreates websites, ingests data and toggles global 2FA
   API_SKIP_SEED=1     Reuse the previous seed when re-running against a kept stack
@@ -74,7 +69,6 @@ Environment:
 `;
 
 interface Options {
-  e2e: boolean;
   clickhouse: boolean;
   keep: boolean;
   build: boolean;
@@ -87,7 +81,6 @@ interface Options {
 
 function parseArgs(argv: string[]): Options {
   const options: Options = {
-    e2e: false,
     clickhouse: false,
     keep: false,
     build: true,
@@ -111,9 +104,6 @@ function parseArgs(argv: string[]): Options {
     }
 
     switch (arg) {
-      case '--e2e':
-        options.e2e = true;
-        break;
       case '--clickhouse':
         options.clickhouse = true;
         break;
@@ -307,6 +297,18 @@ async function main() {
         return 2;
       }
 
+      // The db service is published on loopback too (docker-compose.test.yml), so the
+      // suite can share it with a server outside the stack.
+      const dbPort = process.env.UMAMI_TEST_DB_PORT || '55432';
+
+      if (!ownStackRunning && !(await isPortFree(Number(dbPort)))) {
+        console.error(
+          `Port ${dbPort} is already in use on this machine, so the test Postgres cannot be published there.\n` +
+            `Pick a different port: UMAMI_TEST_DB_PORT=55433 pnpm test:api`,
+        );
+        return 2;
+      }
+
       console.log(`Starting test stack (profile: ${profile}, port: ${PORT})...`);
 
       const upArgs = ['up', '-d', '--wait', '--wait-timeout', '300'];
@@ -331,12 +333,10 @@ async function main() {
     if (options.upOnly) {
       options.keep = true;
       console.log(
-        options.e2e
-          ? `\nRun tests with: PLAYWRIGHT_BASE_URL=${BASE_URL} PLAYWRIGHT_SKIP_WEB_SERVER=1 pnpm test:e2e` +
-              `\nStop the stack with: ${DOWN_COMMAND}`
-          : `\nRun tests with: PLAYWRIGHT_BASE_URL=${BASE_URL} UMAMI_TEST_DB=${profile} pnpm test:api:run` +
-              '\nRe-running against the same stack? Add API_SKIP_SEED=1 (seeding is additive).' +
-              `\nStop the stack with: ${DOWN_COMMAND}`,
+        `\nRun tests with: PLAYWRIGHT_BASE_URL=${BASE_URL} UMAMI_TEST_DB=${profile} ` +
+          `UMAMI_TEST_COMPOSE_PROJECT=${PROJECT_NAME} pnpm test:api:run` +
+          '\nRe-running against the same stack? Add API_SKIP_SEED=1 (seeding is additive).' +
+          `\nStop the stack with: ${DOWN_COMMAND}`,
       );
       return 0;
     }
@@ -348,12 +348,7 @@ async function main() {
       path.dirname(createRequire(import.meta.url).resolve('@playwright/test/package.json')),
       'cli.js',
     );
-    const playwrightArgs = [
-      playwrightCli,
-      'test',
-      '-c',
-      options.e2e ? 'playwright.config.ts' : 'playwright.api.config.ts',
-    ];
+    const playwrightArgs = [playwrightCli, 'test', '-c', 'playwright.api.config.ts'];
 
     if (options.grep) {
       playwrightArgs.push('--grep', options.grep);
@@ -361,32 +356,16 @@ async function main() {
 
     playwrightArgs.push(...options.passthrough);
 
-    // The container is the server under test, so Playwright must not start `pnpm dev`.
-    const target = { PLAYWRIGHT_BASE_URL: BASE_URL, PLAYWRIGHT_SKIP_WEB_SERVER: '1' };
-
-    exitCode = run(
-      process.execPath,
-      playwrightArgs,
-      options.e2e
-        ? target
-        : {
-            ...target,
-            UMAMI_TEST_DB: profile,
-            API_COVERAGE:
-              process.env.API_COVERAGE ??
-              (options.grep || options.coverageReport ? 'report' : 'enforce'),
-          },
-    );
+    exitCode = run(process.execPath, playwrightArgs, {
+      PLAYWRIGHT_BASE_URL: BASE_URL,
+      UMAMI_TEST_DB: profile,
+      UMAMI_TEST_COMPOSE_PROJECT: PROJECT_NAME,
+      API_COVERAGE:
+        process.env.API_COVERAGE ?? (options.grep || options.coverageReport ? 'report' : 'enforce'),
+    });
 
     if (exitCode !== 0 && started) {
       dumpLogs();
-    }
-
-    if (exitCode !== 0 && options.e2e) {
-      console.log(
-        'Failure screenshots and traces are in test-results/.' +
-          '\nOpen the report with: pnpm exec playwright show-report',
-      );
     }
 
     return exitCode;

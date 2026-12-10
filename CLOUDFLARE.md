@@ -19,8 +19,9 @@ It is served at `https://analytics.adrianosouzacosta.com.br`, behind Cloudflare 
 | `src/components/icons.ts` | Exports the icons the app uses instead of `export * from 'lucide-react'`, which kept every icon in the server bundle. |
 | `cloudflare/stubs/` | Server-only stand-ins aliased in `next.config.ts`: inert `redis`, `kafkajs` and `@clickhouse/client` (not used on Cloudflare; Umami builds a Redis client at import time), and a `lucide-react` with only the icons in use, because `@umami/react-zen` re-exports the whole package at runtime. Run `node cloudflare/stubs/generate-lucide-react.mjs` after using a new icon. |
 | `src/lib/mail/` | E-mail, which upstream does not send: `sendMail()` over the shared Mailer (`MAILER` service binding, `MAILER_PROJECT`), the Cloudflare Email Service (`EMAIL` `send_email` binding, sender in `MAIL_FROM`), or the console outside production. `MAIL_PROVIDER` forces one. In production without a binding it returns `not_configured` and sends nothing. Providers are pluggable adapters; see [Adding an e-mail provider](#adding-an-e-mail-provider). |
+| `src/lib/magic-link/`, `src/app/api/auth/magic-link`, `src/app/login` | Sign-in by Magic Link only; there is no password (see [Sign-in](#sign-in-magic-link)). |
 | `package.json` (`build:cf`, `preview:cf`, `deploy:cf`) | Build and deploy scripts. |
-| `.github/workflows/cloudflare.yml` | CI on `develop` and pull requests; on `main` it also migrates and deploys with `wrangler.adriano.jsonc` (needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, `DIRECT_DATABASE_URL` for migrations). |
+| `.github/workflows/cloudflare.yml` | CI on pull requests to `main`; on `main` it also migrates and deploys with `wrangler.adriano.jsonc` (needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, `DIRECT_DATABASE_URL` for migrations). `develop` has no CI: it is verified locally. Worker secrets (`APP_SECRET`, `DATABASE_URL`, `ADMIN_EMAIL`) live on the Worker and survive deploys, so they are not GitHub secrets. |
 
 The gzipped bundle is about 3.7 MB, so the Workers Paid plan is required (Free allows 3 MB).
 
@@ -48,7 +49,7 @@ Visitors do not wait on it: the tracker sends events in the background. A mobile
 docker run -d --name umami-cf-pg -e POSTGRES_USER=umami -e POSTGRES_PASSWORD=umami -e POSTGRES_DB=umami -p 127.0.0.1:25432:5432 postgres:17-alpine
 ```
 
-`.env` and `.dev.vars` need `DATABASE_URL` and `APP_SECRET`. Then:
+`.env` and `.dev.vars` need `DATABASE_URL` and `APP_SECRET`, plus `ADMIN_EMAIL` for the first access. Then:
 
 ```bash
 npx pnpm@12.3.4 install
@@ -57,7 +58,8 @@ npx pnpm@12.3.4 run build:cf
 CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://umami:umami@127.0.0.1:25432/umami npx wrangler dev
 ```
 
-The default login is `admin` / `umami`, and Umami asks you to change it on first sign-in.
+Open `/login` and ask for a link with the `ADMIN_EMAIL` address. Outside production the e-mail goes
+to the console (the `log` provider), so copy the link from there. See [Sign-in](#sign-in-magic-link).
 
 ## Deploy
 
@@ -70,13 +72,41 @@ The default login is `admin` / `umami`, and Umami asks you to change it on first
 4. Move `.env` out of the project while building: OpenNext copies every `.env*` file into the
    Worker bundle. `prisma generate` still needs a `DATABASE_URL`, so pass a placeholder:
    `DATABASE_URL=postgresql://build:build@localhost:5432/build npx pnpm@12.3.4 run build:cf`
-5. Deploy with the secrets in a JSON file (`{"DATABASE_URL": "postgresql://hyperdrive.invalid/postgres", "APP_SECRET": "..."}`).
+5. Set `APP_URL` (the panel's `https://` address) in `vars` and an e-mail provider (`MAILER`, or
+   `send_email` with `MAIL_FROM`): sign-in is by e-mail only.
+   Deploy with the secrets in a JSON file (`{"DATABASE_URL": "postgresql://hyperdrive.invalid/postgres", "APP_SECRET": "...", "ADMIN_EMAIL": "..."}`).
    `DATABASE_URL` holds no credentials on purpose: the Worker reads only its scheme, queries go
    through Hyperdrive, and the database password stays in the Hyperdrive configuration.
    `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://... npx wrangler deploy --secrets-file secrets.json`
    The local string is only needed because OpenNext's deploy starts a local proxy first. OpenNext also
    runs `pnpm exec wrangler`, so `pnpm` must be on `PATH`.
-6. Sign in with `admin` / `umami` and change the password right away.
+6. First access: open `/login`, enter the `ADMIN_EMAIL` address and follow the link. You sign in as
+   the oldest admin, whose e-mail is then recorded. Turn on 2FA right away.
+
+## Sign-in (Magic Link)
+
+There is no password. Migration `28_add_magic_link` replaced every stored password with a random
+one, so no account, the built-in admin included, can sign in with one; `POST /api/auth/login`
+answers 410. The only way in is a Magic Link:
+
+1. `/login` asks for an e-mail and calls `POST /api/auth/magic-link`. The answer is always the same
+   200, whether the account exists or not; the link is issued and sent after the response.
+2. The link (`APP_URL` + `/login/magic-link?token=…`) is single-use, expires in 15 minutes, and a
+   new request invalidates the previous ones. At most 3 links per e-mail every 15 minutes. Only the
+   token's SHA-256 is stored.
+3. Opening the link does not spend it (mail scanners open links): the "Sign in" button does
+   (`POST /api/auth/magic-link/verify`). With 2FA on, the TOTP code comes next.
+
+Variables:
+
+| Name | Kind | What |
+|---|---|---|
+| `APP_URL` | `vars` | The panel's address. Required in production: the link is built only from it, never from the request's host, and without it no link is sent. `wrangler.adriano.jsonc` sets it; `wrangler.jsonc` has it commented. |
+| `ADMIN_EMAIL` | secret | First access. The admin created by the migrations has no e-mail; while no user has this address, a link asked for it signs in as the oldest admin and records it. Set with `wrangler secret put ADMIN_EMAIL` (add `--config wrangler.<name>.jsonc`). Never commit its value. |
+
+Other users are created by an admin with a name and an e-mail. Scripts and integrations use API
+keys, which do not depend on sessions. "Sign out everywhere" (`POST /api/me/sessions/revoke`)
+replaces the user's random password fingerprint, so every session of that user ends.
 
 ## Cloudflare Access
 
@@ -130,8 +160,35 @@ export const myProvider: MailProviderFactory = {
 
 Adapters return `{ ok: false, code: 'refused' }` when the service declines the message and may throw on transport errors: the port turns any exception (including one from `create`) into `send_failed`, logs only the provider name, the e-mail tag and the error class, and does not try the next provider. Never log the recipient, subject or body in an adapter.
 
+## API test suite
+
+`pnpm test:api` (`tests/api`, Playwright's `request` only, no browser) signs in by Magic Link with
+tokens it plants straight into the test database (`tests/api/helpers/auth.ts`): there is no password
+and no inbox. The Compose stack sets a fake `ADMIN_EMAIL` so the first sign-in also exercises the
+first-access path.
+
+The Docker image of `docker-compose.test.yml` cannot be built by this fork (see below), so run the
+suite against `pnpm dev`, with the stack's Postgres:
+
+```bash
+docker compose -f docker-compose.test.yml -p umami-api-test up -d --wait db   # 127.0.0.1:55432
+DATABASE_URL=postgresql://umami:umami@127.0.0.1:55432/umami pnpm db:migrate
+pnpm openapi:generate   # the coverage oracle (public/openapi.json)
+PORT=3100 DATABASE_URL=postgresql://umami:umami@127.0.0.1:55432/umami APP_SECRET=umami-api-test-secret \
+  TWO_FACTOR_ENCRYPTION_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef \
+  DISABLE_BOT_CHECK=1 DISABLE_TELEMETRY=1 DISABLE_UPDATES=1 MCP_ENABLED=1 ADMIN_EMAIL=admin@example.test \
+  pnpm dev
+# in another terminal
+PLAYWRIGHT_BASE_URL=http://localhost:3100 UMAMI_TEST_DB=postgres pnpm test:api:run
+docker compose -f docker-compose.test.yml -p umami-api-test down -v
+```
+
+There is no end-to-end browser suite: the app has no interface tests (screens are checked by visual
+comparison, `scripts/visual-compare.mjs`).
+
 ## Known gaps
 
 - A payload `ip` (server-side tracking) gets no location on Workers: there is no MaxMind database.
 - The Node-only `build:prisma:client` step (used by the Docker image scripts) does not work with
-  `runtime = "cloudflare"`, so `build:cf` skips it.
+  `runtime = "cloudflare"`, so `build:cf` skips it. As a result the Docker image (`Dockerfile`,
+  `docker-compose.test.yml`) does not build: it copies `/app/generated`, which only that step creates.

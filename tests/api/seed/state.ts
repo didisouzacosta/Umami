@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { SEED_FILE } from '../paths';
 
+/** A seeded account. There is no password: specs sign in by Magic Link (helpers/auth.ts). */
 export interface SeedCredentials {
   id: string;
   username: string;
-  password: string;
+  /** The built-in admin has no e-mail. */
+  email?: string;
   role: string;
 }
 
