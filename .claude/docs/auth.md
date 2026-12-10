@@ -12,6 +12,18 @@
 
 **Recuperação de senha, cadastro e assistente de setup não existem.** A senha só muda logado (Configurações → Segurança), por um admin (Admin → Usuários) ou pelo modal obrigatório do primeiro login.
 
+## Em andamento: Magic Link (UMI-4)
+
+A autenticação está sendo trocada por **Magic Link, sem senha**. As decisões estão na UMI-4 do Kaneo. As telas e regras acima valem até a UMI-4.5.
+
+- **UMI-4.1 (feita, `87d039e9c`):**
+  - `User.email` é opcional, único e gravado sem espaços nas pontas e em minúsculas (`getUserByEmail`, `updateUserEmail`).
+  - Tabela `magic_link_token`, que guarda só o hash SHA-256 do token.
+  - A migração `28_add_magic_link` troca o `password` de todos por um bcrypt aleatório: ninguém entra por senha (nem `admin`/`umami`), as sessões abertas caem e as API keys continuam valendo. A migração usa a extensão `pgcrypto`.
+  - No modo cloud, apagar um usuário libera o e-mail dele e apaga os tokens.
+- **Atenção:** num banco com a migração 28 aplicada, não há como entrar pelo `/login` até a UMI-4.5. Por isso a `develop` não deve ser promovida para a `main` antes da UMI-4 terminar.
+- **A UMI-4.2 manda o link sempre para o e-mail gravado no banco,** nunca para o texto digitado.
+
 ## Regras
 
 - O login usa usuário e senha. O botão só envia com os dois campos preenchidos. Erros vêm da API (credencial inválida, 429 do limite do Worker).
