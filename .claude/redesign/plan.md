@@ -21,14 +21,14 @@ Repaginar **todas** as telas do painel na mesma linha visual do painel do Sentin
 
 | Tema | Decisão | Por quê |
 |---|---|---|
-| Base de componentes | Manter o `@umami/react-zen` e aplicar a identidade do Sentinel pelos tokens `--zen-*` | É a menor mudança possível. As telas continuam funcionando enquanto são trocadas, e o conflito com o upstream fica pequeno |
-| Tema | Tokens semânticos do Sentinel (canvas, surface, raised, subtle, border, fg, accent, status), claro e escuro, mapeados nos `--zen-*` | A mesma linha visual sem copiar o código Vue do Sentinel |
+| Base de componentes | Manter o `@umami/react-zen` **0.255** e aplicar a identidade do Sentinel pelos tokens `--zen-*` (e pelas variáveis do Tailwind que o CSS do zen lê) | É a menor mudança possível. A base nova do upstream (zen 1.0, Tailwind 4, Recharts) foi avaliada na UMR-70 e não passou nos critérios (servidor do Worker +16,2%, 70 conflitos); decidido na UMR-71 (ver `design-system.md`) |
+| Tema | Tokens semânticos do Sentinel (canvas, surface, raised, subtle, border, fg, accent violeta, status), claro e escuro, mapeados nos `--zen-*`, num arquivo nosso (`src/app/theme.css`); o que o zen não tem vira token `--ds-*` | A mesma linha visual sem copiar o código Vue do Sentinel, com conflito mínimo |
 | Componentes próprios | `src/components/ds/`: AppShell, Sidebar, TopBar, PageHeader, PageContainer, SectionNav, Card, Stat, EmptyState, Alert, ConfirmDialog, Toaster, Skeleton | Onde o react-zen não cobre o padrão do Sentinel. Os nomes batem com os componentes do FigCraft |
 | Largura do conteúdo | `max-width` de 1152 px centralizado; telas de formulário com 768 px; padding de 16 px no celular e 24 px a partir de 640 px | É a regra do Sentinel, que o Adriano quer manter |
 | Navegação | Sidebar fixa de 240 px a partir de 1024 px; abaixo disso, gaveta de 288 px. Seções da sidebar por contexto (site, configurações, admin) | Substitui a navegação atual do Umami pela do Sentinel |
-| Fontes | Inter (já usada) e JetBrains Mono para ids, códigos e scripts | É a mesma tipografia do Sentinel |
+| Fontes | Inter (já usada) e JetBrains Mono para ids, códigos e scripts, as duas pelo `next/font` (servidas pelo app, sem dependência nova); texto padrão da interface em 13 px (escala do Sentinel) | É a mesma tipografia do Sentinel |
 | Ícones | `lucide-react` (já usado). Ícone novo → rodar `node cloudflare/stubs/generate-lucide-react.mjs` | O Worker só embarca os ícones listados no stub |
-| Gráficos | Manter a biblioteca atual e mudar só as cores, a grade e o tooltip pelos tokens | Os gráficos são função (dados), não visual |
+| Gráficos | Manter o Chart.js e mudar só as cores (lidas dos tokens no navegador), a grade e o tooltip | Os gráficos são função (dados), não visual; o Chart.js fica fora do Worker (stub no servidor) |
 | Design system e layout | FigCraft (app local, MCP `figcraft-app`): arquivo **"Umami · Redesign do painel"** (`.figcraft`), com as páginas Fundação, Componentes, Telas, Interações e Celular; onde o arquivo mora é decidido na E0.1 | Ferramenta local e aberta, operada pelo agente via MCP; o processo é o mesmo do Sentinel, só a ferramenta muda |
 
 ## 4. Etapas
@@ -58,7 +58,7 @@ Análise da tela atual (o que faz, como chega, permissões, estados) → tarefa 
 
 | Risco | Mitigação |
 |---|---|
-| O upstream lança o redesign dele (branch `redesign`, ativa) e gera conflito em todas as telas | Tema isolado em um arquivo, componentes próprios em `src/components/ds/` e telas trocadas inteiras. Antes de cada etapa, olhar o que o upstream mudou nas mesmas telas. Rebase frequente e pequeno |
+| O upstream lança o redesign dele (branch `redesign`, ativa) e gera conflito em todas as telas | Tema isolado em um arquivo, componentes próprios em `src/components/ds/` e telas trocadas inteiras. Antes de cada etapa, olhar o que o upstream mudou nas mesmas telas. Rebase frequente e pequeno. Avaliado na UMR-70 (ainda fora da `master` do upstream); quando entrar na `master`, uma tarefa do UMI reavalia a base |
 | Mudar comportamento sem perceber | Teste que trava o comportamento atual antes de mexer, e comparação visual do fluxo crítico (login, painel do site) |
 | O bundle do Worker cresce (limite de CPU no arranque) | Sem bibliotecas novas pesadas; ícones pelo stub; medir o tamanho do bundle no build de cada etapa |
 | O react-zen não aceita algum padrão do Sentinel | Componente próprio em `src/components/ds/`, nunca um fork do react-zen |
