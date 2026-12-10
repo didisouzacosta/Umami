@@ -63,7 +63,7 @@ Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md
 | `TWO_FACTOR_ENCRYPTION_KEY` | Sem ela, o 2FA aparece como "não configurado" | conferir |
 | `LINKS_URL`, `PIXELS_URL` | Host dos links curtos e pixels | padrão (`/q`, `/p`) |
 
-**E-mail (`src/lib/mail`, só do fork):** binding `MAILER` (Mailer compartilhado, projeto em `MAILER_PROJECT`, padrão `umami`) ou binding `EMAIL` (`send_email` do Email Service) com o remetente em `MAIL_FROM`. `MAIL_PROVIDER` força um deles (`mailer`, `cloudflare`, `log`). Fora de produção, sem binding, o provedor é o `log` (a mensagem sai no console); em produção sem binding, `sendMail` devolve `not_configured`. Em produção nunca loga destinatário, assunto ou corpo; o `log` de desenvolvimento mostra o corpo (para ler o código) e o destinatário mascarado.
+**E-mail (`src/lib/mail`, só do fork):** binding `MAILER` (Mailer compartilhado, projeto em `MAILER_PROJECT`, padrão `umami`; na instalação do Adriano o projeto `umami` existe no Mailer desde 2026-12-10, remetente `umami@analytics.adrianosouzacosta.com.br`) ou binding `EMAIL` (`send_email` do Email Service) com o remetente em `MAIL_FROM`. `MAIL_PROVIDER` força um deles (`mailer`, `cloudflare`, `log`). Fora de produção, sem binding, o provedor é o `log` (a mensagem sai no console); em produção sem binding, `sendMail` devolve `not_configured`. Em produção nunca loga destinatário, assunto ou corpo; o `log` de desenvolvimento mostra o corpo (para ler o código) e o destinatário mascarado.
 
 **Magic Link (`src/lib/magic-link`, só do fork):**
 - `APP_URL` é obrigatória em produção: o link do e-mail é montado só a partir dela, nunca do host do pedido.

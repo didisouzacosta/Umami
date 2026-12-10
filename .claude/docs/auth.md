@@ -105,10 +105,10 @@ A autenticação é só por **Magic Link, sem senha**. As decisões estão na UM
   - **Wrangler:** `APP_URL=https://analytics.adrianosouzacosta.com.br` em `wrangler.adriano.jsonc`, comentada no `wrangler.jsonc`. `ADMIN_EMAIL` documentado nos dois como segredo do Worker (`wrangler secret put ADMIN_EMAIL --config wrangler.adriano.jsonc`), sem valor no repositório. O deploy do GitHub Actions não precisa de nada novo: segredos do Worker sobrevivem ao deploy.
   - `CLOUDFLARE.md` e `README.md` sem usuário padrão nem login por senha: primeiro acesso pelo `ADMIN_EMAIL`, seções "Sign-in (Magic Link)" e "API test suite".
   - **Sessão sem impressão é recusada:** o `checkAuth` (`src/lib/auth.ts`) recusa token sem `pwd` (JWT ou sessão no Redis). Antes ele só conferia a impressão quando o token a tinha, e um token antigo sem `pwd` não caía com a migração 28 nem com "Sair de todos os aparelhos". Todo emissor (Magic Link, `/api/2fa/verify`, SSO) grava o `pwd`.
-- **A UMI-4 terminou com a UMI-4.7.** Antes de promover a `develop` para a `main` (sempre a pedido do dono), produção precisa conseguir mandar o link, senão ninguém entra no painel:
-  - UMI-3.3 feita: projeto `umami` no Mailer e domínio do remetente em Email Sending;
-  - segredo `ADMIN_EMAIL` gravado no Worker (`wrangler secret put ADMIN_EMAIL --config wrangler.adriano.jsonc`);
-  - `APP_URL` no `wrangler.adriano.jsonc` (já está).
+- **A UMI-4 terminou com a UMI-4.7.** Os pré-requisitos para produção mandar o link estão prontos desde 2026-12-10, e a `develop` pode ser promovida para a `main` quando o dono pedir:
+  - UMI-3.3: projeto `umami` no Mailer (staging e produção), remetente `Umami <umami@analytics.adrianosouzacosta.com.br>`, domínio `analytics.adrianosouzacosta.com.br` em Email Sending; envio de teste pelo `mailer-preview` chegou;
+  - segredo `ADMIN_EMAIL` gravado no Worker `umami` (`wrangler secret put ADMIN_EMAIL --config wrangler.adriano.jsonc`);
+  - `APP_URL` no `wrangler.adriano.jsonc`.
 - **A UMI-4.2 manda o link sempre para o e-mail gravado no banco,** nunca para o texto digitado.
 
 ## Regras
