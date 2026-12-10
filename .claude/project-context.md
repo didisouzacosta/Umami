@@ -39,7 +39,7 @@ Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md
 | `components/common/` | Contêineres (`PageBody` com max 1320 px, `PageHeader`, `Panel`, `GridRow`), `DataGrid`, `Empty`, confirmações |
 | `components/input/` | Filtros, seletor de datas, selects, `DialogButton`, `UserButton`, `TeamsButton` |
 | `components/metrics/`, `components/charts/` | MetricsBar, tabelas de métricas, mapa, gráficos |
-| `components/modals/` | Modais globais (troca de senha obrigatória, 2FA) |
+| `components/modals/` | Modais globais (2FA) |
 | `permissions/` | Regras de acesso por entidade |
 | `queries/` | Consultas (Prisma/SQL) |
 | `tracker/`, `recorder/` | `script.js` e `recorder.js` |
@@ -72,6 +72,8 @@ Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md
 - Rotas: `POST /api/auth/magic-link` (pede o link; resposta sempre igual, envio em `after()`) e `POST /api/auth/magic-link/verify` (gasta o token e abre a sessão com `openSession`, de `src/lib/magic-link/session.ts`). `POST /api/auth/login` responde 410.
 - Testes de `cloudflare/` rodam no `pnpm test` (`cloudflare/**/*.test.ts` no `vitest.config.ts`).
 - O lint do CI cobre também `src/app/api/auth`.
+- Telas: `/login` (pede o link) e `/login/magic-link` (gasta o token no POST do botão "Entrar"). A lógica sem React fica em `app/login/magic-link-flow.ts`. A validade mostrada vem de `src/lib/magic-link/ttl.ts` (`TOKEN_TTL_MINUTES`), que o núcleo também usa.
+- `next.config.ts` manda `Referrer-Policy: no-referrer` só em `/login/magic-link`.
 
 **Provedor de e-mail novo:** a porta (`src/lib/mail/index.ts`) não conhece provedor nenhum. Cada provedor é um adaptador em `src/lib/mail/providers/`, uma fábrica `{ name, allowedInProduction, create(env) }`. O `create` recebe o ambiente inteiro (bindings e variáveis), lê só a própria configuração e devolve `null` quando ela falta. Para acrescentar um: crie o arquivo com o teste unitário ao lado e acrescente uma linha na lista de `providers/index.ts` (a ordem da lista é a prioridade sem `MAIL_PROVIDER`). Quem envia importa só `sendMail` e os tipos de `@/lib/mail`. Se o provedor escolhido falhar, a porta devolve `send_failed` sem tentar o próximo. Detalhes e exemplo em `CLOUDFLARE.md` ("Adding an e-mail provider").
 
@@ -79,12 +81,14 @@ Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md
 
 ## 6. Testes
 
-- **Unitários:** `pnpm test` (Vitest; gera o Prisma client antes). 196 arquivos e 1559 testes (09/12/2026). UI em `*.test.tsx` ao lado do componente.
+- **Unitários:** `pnpm test` (Vitest; gera o Prisma client antes). 208 arquivos e 1709 testes (10/12/2026). Numa worktree nova, construa antes os pacotes do workspace (`pnpm --filter @umami/api-client build` e `pnpm --filter @umami/mcp build`), senão `src/app/mcp/route.test.ts` não acha os imports. UI em `*.test.tsx` ao lado do componente.
 - **Sem testes de interface (regra do fork):**
   - Nada de teste novo que renderiza tela ou componente, nem e2e.
-  - Os 42 `*.test.tsx` do upstream ficam até uma mudança nossa quebrar um deles; aí ele é apagado, não reescrito.
+  - Os 40 `*.test.tsx` do upstream ficam até uma mudança nossa quebrar um deles; aí ele é apagado, não reescrito.
   - A suíte `tests/e2e` sai na UMI-4.7, porque toda ela entra por senha.
   - A tela é conferida por comparação visual com o layout aprovado (95% ou mais), localmente e fora do CI. Ver `.claude/development-workflow.md`.
+- **Comparação visual:** `node scripts/visual-compare.mjs [--url …] [--only tela,…]` com o `pnpm dev` de pé. Usa Playwright (Chromium) e `pixelmatch`/`pngjs` (só devDependencies), simula a API no navegador e grava capturas e diffs em `.visual-compare/`. Nunca roda no CI. Hoje cobre as telas do Magic Link; telas novas entram no script.
+- **Banco local para o `pnpm dev`:** se o Postgres do `.env` estiver fechado, um PGlite serve (`@electric-sql/pglite` com `pgcrypto`, exposto por `@electric-sql/pglite-socket`), com `prisma migrate deploy` e `ADMIN_EMAIL` no `.env`: pedir o link com o `ADMIN_EMAIL` entra como o admin (primeiro acesso), e o link sai no console (provedor `log`).
 - **API:** `pnpm test:api` (Docker, `docker-compose.test.yml`, servidor em `:3100`). Na UMI-4.7 passa a entrar por API key no lugar da senha.
 
 ## 7. Comandos
@@ -93,7 +97,7 @@ O pnpm 12 é o gerenciador (`packageManager`).
 
 ```bash
 pnpm install
-pnpm dev               # next dev (precisa de .env com DATABASE_URL)
+pnpm dev               # next dev (precisa de .env com DATABASE_URL); acrescenta um bloco nextjs-agent-rules no AGENTS.md: não commite
 pnpm test              # vitest
 pnpm lint              # biome lint
 pnpm check:messages    # chaves de i18n faltando

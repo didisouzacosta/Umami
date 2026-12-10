@@ -5,16 +5,17 @@
 | URL | Arquivo | O que faz |
 |---|---|---|
 | `/` | `app/page.tsx` | Só redireciona: sem token vai para `/login`; com o último time vai para `/teams/{id}/websites`; senão para `/websites` |
-| `/login` | `app/login/LoginPage.tsx`, `LoginForm.tsx` | Usuário e senha (`POST /api/auth/login`). Com 2FA, segue para `/login/two-factor` |
+| `/login` | `app/login/LoginPage.tsx`, `LoginForm.tsx` | Pede só o e-mail e chama `POST /api/auth/magic-link` com `{ email, locale }`. A API responde sempre 200, então a tela seguinte é sempre "Confira seu e-mail", com "Enviar de novo" e "Usar outro e-mail" |
+| `/login/magic-link` | `app/login/magic-link/MagicLinkPage.tsx` | Página do link do e-mail. Tira o token da URL na hora e só o gasta no botão "Entrar" (`POST /api/auth/magic-link/verify`). Segue para `/login/two-factor` ou abre a sessão. Link inválido, expirado ou usado: tela com "Pedir novo link" |
 | `/login/two-factor` | `app/login/two-factor/LoginTwoFactorPage.tsx` | Código TOTP de 6 dígitos ou código de backup (`POST /api/2fa/verify`) |
 | `/logout` | `app/logout/LogoutPage.tsx` | Chama `POST /api/auth/logout`, apaga o token e vai para `/login` |
 | `/sso` | `app/sso/SSOPage.tsx` | Recebe `?token=&url=` e redireciona. **Não funciona no fork** (precisa de Redis) |
 
-**Recuperação de senha, cadastro e assistente de setup não existem.** A senha só muda logado (Configurações → Segurança), por um admin (Admin → Usuários) ou pelo modal obrigatório do primeiro login.
+**Não há senha, recuperação de senha, cadastro nem assistente de setup.** Entra-se só pelo Magic Link; o primeiro acesso do admin usa o `ADMIN_EMAIL` (UMI-4.2).
 
 ## Em andamento: Magic Link (UMI-4)
 
-A autenticação está sendo trocada por **Magic Link, sem senha**. As decisões estão na UMI-4 do Kaneo. As telas e regras acima valem até a UMI-4.5.
+A autenticação está sendo trocada por **Magic Link, sem senha**. As decisões estão na UMI-4 do Kaneo. As telas acima já são as do Magic Link (UMI-4.5).
 
 - **UMI-4.1 (feita, `87d039e9c`):**
   - `User.email` é opcional, único e gravado sem espaços nas pontas e em minúsculas (`getUserByEmail`, `updateUserEmail`).
@@ -56,30 +57,54 @@ A autenticação está sendo trocada por **Magic Link, sem senha**. As decisões
     - sem TOTP, devolve `{ token, user }` no formato do login antigo (inclui `passwordChangeRequired` e `teams`);
     - 2FA obrigatório e ainda não configurado: a sessão sai com `twoFactorSetup` (só as rotas de configuração), como antes.
   - A lógica de sessão saiu do `login/route.ts` e foi para `src/lib/magic-link/session.ts` (`openSession`), sem cópia.
-  - `POST /api/auth/login` responde **410** (`password-login-removed`) para qualquer corpo. Scripts usam API key. A `LoginForm` ainda chama essa rota até a UMI-4.5.
+  - `POST /api/auth/login` responde **410** (`password-login-removed`) para qualquer corpo. Scripts usam API key.
   - O Worker limita por IP (10 por minuto, um balde só) `/api/auth/magic-link`, `/api/auth/magic-link/verify`, `/api/2fa/verify` e `/api/auth/login`. A lista fica em `cloudflare/rate-limit.ts`, com teste em `cloudflare/rate-limit.test.ts` (o Vitest passou a incluir `cloudflare/**/*.test.ts`).
   - Contratos OpenAPI curados: `requestMagicLink` e `verifyMagicLink`; o `login` virou `deprecated`, só com o 410. O cliente `packages/api-client` foi gerado de novo.
   - **Pendência:** a suíte `tests/api` (Playwright) ainda entra por `/api/auth/login` (`helpers/auth.ts`, `seed/setup.ts`, `fixtures.ts`) e já estava quebrada desde a migração 28. Precisa entrar por API key (decisão 18) numa subtarefa futura.
-- **Atenção:** num banco com a migração 28 aplicada, não há como entrar pelo `/login` até a UMI-4.5. Por isso a `develop` não deve ser promovida para a `main` antes da UMI-4 terminar.
+- **UMI-4.5 (feita, PR didisouzacosta/Umami#8, merge `faa4a8a8e`):** telas do Magic Link, no layout aprovado da UMI-4.4 (`design/umi-4-magic-link/`).
+  - **`/login`:**
+    - só o campo de e-mail (`type="email"`, `autoComplete="email"`, `autoFocus`) e "Enviar link";
+    - manda `{ email (sem espaços nas pontas), locale }`, com o idioma atual da tela;
+    - qualquer falha (rede, 429 do Worker, 400) mostra só `message.error` no `Form error`, com o e-mail preenchido;
+    - "Confira seu e-mail" mostra o e-mail digitado e a validade (`TOKEN_TTL_MINUTES`, de `src/lib/magic-link/ttl.ts`, o mesmo número do núcleo);
+    - "Enviar de novo" (`variant="outline"`) repete o pedido com o mesmo e-mail; se falhar, volta ao formulário com o erro;
+    - "Usar outro e-mail" (`variant="quiet"`) volta ao formulário vazio.
+  - **`/login/magic-link`:**
+    - a rota manda `Referrer-Policy: no-referrer` (`next.config.ts`) e a página tem a meta `referrer` igual, de reserva;
+    - o token sai da URL no primeiro efeito (`history.replaceState`, sem consulta nem fragmento), antes da consulta do usuário logado;
+    - abrir o link não gasta o token (pré-visualização do cliente de e-mail, antivírus): só o POST do botão "Entrar" gasta;
+    - sem token na URL (inclusive ao recarregar a página), vai direto para "link inválido", sem POST;
+    - 400 ou 401 (`magic-link-invalid`) → "Link inválido ou expirado" e "Pedir novo link" (`variant="primary"`, vai para `/login`); o token é esquecido;
+    - outras falhas (429, 500, rede) → `message.error` no `Form error`, e "Entrar" tenta de novo com o mesmo token;
+    - `{ requiresTwoFactor, partialToken }` → `sessionStorage['umami.partial-token']` e `/login/two-factor`, que não mudou;
+    - `{ token, user }` → `setClientAuthToken`, `setUser` e a URL de origem (`consumeReturnUrl`) ou `/`.
+  - A lógica fica sem React em `app/login/magic-link-flow.ts` (`buildMagicLinkRequest`, `takeTokenFromUrl`, `readVerifyResponse`, `completeSignIn`, `magicLinkReducer`), com testes unitários ao lado.
+  - Estrutura igual à do `LoginPageWrapper` (`surface-raised`, `15vh`). A coluna tem largura fixa de 300 px (`LOGIN_CONTENT_WIDTH`, em `app/login/LoginHeader.tsx`, junto do logo e do título): o zen não tem um token de 300.
+  - Textos no namespace `magicLink` (`magicLinkMessages`, em `components/messages.ts`), nos 54 idiomas. Reaproveita `label.email`, `label.login` e `message.error`. Traduções a revisar por quem fala o idioma: fo-FO, my-MM, si-LK e km-KH.
+  - Saiu o `PasswordChangeRequiredModal` (e o teste dele), o `required` do `PasswordEditForm` (que só o modal usava, e o `PasswordEditForm.test.tsx` do upstream, que quebrou) e a chave `message.password-change-required` dos 54 idiomas. A API ainda devolve `passwordChangeRequired`; o resto da senha sai na UMI-4.6.
+  - Comparação visual: `node scripts/visual-compare.mjs` com o `pnpm dev` de pé. Simula as respostas da API no navegador (não precisa de banco), captura as 8 telas × 375/768/1440 × claro/escuro em pt-BR e compara com `pixelmatch` (`threshold` 0.1). Mínimo de 95% por par; resultado na UMI-4.5: mínimo de 99,25%. Capturas e diffs em `.visual-compare/` (ignorada pelo git).
+  - **Pendência (vem do upstream):** depois de entrar, o app volta uma vez ao `/login` e perde a URL de origem. A consulta `['login']` (`useLoginQuery`) guarda o 401 de quando a página abriu, e o `App.tsx` manda para `/login` com `window.location.href`; lá a sessão já vale e o app volta para `/`. Conserto provável: limpar a consulta `['login']` (ou o erro dela) ao abrir a sessão.
+- **A `develop` só deve ser promovida para a `main` quando a UMI-4 terminar** (UMI-4.6 e 4.7).
 - **A UMI-4.2 manda o link sempre para o e-mail gravado no banco,** nunca para o texto digitado.
 
 ## Regras
 
-- O login usa usuário e senha. O botão só envia com os dois campos preenchidos. Erros vêm da API (credencial inválida, 429 do limite do Worker).
+- O login pede só o e-mail. O botão só envia com o campo preenchido. A resposta é sempre igual, exista a conta ou não; falhas de rede e o 429 do Worker aparecem como `message.error`.
+- O token do Magic Link só é gasto no POST do botão "Entrar" de `/login/magic-link`, nunca ao abrir a página. A URL perde o token assim que a página abre, e a rota não manda Referer.
 - Depois do login, o app volta para a URL de origem (`lib/return-url.ts`, `consumeReturnUrl`).
 - No 2FA, o *partial token* vai para o `sessionStorage` (`umami.partial-token`) e é apagado ao ler; recarregar a página manda de volta para `/login`. O partial token só vale em `/api/2fa/verify`.
 - O OTP de 6 dígitos envia sozinho ao completar. Há um alternador para usar o código de backup.
 - Bloqueio: 5 tentativas erradas bloqueiam por 15 min. A tela mostra a hora (`lockedUntil`) e desabilita o envio.
-- **Senha padrão** (`admin`/`umami`, `lib/password.ts` `hasDefaultPassword`): o `App.tsx` abre o `PasswordChangeRequiredModal`, sem saída, e o conteúdo por baixo fica inerte (`pointer-events: none`, `aria-hidden`).
-- **2FA obrigatório** (global, por time ou por usuário) e ainda não configurado: abre o `TwoFactorSetupModal required`, também sem saída.
+- O `App.tsx` não tem mais o modal de troca de senha obrigatória (UMI-4.5); o único modal bloqueante é o do 2FA obrigatório.
+- **2FA obrigatório** (global, por time ou por usuário) e ainda não configurado: abre o `TwoFactorSetupModal required`, sem saída, e o conteúdo por baixo fica inerte (`pointer-events: none`, `aria-hidden`).
 - O logout chama a API **antes** de apagar o token local, e apaga mesmo se a API falhar.
 - `/sso` só redireciona para caminho relativo (`/` sem `//` nem `:`).
 - O token (JWT com `APP_SECRET`) fica em `localStorage['umami.auth']`, dura 30 dias e cai quando a senha muda (impressão `pwd`).
 - O 2FA exige `TWO_FACTOR_ENCRYPTION_KEY`. Sem ela, a UI mostra "não configurado" e desabilita os switches.
 - O Worker limita `/api/auth/magic-link`, `/api/auth/magic-link/verify` e `/api/2fa/verify` (e o antigo `/api/auth/login`) a 10 por minuto por IP, num balde só (`cloudflare/rate-limit.ts`).
-- Com `DISABLE_LOGIN` ou `CLOUD_MODE`, `/login`, `/login/two-factor` e `/logout` não renderizam.
+- Com `DISABLE_LOGIN` ou `CLOUD_MODE`, `/login`, `/login/magic-link`, `/login/two-factor` e `/logout` não renderizam.
 
 ## Testes existentes
 
-- E2E: `tests/e2e/admin.setup.ts` (login) e `login.spec.ts`, com `data-test` `input-username`, `input-password` e `button-submit`.
-- Unitários: `LoginTwoFactorPage.test.tsx`, `OtpInput.test.tsx` e `PasswordChangeRequiredModal.test.tsx`.
+- E2E: `tests/e2e/admin.setup.ts` e `login.spec.ts` ainda entram por usuário e senha (`input-username`, `input-password`) e não funcionam mais; a suíte sai na UMI-4.7.
+- Unitários: `app/login/magic-link-flow.test.ts` (pedido do link, token da URL, resposta do verify, abertura da sessão, estados da página), `LoginTwoFactorPage.test.tsx` e `OtpInput.test.tsx`. Saíram `PasswordChangeRequiredModal.test.tsx` e `PasswordEditForm.test.tsx`.
