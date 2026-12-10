@@ -44,6 +44,22 @@ A autenticação está sendo trocada por **Magic Link, sem senha**. As decisões
     - a sessão só abre depois do TOTP para quem tem 2FA.
   - **Para a UMI-4.5:** a página `/login/magic-link` usa `Referrer-Policy: no-referrer`, tira o token da URL (`history.replaceState`) e só gasta o token no POST.
   - O provedor `log` (só fora de produção) mostra o link no console, de propósito: é o teste manual do `pnpm dev`.
+- **UMI-4.3 (feita, PR didisouzacosta/Umami#6, merge `2efa1e75e`):** rotas da API, sem telas.
+  - `POST /api/auth/magic-link` com `{ email, locale? }`:
+    - valida com zod (`schema.ts`): e-mail com o `EMAIL_PATTERN` da porta de e-mail, até 255 caracteres depois do trim; `locale` até 16 caracteres (o núcleo só usa um `xx-XX` válido);
+    - corpo inválido dá **400 genérico** (`bad-request`), sem o motivo nem o valor;
+    - corpo válido dá sempre **200 `{ ok: true }`**, antes de qualquer consulta: o `requestMagicLink` roda depois da resposta, em `after()` do Next (no Worker, o OpenNext o liga ao `ctx.waitUntil`);
+    - o ambiente de e-mail (`currentMailEnvironment()`) é lido ainda dentro do pedido.
+  - `POST /api/auth/magic-link/verify` com `{ token }`:
+    - corpo inválido dá 400; token inválido, expirado ou já usado dá o mesmo **401 `magic-link-invalid`**;
+    - com TOTP ativo, devolve `{ requiresTwoFactor: true, partialToken }` (5 minutos) e a sessão abre em `/api/2fa/verify`, como no login antigo;
+    - sem TOTP, devolve `{ token, user }` no formato do login antigo (inclui `passwordChangeRequired` e `teams`);
+    - 2FA obrigatório e ainda não configurado: a sessão sai com `twoFactorSetup` (só as rotas de configuração), como antes.
+  - A lógica de sessão saiu do `login/route.ts` e foi para `src/lib/magic-link/session.ts` (`openSession`), sem cópia.
+  - `POST /api/auth/login` responde **410** (`password-login-removed`) para qualquer corpo. Scripts usam API key. A `LoginForm` ainda chama essa rota até a UMI-4.5.
+  - O Worker limita por IP (10 por minuto, um balde só) `/api/auth/magic-link`, `/api/auth/magic-link/verify`, `/api/2fa/verify` e `/api/auth/login`. A lista fica em `cloudflare/rate-limit.ts`, com teste em `cloudflare/rate-limit.test.ts` (o Vitest passou a incluir `cloudflare/**/*.test.ts`).
+  - Contratos OpenAPI curados: `requestMagicLink` e `verifyMagicLink`; o `login` virou `deprecated`, só com o 410. O cliente `packages/api-client` foi gerado de novo.
+  - **Pendência:** a suíte `tests/api` (Playwright) ainda entra por `/api/auth/login` (`helpers/auth.ts`, `seed/setup.ts`, `fixtures.ts`) e já estava quebrada desde a migração 28. Precisa entrar por API key (decisão 18) numa subtarefa futura.
 - **Atenção:** num banco com a migração 28 aplicada, não há como entrar pelo `/login` até a UMI-4.5. Por isso a `develop` não deve ser promovida para a `main` antes da UMI-4 terminar.
 - **A UMI-4.2 manda o link sempre para o e-mail gravado no banco,** nunca para o texto digitado.
 
@@ -60,7 +76,7 @@ A autenticação está sendo trocada por **Magic Link, sem senha**. As decisões
 - `/sso` só redireciona para caminho relativo (`/` sem `//` nem `:`).
 - O token (JWT com `APP_SECRET`) fica em `localStorage['umami.auth']`, dura 30 dias e cai quando a senha muda (impressão `pwd`).
 - O 2FA exige `TWO_FACTOR_ENCRYPTION_KEY`. Sem ela, a UI mostra "não configurado" e desabilita os switches.
-- O Worker limita `/api/auth/login` e `/api/2fa/verify` a 10 por minuto por IP (`cloudflare/worker.ts`).
+- O Worker limita `/api/auth/magic-link`, `/api/auth/magic-link/verify` e `/api/2fa/verify` (e o antigo `/api/auth/login`) a 10 por minuto por IP, num balde só (`cloudflare/rate-limit.ts`).
 - Com `DISABLE_LOGIN` ou `CLOUD_MODE`, `/login`, `/login/two-factor` e `/logout` não renderizam.
 
 ## Testes existentes
