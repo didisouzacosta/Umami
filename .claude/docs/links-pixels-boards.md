@@ -38,4 +38,4 @@ Regras:
 
 ## Testes existentes
 
-Testes de API em `tests/api` (boards, links, pixels) e e2e `api-board.spec.ts`.
+Testes de API em `tests/api` (boards, links, pixels).

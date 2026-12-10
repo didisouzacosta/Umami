@@ -13,8 +13,8 @@ Fork do Umami **v3.5.1** (`didisouzacosta/Umami`, branch `main`) rodando na Clou
 | i18n | `next-intl`; 54 idiomas em `public/intl/messages/*.json` (`en-US` é a base); chaves em `components/messages.ts` |
 | Banco | Postgres via Prisma 7 + `@prisma/adapter-pg`. No Worker, um client por requisição pelo Hyperdrive (`lib/prisma.ts`) |
 | Lint | Biome 2 (`biome.json`): 2 espaços, 100 colunas, aspas simples |
-| Testes | Vitest (unitários); Playwright só nos testes de API. **Sem testes de interface** (regra do fork) |
-| Deploy | OpenNext (`@opennextjs/cloudflare`) → um Worker; Wrangler. Automático pelo GitHub Actions no push da `main` (`.github/workflows/cloudflare.yml`); a `develop` só roda CI |
+| Testes | Vitest (unitários); Playwright só nos testes de API (`tests/api`) e na comparação visual (`scripts/visual-compare.mjs`). **Sem testes de interface** (regra do fork) |
+| Deploy | OpenNext (`@opennextjs/cloudflare`) → um Worker; Wrangler. Automático pelo GitHub Actions no push da `main` (`.github/workflows/cloudflare.yml`); a `develop` não tem CI (verificação local) |
 
 ## 2. Cloudflare (o que é deste fork)
 
@@ -47,7 +47,7 @@ Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md
 
 ## 4. Autenticação e permissões
 
-- JWT assinado com `APP_SECRET`, enviado como `Authorization: Bearer`, guardado no `localStorage` (`umami.auth`), sessão de 30 dias, invalidado quando a senha muda. Detalhes em [`docs/auth.md`](docs/auth.md).
+- JWT assinado com `APP_SECRET`, enviado como `Authorization: Bearer`, guardado no `localStorage` (`umami.auth`), sessão de 30 dias, invalidado em "Sair de todos os aparelhos" (a impressão `pwd` do `password` aleatório muda). Detalhes em [`docs/auth.md`](docs/auth.md).
 - Papéis globais: `admin`, `user`, `view-only`. Papéis de time: `team-owner`, `team-manager`, `team-member`, `team-view-only`. Um `view-only` global nunca ganha escrita por papel de time. A UI esconde botões com as mesmas regras, **mas quem decide é a API** (`permissions/*.ts`).
 - O contexto de time é o prefixo `/teams/{teamId}/…`, um rewrite para a mesma rota. `renderUrl()` mantém o prefixo.
 
@@ -88,12 +88,14 @@ Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md
 - **Sem testes de interface (regra do fork):**
   - Nada de teste novo que renderiza tela ou componente, nem e2e.
   - Os 38 `*.test.tsx` do upstream ficam até uma mudança nossa quebrar um deles; aí ele é apagado, não reescrito.
-  - A suíte `tests/e2e` sai na UMI-4.7, porque toda ela entra por senha.
+  - Não há suíte e2e (saiu na UMI-4.7).
   - A tela é conferida por comparação visual com o layout aprovado (95% ou mais), localmente e fora do CI. Ver `.claude/development-workflow.md`.
 - **Comparação visual:** `node scripts/visual-compare.mjs [--url …] [--suite magic-link|usuarios] [--only tela,…]` com o `pnpm dev` de pé. Suítes: `magic-link` (`design/umi-4-magic-link/`) e `usuarios` (`design/umi-4-6-usuarios/`, simula a API inteira com um admin e três usuários, um sem e-mail). Usa Playwright (Chromium) e `pixelmatch`/`pngjs` (só devDependencies), simula a API no navegador e grava capturas e diffs em `.visual-compare/`. Nunca roda no CI. Telas novas entram como suíte nova. Na UMI-4.6: 96 pares, mínimo 99,25%.
 - **Lint:** `pnpm lint` (`biome lint .`) acusa 9 erros herdados do upstream (`scripts/seed-data.ts`, `Heatmap.tsx`, `not-found.tsx` etc.). O lint do CI (só o código do fork) passa; rode `biome check` nos arquivos tocados.
 - **Banco local para o `pnpm dev`:** se o Postgres do `.env` estiver fechado, um PGlite serve (`@electric-sql/pglite` com `pgcrypto`, exposto por `@electric-sql/pglite-socket`), com `prisma migrate deploy` e `ADMIN_EMAIL` no `.env`: pedir o link com o `ADMIN_EMAIL` entra como o admin (primeiro acesso), e o link sai no console (provedor `log`).
-- **API:** `pnpm test:api` (Docker, `docker-compose.test.yml`, servidor em `:3100`). Na UMI-4.7 passa a entrar por API key no lugar da senha.
+- **API:** `tests/api` (Playwright, só `request`). Entra por Magic Link: `tests/api/helpers/auth.ts` planta o token (só o SHA-256) em `magic_link_token` pelo serviço `db` do `docker-compose.test.yml` e o gasta no verify de verdade. API key não serve para tudo, porque é bloqueada em `/api/users`, `/api/admin`, `/api/2fa`, `/api/auth` e `/api/me/api-keys`.
+  - **A imagem Docker do `pnpm test:api` não monta neste fork** (o `Dockerfile` copia `/app/generated`, que só o `build:prisma:client` cria, e esse passo não funciona com o runtime `cloudflare`). Rode a suíte contra o `pnpm dev` com o Postgres do compose, como em `CLOUDFLARE.md` ("API test suite"): `docker compose -f docker-compose.test.yml -p umami-api-test up -d --wait db` (porta 55432 no loopback, `UMAMI_TEST_DB_PORT`), `db:migrate`, `openapi:generate`, `pnpm dev` na 3100 com as variáveis do compose (inclusive `ADMIN_EMAIL=admin@example.test`) e `PLAYWRIGHT_BASE_URL=http://localhost:3100 UMAMI_TEST_DB=postgres pnpm test:api:run`.
+  - Resultado na UMI-4.7: 273 passaram, 2 falharam (pré-existentes do upstream: `event-data.spec.ts:253` com o campo novo `grandTotal`, e `replays.spec.ts:99` com 500 do `gunzipSync`), 4 não rodaram (resto do describe serial de replays).
 
 ## 7. Comandos
 
