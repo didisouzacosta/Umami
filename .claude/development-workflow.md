@@ -13,10 +13,11 @@ Gerenciador de tarefas: **Kaneo**, workspace *Personal*.
 |---|---|---|
 | branch da tarefa | Cada tarefa (ou subtarefa) nasce numa branch própria, criada a partir da `develop` (ex.: `umi-4-2-magic-link-core`). | Nada |
 | `develop` | **Integração.** Só recebe PRs das branches de tarefa, mergeados. Nada de commit direto. | Nada: a verificação é local, com o `pnpm verify` (os mesmos passos do CI e o Gitleaks), antes do PR |
-| `main` | Produção. Só recebe a `develop` promovida. | PRs para a `main`: testes, lint do código do fork, build e busca de segredos (`gitleaks.yml`). Push: o mesmo e, se passar, migrations + deploy em `analytics.adrianosouzacosta.com.br` |
+| `main` | Produção. Só recebe a `develop` promovida. | PRs para a `main`: **Testes e build** (`pnpm verify`), **Ensaio de deploy** (versão do Worker sem tráfego e migrações pendentes no resumo) e **Scan for secrets** (`gitleaks.yml`), todas obrigatórias. Push: testes e, se passar, migrations + deploy em `analytics.adrianosouzacosta.com.br` |
 
-- **Promover `develop` → `main` só quando a `develop` estiver 100% funcional no local** (`pnpm verify` e conferência nas telas) e o dono pedir. A promoção é um merge *fast-forward* (`git checkout main && git merge --ff-only develop && git push`), e o push da `main` publica sozinho.
-- Nunca commit direto na `main`, exceto documentação pedida pelo dono.
+- **Promover `develop` → `main` só quando a `develop` estiver 100% funcional no local** (`pnpm verify` e conferência nas telas) e o dono pedir. A promoção é um PR da `develop` para a `main` (`gh pr create --repo didisouzacosta/Umami --base main --head develop`), mergeado só com as três checagens verdes, e o push da `main` publica sozinho.
+- **A `main` é protegida no GitHub** (desde 2026-12-10, UMI-18.3): checagens obrigatórias **Testes e build**, **Ensaio de deploy** e **Scan for secrets**, valendo também para administradores; sem revisor obrigatório e sem exigir branch atualizada (toda promoção cria um merge que a `develop` não tem). Merge com checagem pendente ou vermelha é recusado, e push direto também, salvo de um commit que já passou nas três. Force-push e exclusão da `main` estão bloqueados.
+- Nunca commit direto na `main`: até documentação entra pela `develop` e pela promoção.
 - **Worktree terminada é apagada na hora.** Vale para qualquer worktree: de sessão, de subagente (`isolation: worktree`) ou criada à mão. Assim que o trabalho dela é integrado na `develop` (ou descartado):
   1. `git worktree remove <caminho>`;
   2. `git worktree prune`;
