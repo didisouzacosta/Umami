@@ -12,6 +12,9 @@
 #   numa checagem obrigatória.
 # - "Deploy em produção" (push na main, depois de "Testes e build"): migrations + deploy
 #   (wrangler.adriano.jsonc).
+# - O upload do ensaio e o deploy passam por scripts/with-startup-retry.mjs: se a Cloudflare recusar
+#   a versão por estouro de CPU no startup (código 10021), há uma nova tentativa depois de 15 s, com
+#   aviso e linha no resumo do job. Outros erros falham na hora.
 #
 # Segredos do repositório (Settings → Secrets and variables → Actions), usados no ensaio e no deploy:
 #   CLOUDFLARE_API_TOKEN   token com "Workers Scripts: Edit" (e leitura da conta) na conta do Worker
@@ -106,7 +109,10 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         # O upload repassa as opções desconhecidas ao `wrangler versions upload` por um shell:
         # valores sem espaço.
+        # with-startup-retry: repete uma vez se a Cloudflare recusar a versão por estouro de CPU
+        # no startup (código 10021), que oscila com o mesmo código (UMI-23).
         run: >-
+          node scripts/with-startup-retry.mjs --
           pnpm exec opennextjs-cloudflare upload --config wrangler.adriano.jsonc
           --tag="pr-${PR_NUMBER}" --message="ensaio-do-pr-${PR_NUMBER}"
       - name: Migrações pendentes
@@ -162,4 +168,6 @@ jobs:
           # O deploy do OpenNext sobe antes um proxy local do Hyperdrive e exige uma string local
           # (CLOUDFLARE.md, passo 5). Não é usada pelo Worker publicado nem é segredo.
           CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: postgresql://deploy:deploy@127.0.0.1:5432/deploy
-        run: pnpm exec opennextjs-cloudflare deploy --config wrangler.adriano.jsonc
+        # Mesma nova tentativa do ensaio: aqui as migrações já rodaram, e uma recusa por oscilação
+        # deixaria o código antigo no ar com o banco migrado. Recusada, nada é publicado.
+        run: node scripts/with-startup-retry.mjs -- pnpm exec opennextjs-cloudflare deploy --config wrangler.adriano.jsonc
