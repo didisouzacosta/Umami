@@ -113,7 +113,7 @@ test('an email that belongs to someone else is rejected', async () => {
 
   expect(response.status).toBe(400);
   await expect(response.json()).resolves.toMatchObject({
-    error: { message: 'Email already in use' },
+    error: { code: 'email-already-in-use', message: 'Email already in use' },
   });
   expect(updateUser).not.toHaveBeenCalled();
 });
@@ -174,7 +174,7 @@ test('a unique-index race on the email answers 400, not 500', async () => {
 
   expect(response.status).toBe(400);
   await expect(response.json()).resolves.toMatchObject({
-    error: { message: 'Email already in use' },
+    error: { code: 'email-already-in-use', message: 'Email already in use' },
   });
   expect(deleteMagicLinkTokens).not.toHaveBeenCalled();
 });

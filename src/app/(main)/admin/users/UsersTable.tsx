@@ -1,6 +1,7 @@
 import { DataColumn, DataTable, Icon, MenuItem, Modal, Row, Text } from '@umami/react-zen';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { Badge } from '@/components/common/Badge';
 import { ControlledDialog } from '@/components/common/ControlledDialog';
 import { DateDistance } from '@/components/common/DateDistance';
 import Link from '@/components/common/Link';
@@ -19,7 +20,7 @@ export function UsersTable({
   data: any[];
   showActions?: boolean;
 }) {
-  const { t, labels } = useMessages();
+  const { t, labels, messages } = useMessages();
   const router = useRouter();
   const [deleteUser, setDeleteUser] = useState(null);
 
@@ -32,6 +33,15 @@ export function UsersTable({
           width="2fr"
         >
           {(row: any) => <Link href={`/admin/users/${row.id}`}>{row.username}</Link>}
+        </DataColumn>
+        <DataColumn id="email" label={t(labels.email)} width="2fr">
+          {(row: any) =>
+            row.email ? (
+              <Text truncate>{row.email}</Text>
+            ) : (
+              <Badge variant="warning">{t(messages.userCannotSignIn)}</Badge>
+            )
+          }
         </DataColumn>
         <DataColumn id="role" label={<SortableLabel label={t(labels.role)} sortKey="role" />}>
           {(row: any) =>

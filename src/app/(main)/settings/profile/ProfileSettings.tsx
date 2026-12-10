@@ -1,16 +1,17 @@
 import { Column, Label } from '@umami/react-zen';
+import { Badge } from '@/components/common/Badge';
 import { useLoginQuery, useMessages } from '@/components/hooks';
 import { ROLES } from '@/lib/constants';
 
 export function ProfileSettings() {
   const { user } = useLoginQuery();
-  const { t, labels } = useMessages();
+  const { t, labels, messages } = useMessages();
 
   if (!user) {
     return null;
   }
 
-  const { username, role } = user;
+  const { username, email, role } = user;
 
   const renderRole = (value: string) => {
     if (value === ROLES.user) {
@@ -31,6 +32,10 @@ export function ProfileSettings() {
       <Column>
         <Label>{t(labels.username)}</Label>
         {username}
+      </Column>
+      <Column>
+        <Label>{t(labels.email)}</Label>
+        {email || <Badge variant="warning">{t(messages.userCannotSignIn)}</Badge>}
       </Column>
       <Column>
         <Label>{t(labels.role)}</Label>

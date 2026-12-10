@@ -7,6 +7,7 @@ import {
   Select,
   TextField,
 } from '@umami/react-zen';
+import { Badge } from '@/components/common/Badge';
 import { useLoginQuery, useMessages, useUpdateQuery, useUser } from '@/components/hooks';
 import { ROLES } from '@/lib/constants';
 
@@ -41,6 +42,7 @@ export function UserEditForm({ userId, onSave }: { userId: string; onSave?: () =
       <FormField name="email" label={t(labels.email)}>
         <TextField type="email" autoComplete="off" data-test="input-email" />
       </FormField>
+      {!user.email && <Badge variant="warning">{t(messages.userCannotSignIn)}</Badge>}
 
       {user.id !== login.id && (
         <FormField name="role" label={t(labels.role)} rules={{ required: t(labels.required) }}>
