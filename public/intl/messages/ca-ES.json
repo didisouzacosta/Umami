@@ -488,7 +488,6 @@
     "not-found": "No trobat",
     "nothing-selected": "Res seleccionat.",
     "page-not-found": "No s'ha trobat la pàgina.",
-    "password-change-required": "Protegim el vostre compte. Substituïu la contrasenya predeterminada per una de pròpia.",
     "reset-website": "Per restablir aquest lloc web, escrigui {confirmation} al cuadre inferior per confirmar.",
     "reset-website-warning": "S'esborraran totes les estadístiques per aquest lloc web, però el codi de seguiment es mantindrà.",
     "saved": "S'ha desat amb èxit.",
@@ -687,6 +686,17 @@
     "email-subject": "El teu enllaç d'accés a Umami",
     "email-intro": "Fes servir l'enllaç de sota per iniciar la sessió a Umami. Caduca d'aquí a {minutes} minuts i només es pot fer servir una vegada.",
     "email-action": "Inicia la sessió a Umami",
-    "email-ignore": "Si no ho has sol·licitat, pots ignorar aquest correu."
+    "email-ignore": "Si no ho has sol·licitat, pots ignorar aquest correu.",
+    "send-link": "Envia l’enllaç",
+    "check-email-title": "Revisa el correu electrònic",
+    "check-email-description": "Si {email} té accés a Umami, l’enllaç d’accés ja és de camí.",
+    "link-expiry": "L’enllaç és vàlid durant {minutes} minuts i només es pot fer servir una vegada.",
+    "send-again": "Torna a enviar",
+    "use-another-email": "Fes servir un altre correu",
+    "sign-in-title": "Inicia la sessió a Umami",
+    "sign-in-description": "Confirma per iniciar la sessió en aquest navegador.",
+    "invalid-title": "Enllaç no vàlid o caducat",
+    "invalid-description": "Cada enllaç és vàlid durant {minutes} minuts i només es pot fer servir una vegada. Demana’n un de nou per iniciar la sessió.",
+    "request-new-link": "Demana un enllaç nou"
   }
 }

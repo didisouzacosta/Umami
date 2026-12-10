@@ -496,7 +496,6 @@ export const messages: Record<string, string> = {
   selectBoardEntityFirst: 'message.select-board-entity-first',
   teamWebsitesInfo: 'message.team-websites-info',
   noMatchPassword: 'message.no-match-password',
-  passwordChangeRequired: 'message.password-change-required',
   goToSettings: 'message.go-to-settings',
   activeUsers: 'message.active-users',
   teamNotFound: 'message.team-not-found',
@@ -548,3 +547,18 @@ export const messages: Record<string, string> = {
   apiKeyCreated: 'message.api-key-created',
   noApiKeys: 'message.no-api-keys',
 };
+
+// Telas do Magic Link (UMI-4.5). O namespace `magicLink` também guarda os textos do e-mail.
+export const magicLinkMessages = {
+  sendLink: 'magicLink.send-link',
+  checkEmailTitle: 'magicLink.check-email-title',
+  checkEmailDescription: 'magicLink.check-email-description',
+  linkExpiry: 'magicLink.link-expiry',
+  sendAgain: 'magicLink.send-again',
+  useAnotherEmail: 'magicLink.use-another-email',
+  signInTitle: 'magicLink.sign-in-title',
+  signInDescription: 'magicLink.sign-in-description',
+  invalidTitle: 'magicLink.invalid-title',
+  invalidDescription: 'magicLink.invalid-description',
+  requestNewLink: 'magicLink.request-new-link',
+} as const;

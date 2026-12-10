@@ -488,7 +488,6 @@
     "not-found": "未找到",
     "nothing-selected": "未选择",
     "page-not-found": "页面未找到。",
-    "password-change-required": "让我们保护您的账户安全。请将默认密码更换为您自己的密码。",
     "reset-website": "如确定要重置该网站，请在下面输入 {confirmation} 以确认。",
     "reset-website-warning": "此网站的所有统计数据将被删除，但您的设置将保持不变。",
     "saved": "保存成功。",
@@ -687,6 +686,17 @@
     "email-subject": "你的 Umami 登录链接",
     "email-intro": "请使用下面的链接登录 Umami。该链接将在 {minutes} 分钟后失效，且只能使用一次。",
     "email-action": "登录 Umami",
-    "email-ignore": "如果这不是你本人的请求，请忽略此邮件。"
+    "email-ignore": "如果这不是你本人的请求，请忽略此邮件。",
+    "send-link": "发送链接",
+    "check-email-title": "查看你的邮箱",
+    "check-email-description": "如果 {email} 有权访问 Umami，登录链接已在发送途中。",
+    "link-expiry": "该链接 {minutes} 分钟内有效，且只能使用一次。",
+    "send-again": "重新发送",
+    "use-another-email": "使用其他邮箱",
+    "sign-in-title": "登录 Umami",
+    "sign-in-description": "确认后即可在此浏览器中登录。",
+    "invalid-title": "链接无效或已过期",
+    "invalid-description": "每个链接 {minutes} 分钟内有效，且只能使用一次。请重新申请链接以登录。",
+    "request-new-link": "申请新链接"
   }
 }

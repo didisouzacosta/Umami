@@ -488,7 +488,6 @@
     "not-found": "Nije pronađeno",
     "nothing-selected": "Ništa nije odabrano.",
     "page-not-found": "Stranica nije pronađena",
-    "password-change-required": "Zaštitimo vaš račun. Molimo zamijenite zadanu šifru vlastitom.",
     "reset-website": "Da resetujete ovu web stranicu, upišite {confirmation} dole da potvrdite.",
     "reset-website-warning": "Sve statistike o ovoj web stranici će biti obrisane, ali vaše postavke neće biti dirane.",
     "saved": "Sačuvano.",
@@ -687,6 +686,17 @@
     "email-subject": "Vaš link za prijavu na Umami",
     "email-intro": "Koristite link ispod za prijavu na Umami. Ističe za {minutes} minuta i može se koristiti samo jednom.",
     "email-action": "Prijava na Umami",
-    "email-ignore": "Ako ovo niste zatražili, možete zanemariti ovaj e-mail."
+    "email-ignore": "Ako ovo niste zatražili, možete zanemariti ovaj e-mail.",
+    "send-link": "Pošalji link",
+    "check-email-title": "Provjerite e-mail",
+    "check-email-description": "Ako {email} ima pristup Umamiju, link za prijavu je na putu.",
+    "link-expiry": "Link vrijedi {minutes} minuta i može se koristiti samo jednom.",
+    "send-again": "Pošalji ponovo",
+    "use-another-email": "Koristi drugi e-mail",
+    "sign-in-title": "Prijava na Umami",
+    "sign-in-description": "Potvrdite da biste se prijavili u ovom pregledniku.",
+    "invalid-title": "Nevažeći ili istekao link",
+    "invalid-description": "Svaki link vrijedi {minutes} minuta i može se koristiti samo jednom. Zatražite novi za prijavu.",
+    "request-new-link": "Zatraži novi link"
   }
 }

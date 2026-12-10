@@ -488,7 +488,6 @@
     "not-found": "Ikke funnet",
     "nothing-selected": "Ingenting valgt.",
     "page-not-found": "Siden ble ikke funnet.",
-    "password-change-required": "La oss sikre kontoen din. Erstatt standardpassordet med ditt eget.",
     "reset-website": "For å nullstille dette nettstedet, skriv {confirmation} i feltet nedenfor for å bekrefte.",
     "reset-website-warning": "All statistikk for dette nettstedet vil bli slettet, men sporingskoden forblir uberørt.",
     "saved": "Lagret!",
@@ -687,6 +686,17 @@
     "email-subject": "Innloggingslenken din til Umami",
     "email-intro": "Bruk lenken nedenfor for å logge inn på Umami. Den utløper om {minutes} minutter og kan bare brukes én gang.",
     "email-action": "Logg inn på Umami",
-    "email-ignore": "Hvis du ikke ba om dette, kan du se bort fra denne e-posten."
+    "email-ignore": "Hvis du ikke ba om dette, kan du se bort fra denne e-posten.",
+    "send-link": "Send lenke",
+    "check-email-title": "Sjekk e-posten din",
+    "check-email-description": "Hvis {email} har tilgang til Umami, er en innloggingslenke på vei.",
+    "link-expiry": "Lenken er gyldig i {minutes} minutter og kan bare brukes én gang.",
+    "send-again": "Send på nytt",
+    "use-another-email": "Bruk en annen e-post",
+    "sign-in-title": "Logg inn på Umami",
+    "sign-in-description": "Bekreft for å logge inn i denne nettleseren.",
+    "invalid-title": "Ugyldig eller utløpt lenke",
+    "invalid-description": "Hver lenke er gyldig i {minutes} minutter og kan bare brukes én gang. Be om en ny for å logge inn.",
+    "request-new-link": "Be om en ny lenke"
   }
 }

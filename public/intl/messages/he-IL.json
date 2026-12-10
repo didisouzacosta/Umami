@@ -488,7 +488,6 @@
     "not-found": "לא נמצא",
     "nothing-selected": "לא נבחר דבר.",
     "page-not-found": "דף לא נמצא",
-    "password-change-required": "בואו נאבטח את החשבון שלך. יש להחליף את סיסמת ברירת המחדל בסיסמה משלך.",
     "reset-website": "לאיפוס אתר זה, הקלידו {confirmation} בתיבה למטה לאישור.",
     "reset-website-warning": "All statistics for this website will be deleted, but your tracking code will remain intact.",
     "saved": "נשמר בהצלחה",
@@ -687,6 +686,17 @@
     "email-subject": "קישור הכניסה שלך ל-Umami",
     "email-intro": "השתמשו בקישור שלמטה כדי להיכנס ל-Umami. הוא יפוג בעוד {minutes} דקות ואפשר להשתמש בו פעם אחת בלבד.",
     "email-action": "כניסה ל-Umami",
-    "email-ignore": "אם לא ביקשת זאת, אפשר להתעלם מהודעה זו."
+    "email-ignore": "אם לא ביקשת זאת, אפשר להתעלם מהודעה זו.",
+    "send-link": "שליחת קישור",
+    "check-email-title": "בדקו את האימייל",
+    "check-email-description": "אם ל-{email} יש גישה ל-Umami, קישור כניסה כבר בדרך.",
+    "link-expiry": "הקישור תקף למשך {minutes} דקות ואפשר להשתמש בו פעם אחת בלבד.",
+    "send-again": "שליחה חוזרת",
+    "use-another-email": "שימוש באימייל אחר",
+    "sign-in-title": "כניסה ל-Umami",
+    "sign-in-description": "אשרו כדי להיכנס בדפדפן הזה.",
+    "invalid-title": "הקישור לא תקין או שפג תוקפו",
+    "invalid-description": "כל קישור תקף למשך {minutes} דקות ואפשר להשתמש בו פעם אחת בלבד. בקשו קישור חדש כדי להיכנס.",
+    "request-new-link": "בקשת קישור חדש"
   }
 }

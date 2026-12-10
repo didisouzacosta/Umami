@@ -488,7 +488,6 @@
     "not-found": "Non trovato",
     "nothing-selected": "Nessuna selezione.",
     "page-not-found": "Pagina non trovata",
-    "password-change-required": "Proteggiamo il tuo account. Sostituisci la password predefinita con una tua.",
     "reset-website": "Per reimpostare questo sito web, digita {confirmation} nella casella sottostante per confermare.",
     "reset-website-warning": "Tutte le statistiche verranno cancellate per questo sito, ma il tuo codice di tracciamento rimarrà invariato.",
     "saved": "Salvato!",
@@ -687,6 +686,17 @@
     "email-subject": "Il tuo link di accesso a Umami",
     "email-intro": "Usa il link qui sotto per accedere a Umami. Scade tra {minutes} minuti e può essere usato una sola volta.",
     "email-action": "Accedi a Umami",
-    "email-ignore": "Se non l'hai richiesto, puoi ignorare questa email."
+    "email-ignore": "Se non l'hai richiesto, puoi ignorare questa email.",
+    "send-link": "Invia link",
+    "check-email-title": "Controlla la tua email",
+    "check-email-description": "Se {email} ha accesso a Umami, un link di accesso è in arrivo.",
+    "link-expiry": "Il link è valido per {minutes} minuti e può essere usato una sola volta.",
+    "send-again": "Invia di nuovo",
+    "use-another-email": "Usa un’altra email",
+    "sign-in-title": "Accedi a Umami",
+    "sign-in-description": "Conferma per accedere da questo browser.",
+    "invalid-title": "Link non valido o scaduto",
+    "invalid-description": "Ogni link è valido per {minutes} minuti e può essere usato una sola volta. Richiedine uno nuovo per accedere.",
+    "request-new-link": "Richiedi un nuovo link"
   }
 }

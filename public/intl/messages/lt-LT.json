@@ -488,7 +488,6 @@
     "not-found": "Nerasta",
     "nothing-selected": "Nieko nepasirinkta.",
     "page-not-found": "Puslapis nerastas.",
-    "password-change-required": "Apsaugokime jūsų paskyrą. Pakeiskite numatytąjį slaptažodį savo slaptažodžiu.",
     "reset-website": "Kad atstatyti šią svetainę, įrašykite {confirmation} žemiau, kad patvirtintumėte.",
     "reset-website-warning": "Visi šios svetainės statistikos duomenys bus ištrinti, bet sekimo kodas išliks nepaliestas.",
     "saved": "Sėkmingai išsaugota.",
@@ -687,6 +686,17 @@
     "email-subject": "Jūsų Umami prisijungimo nuoroda",
     "email-intro": "Naudokite toliau pateiktą nuorodą, kad prisijungtumėte prie Umami. Ji nustos galioti po {minutes} minučių ir gali būti panaudota tik vieną kartą.",
     "email-action": "Prisijungti prie Umami",
-    "email-ignore": "Jei to neprašėte, galite nekreipti dėmesio į šį laišką."
+    "email-ignore": "Jei to neprašėte, galite nekreipti dėmesio į šį laišką.",
+    "send-link": "Siųsti nuorodą",
+    "check-email-title": "Patikrinkite el. paštą",
+    "check-email-description": "Jei {email} turi prieigą prie Umami, prisijungimo nuoroda jau keliauja.",
+    "link-expiry": "Nuoroda galioja {minutes} minučių ir gali būti panaudota tik vieną kartą.",
+    "send-again": "Siųsti dar kartą",
+    "use-another-email": "Naudoti kitą el. paštą",
+    "sign-in-title": "Prisijungti prie Umami",
+    "sign-in-description": "Patvirtinkite, kad prisijungtumėte šioje naršyklėje.",
+    "invalid-title": "Netinkama arba nebegaliojanti nuoroda",
+    "invalid-description": "Kiekviena nuoroda galioja {minutes} minučių ir gali būti panaudota tik vieną kartą. Paprašykite naujos, kad prisijungtumėte.",
+    "request-new-link": "Prašyti naujos nuorodos"
   }
 }

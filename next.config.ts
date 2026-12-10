@@ -115,6 +115,11 @@ const headers = [
     source: '/:path*',
     headers: defaultHeaders,
   },
+  // Fork (UMI-4.5): a página do Magic Link recebe o token na URL; nada que sai dela leva o Referer.
+  {
+    source: '/login/magic-link',
+    headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }],
+  },
 ];
 
 if (isProd) {

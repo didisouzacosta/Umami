@@ -488,7 +488,6 @@
     "not-found": "Ikki funnið",
     "nothing-selected": "Einki valt.",
     "page-not-found": "Síðan bleiv ikki funnin.",
-    "password-change-required": "Lat okkum tryggja kontu tína. Vinarliga skift vanaliga loyniorðið út við títt egna.",
     "reset-website": "Fyri at nullstilla hesa heimasíðu, skriva {confirmation} í teigin niðanfyri at vátta.",
     "reset-website-warning": "All statistics for this website will be deleted, but your tracking code will remain intact.",
     "saved": "Goymt.",
@@ -687,6 +686,17 @@
     "email-subject": "Tín innritanarleinkja til Umami",
     "email-intro": "Nýt leinkjuna niðanfyri at rita inn á Umami. Hon gongur út um {minutes} minuttir og kann bara brúkast eina ferð.",
     "email-action": "Rita inn á Umami",
-    "email-ignore": "Um tú ikki hevur biðið um hetta, kanst tú síggja burtur frá hesum teldubrævinum."
+    "email-ignore": "Um tú ikki hevur biðið um hetta, kanst tú síggja burtur frá hesum teldubrævinum.",
+    "send-link": "Send leinkju",
+    "check-email-title": "Hygg at teldupostinum",
+    "check-email-description": "Um {email} hevur atgongd til Umami, er ein innritanarleinkja á veg.",
+    "link-expiry": "Leinkjan er galdandi í {minutes} minuttir og kann bara brúkast eina ferð.",
+    "send-again": "Send aftur",
+    "use-another-email": "Brúka ein annan teldupost",
+    "sign-in-title": "Rita inn á Umami",
+    "sign-in-description": "Vátta fyri at rita inn í hesum kaganum.",
+    "invalid-title": "Ógildug ella útgingin leinkja",
+    "invalid-description": "Hvør leinkja er galdandi í {minutes} minuttir og kann bara brúkast eina ferð. Bið um eina nýggja fyri at rita inn.",
+    "request-new-link": "Bið um nýggja leinkju"
   }
 }

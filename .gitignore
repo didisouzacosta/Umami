@@ -73,3 +73,6 @@ yarn-error.log*
 # o botão Deploy to Cloudflare lê este arquivo
 !.dev.vars.example
 secrets.json
+
+# Comparação visual local (scripts/visual-compare.mjs)
+.visual-compare/

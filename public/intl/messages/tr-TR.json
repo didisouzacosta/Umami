@@ -488,7 +488,6 @@
     "not-found": "Bulunamadı",
     "nothing-selected": "Hiçbir şey seçilmedi.",
     "page-not-found": "Sayfa bulunamadı.",
-    "password-change-required": "Hesabınızı güvence altına alalım. Lütfen varsayılan parolayı kendi parolanızla değiştirin.",
     "reset-website": "Bu websitesini sıfılamak için aşağıdaki kutuya {confirmation} yazın.",
     "reset-website-warning": "Bu web sitesi için tüm istatistikler silinecek, ancak izleme kodunuz bozulmadan kalacaktır.",
     "saved": "Başarıyla kaydedildi.",
@@ -687,6 +686,17 @@
     "email-subject": "Umami giriş bağlantınız",
     "email-intro": "Umami'ye giriş yapmak için aşağıdaki bağlantıyı kullanın. Bağlantı {minutes} dakika içinde geçersiz olur ve yalnızca bir kez kullanılabilir.",
     "email-action": "Umami'ye giriş yap",
-    "email-ignore": "Bu isteği siz yapmadıysanız bu e-postayı yok sayabilirsiniz."
+    "email-ignore": "Bu isteği siz yapmadıysanız bu e-postayı yok sayabilirsiniz.",
+    "send-link": "Bağlantı gönder",
+    "check-email-title": "E-postanızı kontrol edin",
+    "check-email-description": "{email} adresinin Umami’ye erişimi varsa giriş bağlantısı yolda.",
+    "link-expiry": "Bağlantı {minutes} dakika geçerlidir ve yalnızca bir kez kullanılabilir.",
+    "send-again": "Tekrar gönder",
+    "use-another-email": "Başka bir e-posta kullan",
+    "sign-in-title": "Umami’ye giriş yap",
+    "sign-in-description": "Bu tarayıcıda giriş yapmak için onaylayın.",
+    "invalid-title": "Geçersiz veya süresi dolmuş bağlantı",
+    "invalid-description": "Her bağlantı {minutes} dakika geçerlidir ve yalnızca bir kez kullanılabilir. Giriş yapmak için yeni bir bağlantı isteyin.",
+    "request-new-link": "Yeni bağlantı iste"
   }
 }

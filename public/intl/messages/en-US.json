@@ -492,7 +492,6 @@
     "not-found": "Not found",
     "nothing-selected": "Nothing selected.",
     "page-not-found": "Page not found",
-    "password-change-required": "Let's secure your account. Please replace the default password with one of your own.",
     "reset-website": "To reset this website, type {confirmation} in the box below to confirm.",
     "reset-website-warning": "All statistics for this website will be deleted, but your settings will remain intact.",
     "saved": "Saved.",
@@ -691,6 +690,17 @@
     "email-subject": "Your Umami sign-in link",
     "email-intro": "Use the link below to sign in to Umami. It expires in {minutes} minutes and can be used only once.",
     "email-action": "Sign in to Umami",
-    "email-ignore": "If you didn't request this, you can safely ignore this email."
+    "email-ignore": "If you didn't request this, you can safely ignore this email.",
+    "send-link": "Send link",
+    "check-email-title": "Check your email",
+    "check-email-description": "If {email} has access to Umami, a sign-in link is on its way.",
+    "link-expiry": "The link is valid for {minutes} minutes and can be used only once.",
+    "send-again": "Send again",
+    "use-another-email": "Use another email",
+    "sign-in-title": "Sign in to Umami",
+    "sign-in-description": "Confirm to sign in on this browser.",
+    "invalid-title": "Invalid or expired link",
+    "invalid-description": "Each link is valid for {minutes} minutes and can be used only once. Request a new one to sign in.",
+    "request-new-link": "Request a new link"
   }
 }

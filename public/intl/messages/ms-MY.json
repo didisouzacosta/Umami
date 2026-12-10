@@ -488,7 +488,6 @@
     "not-found": "Tidak dijumpai",
     "nothing-selected": "Tiada yang dipilih.",
     "page-not-found": "Halaman tidak dijumpai.",
-    "password-change-required": "Mari lindungi akaun anda. Sila gantikan kata laluan lalai dengan kata laluan anda sendiri.",
     "reset-website": "Untuk menetapkan semula laman web ini, taip {confirmation} dalam kotak di bawah.",
     "reset-website-warning": "All statistics for this website will be deleted, but your tracking code will remain intact.",
     "saved": "Berjaya disimpan.",
@@ -687,6 +686,17 @@
     "email-subject": "Pautan log masuk Umami anda",
     "email-intro": "Gunakan pautan di bawah untuk log masuk ke Umami. Pautan ini tamat tempoh dalam {minutes} minit dan hanya boleh digunakan sekali.",
     "email-action": "Log masuk ke Umami",
-    "email-ignore": "Jika anda tidak memintanya, anda boleh abaikan e-mel ini."
+    "email-ignore": "Jika anda tidak memintanya, anda boleh abaikan e-mel ini.",
+    "send-link": "Hantar pautan",
+    "check-email-title": "Semak e-mel anda",
+    "check-email-description": "Jika {email} mempunyai akses ke Umami, pautan log masuk sedang dihantar.",
+    "link-expiry": "Pautan ini sah selama {minutes} minit dan hanya boleh digunakan sekali.",
+    "send-again": "Hantar semula",
+    "use-another-email": "Guna e-mel lain",
+    "sign-in-title": "Log masuk ke Umami",
+    "sign-in-description": "Sahkan untuk log masuk pada pelayar ini.",
+    "invalid-title": "Pautan tidak sah atau telah tamat tempoh",
+    "invalid-description": "Setiap pautan sah selama {minutes} minit dan hanya boleh digunakan sekali. Minta pautan baharu untuk log masuk.",
+    "request-new-link": "Minta pautan baharu"
   }
 }

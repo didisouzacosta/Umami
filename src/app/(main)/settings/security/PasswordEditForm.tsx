@@ -12,11 +12,9 @@ import { setClientAuthToken } from '@/lib/client';
 export function PasswordEditForm({
   onSave,
   onClose,
-  required = false,
 }: {
   onSave: () => void;
   onClose?: () => void;
-  required?: boolean;
 }) {
   const { t, labels, messages, getErrorMessage } = useMessages();
   const { mutateAsync, error, isPending } = useUpdateQuery('/me/password');
@@ -72,7 +70,7 @@ export function PasswordEditForm({
         <PasswordField autoComplete="confirm-password" />
       </FormField>
       <FormButtons>
-        {!required && <Button onPress={onClose}>{t(labels.cancel)}</Button>}
+        <Button onPress={onClose}>{t(labels.cancel)}</Button>
         <FormSubmitButton isDisabled={isPending}>{t(labels.save)}</FormSubmitButton>
       </FormButtons>
     </Form>

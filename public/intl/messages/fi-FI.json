@@ -488,7 +488,6 @@
     "not-found": "Ei löytynyt",
     "nothing-selected": "Mitään ei ole valittu.",
     "page-not-found": "Sivua ei löydetty.",
-    "password-change-required": "Suojataan tilisi. Korvaa oletussalasana omalla salasanallasi.",
     "reset-website": "Nollaa verkkosivusto kirjoittamalla {confirmation} alla olevaan kenttään vahvistaaksesi.",
     "reset-website-warning": "Kaikki sivuston tilastot poistetaan, mutta seurantakoodi pysyy muuttumattomana.",
     "saved": "Tallennettu onnistuneesti.",
@@ -687,6 +686,17 @@
     "email-subject": "Umamin kirjautumislinkkisi",
     "email-intro": "Kirjaudu Umamiin alla olevalla linkillä. Se vanhenee {minutes} minuutissa ja toimii vain kerran.",
     "email-action": "Kirjaudu Umamiin",
-    "email-ignore": "Jos et pyytänyt tätä, voit jättää tämän viestin huomiotta."
+    "email-ignore": "Jos et pyytänyt tätä, voit jättää tämän viestin huomiotta.",
+    "send-link": "Lähetä linkki",
+    "check-email-title": "Tarkista sähköpostisi",
+    "check-email-description": "Jos osoitteella {email} on pääsy Umamiin, kirjautumislinkki on matkalla.",
+    "link-expiry": "Linkki on voimassa {minutes} minuuttia ja toimii vain kerran.",
+    "send-again": "Lähetä uudelleen",
+    "use-another-email": "Käytä toista sähköpostiosoitetta",
+    "sign-in-title": "Kirjaudu Umamiin",
+    "sign-in-description": "Vahvista kirjautuminen tällä selaimella.",
+    "invalid-title": "Virheellinen tai vanhentunut linkki",
+    "invalid-description": "Jokainen linkki on voimassa {minutes} minuuttia ja toimii vain kerran. Pyydä uusi kirjautuaksesi.",
+    "request-new-link": "Pyydä uusi linkki"
   }
 }

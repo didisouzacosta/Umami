@@ -488,7 +488,6 @@
     "not-found": "Tidak ditemukan",
     "nothing-selected": "Tidak ada yang dipilih.",
     "page-not-found": "Halaman tidak ditemukan.",
-    "password-change-required": "Mari amankan akun Anda. Silakan ganti kata sandi bawaan dengan kata sandi Anda sendiri.",
     "reset-website": "Untuk mengatur ulang situs web ini, ketik {confirmation} pada kotak di bawah untuk mengonfirmasi.",
     "reset-website-warning": "Semua statistik pada situs web ini akan dihapus, tetapi kode lacak akan tetap terpasang",
     "saved": "Berhasil disimpan.",
@@ -687,6 +686,17 @@
     "email-subject": "Tautan masuk Umami Anda",
     "email-intro": "Gunakan tautan di bawah untuk masuk ke Umami. Tautan ini kedaluwarsa dalam {minutes} menit dan hanya dapat digunakan sekali.",
     "email-action": "Masuk ke Umami",
-    "email-ignore": "Jika Anda tidak memintanya, abaikan saja email ini."
+    "email-ignore": "Jika Anda tidak memintanya, abaikan saja email ini.",
+    "send-link": "Kirim tautan",
+    "check-email-title": "Periksa email Anda",
+    "check-email-description": "Jika {email} memiliki akses ke Umami, tautan masuk sedang dikirim.",
+    "link-expiry": "Tautan berlaku selama {minutes} menit dan hanya dapat digunakan sekali.",
+    "send-again": "Kirim lagi",
+    "use-another-email": "Gunakan email lain",
+    "sign-in-title": "Masuk ke Umami",
+    "sign-in-description": "Konfirmasi untuk masuk di browser ini.",
+    "invalid-title": "Tautan tidak valid atau kedaluwarsa",
+    "invalid-description": "Setiap tautan berlaku selama {minutes} menit dan hanya dapat digunakan sekali. Minta tautan baru untuk masuk.",
+    "request-new-link": "Minta tautan baru"
   }
 }

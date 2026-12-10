@@ -488,7 +488,6 @@
     "not-found": "No encontrado",
     "nothing-selected": "Nada seleccionado.",
     "page-not-found": "Página no encontrada",
-    "password-change-required": "Protejamos tu cuenta. Sustituye la contraseña predeterminada por una propia.",
     "reset-website": "Para reiniciar este sitio web, escribe {confirmation} a continuación para confirmar.",
     "reset-website-warning": "Todas las estadísticas de esta página serán eliminadas, pero el código de rastreo permanecerá intacto.",
     "saved": "Guardado",
@@ -687,6 +686,17 @@
     "email-subject": "Tu enlace de acceso a Umami",
     "email-intro": "Usa el enlace de abajo para iniciar sesión en Umami. Caduca en {minutes} minutos y solo se puede usar una vez.",
     "email-action": "Iniciar sesión en Umami",
-    "email-ignore": "Si no lo has solicitado, puedes ignorar este correo."
+    "email-ignore": "Si no lo has solicitado, puedes ignorar este correo.",
+    "send-link": "Enviar enlace",
+    "check-email-title": "Revisa tu correo",
+    "check-email-description": "Si {email} tiene acceso a Umami, el enlace de acceso ya está en camino.",
+    "link-expiry": "El enlace es válido durante {minutes} minutos y solo se puede usar una vez.",
+    "send-again": "Enviar de nuevo",
+    "use-another-email": "Usar otro correo",
+    "sign-in-title": "Iniciar sesión en Umami",
+    "sign-in-description": "Confirma para iniciar sesión en este navegador.",
+    "invalid-title": "Enlace no válido o caducado",
+    "invalid-description": "Cada enlace es válido durante {minutes} minutos y solo se puede usar una vez. Solicita uno nuevo para iniciar sesión.",
+    "request-new-link": "Solicitar un enlace nuevo"
   }
 }
