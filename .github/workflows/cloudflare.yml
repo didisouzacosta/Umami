@@ -58,6 +58,9 @@ jobs:
       # aqui só o código próprio do fork.
       - name: Lint (código do fork)
         run: pnpm exec biome lint cloudflare src/lib/mail src/lib/magic-link src/app/api/auth
+      # Os testes importam @umami/api-client e @umami/mcp (pacotes do workspace) pelo dist,
+      # que não vem no checkout: sem compilar antes, src/app/mcp/route.test.ts não resolve.
+      - run: pnpm build:packages
       - run: pnpm test
       - run: pnpm build
 

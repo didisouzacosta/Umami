@@ -175,7 +175,7 @@ docker compose -f docker-compose.test.yml -p umami-api-test up -d --wait db   # 
 DATABASE_URL=postgresql://umami:umami@127.0.0.1:55432/umami pnpm db:migrate
 pnpm openapi:generate   # the coverage oracle (public/openapi.json)
 PORT=3100 DATABASE_URL=postgresql://umami:umami@127.0.0.1:55432/umami APP_SECRET=umami-api-test-secret \
-  TWO_FACTOR_ENCRYPTION_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef \
+  TWO_FACTOR_ENCRYPTION_KEY=$(openssl rand -hex 32) \
   DISABLE_BOT_CHECK=1 DISABLE_TELEMETRY=1 DISABLE_UPDATES=1 MCP_ENABLED=1 ADMIN_EMAIL=admin@example.test \
   pnpm dev
 # in another terminal
