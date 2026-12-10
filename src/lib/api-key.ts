@@ -9,7 +9,7 @@ export const API_KEY_LAST_USED_INTERVAL = 5 * 60 * 1000;
 // Routes that manage account credentials or admin state must not be
 // reachable with an API key. Matched as path prefixes.
 export const API_KEY_BLOCKED_PATHS = [
-  '/api/me/password',
+  '/api/me/sessions',
   '/api/me/api-keys',
   '/api/2fa',
   '/api/auth',

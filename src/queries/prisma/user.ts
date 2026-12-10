@@ -19,6 +19,7 @@ export interface GetUserOptions {
 export interface UserSummary {
   id: string;
   username: string;
+  email: string | null;
   role: string;
   createdAt: Date;
   twoFactorRequired: boolean;
@@ -51,6 +52,7 @@ async function findUser(criteria: Prisma.UserFindUniqueArgs, options: GetUserOpt
     select: {
       id: true,
       username: true,
+      email: true,
       password: includePassword,
       role: true,
       createdAt: true,
@@ -132,6 +134,7 @@ export async function createUser(data: {
     select: {
       id: true,
       username: true,
+      email: true,
       role: true,
     },
   });
@@ -146,6 +149,7 @@ export async function updateUser(userId: string, data: Prisma.UserUpdateInput) {
     select: {
       id: true,
       username: true,
+      email: true,
       role: true,
       createdAt: true,
     },

@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, test, vi } from 'vitest';
-import { checkPassword, hasDefaultPassword, hashPassword } from './password';
+import bcrypt from 'bcryptjs';
+import { describe, expect, test } from 'vitest';
+import { hashPassword, randomPasswordHash } from './password';
 
 describe('hashPassword', () => {
   test('returns a bcrypt hash distinct from the plaintext', () => {
@@ -12,62 +13,35 @@ describe('hashPassword', () => {
   test('produces different hashes for the same password (random salt)', () => {
     expect(hashPassword('same')).not.toBe(hashPassword('same'));
   });
-});
 
-describe('checkPassword', () => {
-  test('accepts the correct password', () => {
+  test('produces a hash that matches only its own secret', () => {
     const hash = hashPassword('correct horse');
 
-    expect(checkPassword('correct horse', hash)).toBe(true);
-  });
-
-  test('rejects the wrong password', () => {
-    const hash = hashPassword('correct horse');
-
-    expect(checkPassword('wrong horse', hash)).toBe(false);
+    expect(bcrypt.compareSync('correct horse', hash)).toBe(true);
+    expect(bcrypt.compareSync('wrong horse', hash)).toBe(false);
   });
 });
 
-describe('hasDefaultPassword', () => {
-  afterEach(() => {
-    vi.unstubAllEnvs();
+// UMI-4.6: ninguém entra por senha. A coluna `password` continua obrigatória e recebe o bcrypt
+// de bytes aleatórios que ninguém conhece (como a migração 28). Trocar esse valor derruba
+// todas as sessões, porque o JWT carrega a impressão dele (`pwd`).
+describe('randomPasswordHash', () => {
+  test('returns a bcrypt hash that fits the password column', () => {
+    const hash = randomPasswordHash();
+
+    expect(hash).toMatch(/^\$2[aby]\$10\$/);
+    expect(hash).toHaveLength(60);
   });
 
-  test('recognizes only the unchanged system user from the initial migration', () => {
-    vi.stubEnv('CLOUD_MODE', '');
-
-    expect(
-      hasDefaultPassword({
-        id: '41e2b680-648e-4b09-bcd7-3e2b10c06264',
-        password: '$2b$10$BUli0c.muyCW1ErNJc3jL.vFRFtFJWrT8/GcR4A.sUdCznaXiqFXa',
-      }),
-    ).toBe(true);
-
-    expect(
-      hasDefaultPassword({
-        id: '41e2b680-648e-4b09-bcd7-3e2b10c06264',
-        password: '$2b$10$different-system-user-password-hashxxxxxxxxxxxxxxxxxxxx',
-      }),
-    ).toBe(false);
-
-    expect(
-      hasDefaultPassword({
-        id: 'another-user',
-        password: '$2b$10$BUli0c.muyCW1ErNJc3jL.vFRFtFJWrT8/GcR4A.sUdCznaXiqFXa',
-      }),
-    ).toBe(false);
+  test('returns a different value on every call', () => {
+    expect(randomPasswordHash()).not.toBe(randomPasswordHash());
   });
 
-  test('never flags accounts in cloud mode', () => {
-    // Cloud accounts are not created by the seed migration; flagging one would lock it out of
-    // every API route behind a password dialog that cloud mode does not show.
-    vi.stubEnv('CLOUD_MODE', '1');
+  test('is not the hash of an empty or trivial secret', () => {
+    const hash = randomPasswordHash();
 
-    expect(
-      hasDefaultPassword({
-        id: '41e2b680-648e-4b09-bcd7-3e2b10c06264',
-        password: '$2b$10$BUli0c.muyCW1ErNJc3jL.vFRFtFJWrT8/GcR4A.sUdCznaXiqFXa',
-      }),
-    ).toBe(false);
+    for (const guess of ['', 'umami', 'password', 'undefined', 'null']) {
+      expect(bcrypt.compareSync(guess, hash)).toBe(false);
+    }
   });
 });

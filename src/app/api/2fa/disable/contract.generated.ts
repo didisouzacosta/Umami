@@ -12,7 +12,7 @@ const operation1 = defineOperation({
     operationId: 'disableTwoFactor',
     summary: 'Disable two-factor authentication',
     description:
-      'Disables two-factor authentication for the current user after verifying their password and authenticator code. Rejected when an administrator or team requires it.',
+      'Disables two-factor authentication for the current user after verifying a code from their authenticator app. Rejected when an administrator or team requires it.',
     tags: ['Two-factor authentication'],
     requestBody: {
       required: true,
@@ -21,17 +21,13 @@ const operation1 = defineOperation({
           schema: {
             type: 'object',
             properties: {
-              password: {
-                type: 'string',
-                description: 'Password used to authenticate the account.',
-              },
               token: {
                 type: 'string',
                 minLength: 6,
                 maxLength: 6,
               },
             },
-            required: ['password', 'token'],
+            required: ['token'],
           },
         },
       },

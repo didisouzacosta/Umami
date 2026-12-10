@@ -5,10 +5,8 @@ import {
   Dialog,
   Form,
   FormButtons,
-  FormField,
   FormSubmitButton,
   Modal,
-  PasswordField,
   Text,
 } from '@umami/react-zen';
 import { useState } from 'react';
@@ -26,8 +24,8 @@ export function TwoFactorDisableModal({ onClose, onSuccess }: TwoFactorDisableMo
   const [otpValue, setOtpValue] = useState('');
   const { mutateAsync: disable, error, isPending, reset } = useUpdateQuery('/2fa/disable');
 
-  const handleSubmit = async (data: any) => {
-    await disable({ password: data.password, token: otpValue }, { onSuccess }).catch(() => {});
+  const handleSubmit = async () => {
+    await disable({ token: otpValue }, { onSuccess }).catch(() => {});
   };
 
   const resetError = () => {
@@ -42,9 +40,6 @@ export function TwoFactorDisableModal({ onClose, onSuccess }: TwoFactorDisableMo
             <Column gap="4">
               <Text>{t(messages.twoFactorDisableDescription)}</Text>
               <Form onSubmit={handleSubmit} error={getErrorMessage(error)}>
-                <FormField label={t(labels.password)} name="password">
-                  <PasswordField autoComplete="current-password" onChange={resetError} />
-                </FormField>
                 <Column gap="1">
                   <Text size="sm">{t(labels.twoFactorEnterCode)}</Text>
                   <OtpInput

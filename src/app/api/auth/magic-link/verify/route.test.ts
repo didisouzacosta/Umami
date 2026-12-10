@@ -4,7 +4,6 @@ const mocks = vi.hoisted(() => ({
   consumeMagicLink: vi.fn(),
   getUser: vi.fn(),
   getAllUserTeams: vi.fn(),
-  hasDefaultPassword: vi.fn(),
   findTwoFactorAuth: vi.fn(),
   createSecureToken: vi.fn(),
   secret: vi.fn(),
@@ -23,10 +22,6 @@ vi.mock('@/lib/magic-link', () => ({
 vi.mock('@/queries/prisma', () => ({
   getAllUserTeams: mocks.getAllUserTeams,
   getUser: mocks.getUser,
-}));
-
-vi.mock('@/lib/password', () => ({
-  hasDefaultPassword: mocks.hasDefaultPassword,
 }));
 
 vi.mock('@/lib/prisma', () => ({
@@ -113,7 +108,6 @@ beforeEach(() => {
     role: 'admin',
     createdAt,
   });
-  mocks.hasDefaultPassword.mockReturnValue(false);
   mocks.findTwoFactorAuth.mockResolvedValue(null);
   mocks.isTwoFactorConfigured.mockReturnValue(true);
   mocks.getTwoFactorRequiredReason.mockResolvedValue(null);
@@ -235,7 +229,6 @@ test('POST returns the session and the user, in the login format, without TOTP',
       role: 'admin',
       createdAt: createdAt.toISOString(),
       isAdmin: true,
-      passwordChangeRequired: false,
       teams: [{ id: 'team-1', name: 'Team', logoUrl: null }],
     },
   });
@@ -245,19 +238,6 @@ test('POST returns the session and the user, in the login format, without TOTP',
     'app-secret',
   );
   expect(mocks.getAllUserTeams).toHaveBeenCalledWith('user-1');
-});
-
-test('POST keeps telling the app when the user still has the default password', async () => {
-  mocks.hasDefaultPassword.mockReturnValue(true);
-
-  const response = await post({ token: TOKEN });
-
-  expect(mocks.hasDefaultPassword).toHaveBeenCalledWith(
-    expect.objectContaining({ id: 'user-1', password: 'hashed-password' }),
-  );
-  await expect(response.json()).resolves.toMatchObject({
-    user: { passwordChangeRequired: true },
-  });
 });
 
 test('POST flags non-admin users as such', async () => {

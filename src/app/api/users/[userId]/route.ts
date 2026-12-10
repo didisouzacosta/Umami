@@ -1,10 +1,15 @@
 import { z } from 'zod';
-import { hashPassword } from '@/lib/password';
 import { parseRequest } from '@/lib/request';
 import { badRequest, json, notFound, ok, unauthorized } from '@/lib/response';
-import { userRoleParam } from '@/lib/schema';
+import { userEmailParam, userRoleParam } from '@/lib/schema';
 import { canDeleteUser, canUpdateUser, canViewUser } from '@/permissions';
-import { deleteUser, getUser, getUserByUsername, updateUser } from '@/queries/prisma';
+import {
+  deleteUser,
+  getUser,
+  getUserByEmail,
+  getUserByUsername,
+  updateUser,
+} from '@/queries/prisma';
 
 export async function GET(request: Request, { params }: { params: Promise<{ userId: string }> }) {
   const { auth, error } = await parseRequest(request);
@@ -27,7 +32,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ user
 export async function POST(request: Request, { params }: { params: Promise<{ userId: string }> }) {
   const schema = z.object({
     username: z.string().max(255).optional(),
-    password: z.string().min(8).max(255).optional(),
+    email: userEmailParam.optional(),
     role: userRoleParam.optional(),
   });
 
@@ -43,7 +48,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ use
     return unauthorized();
   }
 
-  const { username, password, role } = body;
+  const { username, email, role } = body;
 
   const user = await getUser(userId);
 
@@ -53,18 +58,24 @@ export async function POST(request: Request, { params }: { params: Promise<{ use
 
   const data: any = {};
 
-  // Only admin can change these fields. Users change their own password through
-  // /api/me/password, which requires the current password.
-  if (password && auth.user.isAdmin) {
-    data.password = hashPassword(password);
-  }
-
+  // Only admin can change these fields. There is no password to change (UMI-4.6), and only
+  // an admin changes someone's email (decisão 15), since the email is how they sign in.
   if (role && auth.user.isAdmin) {
     data.role = role;
   }
 
   if (username && auth.user.isAdmin) {
     data.username = username.toLowerCase();
+  }
+
+  if (email && auth.user.isAdmin) {
+    const owner = await getUserByEmail(email, { showDeleted: true });
+
+    if (owner && owner.id !== userId) {
+      return badRequest({ message: 'Email already in use' });
+    }
+
+    data.email = email;
   }
 
   // Check when username changes

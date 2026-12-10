@@ -10,7 +10,6 @@ import { PARTIAL_AUTH_TOKEN_TYPE, ROLES } from '@/lib/constants';
 import { hash, secret } from '@/lib/crypto';
 import { createSecureToken } from '@/lib/jwt';
 import { addTeamBillingStatus } from '@/lib/load';
-import { hasDefaultPassword } from '@/lib/password';
 import prisma from '@/lib/prisma';
 import redis from '@/lib/redis';
 import { json, serviceUnavailable } from '@/lib/response';
@@ -28,7 +27,6 @@ export interface SessionUser {
 
 export async function openSession(user: SessionUser): Promise<Response> {
   const { id, username, role, createdAt } = user;
-  const passwordChangeRequired = hasDefaultPassword(user);
   const cloudMode = !!process.env.CLOUD_MODE;
 
   const twoFactor = !cloudMode
@@ -69,7 +67,6 @@ export async function openSession(user: SessionUser): Promise<Response> {
       role,
       createdAt,
       isAdmin: role === ROLES.admin,
-      passwordChangeRequired,
       teams,
     },
   });

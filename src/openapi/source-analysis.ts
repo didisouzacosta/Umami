@@ -231,6 +231,7 @@ const knownSchemas: Record<string, () => InferredSchema> = {
   timezoneParam: () => required(stringSchema()),
   unitParam: () => required(stringSchema()),
   userRoleParam: () => required({ type: 'string', enum: ['admin', 'user', 'view-only'] }),
+  userEmailParam: () => required({ type: 'string', format: 'email', maxLength: 255 }),
   teamRoleParam: () =>
     required({ type: 'string', enum: ['team-member', 'team-view-only', 'team-manager'] }),
   anyObjectParam: () => required({ type: 'object', additionalProperties: true }),
