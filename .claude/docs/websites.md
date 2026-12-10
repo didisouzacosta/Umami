@@ -23,5 +23,4 @@ O cabeçalho de todo `/websites/{id}/*` é o `WebsiteHeader`: título com favico
 
 ## Testes existentes
 
-- E2E: `tests/e2e/website.spec.ts` (criar, editar e excluir), com `data-test` `input-name`, `input-domain`, `text-field-websiteId`, `button-delete`, `link-button-edit` e `link-button-delete`.
 - Unitário: `SharesTable.test.tsx`.

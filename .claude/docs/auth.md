@@ -13,9 +13,9 @@
 
 **Não há senha, recuperação de senha, cadastro nem assistente de setup.** Entra-se só pelo Magic Link; o primeiro acesso do admin usa o `ADMIN_EMAIL` (UMI-4.2).
 
-## Em andamento: Magic Link (UMI-4)
+## Magic Link (UMI-4)
 
-A autenticação está sendo trocada por **Magic Link, sem senha**. As decisões estão na UMI-4 do Kaneo. As telas acima já são as do Magic Link (UMI-4.5).
+A autenticação é só por **Magic Link, sem senha**. As decisões estão na UMI-4 do Kaneo.
 
 - **UMI-4.1 (feita, `87d039e9c`):**
   - `User.email` é opcional, único e gravado sem espaços nas pontas e em minúsculas (`getUserByEmail`, `updateUserEmail`).
@@ -60,7 +60,6 @@ A autenticação está sendo trocada por **Magic Link, sem senha**. As decisões
   - `POST /api/auth/login` responde **410** (`password-login-removed`) para qualquer corpo. Scripts usam API key.
   - O Worker limita por IP (10 por minuto, um balde só) `/api/auth/magic-link`, `/api/auth/magic-link/verify`, `/api/2fa/verify` e `/api/auth/login`. A lista fica em `cloudflare/rate-limit.ts`, com teste em `cloudflare/rate-limit.test.ts` (o Vitest passou a incluir `cloudflare/**/*.test.ts`).
   - Contratos OpenAPI curados: `requestMagicLink` e `verifyMagicLink`; o `login` virou `deprecated`, só com o 410. O cliente `packages/api-client` foi gerado de novo.
-  - **Pendência:** a suíte `tests/api` (Playwright) ainda entra por `/api/auth/login` (`helpers/auth.ts`, `seed/setup.ts`, `fixtures.ts`) e já estava quebrada desde a migração 28. Precisa entrar por API key (decisão 18) numa subtarefa futura.
 - **UMI-4.5 (feita, PR didisouzacosta/Umami#8, merge `faa4a8a8e`):** telas do Magic Link, no layout aprovado da UMI-4.4 (`design/umi-4-magic-link/`).
   - **`/login`:**
     - só o campo de e-mail (`type="email"`, `autoComplete="email"`, `autoFocus`) e "Enviar link";
@@ -97,7 +96,16 @@ A autenticação está sendo trocada por **Magic Link, sem senha**. As decisões
     - na tela: painel "Sessões" em `/settings/security` com o `SignOutEverywhereButton`; confirmar leva a `${basePath}/logout`.
   - **`POST /api/2fa/disable`** pede só `{ token }` (6 dígitos do TOTP), sem senha (decisão 14). O resto não mudou: 403 com 2FA obrigatório, limite de tentativas, código já usado recusado. Saiu o erro `two-factor-error-incorrect-password`.
   - **`POST /api/2fa/verify`** já pedia só o código com o partial token; a decisão 14 se referia ao antigo passo da senha. Só saiu o `passwordChangeRequired` da resposta.
-- **A `develop` só deve ser promovida para a `main` quando a UMI-4 terminar** (falta a UMI-4.7).
+- **UMI-4.7 (feita, PR didisouzacosta/Umami#14, merge `11f5a6696`): fechamento.**
+  - Saiu a suíte `tests/e2e` (decisão 18: toda ela entrava por senha), o `playwright.config.ts`, os scripts `test:e2e*` e o modo `--e2e` do `scripts/test-api.ts`. Os `data-test` do código ficam: são do upstream e os `*.test.tsx` usam o mesmo atributo (`src/test/setup.ts`). O `@playwright/test` fica: a suíte `tests/api` e o `scripts/visual-compare.mjs` usam.
+  - **`tests/api` sem senha:** entra pelo próprio Magic Link. `helpers/auth.ts` planta o token no banco de teste do jeito que o servidor guarda (SHA-256 de 32 bytes em base64url, em `magic_link_token`) e o gasta no `POST /api/auth/magic-link/verify` de verdade (`signIn`, `plantMagicLinkToken`, `verifyMagicLink`). O SQL roda no serviço `db` do Compose (`helpers/db.ts`, `docker compose exec`).
+    - Por que não só API key: ela é bloqueada em `/api/users`, `/api/admin`, `/api/2fa`, `/api/auth` e `/api/me/api-keys` (`API_KEY_BLOCKED_PATHS`), e a suíte testa essas rotas. A fixture `apiKey` continua, criada a partir da sessão do admin.
+    - O `docker-compose.test.yml` tem um `ADMIN_EMAIL` fictício (`admin@example.test`): o primeiro login do admin na preparação passa pelo primeiro acesso e grava o e-mail.
+    - Testes novos, sem e-mail real: `POST /api/auth/login` responde 410; `POST /api/auth/magic-link` responde igual para e-mail cadastrado e desconhecido; o verify abre a sessão uma vez só (reuso dá 401 `magic-link-invalid`) e recusa token vencido ou desconhecido com o mesmo 401; o admin ficou com o `ADMIN_EMAIL`; "Sair de todos os aparelhos" derruba todas as sessões e mantém as API keys; com TOTP, o verify devolve o partial token, que não vale como sessão.
+  - **Wrangler:** `APP_URL=https://analytics.adrianosouzacosta.com.br` em `wrangler.adriano.jsonc`, comentada no `wrangler.jsonc`. `ADMIN_EMAIL` documentado nos dois como segredo do Worker (`wrangler secret put ADMIN_EMAIL --config wrangler.adriano.jsonc`), sem valor no repositório. O deploy do GitHub Actions não precisa de nada novo: segredos do Worker sobrevivem ao deploy.
+  - `CLOUDFLARE.md` e `README.md` sem usuário padrão nem login por senha: primeiro acesso pelo `ADMIN_EMAIL`, seções "Sign-in (Magic Link)" e "API test suite".
+  - **Pendência (anterior à UMI-4):** o `checkAuth` (`src/lib/auth.ts`) só confere a impressão `pwd` quando o token a tem (`payload.pwd && …`). Um token antigo sem `pwd` não cai com a migração 28 nem com "Sair de todos os aparelhos".
+- **A UMI-4 terminou com a UMI-4.7;** a `develop` pode ser promovida para a `main` quando o dono pedir.
 - **A UMI-4.2 manda o link sempre para o e-mail gravado no banco,** nunca para o texto digitado.
 
 ## Regras
@@ -120,6 +128,7 @@ A autenticação está sendo trocada por **Magic Link, sem senha**. As decisões
 
 ## Testes existentes
 
-- E2E: `tests/e2e/admin.setup.ts` e `login.spec.ts` ainda entram por usuário e senha (`input-username`, `input-password`) e não funcionam mais; a suíte sai na UMI-4.7.
+- Não há e2e: a suíte `tests/e2e` saiu na UMI-4.7. As telas de login são conferidas pela comparação visual (`scripts/visual-compare.mjs`).
+- API (`tests/api`): `auth.spec.ts` (410 do login antigo, pedido do link, verify de uso único, token vencido, primeiro acesso), `account.spec.ts` (`/api/me/sessions/revoke`), `two-factor.spec.ts` (verify com TOTP devolve o partial token) e `users.spec.ts` (criar e editar com e-mail). Entram por Magic Link plantado no banco (`tests/api/helpers/auth.ts`).
 - Unitários: `app/login/magic-link-flow.test.ts` (pedido do link, token da URL, resposta do verify, abertura da sessão, estados da página), `LoginTwoFactorPage.test.tsx` e `OtpInput.test.tsx`. Saíram `PasswordChangeRequiredModal.test.tsx` e `PasswordEditForm.test.tsx`.
 - Unitários de rota (UMI-4.6): `api/me/sessions/revoke/route.test.ts`, `api/users/route.test.ts`, `api/users/[userId]/route.test.ts`, `api/2fa/disable/route.test.ts` (só com TOTP) e `randomPasswordHash` em `lib/password.test.ts`. Os de usuários e 2FA rodam o schema zod da rota (o mock do `parseRequest` chama `schema.safeParse`). Saiu `api/me/password/route.test.ts`.

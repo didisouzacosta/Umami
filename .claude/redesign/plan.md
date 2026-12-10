@@ -58,7 +58,7 @@ Análise da tela atual (o que faz, como chega, permissões, estados) → tarefa 
 | Risco | Mitigação |
 |---|---|
 | O upstream lança o redesign dele (branch `redesign`, ativa) e gera conflito em todas as telas | Tema isolado em um arquivo, componentes próprios em `src/components/ds/` e telas trocadas inteiras. Antes de cada etapa, olhar o que o upstream mudou nas mesmas telas. Rebase frequente e pequeno |
-| Mudar comportamento sem perceber | Teste que trava o comportamento atual antes de mexer, e e2e do fluxo crítico (login, painel do site) |
+| Mudar comportamento sem perceber | Teste que trava o comportamento atual antes de mexer, e comparação visual do fluxo crítico (login, painel do site) |
 | O bundle do Worker cresce (limite de CPU no arranque) | Sem bibliotecas novas pesadas; ícones pelo stub; medir o tamanho do bundle no build de cada etapa |
 | O react-zen não aceita algum padrão do Sentinel | Componente próprio em `src/components/ds/`, nunca um fork do react-zen |
 | Texto sem tradução | Toda string nova passa pelo `useMessages` e pelo `pnpm check:messages` |

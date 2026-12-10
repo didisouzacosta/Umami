@@ -42,7 +42,5 @@
 
 ## Testes existentes
 
-- E2E: `tests/e2e/user.spec.ts` (criar, editar e excluir usuário; `data-test` `dropdown-item-{viewOnly,user,admin}`).
 - Unitários: `AdminTeamsTable.test.tsx` e os testes de rota de `api/users` e `api/me/sessions/revoke`. Saíram `ProfileSettings.test.tsx`, `PasswordEditForm.test.tsx` e `UserSecurityPage.test.tsx` (do upstream, quebraram na UMI-4.5 e 4.6).
-- E2E e API: `tests/e2e/admin.setup.ts` e `tests/api/account.spec.ts` ainda usam `/api/me/password`; saem ou são reescritos na UMI-4.7.
-- API: admin, users, teams e two-factor em `tests/api`.
+- API (`tests/api`): admin, users, teams, account e two-factor. Criar usuário pede nome, e-mail e papel (e-mail repetido dá 400 `email-already-in-use`); só o admin troca o e-mail; "Sair de todos os aparelhos" derruba todas as sessões e mantém as API keys; desativar o 2FA pede só o código TOTP. A suíte entra por Magic Link plantado no banco (UMI-4.7).
