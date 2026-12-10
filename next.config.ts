@@ -2,6 +2,7 @@ import 'dotenv/config';
 import path from 'node:path';
 import createNextIntlPlugin from 'next-intl/plugin';
 import pkg from './package.json' with { type: 'json' };
+import { serverStubAliases } from './cloudflare/server-stubs.mjs';
 import { getContentSecurityPolicy } from './src/lib/csp';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
@@ -273,6 +274,9 @@ export default withNextIntl({
         '@clickhouse/client$': path.resolve('cloudflare/stubs/clickhouse.js'),
         // Server rendering only: the browser bundle keeps the real package.
         'lucide-react$': path.resolve('cloudflare/stubs/lucide-react.js'),
+        // Browser-only libraries the server never runs: chart.js, the replay player and, when the
+        // server renders in English, the date-fns locales (UMI-24).
+        ...serverStubAliases({ defaultLocale }),
       };
 
       config.externals.push(({ context, request }, callback) => {

@@ -17,11 +17,11 @@ It is served at `https://analytics.adrianosouzacosta.com.br`, behind Cloudflare 
 | `open-next.config.ts` | Builds with webpack. Turbopack copies the Prisma client into every route (38 MB), and the Worker then exceeds the startup CPU limit; webpack shares it (16 MB, about 310 ms startup). |
 | `wrangler.jsonc` | Custom domain only (workers.dev and preview URLs off, so Access cannot be bypassed), placement next to the database (`aws:us-east-1`), the sign-in rate limiter, `CLIENT_IP_HEADER=cf-connecting-ip` (Umami otherwise trusts a client-sent `True-Client-IP` first), logs and traces. |
 | `src/components/icons.ts` | Exports the icons the app uses instead of `export * from 'lucide-react'`, which kept every icon in the server bundle. |
-| `cloudflare/stubs/` | Server-only stand-ins aliased in `next.config.ts`: inert `redis`, `kafkajs` and `@clickhouse/client` (not used on Cloudflare; Umami builds a Redis client at import time), and a `lucide-react` with only the icons in use, because `@umami/react-zen` re-exports the whole package at runtime. Run `node cloudflare/stubs/generate-lucide-react.mjs` after using a new icon. |
+| `cloudflare/stubs/` | Server-only stand-ins aliased in `next.config.ts`: inert `redis`, `kafkajs` and `@clickhouse/client` (not used on Cloudflare; Umami builds a Redis client at import time), and a `lucide-react` with only the icons in use, because `@umami/react-zen` re-exports the whole package at runtime. Run `node cloudflare/stubs/generate-lucide-react.mjs` after using a new icon. `cloudflare/server-stubs.mjs` adds the browser-only libraries the server never runs: `chart.js` (charts are created in an effect), `rrweb-player` (loaded on demand by the replay) and, when `DEFAULT_LOCALE` is empty or `en-US`, the `date-fns` locales (the user's language is only known in the browser, so the server always renders the default). They took about 1.3 MB (9.5%) off the Worker bundle. |
 | `src/lib/mail/` | E-mail, which upstream does not send: `sendMail()` over the shared Mailer (`MAILER` service binding, `MAILER_PROJECT`), the Cloudflare Email Service (`EMAIL` `send_email` binding, sender in `MAIL_FROM`), or the console outside production. `MAIL_PROVIDER` forces one. In production without a binding it returns `not_configured` and sends nothing. Providers are pluggable adapters; see [Adding an e-mail provider](#adding-an-e-mail-provider). |
 | `src/lib/magic-link/`, `src/app/api/auth/magic-link`, `src/app/login` | Sign-in by Magic Link only; there is no password (see [Sign-in](#sign-in-magic-link)). |
 | `package.json` (`build:cf`, `preview:cf`, `deploy:cf`) | Build and deploy scripts. |
-| `.github/workflows/cloudflare.yml` | CI on pull requests to `main`; on `main` it also migrates and deploys with `wrangler.adriano.jsonc` (needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, `DIRECT_DATABASE_URL` for migrations). `develop` has no CI: it is verified locally. Worker secrets (`APP_SECRET`, `DATABASE_URL`, `ADMIN_EMAIL`) live on the Worker and survive deploys, so they are not GitHub secrets. |
+| `.github/workflows/cloudflare.yml` | Runs only for `main`. **Testes e build** (pull requests and pushes to `main`) runs `pnpm verify` (frozen-lockfile install, fork lint, workspace packages, tests, Cloudflare build; the runner has no Gitleaks, so secret scanning is the **Scan for secrets** job in `gitleaks.yml`). **Ensaio de deploy** (pull requests to `main` only) builds, uploads a Worker version with no traffic (`opennextjs-cloudflare upload`, tagged `pr-<number>`; the active deployment does not change) and runs a read-only `prisma migrate status`, listing pending migrations in the job summary (pending migrations pass, read or connection errors fail); without the secrets (fork PRs) it fails instead of being skipped. On push to `main`, **Deploy em produção** migrates and deploys with `wrangler.adriano.jsonc`. The rehearsal upload and the deploy run through `scripts/with-startup-retry.mjs`: when Cloudflare rejects the version for exceeding the startup CPU limit (error 10021, which fluctuates with identical code), it retries once after 15 s and leaves a warning and a job-summary line; any other error fails at once. A successful upload or deploy whose reported startup is above 600 ms also leaves a warning and a job-summary line, without failing, so a heavier server bundle shows up in the promotion PR. Needs the `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `DIRECT_DATABASE_URL` repository secrets (`DIRECT_DATABASE_URL` is optional for the deploy, required for the rehearsal). `develop` has no CI: it is verified locally with `pnpm verify`. `main` is protected: the three checks above are required for merges and pushes, admins included, without required reviews or up-to-date branches; force-push and deletion are blocked. Worker secrets (`APP_SECRET`, `DATABASE_URL`, `ADMIN_EMAIL`) live on the Worker and survive deploys, so they are not GitHub secrets. |
 
 The gzipped bundle is about 3.7 MB, so the Workers Paid plan is required (Free allows 3 MB).
 
@@ -37,10 +37,11 @@ never cached, so caching bought nothing. It is disabled on the `umami` configura
 ## Latency
 
 A request served by a warm isolate takes about 30 ms of CPU. A cold isolate first runs the
-startup (about 370 ms, parsing the 15 MB server bundle) and then loads the Next.js server on the
+startup (about 370 ms when the server bundle was 15 MB; it is mostly parsing) and then loads the Next.js server on the
 first request (about 700 ms of CPU in production), because OpenNext imports the server handler
 lazily. With little traffic most requests reach a cold isolate, so they take 1 to 1.5 s end to end.
-Trimming the bundle (icons, unused Redis/Kafka/ClickHouse clients) cut the cold CPU by about 18%.
+Trimming the bundle (icons, unused Redis/Kafka/ClickHouse clients) cut the cold CPU by about 18%;
+taking the browser-only libraries out of the server bundle brought it to 12.6 MB (UMI-24).
 Visitors do not wait on it: the tracker sends events in the background. A mobile app should do the same.
 
 ## Local run
@@ -58,8 +59,11 @@ npx pnpm@12.3.4 run build:cf
 CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://umami:umami@127.0.0.1:25432/umami npx wrangler dev
 ```
 
-Open `/login` and ask for a link with the `ADMIN_EMAIL` address. Outside production the e-mail goes
-to the console (the `log` provider), so copy the link from there. See [Sign-in](#sign-in-magic-link).
+Open `/login` and ask for a link with the `ADMIN_EMAIL` address. The link is built from `APP_URL`
+(`http://localhost:8787` here), so set it too; without it no link is sent. With `pnpm dev` the e-mail goes to the
+console (the `log` provider), so copy the link from there. The Cloudflare build runs with `NODE_ENV=production`,
+so under `wrangler dev` there is no console provider: it needs the `MAILER` or `EMAIL` binding. See
+[Sign-in](#sign-in-magic-link).
 
 ## Deploy
 

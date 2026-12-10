@@ -1,13 +1,26 @@
 # CI e deploy do fork na Cloudflare (arquivo próprio do fork; os workflows do upstream só rodam lá).
 #
-# - Só na main: pull requests para a main rodam testes, lint do código do fork e build da Cloudflare;
-#   o push na main roda o mesmo e, se passar, migrations + deploy em produção (wrangler.adriano.jsonc).
-# - A develop não roda CI (decisão do dono, 2026-12-09): a verificação dela é local, antes do PR.
+# - Só na main. A develop não roda CI (decisão do dono, 2026-12-09): a verificação dela é local, com
+#   o `pnpm verify`, antes do PR.
+# - "Testes e build" (PR e push na main): o próprio `pnpm verify` (lockfile congelado, lint do código
+#   do fork, pacotes, testes e build da Cloudflare). O runner não tem Gitleaks, então o verify só
+#   avisa; a busca de segredos é o job "Scan for secrets" (gitleaks.yml).
+# - "Ensaio de deploy" (só PR para a main): build, `opennextjs-cloudflare upload` (versão do Worker
+#   sem tráfego, marcada com o número do PR; o deployment ativo não muda) e `prisma migrate status`,
+#   só lendo, com as migrações pendentes no resumo do job. Pendência não reprova; erro de leitura,
+#   sim. Sem os segredos (PR de fork) o job reprova em vez de pular: job pulado conta como aprovado
+#   numa checagem obrigatória.
+# - "Deploy em produção" (push na main, depois de "Testes e build"): migrations + deploy
+#   (wrangler.adriano.jsonc).
+# - O upload do ensaio e o deploy passam por scripts/with-startup-retry.mjs: se a Cloudflare recusar
+#   a versão por estouro de CPU no startup (código 10021), há uma nova tentativa depois de 15 s, com
+#   aviso e linha no resumo do job. Outros erros falham na hora.
 #
-# Segredos do repositório (Settings → Secrets and variables → Actions), usados só no deploy:
+# Segredos do repositório (Settings → Secrets and variables → Actions), usados no ensaio e no deploy:
 #   CLOUDFLARE_API_TOKEN   token com "Workers Scripts: Edit" (e leitura da conta) na conta do Worker
 #   CLOUDFLARE_ACCOUNT_ID  id da conta
-#   DIRECT_DATABASE_URL    URL direta do Postgres, só para as migrations (opcional: sem ela, não migra)
+#   DIRECT_DATABASE_URL    URL direta do Postgres, para as migrations (no deploy é opcional: sem ela,
+#                          não migra; no ensaio é obrigatória)
 # Sem CLOUDFLARE_API_TOKEN o deploy é pulado com um aviso (nada vai para produção).
 # Os segredos do Worker (APP_SECRET, DATABASE_URL, ADMIN_EMAIL) ficam no próprio Worker
 # (`wrangler secret put … --config wrangler.adriano.jsonc`) e o deploy os mantém: não vão para o GitHub.
@@ -42,27 +55,70 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
+      # Sem `version`: a versão vem do packageManager do package.json.
+      - uses: pnpm/action-setup@v6
         with:
-          version: 12.3.4
           run_install: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      # O verify faz o install com lockfile congelado e os mesmos passos de antes (scripts/verify.mjs).
+      - run: pnpm verify
+
+  rehearsal:
+    name: Ensaio de deploy
+    needs: verify
+    if: github.repository == 'didisouzacosta/Umami' && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Os segredos ficam só nos passos que os usam: o install e o build não os veem.
+      - name: Conferir segredos
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DIRECT_DATABASE_URL: ${{ secrets.DIRECT_DATABASE_URL }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$DIRECT_DATABASE_URL" ]; then
+            echo "::error::PR de fork não ensaia o deploy"
+            echo "Faltam CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID ou DIRECT_DATABASE_URL."
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # O lint do repositório inteiro tem erros herdados do upstream (regras novas do Biome);
-      # aqui só o código próprio do fork.
-      - name: Lint (código do fork)
-        run: pnpm exec biome lint cloudflare src/lib/mail src/lib/magic-link src/app/api/auth
-      # Os testes importam @umami/api-client e @umami/mcp (pacotes do workspace) pelo dist,
-      # que não vem no checkout: sem compilar antes, src/app/mcp/route.test.ts não resolve.
-      - run: pnpm build:packages
-      - run: pnpm test
       - run: pnpm build
+      - name: Subir versão sem tráfego
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Como no deploy: o OpenNext exige a string local do Hyperdrive. Não é usada nem é segredo.
+          CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: postgresql://deploy:deploy@127.0.0.1:5432/deploy
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        # O upload repassa as opções desconhecidas ao `wrangler versions upload` por um shell:
+        # valores sem espaço.
+        # with-startup-retry: repete uma vez se a Cloudflare recusar a versão por estouro de CPU
+        # no startup (código 10021), que oscila com o mesmo código (UMI-23).
+        run: >-
+          node scripts/with-startup-retry.mjs --
+          pnpm exec opennextjs-cloudflare upload --config wrangler.adriano.jsonc
+          --tag="pr-${PR_NUMBER}" --message="ensaio-do-pr-${PR_NUMBER}"
+      - name: Migrações pendentes
+        env:
+          DIRECT_DATABASE_URL: ${{ secrets.DIRECT_DATABASE_URL }}
+        run: node scripts/migrate-status.mjs
 
   deploy:
     name: Deploy em produção
@@ -84,16 +140,15 @@ jobs:
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.gate.outputs.ready == 'true'
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         if: steps.gate.outputs.ready == 'true'
         with:
-          version: 12.3.4
           run_install: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.gate.outputs.ready == 'true'
         with:
           node-version: 22
@@ -113,4 +168,6 @@ jobs:
           # O deploy do OpenNext sobe antes um proxy local do Hyperdrive e exige uma string local
           # (CLOUDFLARE.md, passo 5). Não é usada pelo Worker publicado nem é segredo.
           CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: postgresql://deploy:deploy@127.0.0.1:5432/deploy
-        run: pnpm exec opennextjs-cloudflare deploy --config wrangler.adriano.jsonc
+        # Mesma nova tentativa do ensaio: aqui as migrações já rodaram, e uma recusa por oscilação
+        # deixaria o código antigo no ar com o banco migrado. Recusada, nada é publicado.
+        run: node scripts/with-startup-retry.mjs -- pnpm exec opennextjs-cloudflare deploy --config wrangler.adriano.jsonc

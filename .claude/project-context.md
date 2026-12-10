@@ -14,7 +14,7 @@ Fork do Umami **v3.5.1** (`didisouzacosta/Umami`, branch `main`) rodando na Clou
 | Banco | Postgres via Prisma 7 + `@prisma/adapter-pg`. No Worker, um client por requisição pelo Hyperdrive (`lib/prisma.ts`) |
 | Lint | Biome 2 (`biome.json`): 2 espaços, 100 colunas, aspas simples |
 | Testes | Vitest (unitários); Playwright só nos testes de API (`tests/api`) e na comparação visual (`scripts/visual-compare.mjs`). **Sem testes de interface** (regra do fork) |
-| Deploy | OpenNext (`@opennextjs/cloudflare`) → um Worker; Wrangler. Automático pelo GitHub Actions no push da `main` (`.github/workflows/cloudflare.yml`); a `develop` não tem CI (verificação local) |
+| Deploy | OpenNext (`@opennextjs/cloudflare`) → um Worker; Wrangler. Automático pelo GitHub Actions no push da `main` (`.github/workflows/cloudflare.yml`): migra e depois publica. O PR de promoção roda **Testes e build** (`pnpm verify`), **Ensaio de deploy** (versão sem tráfego + migrações pendentes) e **Scan for secrets**, obrigatórios pela proteção da `main`. A `develop` não tem CI: `pnpm verify` local antes de todo PR. Regra das migrações em `.claude/development-workflow.md` |
 
 ## 2. Cloudflare (o que é deste fork)
 
@@ -23,6 +23,7 @@ Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md
 - Worker `umami` em `https://analytics.adrianosouzacosta.com.br`, só no domínio próprio (workers.dev e prévias desligados), atrás do **Cloudflare Access**. Só a coleta é pública: `/script.js`, `/api/send` e `/api/batch` (ver `CLOUDFLARE.md`).
 - `cloudflare/worker.ts`: grava os cabeçalhos `cf-*` de localização a partir de `request.cf`, limita o login e o 2FA a 10 por minuto por IP e a coleta a 300 por minuto por IP.
 - Postgres (PlanetScale) pelo Hyperdrive, **com cache desligado**. Sem ClickHouse, Kafka nem Redis: `cloudflare/stubs/` os substitui por stubs inertes.
+- **Bibliotecas só do navegador fora do Worker** (UMI-24): `cloudflare/server-stubs.mjs` troca no build do servidor `chart.js`, `rrweb-player` e, quando o `DEFAULT_LOCALE` é vazio ou `en-US`, os locales do `date-fns`. O startup é quase todo o parse do bundle, então código que o servidor não roda custa CPU. Ao importar uma biblioteca de navegador nova num componente renderizado no servidor, avalie um stub igual; ao importar um locale novo em `src/lib/lang.ts`, o teste `cloudflare/server-stubs.test.ts` cobra o nome no stub.
 - **Ícones:** `components/icons.ts` exporta só os ícones usados, e `cloudflare/stubs/lucide-react.js` só embarca esses no servidor. Ao usar um ícone novo, rode `node cloudflare/stubs/generate-lucide-react.mjs`, senão a tela quebra no Worker.
 - **Bundle:** cerca de 3,7 MB gzip, exige o Workers Paid. Cada MB a mais aumenta o arranque a frio. Evite dependências novas pesadas.
 - Diferenças do upstream em `src/`: só `components/icons.ts`, `lib/detect.ts` e `lib/prisma.ts`. **O fork não muda nenhuma tela.**
@@ -60,7 +61,7 @@ Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md
 | `PRIVATE_MODE`, `DISABLE_UPDATES` | Escondem o aviso de versão nova | conferir no `wrangler.jsonc` |
 | `DISABLE_TELEMETRY` | Sem telemetria | ligada |
 | `ENABLE_TEST_CONSOLE` | Habilita `/console/{id}` | desligada |
-| `TWO_FACTOR_ENCRYPTION_KEY` | Sem ela, o 2FA aparece como "não configurado" | conferir |
+| `TWO_FACTOR_ENCRYPTION_KEY` | Sem ela, o 2FA aparece como "não configurado". 64 caracteres hex (256 bits); cifra os segredos TOTP | segredo do Worker desde 2026-12-10 (gerado com `openssl rand -hex 32`, sem cópia fora do Worker: se for trocada, os 2FA ativos param e o admin precisa resetá-los) |
 | `LINKS_URL`, `PIXELS_URL` | Host dos links curtos e pixels | padrão (`/q`, `/p`) |
 
 **E-mail (`src/lib/mail`, só do fork):** binding `MAILER` (Mailer compartilhado, projeto em `MAILER_PROJECT`, padrão `umami`; na instalação do Adriano o projeto `umami` existe no Mailer desde 2026-12-10, remetente `umami@analytics.adrianosouzacosta.com.br`) ou binding `EMAIL` (`send_email` do Email Service) com o remetente em `MAIL_FROM`. `MAIL_PROVIDER` força um deles (`mailer`, `cloudflare`, `log`). Fora de produção, sem binding, o provedor é o `log` (a mensagem sai no console); em produção sem binding, `sendMail` devolve `not_configured`. Em produção nunca loga destinatário, assunto ou corpo; o `log` de desenvolvimento mostra o corpo (para ler o código) e o destinatário mascarado.
@@ -105,6 +106,7 @@ O pnpm 12 é o gerenciador (`packageManager`).
 pnpm install
 pnpm dev               # next dev (precisa de .env com DATABASE_URL); acrescenta um bloco nextjs-agent-rules no AGENTS.md: não commite
 pnpm test              # vitest
+pnpm verify            # antes de todo PR: os passos do CI (lint do fork, pacotes, testes, build) e o Gitleaks
 pnpm lint              # biome lint
 pnpm check:messages    # chaves de i18n faltando
 pnpm build             # build da Cloudflare (OpenNext/webpack); é o que o deploy usa
