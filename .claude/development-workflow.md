@@ -13,7 +13,7 @@ Gerenciador de tarefas: **Kaneo**, workspace *Personal*.
 |---|---|---|
 | branch da tarefa | Cada tarefa (ou subtarefa) nasce numa branch própria, criada a partir da `develop` (ex.: `umi-4-2-magic-link-core`). | Nada |
 | `develop` | **Integração.** Só recebe PRs das branches de tarefa, mergeados. Nada de commit direto. | Nada: a verificação é local (testes, lint dos arquivos tocados e build), antes do PR |
-| `main` | Produção. Só recebe a `develop` promovida. | PRs para a `main`: testes, lint do código do fork e build. Push: o mesmo e, se passar, migrations + deploy em `analytics.adrianosouzacosta.com.br` |
+| `main` | Produção. Só recebe a `develop` promovida. | PRs para a `main`: testes, lint do código do fork, build e busca de segredos (`gitleaks.yml`). Push: o mesmo e, se passar, migrations + deploy em `analytics.adrianosouzacosta.com.br` |
 
 - **Promover `develop` → `main` só quando a `develop` estiver 100% funcional no local** (testes, build e conferência nas telas) e o dono pedir. A promoção é um merge *fast-forward* (`git checkout main && git merge --ff-only develop && git push`), e o push da `main` publica sozinho.
 - Nunca commit direto na `main`, exceto documentação pedida pelo dono.
