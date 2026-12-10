@@ -18,6 +18,10 @@ Gerenciador de tarefas: **Kaneo**, workspace *Personal*.
 - **Promover `develop` → `main` só quando a `develop` estiver 100% funcional no local** (`pnpm verify` e conferência nas telas) e o dono pedir. A promoção é um PR da `develop` para a `main` (`gh pr create --repo didisouzacosta/Umami --base main --head develop`), mergeado só com as três checagens verdes, e o push da `main` publica sozinho.
 - **A `main` é protegida no GitHub** (desde 2026-12-10, UMI-18.3): checagens obrigatórias **Testes e build**, **Ensaio de deploy** e **Scan for secrets**, valendo também para administradores; sem revisor obrigatório e sem exigir branch atualizada (toda promoção cria um merge que a `develop` não tem). Merge com checagem pendente ou vermelha é recusado, e push direto também, salvo de um commit que já passou nas três. Force-push e exclusão da `main` estão bloqueados.
 - Nunca commit direto na `main`: até documentação entra pela `develop` e pela promoção.
+- **Migração compatível com o código no ar.** O deploy da `main` aplica as migrações e só depois publica o Worker novo; se a publicação falhar, o código antigo continua no ar com o banco já migrado. Por isso toda migração precisa funcionar com o código que está em produção: acrescentar coluna, tabela ou índice pode; remover, renomear ou mudar o sentido de um dado, não (faça em duas promoções: primeiro o código para de usar, depois a migração remove).
+  - O resumo do job **Ensaio de deploy**, no PR de promoção, lista as migrações pendentes. Quem promove confere cada uma contra o código no ar antes do merge.
+  - Migração incompatível (como a `28_add_magic_link`, que trocou as senhas e deixou o painel cerca de 15 minutos sem login em 2026-12-10) só é promovida numa janela combinada com o dono.
+  - O papel das migrações no PlanetScale precisa ser membro do papel `postgres`, dono das tabelas de `public` (ver `.claude/docs/auth.md`).
 - **Worktree terminada é apagada na hora.** Vale para qualquer worktree: de sessão, de subagente (`isolation: worktree`) ou criada à mão. Assim que o trabalho dela é integrado na `develop` (ou descartado):
   1. `git worktree remove <caminho>`;
   2. `git worktree prune`;
