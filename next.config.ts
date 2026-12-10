@@ -235,6 +235,8 @@ if (isProd && cloudMode) {
 /** @type {import('next').NextConfig} */
 export default withNextIntl({
   reactStrictMode: false,
+  // AGENTS.md is curated by hand; keep `next dev` from adding its managed agent-rules block.
+  agentRules: false,
   devIndicators: {
     position: 'bottom-right',
   },
