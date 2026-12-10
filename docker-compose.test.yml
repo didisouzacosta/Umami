@@ -2,8 +2,10 @@
 #
 # This is NOT the deployable stack — see docker-compose.yml for that. Databases
 # run on tmpfs and are discarded on `down`, so every run starts from an empty
-# schema (migrations + the default admin user are applied by the umami image on
-# boot via scripts/start-docker.sh).
+# schema (migrations + the built-in admin user are applied by the umami image on
+# boot via scripts/start-docker.sh). There is no password login (migration 28 made
+# every password random): the suite signs in by Magic Link with tokens it plants in
+# the `db` service (tests/api/helpers/auth.ts).
 #
 # Profiles:
 #   postgres    umami + Postgres              -> pnpm test:api
@@ -11,6 +13,7 @@
 #
 # Environment overrides:
 #   UMAMI_TEST_PORT   host port for the app (default 3100, avoids the dev server on 3000)
+#   UMAMI_TEST_DB_PORT  loopback port for Postgres (default 55432)
 #   UMAMI_TEST_IMAGE  image tag to run/build (default umami-test:local)
 #   SKIP_BUILD_GEO    "1" (default) skips the MaxMind download during the image build
 
@@ -39,6 +42,10 @@ x-umami-env: &umami-env
   DISABLE_TELEMETRY: "1"
   DISABLE_UPDATES: "1"
   MCP_ENABLED: "1"
+  # First access (UMI-4.2): the built-in admin has no e-mail, so its first Magic Link
+  # sign-in claims this one. A fake address for the disposable stack only; the real
+  # ADMIN_EMAIL is a Worker secret and never goes in the repository.
+  ADMIN_EMAIL: admin@example.test
 
 services:
   db:
@@ -47,6 +54,10 @@ services:
       POSTGRES_DB: umami
       POSTGRES_USER: umami
       POSTGRES_PASSWORD: umami
+    # Loopback only, so a server outside the stack (e.g. `pnpm dev` with PLAYWRIGHT_BASE_URL)
+    # can use this database while the suite plants Magic Link tokens in it.
+    ports:
+      - "127.0.0.1:${UMAMI_TEST_DB_PORT:-55432}:5432"
     tmpfs:
       - /var/lib/postgresql/data
     healthcheck:

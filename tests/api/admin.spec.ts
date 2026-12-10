@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { login } from './helpers/auth';
+import { signIn } from './helpers/auth';
 import { UNKNOWN_UUID } from './helpers/constants';
 import { createTeam, createUser, deleteTeam, deleteUser } from './helpers/entities';
 
@@ -310,10 +310,8 @@ test.describe('Admin', () => {
     let userToken = '';
 
     test.beforeAll(async ({ admin, api }) => {
-      const created = await createUser(admin);
-
-      userId = created.id;
-      userToken = await login(api, { username: created.username, password: created.password });
+      userId = (await createUser(admin)).id;
+      userToken = await signIn(api, userId);
     });
 
     test.afterAll(async ({ admin }) => {

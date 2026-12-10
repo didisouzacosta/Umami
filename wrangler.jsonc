@@ -34,7 +34,8 @@
       "localConnectionString": "postgresql://umami:umami@127.0.0.1:25432/umami"
     }
   ],
-  // Tentativas de login por IP (senha e 2FA), aplicado em cloudflare/worker.ts.
+  // Tentativas de login por IP (Magic Link e 2FA, cloudflare/rate-limit.ts), aplicado em
+  // cloudflare/worker.ts.
   "ratelimits": [
     {
       "name": "LOGIN_RATE_LIMITER",
@@ -53,9 +54,12 @@
     "DISABLE_TELEMETRY": "1",
     // A Cloudflare manda o cf-connecting-ip; o cliente pode mandar True-Client-IP, que o Umami leria primeiro.
     "CLIENT_IP_HEADER": "cf-connecting-ip",
-    // E-mail (código de acesso e recuperação, src/lib/mail): descomente com o remetente, depois de pôr o
+    // E-mail (Magic Link, src/lib/mail): descomente com o remetente, depois de pôr o
     // domínio dele em Email Sending (Compute → Email Service → Email Sending).
-    // "MAIL_FROM": "Umami <umami@analytics.suaempresa.com.br>"
+    // "MAIL_FROM": "Umami <umami@analytics.suaempresa.com.br>",
+    // Endereço do painel, base do link do Magic Link (src/lib/magic-link). Obrigatório em produção:
+    // o link só é montado a partir dele, nunca do host do pedido; sem ele, nenhum link é enviado.
+    // "APP_URL": "https://analytics.suaempresa.com.br"
   },
   // Envio pelo Cloudflare Email Service. Descomente junto com o MAIL_FROM acima.
   // "send_email": [{ "name": "EMAIL" }],
@@ -63,6 +67,9 @@
   //   DATABASE_URL  postgresql://hyperdrive.invalid/postgres (sem senha de propósito: o Umami só lê o
   //                 esquema; as consultas vão pelo Hyperdrive, que guarda a senha do banco)
   //   APP_SECRET    texto aleatório, `openssl rand -hex 32`
+  //   ADMIN_EMAIL   e-mail do primeiro admin (UMI-4.2): enquanto nenhum usuário tiver esse e-mail, o
+  //                 Magic Link pedido com ele entra como o admin mais antigo e grava o e-mail. Não
+  //                 existe mais `admin`/`umami`. `npx wrangler secret put ADMIN_EMAIL`; nunca no repositório.
   "observability": {
     "enabled": true,
     "logs": { "enabled": true, "head_sampling_rate": 1 },

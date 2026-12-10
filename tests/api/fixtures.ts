@@ -1,6 +1,6 @@
 import { test as base, request } from '@playwright/test';
 import { ApiClient } from './client';
-import { login } from './helpers/auth';
+import { signIn } from './helpers/auth';
 import { SHARE_CONTEXT_HEADER, SHARE_TOKEN_HEADER } from './helpers/constants';
 import { readSeedState, type SeedState } from './seed/state';
 
@@ -21,11 +21,11 @@ interface WorkerFixtures {
 interface TestFixtures {
   /** Unauthenticated client. */
   api: ApiClient;
-  /** Logged in as the built-in admin (owns the seeded website, link, pixel, team). */
+  /** Signed in as the built-in admin (owns the seeded website, link, pixel, team). */
   admin: ApiClient;
-  /** Logged in as the seeded regular user (owns website2, member of the seeded team). */
+  /** Signed in as the seeded regular user (owns website2, member of the seeded team). */
   user: ApiClient;
-  /** Logged in as the seeded view-only user, who owns nothing. */
+  /** Signed in as the seeded view-only user, who owns nothing. */
   viewer: ApiClient;
   /** Authenticated with an admin API key (`umami_…`) instead of a session token. */
   apiKey: ApiClient;
@@ -43,9 +43,10 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
       const raw = new ApiClient(context);
 
       try {
-        const admin = await login(raw, seed.admin);
-        const user = await login(raw, seed.user);
-        const viewer = await login(raw, seed.viewer);
+        // No password login (UMI-4): each worker signs in by Magic Link (helpers/auth.ts).
+        const admin = await signIn(raw, seed.admin.id);
+        const user = await signIn(raw, seed.user.id);
+        const viewer = await signIn(raw, seed.viewer.id);
 
         const created = await raw
           .bearer(admin)

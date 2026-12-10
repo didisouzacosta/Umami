@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { login } from './helpers/auth';
+import { signIn } from './helpers/auth';
 import { UNKNOWN_UUID } from './helpers/constants';
 import { createUser, deleteUser, uniqueName } from './helpers/entities';
 
@@ -165,22 +165,13 @@ test.describe('Account', () => {
     });
   });
 
-  test.describe('Password', () => {
+  test.describe('Sessions', () => {
     test.describe.configure({ mode: 'serial' });
 
     let userId = '';
-    let username = '';
-    let password = '';
-    let token = '';
-    const newPassword = 'changed-password-1';
 
-    test.beforeAll(async ({ admin, api }) => {
-      const created = await createUser(admin);
-
-      userId = created.id;
-      username = created.username;
-      password = created.password;
-      token = await login(api, { username, password });
+    test.beforeAll(async ({ admin }) => {
+      userId = (await createUser(admin)).id;
     });
 
     test.afterAll(async ({ admin }) => {
@@ -189,59 +180,47 @@ test.describe('Account', () => {
       }
     });
 
-    test('POST /api/me/password validates the body', async ({ api }) => {
-      const client = api.bearer(token);
-      const short = await client.post('/api/me/password', {
-        currentPassword: password,
-        newPassword: 'short',
-      });
-      const missingCurrent = await client.post('/api/me/password', { newPassword });
-      const missingNew = await client.post('/api/me/password', { currentPassword: password });
-
-      expect(short.status).toBe(400);
-      expect(missingCurrent.status).toBe(400);
-      expect(missingNew.status).toBe(400);
+    test('POST /api/me/sessions/revoke rejects anonymous and API key callers', async ({
+      api,
+      apiKey,
+    }) => {
+      expect((await api.post('/api/me/sessions/revoke')).status).toBe(401);
+      // API keys are blocked on /api/me/sessions.
+      expect((await apiKey.post('/api/me/sessions/revoke')).status).toBe(401);
     });
 
-    test('POST /api/me/password rejects a wrong current password', async ({ api }) => {
-      const response = await api
-        .bearer(token)
-        .post('/api/me/password', { currentPassword: 'wrong-password', newPassword });
+    test('POST /api/me/sessions/revoke signs out every session but keeps API keys', async ({
+      api,
+    }) => {
+      const current = await signIn(api, userId);
+      const other = await signIn(api, userId);
+      const created = await api.bearer(current).post('/api/me/api-keys', { name: 'revoke-spec' });
 
-      expect(response.status).toBe(400);
-      expect(response.body.error.message).toBe('Current password is incorrect');
-    });
+      expect(created.status).toBe(200);
 
-    test('POST /api/me/password rejects anonymous and API key callers', async ({ api, apiKey }) => {
-      const body = { currentPassword: password, newPassword };
-
-      expect((await api.post('/api/me/password', body)).status).toBe(401);
-      expect((await apiKey.post('/api/me/password', body)).status).toBe(401);
-    });
-
-    test('POST /api/me/password changes the password and replaces the session', async ({ api }) => {
-      const response = await api
-        .bearer(token)
-        .post('/api/me/password', { currentPassword: password, newPassword });
+      const response = await api.bearer(current).post('/api/me/sessions/revoke');
 
       expect(response.status).toBe(200);
-      expect(response.body).toMatchObject({ id: userId, username, role: 'user' });
-      expect(response.body).not.toHaveProperty('password');
+      expect(response.body).toEqual({ ok: true });
+      expect(response.body).not.toHaveProperty('token');
 
-      // Tokens are bound to the password hash, so the old session is rejected while the caller
-      // stays signed in with the session issued for the new password.
-      const stale = await api.bearer(token).get('/api/me');
-      const issued = await api.bearer(response.body.token).get('/api/me');
-      const oldLogin = await api.post('/api/auth/login', { username, password });
-      const newToken = await login(api, { username, password: newPassword });
-      const fresh = await api.bearer(newToken).get('/api/me');
+      // Sessions are bound to the password fingerprint, which the revoke replaced: every one
+      // falls, the caller's included. API keys do not depend on it.
+      expect((await api.bearer(current).get('/api/me')).status).toBe(401);
+      expect((await api.bearer(other).get('/api/me')).status).toBe(401);
 
-      expect(stale.status).toBe(401);
-      expect(issued.status).toBe(200);
-      expect(issued.body.user.id).toBe(userId);
-      expect(oldLogin.status).toBe(401);
+      const viaKey = await api.bearer(created.body.key).get('/api/me');
+
+      expect(viaKey.status).toBe(200);
+      expect(viaKey.body.user.id).toBe(userId);
+
+      // A new Magic Link still signs the user in.
+      const fresh = await api.bearer(await signIn(api, userId)).get('/api/me');
+
       expect(fresh.status).toBe(200);
       expect(fresh.body.user.id).toBe(userId);
+
+      await api.bearer(await signIn(api, userId)).del(`/api/me/api-keys/${created.body.id}`);
     });
   });
 

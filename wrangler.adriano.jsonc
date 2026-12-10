@@ -27,7 +27,7 @@
       "binding": "WORKER_SELF_REFERENCE",
       "service": "umami"
     },
-    // E-mail (código de acesso e recuperação) pelo Mailer compartilhado (src/lib/mail). O projeto
+    // E-mail (Magic Link) pelo Mailer compartilhado (src/lib/mail). O projeto
     // "umami" precisa existir em PROJECTS no wrangler.jsonc do Mailer.
     {
       "binding": "MAILER",
@@ -43,7 +43,8 @@
       "id": "29c54360eb9948deb1657c2811f37d9e"
     }
   ],
-  // Sign-in attempts per IP (password and 2FA), enforced in cloudflare/worker.ts.
+  // Sign-in attempts per IP (Magic Link and 2FA, cloudflare/rate-limit.ts), enforced in
+  // cloudflare/worker.ts.
   "ratelimits": [
     {
       "name": "LOGIN_RATE_LIMITER",
@@ -63,13 +64,20 @@
     // Cloudflare sets cf-connecting-ip; clients can send True-Client-IP, which Umami reads first.
     "CLIENT_IP_HEADER": "cf-connecting-ip",
     // Chave do projeto no Mailer (src/lib/mail).
-    "MAILER_PROJECT": "umami"
+    "MAILER_PROJECT": "umami",
+    // Base of the Magic Link sent by e-mail (src/lib/magic-link). Required in production: the link
+    // is built only from it, never from the request's host; without it no link is sent.
+    "APP_URL": "https://analytics.adrianosouzacosta.com.br"
   },
   // Secrets, set with `wrangler secret put` or `wrangler deploy --secrets-file`:
   //   DATABASE_URL  any URL with the postgresql scheme and no credentials, such as
   //                 postgresql://hyperdrive.invalid/postgres. Umami reads only its scheme here;
   //                 queries go through Hyperdrive. Migrations use the real URL, from your machine.
   //   APP_SECRET    random string, `openssl rand -hex 32`
+  //   ADMIN_EMAIL   e-mail of the first admin (UMI-4.2): while no user has it, a Magic Link asked for
+  //                 it signs in as the oldest admin and records it. Set once with
+  //                 `wrangler secret put ADMIN_EMAIL --config wrangler.adriano.jsonc`; the value never
+  //                 goes in this public repository. Deploys keep Worker secrets, so CI needs nothing.
   "observability": {
     "enabled": true,
     "logs": { "enabled": true, "head_sampling_rate": 1 },

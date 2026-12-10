@@ -4,13 +4,18 @@
  * sync by hand — they change rarely.
  */
 
-/** Created by prisma/migrations/01_init on first boot. */
+/**
+ * Created by prisma/migrations/01_init on first boot. Migration 28 replaced its password
+ * with a random one (no password login since UMI-4); the suite signs it in by Magic Link.
+ */
 export const ADMIN_USER = {
   id: '41e2b680-648e-4b09-bcd7-3e2b10c06264',
   username: 'admin',
-  password: 'umami',
   role: 'admin',
 } as const;
+
+/** ADMIN_EMAIL of the test stack (docker-compose.test.yml): the admin claims it on first sign-in. */
+export const ADMIN_EMAIL = 'admin@example.test';
 
 export const ROLES = {
   admin: 'admin',

@@ -44,16 +44,20 @@ export async function deleteWebsite(client: ApiClient, websiteId: string) {
   await client.del(`/api/websites/${websiteId}`);
 }
 
+export function uniqueEmail(prefix = 'user') {
+  return `${uniqueName(prefix)}@example.test`;
+}
+
+/** Creating a user takes a name, an e-mail and a role; there is no password (UMI-4.6). */
 export async function createUser(admin: ApiClient, overrides: Record<string, unknown> = {}) {
-  const password = 'throwaway-password';
   const response = await admin.post('/api/users', {
     username: uniqueName('user'),
-    password,
+    email: uniqueEmail(),
     role: 'user',
     ...overrides,
   });
 
-  return { ...assertStatus(response, 200, 'create user').body, password };
+  return assertStatus(response, 200, 'create user').body;
 }
 
 export async function deleteUser(admin: ApiClient, userId: string) {

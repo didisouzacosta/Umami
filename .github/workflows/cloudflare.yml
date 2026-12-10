@@ -9,6 +9,9 @@
 #   CLOUDFLARE_ACCOUNT_ID  id da conta
 #   DIRECT_DATABASE_URL    URL direta do Postgres, só para as migrations (opcional: sem ela, não migra)
 # Sem CLOUDFLARE_API_TOKEN o deploy é pulado com um aviso (nada vai para produção).
+# Os segredos do Worker (APP_SECRET, DATABASE_URL, ADMIN_EMAIL) ficam no próprio Worker
+# (`wrangler secret put … --config wrangler.adriano.jsonc`) e o deploy os mantém: não vão para o GitHub.
+# A APP_URL é uma variável comum, em wrangler.adriano.jsonc.
 name: Cloudflare
 
 on:
