@@ -83,6 +83,112 @@ find src -name '*.test.tsx' | wc -l
 find src -name '*.test.ts' | wc -l
 ```
 
+## Redesign do upstream (avaliação)
+
+Experimento local da E0.1.2 (`UMR-70`, 2026-12-10): `upstream/redesign` (`a6936c97d`) juntada com a `develop` (`8bbd29c5f`) numa worktree descartável, com build da Cloudflare, medida do bundle e teste com `pnpm dev`. Sem upload, sem PR; worktree e branch apagadas no fim. Só fatos: a escolha da base fica para a E0.1.3 (`UMR-71`).
+
+**Resultado: critério 1 parcial, critério 2 reprovado, critério 3 parcial.** Pela regra da E0.1, a base nova não é recomendada como está. A branch também não está na `master` do upstream (veja Maturidade), então a E0.1.3 decide entre esperar a publicação ou seguir sobre o zen 0.255.
+
+### Os três critérios
+
+| # | Critério | Resultado | Evidência |
+|---|---|---|---|
+| 1 | Compila e abre com a nossa adaptação | **Parcial** | **Compila** (`pnpm build` sem erro) e **abre** (`pnpm dev`): login por Magic Link, lista de sites, criar site, visão geral do site com o gráfico novo (Recharts), Configurações › Segurança; coleta ok (`/script.js` 200, 10 POSTs em `/api/send` 200, 10 linhas em `website_event`). Mas não foi só mecânico: 70 conflitos, ajuste manual em 8 arquivos (lista abaixo), e duas telas nossas continuam quebradas no zen 1.0: `LoginForm` e `MagicLinkPage` usam a API do 0.255 (`onPress`, `isLoading`, `variant="primary"`/`"quiet"`). Na prática, "Enviar de novo" e "Usar outro e-mail" não fazem nada (o React avisa que ignora `onPress`) e o botão principal perde o estilo. `tsc --noEmit`: 19 erros, 5 deles por causa do zen 1.0 nessas duas telas e 1 no próprio upstream (`ExpandedViewModal`); os outros 13 estão em arquivos que o merge não tocou (`cloudflare/worker.ts`, `cloudflare/migrate-status.test.ts`, `.next/types`). O `wrangler dev` (runtime do Worker) não foi testado. |
+| 2 | Bundle do servidor e comprimido crescem no máximo 10% | **Reprovou** | Servidor (`worker.js`): **+16,2%** (12.311.425 → 14.304.750 bytes). Comprimido (gzip do `wrangler`): **+9,95%** (3.365,34 → 3.700,11 KiB), dentro do limite por pouco. Upload total: +14,2%. O Recharts entra no bundle do servidor (124 ocorrências no `handler.mjs`), porque o gráfico renderiza no SSR, diferente do Chart.js, que hoje é trocado por um stub. Como o startup é quase todo parse, ele deve crescer na mesma proporção (estimativa, sem upload). |
+| 3 | Tokens aceitam a linha do Sentinel por sobrescrita | **Parcial** | O zen 1.0 troca os `--zen-*` pelos tokens do shadcn (`--background`, `--card`, `--primary`, `--radius`…), e o Tailwind 4 passa a ser compilado pelo app, então os tokens de tema do Tailwind (`--font-*`, `--text-*`, `--shadow-*`, `--spacing`) também podem ser sobrescritos. Dos 23 tokens de cor do Sentinel, **15 têm par direto** e entram só por sobrescrita. **8 não têm par** (`fg-subtle`, `accent-hover`, `accent-subtle`, `accent-text`, `fatal`, `debug`, `backdrop`, `shadow-overlay`), e nenhum `-bg` de status existe. Eles viram tokens nossos, mais regras de CSS por `data-slot`/`data-variant` (o zen 1.0 expõe esses dois atributos) no arquivo de tema. Ainda é sobrescrita, sem fork nem reescrita do zen, mas não só por token. Mapeamento abaixo. |
+
+### O que muda na `upstream/redesign`
+
+- **Dependências** (`package.json`): `@umami/react-zen` `^0.255.0` → `^1.0.16`; entram `@base-ui/react` `^1.8.0`, `recharts` `^3.11.1`, `tailwindcss` e `@tailwindcss/postcss` `^4.3.5`; saem `chart.js`, `chartjs-adapter-date-fns`, `motion` e `node-fetch`. O `engines.pnpm` vira `>=12.3.4` e o `pnpm-workspace.yaml` ganha a opção `permissions`, que o pnpm 12.3.4 não reconhece (o `pnpm install` falha até ela sair).
+- **react-zen 1.0** (1.0.16 e 1.0.17 publicados em 2026-12-07): sobre o Base UI, no padrão do shadcn ("base-vega"). Componentes com `data-slot` e `data-variant`; variantes de botão `default`, `outline`, `secondary`, `ghost`, `destructive` e `link`. Sem `Modal` (vira `Dialog` + `DialogContent`). `Column`, `Row`, `Text`, `Grid`, `Box`, `Form*` e `PasswordField` continuam exportados. O pacote importa no topo `shiki/core`, `@tanstack/react-table`, `react-day-picker`, `react-hook-form`, `embla-carousel-react` e `@react-spring/web`, e depende de `lucide-react` `^0.555` (o app usa `^1.74`).
+- **Tema:** tokens do shadcn com 5 paletas por `[data-palette]`; escuro pela classe `.dark` (hoje é `[data-theme]`); fundo da página em `--page`, com a barra lateral derivada dele. O app passa a importar `src/app/tailwind.css` (`@import "tailwindcss"` + `@umami/react-zen/styles.css`), e o `global.css` do upstream sobrescreve `--primary` (o mesmo azul-500 de hoje), `--page`, abas, skeleton e diálogo aninhado.
+- **Gráficos:** Recharts no lugar do Chart.js, com cores por `--chart-1…5`.
+- **Telas:** 607 arquivos (+28.429/−12.249 linhas), 327 deles em `src/app/(main)`: barra lateral e top nav novas, `MetricsChartPanel`, tempo real, erros, performance e atribuição redesenhados, segmented controls e skeletons.
+
+### Maturidade
+
+- **Não está na `master` do upstream** e não há PR dela. A `master` está na 3.5.1 (2026-12-01, último merge em 2026-12-02).
+- **114 commits exclusivos**, todos de um autor (Mike Cao), de 2026-11-23 a 2026-12-06: 52 na semana de 23/11 e 62 na de 30/11 (de 3 a 18 por dia). Os "235 commits desde 2026-11-01" do grooming contam também os da `master`. A branch foi atualizada com a `master` em 2026-12-01 (merge-base `1cf3962e2`) e está 4 commits atrás dela.
+- Últimos commits (5 e 6/12): ajustes finos (ícone de anotações, toggle de tipo de gráfico, `SECTION_GAP`, páginas de erro), ou seja, ainda em acabamento.
+
+### Conflitos com o fork
+
+- O fork mudou **347** arquivos desde a `upstream/master`, e a `upstream/redesign` mudou **607**; **75** se sobrepõem. Merge simulado (`git merge-tree`): **70 conflitos**.
+  - **54** em `public/intl/messages/*.json`: os dois lados acrescentam ou removem chaves; resolvidos por merge de chaves em 3 vias, sem nenhuma chave em conflito real.
+  - **3** de pacotes (`package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`): união das dependências e lockfile regerado.
+  - **13** de código, quase todos onde trocamos senha por Magic Link e o upstream redesenhou a mesma tela: `App.tsx`, `admin/users/UserAddForm.tsx`, `admin/users/UsersTable.tsx`, `admin/users/[userId]/UserEditForm.tsx`, `settings/profile/ProfileSettings.tsx` (apagado pelo upstream), `settings/security/{PasswordChangeButton,PasswordEditForm,UserSecurityPage.test,UserSecurityPage}.tsx`, `login/LoginForm.tsx`, `components/messages.ts`, `modals/PasswordChangeRequiredModal.tsx`, `modals/TwoFactorDisableModal.tsx`.
+- Ficar com o nosso lado trecho a trecho quebrou a sintaxe (`App.tsx`, `TwoFactorDisableModal.tsx`). O que funcionou: pegar a versão do upstream e reaplicar o nosso diff de cada arquivo.
+- **Ajuste manual necessário (8 arquivos):** reaplicar a remoção de senha em `App.tsx`, `UsersTable.tsx`, `UserEditForm.tsx`, `UserSecurityPage.tsx` e `TwoFactorDisableModal.tsx`; reescrever `SignOutEverywhereButton.tsx` (usava `Modal`) no `Dialog` do zen 1.0; acrescentar 8 ícones ao `src/components/icons.ts` (`ArrowDown`, `ArrowUp`, `ChartLine`, `List`, `ListOrdered`, `MessageSquare`, `Server`, `TrendingDown`) e regerar o stub do lucide; tirar `permissions` do `pnpm-workspace.yaml`. **Falta ainda:** portar `LoginForm.tsx` e `MagicLinkPage.tsx` para o zen 1.0.
+
+### Bundle (mesma máquina, mesmo método)
+
+| Medida | `develop` | `develop` + `upstream/redesign` | Variação |
+|---|---|---|---|
+| `worker.js` (servidor) | 12.311.425 B | 14.304.750 B | **+16,2%** |
+| `handler.mjs` do OpenNext | 12.707.778 B | 14.703.058 B | +15,7% |
+| Total Upload (`wrangler`) | 13.716,82 KiB | 15.663,42 KiB | +14,2% |
+| gzip (`wrangler`, comprimido) | 3.365,34 KiB | 3.700,11 KiB | **+9,95%** |
+| `worker.js` em `gzip -9` | 2.760.218 B | 3.098.718 B | +12,3% |
+
+A base medida agora (12,3 MB e 3,37 MB em gzip) é um pouco menor que os números do `CLOUDFLARE.md` (12,6 MB e 3,7 MB). A comparação vale pelas duas colunas, medidas juntas. Possível mitigação, não testada: um stub do Recharts no servidor, como o do Chart.js (UMI-24.2), se o gráfico puder nascer só no navegador.
+
+### Tokens: Sentinel → react-zen 1.0
+
+Adaptação da seção 7 de [`sentinel-reference.md`](sentinel-reference.md) para os tokens do zen 1.0 (`node_modules/@umami/react-zen/styles.css`, blocos `:root` e `.dark`). Cobre: o token do zen recebe o valor do Sentinel em claro e escuro, nos mesmos seletores do zen e carregado depois dele (como o `global.css` do upstream já faz com `--primary` e `--page`).
+
+| Sentinel | react-zen 1.0 | Cobre? |
+|---|---|---|
+| canvas | `--page` (fundo do `body`; a barra lateral deriva dele) | Sim |
+| surface | `--card`, `--background` | Sim |
+| raised | `--popover` (diálogo, menu, toast) | Sim |
+| subtle | `--muted`, `--accent` (hover e item ativo), `--secondary` | Sim (no shadcn, `--accent` é o hover neutro, não a cor da marca) |
+| sidebar | `--sidebar` (o zen força `var(--page)`: sobrescrever nos mesmos seletores) | Sim |
+| border | `--border`, `--sidebar-border` | Sim, mas o `Card` e o `DialogContent` usam `ring-foreground/10`, não `--border`: regra por `[data-slot="card"]`/`[data-slot="dialog-content"]` |
+| border-strong | `--input` (borda dos campos) | Sim |
+| fg / fg-muted | `--foreground` (+ `--card-foreground`, `--popover-foreground`…) / `--muted-foreground` | Sim |
+| fg-subtle | — | Não: token nosso (placeholder e metadados usam `--muted-foreground`) |
+| accent / accent-fg | `--primary`, `--ring`, `--sidebar-primary`, `--chart-1` / `--primary-foreground` | Sim |
+| accent-hover | — (o botão usa `bg-primary/80`) | Não: regra por `[data-slot="button"][data-variant="default"]:hover` |
+| accent-subtle / accent-text | — (links usam `text-primary`) | Não: tokens nossos |
+| error | `--destructive` | Sim (sem `-bg`: o zen usa `destructive/10`) |
+| warning / info / success | `--warning`, `--info`, `--success` (extensão do zen) | Sim (sem `-bg`: derivar com `color-mix`, como o `.badge-success` do upstream) |
+| fatal / debug | — | Não: tokens nossos, se o Umami precisar desses níveis |
+| backdrop | — (`bg-black/50` no overlay) | Não: regra por `[data-slot="dialog-overlay"]` |
+| shadow-overlay | `--shadow-md` do Tailwind (popover) | Parcial: global, pega tudo que usa `shadow-md` |
+| fontes | `--font-sans` (o upstream já põe a Inter), `--font-mono` | Sim |
+| raio | `--radius` = 10px dá sm 6, md 8 (botão, campo, popover), lg 10 (cartão), xl 14 (diálogo), 2xl 18 | Quase: diálogo 14 px em vez de 12, bottom sheet 18 em vez de 16 |
+| tipografia | `--text-*` do Tailwind; o zen usa `text-sm` (14 px) nos controles | Parcial: o `body-s` de 13 px do Sentinel exige mudar `--text-sm` no app inteiro ou regras por `data-slot` |
+| espaçamento | `--spacing` (4 px, igual ao Sentinel) | Sim |
+| escuro | classe `.dark` (o zen não lê `[data-theme]`) | Sim, com o tema aplicado como classe |
+| gráficos | `--chart-1…5` (Recharts) | Sim, melhor que hoje (`THEME_COLORS` em hex) |
+
+### Como medir
+
+```bash
+git fetch upstream redesign master
+# maturidade e conflitos, sem worktree
+git rev-list --left-right --count upstream/redesign...upstream/master        # 114 4
+git log --format='%ad' --date=short upstream/master..upstream/redesign | sort | uniq -c
+git merge-tree --write-tree --name-only --no-messages develop upstream/redesign | tail -n +2 | wc -l   # 70
+# experimento
+git worktree add -b exp/umr-70-upstream-redesign /private/tmp/umr-70-exp develop
+cd /private/tmp/umr-70-exp
+pnpm install --frozen-lockfile && pnpm build
+pnpm exec wrangler deploy --dry-run --outdir /tmp/umr70-base    # "Total Upload … / gzip …"; servidor = tamanho do worker.js no outdir
+git merge --no-ff --no-commit upstream/redesign                  # resolver os conflitos (veja acima)
+pnpm install --no-frozen-lockfile
+node cloudflare/stubs/generate-lucide-react.mjs
+pnpm build
+pnpm exec wrangler deploy --dry-run --outdir /tmp/umr70-exp
+pnpm exec tsc --noEmit
+# abrir: Postgres descartável + pnpm dev com variáveis só de teste (sem o .env)
+docker run -d --name umr-70-pg -e POSTGRES_USER=umami -e POSTGRES_PASSWORD=umami -e POSTGRES_DB=umami -p 127.0.0.1:25433:5432 postgres:17-alpine
+DATABASE_URL=postgresql://umami:umami@127.0.0.1:25433/umami pnpm run db:migrate
+DATABASE_URL=postgresql://umami:umami@127.0.0.1:25433/umami APP_SECRET=<teste> ADMIN_EMAIL=<teste> APP_URL=http://localhost:3070 pnpm dev --port 3070
+# limpeza
+cd - && git worktree remove --force /private/tmp/umr-70-exp && git worktree prune && git branch -D exp/umr-70-upstream-redesign
+```
+
 ## O que a E0 precisa fechar aqui
 
 1. Tokens: cores semânticas (claro e escuro, com o contraste AA testado), tipografia, espaçamento, raios, sombras, z-index e movimento.
