@@ -9,12 +9,13 @@ Repaginar **todas** as telas do painel na mesma linha visual do painel do Sentin
 ## 2. Regras do redesign
 
 1. **Função intocada.** Nada muda em rotas, APIs, queries, permissões, regras de negócio ou textos de produto (salvo ajuste de copy aprovado). O critério de aceite de toda tela é **fazer exatamente o que faz hoje**.
-2. **Design system primeiro.** Nenhuma tela é redesenhada antes do design system estar aprovado no Figma e disponível no código (etapa 0).
-3. **Layout aprovado antes do código.** Cada tela tem quadros no Figma (375, 768 e 1440 px, claro e escuro, com os estados e modais) aprovados pelo Adriano.
+2. **Design system primeiro.** Nenhuma tela é redesenhada antes do design system estar aprovado no FigCraft e disponível no código (etapa 0).
+3. **Layout aprovado antes do código.** Cada tela tem quadros no FigCraft (375, 768 e 1440 px, claro e escuro, com os estados e modais) aprovados pelo Adriano.
 4. **Uma tela por vez, de ponta a ponta.** Layout, testes, implementação, revisão, aprovação, commit. **O código visual antigo daquela tela sai no mesmo commit.**
 5. **Tokens, não valores soltos.** Cores, espaçamentos, raios, sombras e tipografia saem dos tokens. Um teste de padrões (como o do Sentinel) falha se uma tela usar hex, `style` com cor ou medida solta, `confirm()` ou `alert()`. Ele tem uma lista de exceções que **só pode encolher** e termina vazia.
 6. **Conflito mínimo com o upstream.** O tema fica nos tokens `--zen-*` em um único arquivo de tema. Os componentes de layout novos ficam em uma pasta própria (`src/components/ds/`). As telas são trocadas inteiras, nunca remendadas linha a linha.
-7. **i18n preservado.** Todo texto visível continua vindo dos arquivos de idioma (`useMessages`). Nada de texto fixo no componente.
+7. **FigCraft, sempre.** O design system (variáveis, estilos e componentes) e todo layout são feitos no FigCraft, pelo MCP local `figcraft-app`. Nada vai para o Figma. Sem o FigCraft na sessão, a tarefa para e o dono é avisado; não há caminho alternativo.
+8. **i18n preservado.** Todo texto visível continua vindo dos arquivos de idioma (`useMessages`). Nada de texto fixo no componente.
 
 ## 3. Estratégia técnica
 
@@ -22,13 +23,13 @@ Repaginar **todas** as telas do painel na mesma linha visual do painel do Sentin
 |---|---|---|
 | Base de componentes | Manter o `@umami/react-zen` e aplicar a identidade do Sentinel pelos tokens `--zen-*` | É a menor mudança possível. As telas continuam funcionando enquanto são trocadas, e o conflito com o upstream fica pequeno |
 | Tema | Tokens semânticos do Sentinel (canvas, surface, raised, subtle, border, fg, accent, status), claro e escuro, mapeados nos `--zen-*` | A mesma linha visual sem copiar o código Vue do Sentinel |
-| Componentes próprios | `src/components/ds/`: AppShell, Sidebar, TopBar, PageHeader, PageContainer, SectionNav, Card, Stat, EmptyState, Alert, ConfirmDialog, Toaster, Skeleton | Onde o react-zen não cobre o padrão do Sentinel. Os nomes batem com os componentes do Figma |
+| Componentes próprios | `src/components/ds/`: AppShell, Sidebar, TopBar, PageHeader, PageContainer, SectionNav, Card, Stat, EmptyState, Alert, ConfirmDialog, Toaster, Skeleton | Onde o react-zen não cobre o padrão do Sentinel. Os nomes batem com os componentes do FigCraft |
 | Largura do conteúdo | `max-width` de 1152 px centralizado; telas de formulário com 768 px; padding de 16 px no celular e 24 px a partir de 640 px | É a regra do Sentinel, que o Adriano quer manter |
 | Navegação | Sidebar fixa de 240 px a partir de 1024 px; abaixo disso, gaveta de 288 px. Seções da sidebar por contexto (site, configurações, admin) | Substitui a navegação atual do Umami pela do Sentinel |
 | Fontes | Inter (já usada) e JetBrains Mono para ids, códigos e scripts | É a mesma tipografia do Sentinel |
 | Ícones | `lucide-react` (já usado). Ícone novo → rodar `node cloudflare/stubs/generate-lucide-react.mjs` | O Worker só embarca os ícones listados no stub |
 | Gráficos | Manter a biblioteca atual e mudar só as cores, a grade e o tooltip pelos tokens | Os gráficos são função (dados), não visual |
-| Layout | Figma: arquivo **"Umami · Redesign do painel"**, com as páginas Fundação, Componentes, Telas, Interações e Celular | É o mesmo processo do Sentinel |
+| Design system e layout | FigCraft (app local, MCP `figcraft-app`): arquivo **"Umami · Redesign do painel"** (`.figcraft`), com as páginas Fundação, Componentes, Telas, Interações e Celular; onde o arquivo mora é decidido na E0.1 | Ferramenta local e aberta, operada pelo agente via MCP; o processo é o mesmo do Sentinel, só a ferramenta muda |
 
 ## 4. Etapas
 
@@ -36,7 +37,7 @@ Cada etapa vira uma ou mais tarefas no Kaneo, e cada tarefa segue o ciclo da rot
 
 | # | Etapa | Entrega |
 |---|---|---|
-| 0 | **Design system** | Diagnóstico do visual atual; tokens claro e escuro mapeados nos `--zen-*`; tipografia, espaçamento, raios, sombras e movimento; componentes no Figma e no código (botões, inputs, selects, checkbox e switch, badges, cards, tabelas, abas, menus, modais, confirmação, toasts, alertas, empty state, skeleton, paginação, filtros, seletor de datas, gráficos); regras de layout (largura máxima, grid, breakpoints); galeria de componentes; teste de padrões |
+| 0 | **Design system** | Diagnóstico do visual atual; tokens claro e escuro mapeados nos `--zen-*`; tipografia, espaçamento, raios, sombras e movimento; componentes no FigCraft e no código (botões, inputs, selects, checkbox e switch, badges, cards, tabelas, abas, menus, modais, confirmação, toasts, alertas, empty state, skeleton, paginação, filtros, seletor de datas, gráficos); regras de layout (largura máxima, grid, breakpoints); galeria de componentes; teste de padrões |
 | 1 | **Estrutura do app** | AppShell (sidebar, top bar, breadcrumb, gaveta no celular), PageHeader, PageContainer, menu do usuário (tema, idioma, sair) |
 | 2 | **Autenticação** | Login, 2FA, logout, SSO (ver o mapa). **O login é a primeira tela de ponta a ponta**: implementa e arranca o código velho do login |
 | 3 | **Entrada e sites** | Lista de sites (vazio e com dados), criar e editar site, código de rastreio |
@@ -51,7 +52,7 @@ A ordem exata e as tarefas de cada etapa estão no [`screen-map.md`](screen-map.
 
 ## 5. Ciclo de cada tela (resumo)
 
-Análise da tela atual (o que faz, como chega, permissões, estados) → tarefa no Kaneo com critérios de aceite → layout no Figma aprovado → teste que trava o comportamento atual (vermelho/verde) → implementação com o design system → remoção do código visual antigo → `pnpm test`, `pnpm lint` e `pnpm build` → capturas em 375 e 1440, claro e escuro → `/code-review` → `/security-review` → aprovação do Adriano → commit → tarefa em `done`.
+Análise da tela atual (o que faz, como chega, permissões, estados) → tarefa no Kaneo com critérios de aceite → layout no FigCraft aprovado → teste que trava o comportamento atual (vermelho/verde) → implementação com o design system → remoção do código visual antigo → `pnpm test`, `pnpm lint` e `pnpm build` → capturas em 375 e 1440, claro e escuro → `/code-review` → `/security-review` → aprovação do Adriano → commit → tarefa em `done`.
 
 ## 6. Riscos
 

@@ -33,7 +33,7 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 
 | Código | Tarefa | Entrega |
 |---|---|---|
-| E0.1 · UMR-1 | Diagnóstico do visual atual e decisões do design system | Tabela "onde estamos", decisões técnicas e criação do arquivo Figma |
+| E0.1 · UMR-1 | Diagnóstico do visual atual e decisões do design system | Tabela "onde estamos", decisões técnicas e criação do arquivo do FigCraft |
 | E0.2 · UMR-2 | Fundação: tokens de cor, tipografia, espaçamento, raios, sombras e movimento | `--zen-*` mapeados nos tokens do Sentinel (claro e escuro); fontes; teste de contraste |
 | E0.3 · UMR-3 | Componentes base | Botões, campos, selects, checkbox, switch, segmented, badges, tags e avatar |
 | E0.4 · UMR-4 | Superfícies e dados | Card, métrica, tabela/DataGrid, paginação, abas, lista de descrição, vazio e skeleton |

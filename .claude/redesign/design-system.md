@@ -12,7 +12,7 @@
 
 1. Tokens: cores semânticas (claro e escuro, com o contraste AA testado), tipografia, espaçamento, raios, sombras, z-index e movimento.
 2. Layout: largura máxima (1152 px; 768 px em formulários), padding, breakpoints (640/768/1024), grids, sidebar (240 px) e gaveta (288 px), top bar (56 px).
-3. Componentes: cada um com variantes, tamanhos e estados, e o nome igual ao do Figma.
+3. Componentes: cada um com variantes, tamanhos e estados, e o nome igual ao do FigCraft.
 4. Padrões: formulários e validação, estados (carregando → erro → vazio → conteúdo), confirmações destrutivas, tabelas (que viram cartões no celular), toasts, gráficos e acessibilidade.
 5. Copy: o tom e o formato dos rótulos (verbo + objeto), sempre via i18n.
-6. Figma: link do arquivo **Umami · Redesign do painel** e das páginas Fundação, Componentes, Telas, Interações e Celular.
+6. FigCraft: caminho do arquivo **Umami · Redesign do painel** (`.figcraft`) e das páginas Fundação, Componentes, Telas, Interações e Celular. O design system e os layouts são feitos só no FigCraft, pelo MCP `figcraft-app`.
