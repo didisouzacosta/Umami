@@ -100,9 +100,10 @@ export async function checkAuth(request: Request) {
     user = await getUser(userId, { includePassword: true });
     twoFactorSetup = !!payload.twoFactorSetup;
 
-    // Reject tokens issued before the current password.
-    // Allow legacy stateless tokens that were minted without a password fingerprint.
-    if (user && payload.pwd && hash(user.password) !== payload.pwd) {
+    // Fork (UMI-4): every session carries the fingerprint of the user's random password, and a
+    // new one ("sign out everywhere", migration 28) must end it. A token without it cannot be
+    // ended that way, so it is refused.
+    if (user && (!payload.pwd || hash(user.password) !== payload.pwd)) {
       user = null;
     }
   } else if (redis.enabled && authKey) {
@@ -112,8 +113,8 @@ export async function checkAuth(request: Request) {
       user = await getUser(key.userId, { includePassword: true });
       twoFactorSetup = !!key.twoFactorSetup;
 
-      // Only enforce password-change invalidation for sessions that include a password fingerprint.
-      if (user && key.pwd && hash(user.password) !== key.pwd) {
+      // Same rule as above: no fingerprint, no session.
+      if (user && (!key.pwd || hash(user.password) !== key.pwd)) {
         user = null;
       }
 
