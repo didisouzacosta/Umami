@@ -14,7 +14,7 @@ Fork do Umami **v3.5.1** (`didisouzacosta/Umami`, branch `main`) rodando na Clou
 | Banco | Postgres via Prisma 7 + `@prisma/adapter-pg`. No Worker, um client por requisição pelo Hyperdrive (`lib/prisma.ts`) |
 | Lint | Biome 2 (`biome.json`): 2 espaços, 100 colunas, aspas simples |
 | Testes | Vitest (jsdom), Playwright (e2e e API) |
-| Deploy | OpenNext (`@opennextjs/cloudflare`) → um Worker; Wrangler |
+| Deploy | OpenNext (`@opennextjs/cloudflare`) → um Worker; Wrangler. Automático pelo GitHub Actions no push da `main` (`.github/workflows/cloudflare.yml`); a `develop` só roda CI |
 
 ## 2. Cloudflare (o que é deste fork)
 

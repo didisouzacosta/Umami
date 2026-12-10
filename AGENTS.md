@@ -16,6 +16,8 @@ Fork do **Umami** (analytics sem cookie, Next.js 16 + React 19 + `@umami/react-z
 
 - **Não mudar funcionalidade sem pedido explícito.** No redesign, a função de cada tela é o critério de aceite: rotas, APIs, queries, permissões e estado na URL ficam iguais.
 - **TDD sempre:** o teste vem antes do código e precisa falhar antes de passar.
+- **Trabalho na `develop`; `main` é produção.** O push na `main` publica sozinho (GitHub Actions). A `develop` só é promovida quando está 100% funcional no local e o dono pede.
+- **Tarefas pequenas:** toda demanda vira tarefa no Kaneo (com subtarefas se for grande, layout à parte quando houver tela) e segue o ciclo de `.claude/development-workflow.md`.
 - **Tokens, não valores soltos.** Cores, espaçamentos, raios e tipografia vêm do design system (`--zen-*` e os tokens do redesign). Nada de hex ou medida solta nas telas.
 - **Todo texto visível passa pelo i18n** (`useMessages`, `components/messages.ts`; 54 idiomas em `public/intl/messages`).
 - **Segurança acima de conveniência:** nenhum segredo no repositório, nenhum dado pessoal em log, nada que abra caminho no Access. A coleta (`script.js`, `/api/send`, `/api/batch`) nunca pode quebrar.
@@ -38,7 +40,7 @@ pnpm test:e2e        # playwright
 pnpm lint            # biome
 pnpm check:messages  # i18n
 pnpm build           # build da Cloudflare
-pnpm run deploy      # produção: migrações + deploy do Worker
+pnpm run deploy      # produção: migrações + deploy do Worker (normalmente quem publica é o GitHub Actions, no push da main)
 ```
 
 ## Definição de pronto

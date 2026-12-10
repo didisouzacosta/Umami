@@ -7,6 +7,17 @@ Gerenciador de tarefas: **Kaneo**, workspace *Personal*.
 - Projeto **Umami · Redesign do painel** (sigla `UMR`): as tarefas do redesign.
 - Projeto **Umami · Analytics** (sigla `UMI`): infraestrutura, Cloudflare, segurança e integração com os outros projetos.
 
+## Branches e publicação
+
+| Branch | Para quê | O que o GitHub Actions faz (`.github/workflows/cloudflare.yml`) |
+|---|---|---|
+| `develop` | **Todo o trabalho acontece aqui.** Cada tarefa (ou subtarefa) fecha com um commit na `develop`. | Testes, lint do código do fork e build da Cloudflare |
+| `main` | Produção. Só recebe a `develop` promovida. | O mesmo e, se passar, migrations + deploy em `analytics.adrianosouzacosta.com.br` |
+
+- **Promover `develop` → `main` só quando a `develop` estiver 100% funcional no local** (testes, build e conferência nas telas) e o dono pedir. A promoção é um merge *fast-forward* (`git checkout main && git merge --ff-only develop && git push`), e o push da `main` publica sozinho.
+- Nunca commit direto na `main`, exceto documentação pedida pelo dono.
+- Segredos do deploy ficam só no GitHub (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `DIRECT_DATABASE_URL`); sem eles o deploy é pulado.
+
 ## Colunas do Kaneo e o que significam
 
 | Coluna | Slug | Entra quando |
@@ -17,7 +28,7 @@ Gerenciador de tarefas: **Kaneo**, workspace *Personal*.
 | In Review | `in-review` | a implementação acabou e está no code review e na análise de segurança |
 | Testing | `testing` | as revisões passaram; falta o teste manual nas telas e a aprovação do dono |
 | Blocked | `blocked` | depende de algo fora da tarefa; o motivo fica num comentário |
-| Done | `done` | aprovada, com commit na `main` |
+| Done | `done` | aprovada, com commit na `develop` (e publicada quando a `develop` for promovida) |
 
 ## O ciclo
 
@@ -40,7 +51,8 @@ Antes de qualquer código:
 ### 2. Tarefa
 
 - Crie (ou atualize) a tarefa no Kaneo com: contexto, como chegar na tela, o que ela faz, critérios de aceite, como testar, arquivos envolvidos e dependências.
-- Uma tarefa = uma entrega que dá para revisar sozinha (uma tela, um componente, um fluxo).
+- Uma tarefa = uma entrega pequena que dá para revisar sozinha (uma tela, um componente, um fluxo).
+- **Tarefa grande vira subtarefas** (relação `subtask` no Kaneo): cada subtarefa tem o próprio critério de aceite, passa pelo ciclo inteiro e fecha com o próprio commit. Layout, quando houver, é uma subtarefa à parte, antes da execução.
 - Dependências entre tarefas viram relação `blocks` no Kaneo.
 - Move para `to-do`.
 
@@ -63,7 +75,7 @@ Antes de qualquer código:
 - Implemente o mínimo para os testes passarem; depois refatore com os testes verdes.
 - Siga as convenções do `AGENTS.md`: tokens em vez de valores soltos, textos em i18n e nenhuma mudança de API, rota ou query no redesign.
 - No redesign, **o componente antigo sai no mesmo ciclo**. Quando a tela nova entra, o código visual velho que só ela usava é apagado. Não deixe duas versões vivas.
-- Rode `pnpm test`, `pnpm lint` e `pnpm build` (o build da Cloudflare) antes de pedir revisão.
+- Rode `pnpm test`, o lint dos arquivos tocados (`pnpm exec biome lint <arquivos>`; o lint do repositório inteiro tem erros herdados do upstream) e `pnpm build` (o build da Cloudflare) antes de pedir revisão.
 - Move para `in-review`.
 
 ### 6. Code review
@@ -85,7 +97,7 @@ Antes de qualquer código:
 
 ### 9. Fechamento
 
-- Commit na `main`, com mensagem que explica o porquê. Uma tarefa por commit sempre que possível, com antes e depois na tarefa.
+- Commit na `develop`, com mensagem que explica o porquê e cita a tarefa (ex.: `UMI-7`). Uma tarefa (ou subtarefa) por commit, com antes e depois na tarefa. Push da `develop` para o CI conferir.
 - Na tarefa: comentário com o que foi feito, o commit, as capturas e qualquer pendência ou dependência descoberta (que vira tarefa nova, se for o caso).
 - Move para `done`.
 - Se a mudança alterou uma regra, uma tela ou o fluxo, atualize o doc correspondente em `.claude/` no mesmo commit.
@@ -93,7 +105,7 @@ Antes de qualquer código:
 ## Definição de pronto
 
 - [ ] Testes escritos antes e passando: `pnpm test`, e `pnpm test:e2e` quando a tarefa tem fluxo de tela.
-- [ ] `pnpm lint` e `pnpm build` passam.
+- [ ] Lint dos arquivos tocados e `pnpm build` passam; o CI da `develop` está verde.
 - [ ] Tela igual ao layout aprovado em 375, 768 e 1440 px, claro e escuro.
 - [ ] Critérios de aceite da tarefa conferidos (no redesign, a função original da tela).
 - [ ] `/code-review` e `/security-review` sem achados abertos.
