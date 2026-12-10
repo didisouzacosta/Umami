@@ -682,5 +682,11 @@
     "rangeTooLong": "Elige un intervalo de fechas más corto",
     "rangeTooLongDescription": "Los informes de Google Ads abarcan como máximo dos años a la vez.",
     "manageIntegrations": "Administrar integraciones"
+  },
+  "magicLink": {
+    "email-subject": "Tu enlace de acceso a Umami",
+    "email-intro": "Usa el enlace de abajo para iniciar sesión en Umami. Caduca en {minutes} minutos y solo se puede usar una vez.",
+    "email-action": "Iniciar sesión en Umami",
+    "email-ignore": "Si no lo has solicitado, puedes ignorar este correo."
   }
 }

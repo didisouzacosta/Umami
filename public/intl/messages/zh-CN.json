@@ -682,5 +682,11 @@
     "rangeTooLong": "请选择更短的时间段",
     "rangeTooLongDescription": "Google Ads 报告每次最多涵盖两年。",
     "manageIntegrations": "管理集成"
+  },
+  "magicLink": {
+    "email-subject": "你的 Umami 登录链接",
+    "email-intro": "请使用下面的链接登录 Umami。该链接将在 {minutes} 分钟后失效，且只能使用一次。",
+    "email-action": "登录 Umami",
+    "email-ignore": "如果这不是你本人的请求，请忽略此邮件。"
   }
 }

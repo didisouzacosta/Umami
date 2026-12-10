@@ -682,5 +682,11 @@
     "rangeTooLong": "Choisir une période plus courte",
     "rangeTooLongDescription": "Les rapports Google Ads couvrent au maximum deux ans à la fois.",
     "manageIntegrations": "Gérer les intégrations"
+  },
+  "magicLink": {
+    "email-subject": "Votre lien de connexion à Umami",
+    "email-intro": "Utilisez le lien ci-dessous pour vous connecter à Umami. Il expire dans {minutes} minutes et ne peut être utilisé qu'une seule fois.",
+    "email-action": "Se connecter à Umami",
+    "email-ignore": "Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet e-mail."
   }
 }

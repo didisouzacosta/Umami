@@ -682,5 +682,11 @@
     "rangeTooLong": "Kürzeren Datumsbereich auswählen",
     "rangeTooLongDescription": "Google-Ads-Berichte umfassen jeweils höchstens zwei Jahre.",
     "manageIntegrations": "Integrationen verwalten"
+  },
+  "magicLink": {
+    "email-subject": "Ihr Anmeldelink für Umami",
+    "email-intro": "Melden Sie sich über den Link unten bei Umami an. Er läuft in {minutes} Minuten ab und kann nur einmal verwendet werden.",
+    "email-action": "Bei Umami anmelden",
+    "email-ignore": "Wenn Sie das nicht angefordert haben, können Sie diese E-Mail ignorieren."
   }
 }

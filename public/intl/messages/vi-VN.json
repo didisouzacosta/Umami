@@ -682,5 +682,11 @@
     "rangeTooLong": "Chọn phạm vi ngày ngắn hơn",
     "rangeTooLongDescription": "Báo cáo Google Ads chỉ bao gồm tối đa hai năm mỗi lần.",
     "manageIntegrations": "Quản lý tích hợp"
+  },
+  "magicLink": {
+    "email-subject": "Liên kết đăng nhập Umami của bạn",
+    "email-intro": "Dùng liên kết bên dưới để đăng nhập vào Umami. Liên kết hết hạn sau {minutes} phút và chỉ dùng được một lần.",
+    "email-action": "Đăng nhập vào Umami",
+    "email-ignore": "Nếu bạn không yêu cầu, bạn có thể bỏ qua email này."
   }
 }

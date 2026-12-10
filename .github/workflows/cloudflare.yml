@@ -1,7 +1,8 @@
 # CI e deploy do fork na Cloudflare (arquivo próprio do fork; os workflows do upstream só rodam lá).
 #
-# - develop e pull requests: testes, lint do código do fork e build da Cloudflare.
-# - main: o mesmo e, se passar, migrations + deploy em produção (wrangler.adriano.jsonc).
+# - Só na main: pull requests para a main rodam testes, lint do código do fork e build da Cloudflare;
+#   o push na main roda o mesmo e, se passar, migrations + deploy em produção (wrangler.adriano.jsonc).
+# - A develop não roda CI (decisão do dono, 2026-12-09): a verificação dela é local, antes do PR.
 #
 # Segredos do repositório (Settings → Secrets and variables → Actions), usados só no deploy:
 #   CLOUDFLARE_API_TOKEN   token com "Workers Scripts: Edit" (e leitura da conta) na conta do Worker
@@ -12,9 +13,9 @@ name: Cloudflare
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main]
   pull_request:
-    branches: [main, develop]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -53,7 +54,7 @@ jobs:
       # O lint do repositório inteiro tem erros herdados do upstream (regras novas do Biome);
       # aqui só o código próprio do fork.
       - name: Lint (código do fork)
-        run: pnpm exec biome lint cloudflare src/lib/mail
+        run: pnpm exec biome lint cloudflare src/lib/mail src/lib/magic-link
       - run: pnpm test
       - run: pnpm build
 

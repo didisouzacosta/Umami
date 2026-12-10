@@ -682,5 +682,11 @@
     "rangeTooLong": "Choose a shorter date range",
     "rangeTooLongDescription": "Google Ads reports cover at most two years at a time.",
     "manageIntegrations": "Manage integrations"
+  },
+  "magicLink": {
+    "email-subject": "Your Umami sign-in link",
+    "email-intro": "Use the link below to sign in to Umami. It expires in {minutes} minutes and can be used only once.",
+    "email-action": "Sign in to Umami",
+    "email-ignore": "If you didn't request this, you can safely ignore this email."
   }
 }

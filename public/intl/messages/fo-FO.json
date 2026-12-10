@@ -682,5 +682,11 @@
     "rangeTooLong": "Vel eitt styttri tíðarskeið",
     "rangeTooLongDescription": "Google Ads-frágreiðingar fevna í mesta lagi um tvey ár í senn.",
     "manageIntegrations": "Stýra samtættingum"
+  },
+  "magicLink": {
+    "email-subject": "Tín innritanarleinkja til Umami",
+    "email-intro": "Nýt leinkjuna niðanfyri at rita inn á Umami. Hon gongur út um {minutes} minuttir og kann bara brúkast eina ferð.",
+    "email-action": "Rita inn á Umami",
+    "email-ignore": "Um tú ikki hevur biðið um hetta, kanst tú síggja burtur frá hesum teldubrævinum."
   }
 }

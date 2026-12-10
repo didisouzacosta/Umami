@@ -682,5 +682,11 @@
     "rangeTooLong": "Alegeți un interval mai scurt",
     "rangeTooLongDescription": "Rapoartele Google Ads acoperă cel mult doi ani odată.",
     "manageIntegrations": "Gestionați integrările"
+  },
+  "magicLink": {
+    "email-subject": "Linkul tău de autentificare în Umami",
+    "email-intro": "Folosește linkul de mai jos pentru a te autentifica în Umami. Expiră în {minutes} minute și poate fi folosit o singură dată.",
+    "email-action": "Autentifică-te în Umami",
+    "email-ignore": "Dacă nu ai cerut acest link, poți ignora acest e-mail."
   }
 }

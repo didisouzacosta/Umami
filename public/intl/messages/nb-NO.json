@@ -682,5 +682,11 @@
     "rangeTooLong": "Velg et kortere datointervall",
     "rangeTooLongDescription": "Google Ads-rapporter dekker maksimalt to år om gangen.",
     "manageIntegrations": "Administrer integrasjoner"
+  },
+  "magicLink": {
+    "email-subject": "Innloggingslenken din til Umami",
+    "email-intro": "Bruk lenken nedenfor for å logge inn på Umami. Den utløper om {minutes} minutter og kan bare brukes én gang.",
+    "email-action": "Logg inn på Umami",
+    "email-ignore": "Hvis du ikke ba om dette, kan du se bort fra denne e-posten."
   }
 }

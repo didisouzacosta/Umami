@@ -682,5 +682,11 @@
     "rangeTooLong": "Vyberte kratší období",
     "rangeTooLongDescription": "Přehledy Google Ads pokrývají najednou nejvýše dva roky.",
     "manageIntegrations": "Spravovat integrace"
+  },
+  "magicLink": {
+    "email-subject": "Váš odkaz pro přihlášení do Umami",
+    "email-intro": "Pomocí odkazu níže se přihlásíte do Umami. Platnost vyprší za {minutes} minut a lze jej použít jen jednou.",
+    "email-action": "Přihlásit se do Umami",
+    "email-ignore": "Pokud jste o to nežádali, můžete tento e-mail ignorovat."
   }
 }

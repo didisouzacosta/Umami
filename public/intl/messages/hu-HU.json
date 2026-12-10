@@ -682,5 +682,11 @@
     "rangeTooLong": "Válasszon rövidebb időintervallumot",
     "rangeTooLongDescription": "A Google Ads-jelentések egyszerre legfeljebb két évet fednek le.",
     "manageIntegrations": "Integrációk kezelése"
+  },
+  "magicLink": {
+    "email-subject": "Umami bejelentkezési linked",
+    "email-intro": "Az alábbi linkkel jelentkezhetsz be az Umamiba. {minutes} perc múlva lejár, és csak egyszer használható.",
+    "email-action": "Bejelentkezés az Umamiba",
+    "email-ignore": "Ha nem te kérted, nyugodtan hagyd figyelmen kívül ezt az e-mailt."
   }
 }

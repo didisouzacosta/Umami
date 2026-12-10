@@ -682,5 +682,11 @@
     "rangeTooLong": "Izberite krajše časovno obdobje",
     "rangeTooLongDescription": "Poročila Google Ads zajemajo največ dve leti naenkrat.",
     "manageIntegrations": "Upravljaj integracije"
+  },
+  "magicLink": {
+    "email-subject": "Vaša povezava za prijavo v Umami",
+    "email-intro": "S spodnjo povezavo se prijavite v Umami. Poteče čez {minutes} minut in jo lahko uporabite samo enkrat.",
+    "email-action": "Prijava v Umami",
+    "email-ignore": "Če tega niste zahtevali, lahko to e-poštno sporočilo prezrete."
   }
 }
