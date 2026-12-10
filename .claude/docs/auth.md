@@ -84,7 +84,20 @@ A autenticação está sendo trocada por **Magic Link, sem senha**. As decisões
   - Saiu o `PasswordChangeRequiredModal` (e o teste dele), o `required` do `PasswordEditForm` (que só o modal usava, e o `PasswordEditForm.test.tsx` do upstream, que quebrou) e a chave `message.password-change-required` dos 54 idiomas. A API ainda devolve `passwordChangeRequired`; o resto da senha sai na UMI-4.6.
   - Comparação visual: `node scripts/visual-compare.mjs` com o `pnpm dev` de pé. Simula as respostas da API no navegador (não precisa de banco), captura as 8 telas × 375/768/1440 × claro/escuro em pt-BR e compara com `pixelmatch` (`threshold` 0.1). Mínimo de 95% por par; resultado na UMI-4.5: mínimo de 99,25%. Capturas e diffs em `.visual-compare/` (ignorada pelo git).
   - **Pendência (vem do upstream):** depois de entrar, o app volta uma vez ao `/login` e perde a URL de origem. A consulta `['login']` (`useLoginQuery`) guarda o 401 de quando a página abriu, e o `App.tsx` manda para `/login` com `window.location.href`; lá a sessão já vale e o app volta para `/`. Conserto provável: limpar a consulta `['login']` (ou o erro dela) ao abrir a sessão.
-- **A `develop` só deve ser promovida para a `main` quando a UMI-4 terminar** (UMI-4.6 e 4.7).
+- **UMI-4.6 (feita): usuários e 2FA sem senha; "Sair de todos os aparelhos".** PRs didisouzacosta/Umami#10 (API, merge `ccf9e0b7f`), #11 (layout, `71b64b8fd`) e #12 (telas, `3bfcf3c1d`).
+  - **Layout** aprovado pelo dono em `design/umi-4-6-usuarios/` (48 PNGs e README). Decisões: layout mínimo, sem visual novo, porque o redesign vem no UMR; e-mail no Perfil só para leitura; botão de sair no estilo padrão, com o vermelho só na confirmação.
+  - **Senha aleatória:** `randomPasswordHash()` (`src/lib/password.ts`) grava o bcrypt (10 rodadas) de 32 bytes aleatórios, descartados na hora, como fez a migração 28. É usado na criação de usuário e em "Sair de todos os aparelhos". Saíram `checkPassword`, `hasDefaultPassword` e `createSessionToken`.
+  - **Saiu `POST /api/me/password`** (rota, teste e contrato). No `@umami/api-client`, o `updateMyPassword` deu lugar a `revokeMySessions`.
+  - **Saiu `passwordChangeRequired`** do `checkAuth` (tipo `Auth`), de `/api/auth/verify`, de `/api/me` e do usuário da sessão em `/api/auth/magic-link/verify` e `/api/2fa/verify` (`openSession`).
+  - **`POST /api/me/sessions/revoke` ("Sair de todos os aparelhos"):**
+    - sem corpo; vale para o usuário logado; pedido só com share token dá 401;
+    - grava um `password` aleatório novo, a impressão `pwd` do JWT muda e **todas as sessões caem, inclusive a atual**; responde `{ ok: true }`, sem token novo;
+    - com Redis, também apaga a chave da sessão atual;
+    - API keys continuam valendo e não chegam a essa rota (`/api/me/sessions` está no `API_KEY_BLOCKED_PATHS`);
+    - na tela: painel "Sessões" em `/settings/security` com o `SignOutEverywhereButton`; confirmar leva a `${basePath}/logout`.
+  - **`POST /api/2fa/disable`** pede só `{ token }` (6 dígitos do TOTP), sem senha (decisão 14). O resto não mudou: 403 com 2FA obrigatório, limite de tentativas, código já usado recusado. Saiu o erro `two-factor-error-incorrect-password`.
+  - **`POST /api/2fa/verify`** já pedia só o código com o partial token; a decisão 14 se referia ao antigo passo da senha. Só saiu o `passwordChangeRequired` da resposta.
+- **A `develop` só deve ser promovida para a `main` quando a UMI-4 terminar** (falta a UMI-4.7).
 - **A UMI-4.2 manda o link sempre para o e-mail gravado no banco,** nunca para o texto digitado.
 
 ## Regras
@@ -99,7 +112,8 @@ A autenticação está sendo trocada por **Magic Link, sem senha**. As decisões
 - **2FA obrigatório** (global, por time ou por usuário) e ainda não configurado: abre o `TwoFactorSetupModal required`, sem saída, e o conteúdo por baixo fica inerte (`pointer-events: none`, `aria-hidden`).
 - O logout chama a API **antes** de apagar o token local, e apaga mesmo se a API falhar.
 - `/sso` só redireciona para caminho relativo (`/` sem `//` nem `:`).
-- O token (JWT com `APP_SECRET`) fica em `localStorage['umami.auth']`, dura 30 dias e cai quando a senha muda (impressão `pwd`).
+- O token (JWT com `APP_SECRET`) fica em `localStorage['umami.auth']`, dura 30 dias e carrega a impressão do `password` do usuário (`pwd`). Ninguém conhece esse valor: ele é aleatório e só muda em "Sair de todos os aparelhos" (`POST /api/me/sessions/revoke`), que derruba todas as sessões, inclusive a atual.
+- Desativar o 2FA pede o código TOTP de 6 dígitos, sem senha.
 - O 2FA exige `TWO_FACTOR_ENCRYPTION_KEY`. Sem ela, a UI mostra "não configurado" e desabilita os switches.
 - O Worker limita `/api/auth/magic-link`, `/api/auth/magic-link/verify` e `/api/2fa/verify` (e o antigo `/api/auth/login`) a 10 por minuto por IP, num balde só (`cloudflare/rate-limit.ts`).
 - Com `DISABLE_LOGIN` ou `CLOUD_MODE`, `/login`, `/login/magic-link`, `/login/two-factor` e `/logout` não renderizam.
@@ -108,3 +122,4 @@ A autenticação está sendo trocada por **Magic Link, sem senha**. As decisões
 
 - E2E: `tests/e2e/admin.setup.ts` e `login.spec.ts` ainda entram por usuário e senha (`input-username`, `input-password`) e não funcionam mais; a suíte sai na UMI-4.7.
 - Unitários: `app/login/magic-link-flow.test.ts` (pedido do link, token da URL, resposta do verify, abertura da sessão, estados da página), `LoginTwoFactorPage.test.tsx` e `OtpInput.test.tsx`. Saíram `PasswordChangeRequiredModal.test.tsx` e `PasswordEditForm.test.tsx`.
+- Unitários de rota (UMI-4.6): `api/me/sessions/revoke/route.test.ts`, `api/users/route.test.ts`, `api/users/[userId]/route.test.ts`, `api/2fa/disable/route.test.ts` (só com TOTP) e `randomPasswordHash` em `lib/password.test.ts`. Os de usuários e 2FA rodam o schema zod da rota (o mock do `parseRequest` chama `schema.safeParse`). Saiu `api/me/password/route.test.ts`.

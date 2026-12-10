@@ -74,6 +74,9 @@ Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md
 - O lint do CI cobre também `src/app/api/auth`.
 - Telas: `/login` (pede o link) e `/login/magic-link` (gasta o token no POST do botão "Entrar"). A lógica sem React fica em `app/login/magic-link-flow.ts`. A validade mostrada vem de `src/lib/magic-link/ttl.ts` (`TOKEN_TTL_MINUTES`), que o núcleo também usa.
 - `next.config.ts` manda `Referrer-Policy: no-referrer` só em `/login/magic-link`.
+- Senha: a coluna `password` existe só para a impressão `pwd` das sessões. `randomPasswordHash()` (`src/lib/password.ts`) gera o valor na criação do usuário e em `POST /api/me/sessions/revoke` ("Sair de todos os aparelhos"). Não existe rota de troca de senha.
+- `userEmailParam` (`src/lib/schema.ts`): e-mail validado com o `EMAIL_PATTERN` da porta de e-mail, até 255 caracteres depois do trim. A inferência do OpenAPI o conhece (`knownSchemas` em `src/openapi/source-analysis.ts`).
+- **Pegadinha (OpenAPI):** `pnpm openapi:contracts` também reescreve contratos que não mudaram (reordena as propriedades de `links`). Antes de commitar, desfaça os `contract.generated.ts` sem relação com a tarefa.
 
 **Provedor de e-mail novo:** a porta (`src/lib/mail/index.ts`) não conhece provedor nenhum. Cada provedor é um adaptador em `src/lib/mail/providers/`, uma fábrica `{ name, allowedInProduction, create(env) }`. O `create` recebe o ambiente inteiro (bindings e variáveis), lê só a própria configuração e devolve `null` quando ela falta. Para acrescentar um: crie o arquivo com o teste unitário ao lado e acrescente uma linha na lista de `providers/index.ts` (a ordem da lista é a prioridade sem `MAIL_PROVIDER`). Quem envia importa só `sendMail` e os tipos de `@/lib/mail`. Se o provedor escolhido falhar, a porta devolve `send_failed` sem tentar o próximo. Detalhes e exemplo em `CLOUDFLARE.md` ("Adding an e-mail provider").
 
@@ -81,13 +84,14 @@ Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md
 
 ## 6. Testes
 
-- **Unitários:** `pnpm test` (Vitest; gera o Prisma client antes). 208 arquivos e 1709 testes (10/12/2026). Numa worktree nova, construa antes os pacotes do workspace (`pnpm --filter @umami/api-client build` e `pnpm --filter @umami/mcp build`), senão `src/app/mcp/route.test.ts` não acha os imports. UI em `*.test.tsx` ao lado do componente.
+- **Unitários:** `pnpm test` (Vitest; gera o Prisma client antes). 207 arquivos e 1736 testes (10/12/2026, UMI-4.6). Numa worktree nova, construa antes os pacotes do workspace (`pnpm --filter @umami/api-client build` e `pnpm --filter @umami/mcp build`), senão `src/app/mcp/route.test.ts` não acha os imports. Sem `.env`, o `prisma generate` do `pnpm test` aceita um `DATABASE_URL` de mentira (`postgresql://x:x@127.0.0.1:5432/x`), porque nenhum teste abre conexão; o `pnpm dev` também exige `APP_SECRET`. UI em `*.test.tsx` ao lado do componente.
 - **Sem testes de interface (regra do fork):**
   - Nada de teste novo que renderiza tela ou componente, nem e2e.
-  - Os 40 `*.test.tsx` do upstream ficam até uma mudança nossa quebrar um deles; aí ele é apagado, não reescrito.
+  - Os 38 `*.test.tsx` do upstream ficam até uma mudança nossa quebrar um deles; aí ele é apagado, não reescrito.
   - A suíte `tests/e2e` sai na UMI-4.7, porque toda ela entra por senha.
   - A tela é conferida por comparação visual com o layout aprovado (95% ou mais), localmente e fora do CI. Ver `.claude/development-workflow.md`.
-- **Comparação visual:** `node scripts/visual-compare.mjs [--url …] [--only tela,…]` com o `pnpm dev` de pé. Usa Playwright (Chromium) e `pixelmatch`/`pngjs` (só devDependencies), simula a API no navegador e grava capturas e diffs em `.visual-compare/`. Nunca roda no CI. Hoje cobre as telas do Magic Link; telas novas entram no script.
+- **Comparação visual:** `node scripts/visual-compare.mjs [--url …] [--suite magic-link|usuarios] [--only tela,…]` com o `pnpm dev` de pé. Suítes: `magic-link` (`design/umi-4-magic-link/`) e `usuarios` (`design/umi-4-6-usuarios/`, simula a API inteira com um admin e três usuários, um sem e-mail). Usa Playwright (Chromium) e `pixelmatch`/`pngjs` (só devDependencies), simula a API no navegador e grava capturas e diffs em `.visual-compare/`. Nunca roda no CI. Telas novas entram como suíte nova. Na UMI-4.6: 96 pares, mínimo 99,25%.
+- **Lint:** `pnpm lint` (`biome lint .`) acusa 9 erros herdados do upstream (`scripts/seed-data.ts`, `Heatmap.tsx`, `not-found.tsx` etc.). O lint do CI (só o código do fork) passa; rode `biome check` nos arquivos tocados.
 - **Banco local para o `pnpm dev`:** se o Postgres do `.env` estiver fechado, um PGlite serve (`@electric-sql/pglite` com `pgcrypto`, exposto por `@electric-sql/pglite-socket`), com `prisma migrate deploy` e `ADMIN_EMAIL` no `.env`: pedir o link com o `ADMIN_EMAIL` entra como o admin (primeiro acesso), e o link sai no console (provedor `log`).
 - **API:** `pnpm test:api` (Docker, `docker-compose.test.yml`, servidor em `:3100`). Na UMI-4.7 passa a entrar por API key no lugar da senha.
 
