@@ -33,8 +33,9 @@ Gerenciador de tarefas: **Kaneo**, workspace *Personal*.
 ## O ciclo
 
 ```
-1 Análise → 2 Tarefa → 3 Layout (se houver UI) → 4 Testes (vermelho) → 5 Implementação (verde)
-   → 6 Code review → 7 Análise de segurança → 8 Aprovação → 9 Fechamento
+1 Análise → 2 Tarefa → 2b Grooming (skill grooming, com o dono) → 3 Layout (se houver UI)
+   → 4 Testes (vermelho) → 5 Implementação (verde) → 6 Code review → 7 Análise de segurança
+   → 8 Aprovação → 9 Fechamento
         ↑                    │ reprovou               │ reprovou
         └────────────────────┴────────────────────────┘
 ```
@@ -55,6 +56,13 @@ Antes de qualquer código:
 - **Tarefa grande vira subtarefas** (relação `subtask` no Kaneo): cada subtarefa tem o próprio critério de aceite, passa pelo ciclo inteiro e fecha com o próprio commit. Layout, quando houver, é uma subtarefa à parte, antes da execução.
 - Dependências entre tarefas viram relação `blocks` no Kaneo.
 - Move para `to-do`.
+
+### 2b. Grooming (obrigatório)
+
+- **Nenhuma tarefa é executada sem grooming.** Rode a skill `grooming` (`.claude/skills/grooming/SKILL.md`).
+- Ela revisa o conceito da tarefa (problema real, alternativa mais simples, princípios, segurança, impacto) e leva as decisões ao dono em rodadas de perguntas, cada uma com uma recomendação.
+- Depois grava no Kaneo: seção "Grooming", critérios de aceite verificáveis, plano de testes e subtarefas pequenas (layout à parte quando houver tela).
+- A execução só começa depois que o dono confirma o resultado do grooming.
 
 ### 3. Layout (só quando a tarefa tem interface)
 
