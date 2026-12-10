@@ -18,7 +18,7 @@ It is served at `https://analytics.adrianosouzacosta.com.br`, behind Cloudflare 
 | `wrangler.jsonc` | Custom domain only (workers.dev and preview URLs off, so Access cannot be bypassed), placement next to the database (`aws:us-east-1`), the sign-in rate limiter, `CLIENT_IP_HEADER=cf-connecting-ip` (Umami otherwise trusts a client-sent `True-Client-IP` first), logs and traces. |
 | `src/components/icons.ts` | Exports the icons the app uses instead of `export * from 'lucide-react'`, which kept every icon in the server bundle. |
 | `cloudflare/stubs/` | Server-only stand-ins aliased in `next.config.ts`: inert `redis`, `kafkajs` and `@clickhouse/client` (not used on Cloudflare; Umami builds a Redis client at import time), and a `lucide-react` with only the icons in use, because `@umami/react-zen` re-exports the whole package at runtime. Run `node cloudflare/stubs/generate-lucide-react.mjs` after using a new icon. |
-| `src/lib/mail/` | E-mail, which upstream does not send: `sendMail()` over the shared Mailer (`MAILER` service binding, `MAILER_PROJECT`), the Cloudflare Email Service (`EMAIL` `send_email` binding, sender in `MAIL_FROM`), or the console outside production. `MAIL_PROVIDER` forces one. In production without a binding it returns `not_configured` and sends nothing. |
+| `src/lib/mail/` | E-mail, which upstream does not send: `sendMail()` over the shared Mailer (`MAILER` service binding, `MAILER_PROJECT`), the Cloudflare Email Service (`EMAIL` `send_email` binding, sender in `MAIL_FROM`), or the console outside production. `MAIL_PROVIDER` forces one. In production without a binding it returns `not_configured` and sends nothing. Providers are pluggable adapters; see [Adding an e-mail provider](#adding-an-e-mail-provider). |
 | `package.json` (`build:cf`, `preview:cf`, `deploy:cf`) | Build and deploy scripts. |
 | `.github/workflows/cloudflare.yml` | CI on `develop` and pull requests; on `main` it also migrates and deploys with `wrangler.adriano.jsonc` (needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, `DIRECT_DATABASE_URL` for migrations). |
 
@@ -108,6 +108,27 @@ POST to `https://analytics.adrianosouzacosta.com.br/api/send` with a real `User-
 ```
 
 Leave out `name` for a screen view. `id` keeps one person across networks, which retention depends on.
+
+## Adding an e-mail provider
+
+`sendMail()` (`src/lib/mail/index.ts`) knows no provider. Each one is an adapter in `src/lib/mail/providers/`, exported as a factory:
+
+```ts
+export const myProvider: MailProviderFactory = {
+  name: 'my-provider',          // the MAIL_PROVIDER value; the provider returned uses the same name
+  allowedInProduction: true,    // false keeps it out of production (like `log`)
+  create({ bindings, vars }) {  // the whole environment: Worker bindings and variables
+    // read only this adapter's own binding/variables; return null when they are missing
+    return { name: 'my-provider', async send(message) { /* ... */ return { ok: true }; } };
+  },
+};
+```
+
+1. Add the file in `src/lib/mail/providers/` with a unit test next to it.
+2. Add one line to the list in `src/lib/mail/providers/index.ts`. The list order is the priority when `MAIL_PROVIDER` is not set.
+3. Declare its binding or variables in `wrangler.jsonc` / `wrangler.adriano.jsonc` and document them here.
+
+Adapters return `{ ok: false, code: 'refused' }` when the service declines the message and may throw on transport errors: the port turns any exception (including one from `create`) into `send_failed`, logs only the provider name, the e-mail tag and the error class, and does not try the next provider. Never log the recipient, subject or body in an adapter.
 
 ## Known gaps
 

@@ -1,18 +1,21 @@
-// Envio de e-mail do fork (o Umami original não envia e-mail). Uma porta só, `sendMail`, com o
-// provedor escolhido pelo ambiente:
-//   1. MAIL_PROVIDER explícito (mailer | cloudflare | log), senão
-//   2. binding MAILER: o Mailer compartilhado, por RPC (só Workers da mesma conta);
-//   3. binding EMAIL: o send_email do Cloudflare Email Service, com o remetente em MAIL_FROM;
-//   4. fora de produção: log no console (para o dev ler o código de acesso);
-//   5. em produção sem nada disso: not_configured.
+// Envio de e-mail do fork (o Umami original não envia e-mail). Uma porta só, `sendMail`, que não
+// conhece nenhum provedor: os adaptadores ficam em `./providers`, cada um como uma fábrica que lê a
+// própria configuração do ambiente. A escolha:
+//   1. MAIL_PROVIDER explícito, pelo nome da fábrica (um nome desconhecido gera aviso), senão
+//   2. a primeira fábrica configurada, na ordem de `./providers/index.ts`;
+//   3. fábricas com `allowedInProduction: false` (o log) nunca entram em produção;
+//   4. nada configurado: not_configured.
+// Se o provedor escolhido falhar, a resposta é send_failed, sem tentar o próximo.
 // `sendMail` nunca lança erro e nunca põe destinatário, assunto ou corpo no log.
+import { EMAIL_PATTERN, LINE_BREAK } from './address';
+import { mailProviders } from './providers';
 
 export interface MailMessage {
   to: string;
   subject: string;
   text: string;
   html?: string;
-  /** Tipo do e-mail (ex.: `login-code`): vai como rótulo para o Mailer; nunca dado pessoal. */
+  /** Tipo do e-mail (ex.: `login-code`): vai como rótulo para o provedor; nunca dado pessoal. */
   tag: string;
 }
 
@@ -20,6 +23,7 @@ export type MailErrorCode = 'invalid_message' | 'not_configured' | 'refused' | '
 
 export type MailResult = { ok: true } | { ok: false; code: MailErrorCode };
 
+/** Todo o ambiente do pedido: bindings do Worker e variáveis (do Worker ou do processo). */
 export interface MailEnvironment {
   bindings: Record<string, unknown>;
   vars: Record<string, string | undefined>;
@@ -27,67 +31,21 @@ export interface MailEnvironment {
 }
 
 export interface MailProvider {
-  readonly name: 'mailer' | 'cloudflare' | 'log';
+  readonly name: string;
   send(message: MailMessage): Promise<MailResult>;
 }
 
-interface MailerBinding {
-  send(input: {
-    project: string;
-    to: string;
-    subject: string;
-    text: string;
-    html?: string;
-    tags: { name: string; value: string }[];
-  }): Promise<{ ok: boolean }>;
+/**
+ * Adaptador plugável: devolve o provedor pronto, ou null se o ambiente não o configura. O `name`
+ * é o valor de MAIL_PROVIDER e deve ser o mesmo do provedor devolvido (que aparece no log).
+ */
+export interface MailProviderFactory {
+  readonly name: string;
+  readonly allowedInProduction: boolean;
+  create(environment: MailEnvironment): MailProvider | null;
 }
 
-interface Address {
-  email: string;
-  name?: string;
-}
-
-interface SendEmailBinding {
-  send(message: {
-    from: Address;
-    to: string[];
-    subject: string;
-    text: string;
-    html?: string;
-  }): Promise<unknown>;
-}
-
-const DEFAULT_MAILER_PROJECT = 'umami';
-const EMAIL_PATTERN = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]+$/;
-const LINE_BREAK = /[\r\n]/;
 const TAG_PATTERN = /^[a-z0-9-]{1,64}$/;
-
-function hasSend(value: unknown): value is { send: (...args: unknown[]) => Promise<unknown> } {
-  return typeof (value as { send?: unknown } | undefined)?.send === 'function';
-}
-
-function parseAddress(value: string | undefined): Address | null {
-  const input = value?.trim();
-
-  if (!input || LINE_BREAK.test(input)) {
-    return null;
-  }
-
-  const named = input.match(/^(.+?)\s*<([^<>]+)>$/);
-  const email = (named ? named[2] : input).trim();
-
-  if (!EMAIL_PATTERN.test(email)) {
-    return null;
-  }
-
-  const name = named?.[1].trim().replace(/^"(.*)"$/, '$1');
-
-  return name ? { email, name } : { email };
-}
-
-function maskEmail(email: string): string {
-  return email.replace(/^(.{1,2}).*(@.+)$/, '$1***$2');
-}
 
 function isValidMessage(message: MailMessage): boolean {
   return (
@@ -100,91 +58,35 @@ function isValidMessage(message: MailMessage): boolean {
   );
 }
 
-function mailerProvider(binding: MailerBinding, project: string): MailProvider {
-  return {
-    name: 'mailer',
-    async send(message) {
-      const result = await binding.send({
-        project,
-        to: message.to,
-        subject: message.subject,
-        text: message.text,
-        ...(message.html ? { html: message.html } : {}),
-        tags: [{ name: 'type', value: message.tag }],
-      });
+export function resolveMailProvider(
+  environment: MailEnvironment,
+  providers: readonly MailProviderFactory[] = mailProviders,
+): MailProvider | null {
+  const allowed = (factory: MailProviderFactory) =>
+    factory.allowedInProduction || !environment.production;
+  const requested = environment.vars.MAIL_PROVIDER?.trim();
 
-      return result?.ok ? { ok: true } : { ok: false, code: 'refused' };
-    },
-  };
-}
+  if (!requested) {
+    for (const factory of providers.filter(allowed)) {
+      const provider = factory.create(environment);
 
-function cloudflareProvider(binding: SendEmailBinding, from: Address): MailProvider {
-  return {
-    name: 'cloudflare',
-    async send(message) {
-      await binding.send({
-        from,
-        to: [message.to],
-        subject: message.subject,
-        text: message.text,
-        ...(message.html ? { html: message.html } : {}),
-      });
+      if (provider) {
+        return provider;
+      }
+    }
 
-      return { ok: true };
-    },
-  };
-}
-
-const logProvider: MailProvider = {
-  name: 'log',
-  async send(message) {
-    // Só fora de produção (resolveMailProvider garante): o dev precisa ler o código no terminal.
-    console.info('[mail:log]', {
-      to: maskEmail(message.to),
-      subject: message.subject,
-      tag: message.tag,
-      text: message.text,
-    });
-
-    return { ok: true };
-  },
-};
-
-export function resolveMailProvider({
-  bindings,
-  vars,
-  production,
-}: MailEnvironment): MailProvider | null {
-  const mailer = hasSend(bindings.MAILER)
-    ? mailerProvider(
-        bindings.MAILER as unknown as MailerBinding,
-        vars.MAILER_PROJECT?.trim() || DEFAULT_MAILER_PROJECT,
-      )
-    : null;
-
-  const from = parseAddress(vars.MAIL_FROM);
-  const cloudflare =
-    hasSend(bindings.EMAIL) && from
-      ? cloudflareProvider(bindings.EMAIL as unknown as SendEmailBinding, from)
-      : null;
-
-  const log = production ? null : logProvider;
-
-  switch (vars.MAIL_PROVIDER?.trim()) {
-    case undefined:
-    case '':
-      return mailer ?? cloudflare ?? log;
-    case 'mailer':
-      return mailer;
-    case 'cloudflare':
-      return cloudflare;
-    case 'log':
-      return log;
-    default:
-      // Valor errado desligaria o e-mail sem rastro; o valor da configuração não é dado pessoal.
-      console.warn('[mail] unknown MAIL_PROVIDER', { value: vars.MAIL_PROVIDER });
-      return null;
+    return null;
   }
+
+  const factory = providers.find(({ name }) => name === requested);
+
+  if (!factory) {
+    // Valor errado desligaria o e-mail sem rastro; o valor da configuração não é dado pessoal.
+    console.warn('[mail] unknown MAIL_PROVIDER', { value: environment.vars.MAIL_PROVIDER });
+    return null;
+  }
+
+  return allowed(factory) ? factory.create(environment) : null;
 }
 
 const CLOUDFLARE_CONTEXT = Symbol.for('__cloudflare-context__');
@@ -195,19 +97,18 @@ export function currentMailEnvironment(): MailEnvironment {
     | { env?: Record<string, unknown> }
     | undefined;
   const workerEnv = context?.env ?? {};
+  const vars: Record<string, string | undefined> = { ...process.env };
 
-  const readVar = (key: string) => {
-    const value = workerEnv[key];
-    return typeof value === 'string' ? value : process.env[key];
-  };
+  // A variável do Worker vence a do processo; bindings (objetos) não são variáveis.
+  for (const [key, value] of Object.entries(workerEnv)) {
+    if (typeof value === 'string') {
+      vars[key] = value;
+    }
+  }
 
   return {
     bindings: workerEnv,
-    vars: {
-      MAIL_PROVIDER: readVar('MAIL_PROVIDER'),
-      MAIL_FROM: readVar('MAIL_FROM'),
-      MAILER_PROJECT: readVar('MAILER_PROJECT'),
-    },
+    vars,
     production: process.env.NODE_ENV === 'production',
   };
 }
@@ -215,23 +116,28 @@ export function currentMailEnvironment(): MailEnvironment {
 export async function sendMail(
   message: MailMessage,
   environment: MailEnvironment = currentMailEnvironment(),
+  providers: readonly MailProviderFactory[] = mailProviders,
 ): Promise<MailResult> {
   if (!isValidMessage(message)) {
     return { ok: false, code: 'invalid_message' };
   }
 
-  const provider = resolveMailProvider(environment);
-
-  if (!provider) {
-    return { ok: false, code: 'not_configured' };
-  }
+  let provider: MailProvider | null = null;
 
   try {
+    // A fábrica também roda aqui dentro: um adaptador que lança ao ler a configuração não pode
+    // quebrar a promessa de que `sendMail` nunca lança.
+    provider = resolveMailProvider(environment, providers);
+
+    if (!provider) {
+      return { ok: false, code: 'not_configured' };
+    }
+
     return await provider.send(message);
   } catch (error) {
     // Só o provedor, o tipo do e-mail e a classe do erro: a mensagem do erro pode trazer o destinatário.
     console.error('[mail] send failed', {
-      provider: provider.name,
+      provider: provider?.name ?? 'unresolved',
       tag: message.tag,
       error: error instanceof Error ? error.name : 'unknown',
     });

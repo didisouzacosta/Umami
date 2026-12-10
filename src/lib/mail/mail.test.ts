@@ -6,6 +6,7 @@ import {
   resolveMailProvider,
   sendMail,
 } from './index';
+import { mailProviders } from './providers';
 
 const message: MailMessage = {
   to: 'pessoa@exemplo.com',
@@ -101,76 +102,7 @@ test('warns about an unknown MAIL_PROVIDER without logging anything personal', (
   expect(warn).toHaveBeenCalledWith('[mail] unknown MAIL_PROVIDER', { value: 'mailler' });
 });
 
-test('the log provider masks the recipient but keeps the body for the developer', async () => {
-  const info = vi.spyOn(console, 'info').mockImplementation(() => {});
-
-  await sendMail(message, env({ production: false }));
-
-  expect(JSON.stringify(info.mock.calls)).not.toContain(message.to);
-  expect(JSON.stringify(info.mock.calls)).toContain('pe***@exemplo.com');
-});
-
 describe('sendMail', () => {
-  test('sends through the Mailer with the default project and the tag', async () => {
-    const MAILER = mailerBinding();
-
-    await expect(sendMail(message, env({ bindings: { MAILER } }))).resolves.toEqual({ ok: true });
-    expect(MAILER.send).toHaveBeenCalledWith({
-      project: 'umami',
-      to: message.to,
-      subject: message.subject,
-      text: message.text,
-      html: message.html,
-      tags: [{ name: 'type', value: 'login-code' }],
-    });
-  });
-
-  test('uses MAILER_PROJECT when set', async () => {
-    const MAILER = mailerBinding();
-
-    await sendMail(message, env({ bindings: { MAILER }, vars: { MAILER_PROJECT: 'outro' } }));
-
-    expect(MAILER.send.mock.calls[0][0].project).toBe('outro');
-  });
-
-  test('reports a refusal from the Mailer', async () => {
-    const MAILER = mailerBinding({
-      ok: false,
-      error: { code: 'sender_not_allowed', message: 'x' },
-    });
-
-    await expect(sendMail(message, env({ bindings: { MAILER } }))).resolves.toEqual({
-      ok: false,
-      code: 'refused',
-    });
-  });
-
-  test('sends through the Email Service with the parsed sender', async () => {
-    const EMAIL = emailBinding();
-
-    await expect(
-      sendMail(
-        message,
-        env({ bindings: { EMAIL }, vars: { MAIL_FROM: 'Umami Analytics <umami@exemplo.com>' } }),
-      ),
-    ).resolves.toEqual({ ok: true });
-    expect(EMAIL.send).toHaveBeenCalledWith({
-      from: { email: 'umami@exemplo.com', name: 'Umami Analytics' },
-      to: [message.to],
-      subject: message.subject,
-      text: message.text,
-      html: message.html,
-    });
-  });
-
-  test('accepts a bare address as the sender', async () => {
-    const EMAIL = emailBinding();
-
-    await sendMail(message, env({ bindings: { EMAIL }, vars: { MAIL_FROM: 'umami@exemplo.com' } }));
-
-    expect(EMAIL.send.mock.calls[0][0].from).toEqual({ email: 'umami@exemplo.com' });
-  });
-
   test('turns a provider error into send_failed without logging the message', async () => {
     const MAILER = { send: vi.fn().mockRejectedValue(new Error('boom pessoa@exemplo.com')) };
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -207,13 +139,6 @@ describe('sendMail', () => {
   test('reports not_configured when no provider is available', async () => {
     await expect(sendMail(message, env())).resolves.toEqual({ ok: false, code: 'not_configured' });
   });
-
-  test('prints the whole message with the log provider (development only)', async () => {
-    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
-
-    await expect(sendMail(message, env({ production: false }))).resolves.toEqual({ ok: true });
-    expect(JSON.stringify(info.mock.calls)).toContain('123456');
-  });
 });
 
 describe('currentMailEnvironment', () => {
@@ -246,5 +171,72 @@ describe('currentMailEnvironment', () => {
     expect(current.bindings).toEqual({});
     expect(current.vars.MAIL_FROM).toBe('umami@exemplo.com');
     expect(current.production).toBe(false);
+  });
+});
+
+describe('pluggable providers', () => {
+  function fakeFactory(allowedInProduction = true) {
+    const send = vi.fn().mockResolvedValue({ ok: true });
+
+    return {
+      send,
+      factory: {
+        name: 'fake',
+        allowedInProduction,
+        create: (environment: MailEnvironment) =>
+          environment.bindings.FAKE ? { name: 'fake', send } : null,
+      },
+    };
+  }
+
+  test('registers Mailer, Email Service and log, in this order of priority', () => {
+    expect(mailProviders.map(({ name }) => name)).toEqual(['mailer', 'cloudflare', 'log']);
+    expect(mailProviders.find(({ name }) => name === 'log')?.allowedInProduction).toBe(false);
+  });
+
+  test('uses a provider registered in a list without touching the port', async () => {
+    const { send, factory } = fakeFactory();
+
+    await expect(sendMail(message, env({ bindings: { FAKE: {} } }), [factory])).resolves.toEqual({
+      ok: true,
+    });
+    expect(send).toHaveBeenCalledWith(message);
+  });
+
+  test('MAIL_PROVIDER picks a registered provider by name', () => {
+    const { factory } = fakeFactory();
+
+    expect(
+      resolveMailProvider(env({ bindings: { FAKE: {} }, vars: { MAIL_PROVIDER: 'fake' } }), [
+        factory,
+      ])?.name,
+    ).toBe('fake');
+  });
+
+  test('a factory that throws becomes send_failed, never an exception', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const broken = {
+      name: 'broken',
+      allowedInProduction: true,
+      create: () => {
+        throw new Error('bad config pessoa@exemplo.com');
+      },
+    };
+
+    await expect(sendMail(message, env(), [broken])).resolves.toEqual({
+      ok: false,
+      code: 'send_failed',
+    });
+    expect(JSON.stringify(error.mock.calls)).not.toContain(message.to);
+  });
+
+  test('skips a provider not allowed in production', () => {
+    const { factory } = fakeFactory(false);
+    const target = { bindings: { FAKE: {} } };
+
+    expect(resolveMailProvider(env(target), [factory])).toBeNull();
+    expect(resolveMailProvider(env({ ...target, production: false }), [factory])?.name).toBe(
+      'fake',
+    );
   });
 });
