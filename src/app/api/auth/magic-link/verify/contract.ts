@@ -23,7 +23,6 @@ const sessionUserSchema = z
     role: z.string(),
     createdAt: z.iso.datetime().nullable(),
     isAdmin: z.boolean(),
-    passwordChangeRequired: z.boolean(),
     teams: z.array(sessionTeamSchema),
   })
   .meta({ id: 'LoginUser' });

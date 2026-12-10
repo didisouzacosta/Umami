@@ -54,7 +54,7 @@ describe('isApiKey', () => {
 
 describe('isApiKeyBlockedPath', () => {
   test('blocks credential and admin routes', () => {
-    expect(isApiKeyBlockedPath('/api/me/password')).toBe(true);
+    expect(isApiKeyBlockedPath('/api/me/sessions/revoke')).toBe(true);
     expect(isApiKeyBlockedPath('/api/me/api-keys')).toBe(true);
     expect(isApiKeyBlockedPath('/api/me/api-keys/abc')).toBe(true);
     expect(isApiKeyBlockedPath('/api/2fa/status')).toBe(true);

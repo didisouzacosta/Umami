@@ -22,14 +22,11 @@ const operation1 = defineOperation({
             schema: {
               type: 'object',
               properties: {
-                passwordChangeRequired: {
-                  type: 'boolean',
-                },
                 teams: {
                   description: 'Teams associated with the user.',
                 },
               },
-              required: ['passwordChangeRequired', 'teams'],
+              required: ['teams'],
             },
           },
         },

@@ -7,7 +7,7 @@ import { getApiKeyByHash, updateApiKeyLastUsed } from '@/queries/prisma/apiKey';
 import { getShare } from '@/queries/prisma/share';
 import { getUser } from '@/queries/prisma/user';
 import { hashApiKey } from './api-key';
-import { checkAuth, createSessionToken, hasPermission } from './auth';
+import { checkAuth, hasPermission } from './auth';
 
 vi.hoisted(() => {
   process.env.APP_SECRET ??= 'test-app-secret';
@@ -175,7 +175,7 @@ describe('checkAuth api keys', () => {
     mockUser();
 
     for (const path of [
-      '/api/me/password',
+      '/api/me/sessions/revoke',
       '/api/me/api-keys',
       '/api/me/api-keys/key-1',
       '/api/2fa/status',
@@ -310,7 +310,8 @@ describe('checkAuth password fingerprint', () => {
     expect(result?.user).not.toHaveProperty('password');
   });
 
-  test('marks a session that must change its seeded password', async () => {
+  test('does not flag any session for a password change', async () => {
+    // UMI-4.6: there is no password to change; the seeded admin hash no longer matters.
     const systemUserId = '41e2b680-648e-4b09-bcd7-3e2b10c06264';
     const systemUserPasswordHash = '$2b$10$BUli0c.muyCW1ErNJc3jL.vFRFtFJWrT8/GcR4A.sUdCznaXiqFXa';
     parseSecureTokenMock.mockReturnValue({
@@ -321,7 +322,8 @@ describe('checkAuth password fingerprint', () => {
 
     const result: any = await checkAuth(authedRequest());
 
-    expect(result?.passwordChangeRequired).toBe(true);
+    expect(result?.user?.id).toBe(systemUserId);
+    expect(result).not.toHaveProperty('passwordChangeRequired');
   });
 
   test('authorizes a Redis session whose fingerprint matches the current password', async () => {
@@ -663,47 +665,6 @@ describe('checkAuth required 2FA setup', () => {
 
     expect(result?.twoFactorSetupPending).toBe(false);
     expect(prismaMocks.findTwoFactorAuth).not.toHaveBeenCalled();
-  });
-});
-
-describe('createSessionToken', () => {
-  const NEW_PASSWORD_HASH = '$2b$10$newpasswordhashvalue';
-
-  test('issues a stateless session that checkAuth accepts until the password changes again', async () => {
-    // Issued after a password change so the user stays signed in; it must still be cut off by
-    // the next password change like any other session.
-    createSecureTokenMock.mockImplementation(payload => payload as any);
-
-    const session: any = await createSessionToken({
-      id: 'user-1',
-      role: 'user',
-      password: NEW_PASSWORD_HASH,
-    });
-
-    parseSecureTokenMock.mockReturnValue(session);
-    mockUser({ password: NEW_PASSWORD_HASH });
-    expect((await checkAuth(authedRequest()))?.user?.id).toBe('user-1');
-
-    mockUser({ password: '$2b$10$passwordchangedagain' });
-    expect(await checkAuth(authedRequest())).toBeNull();
-  });
-
-  test('stores a Redis session bound to the new password', async () => {
-    redisMock.enabled = true;
-    createSecureTokenMock.mockReturnValue('redis-session-token' as any);
-
-    const token = await createSessionToken({
-      id: 'user-1',
-      role: 'user',
-      password: NEW_PASSWORD_HASH,
-    });
-
-    expect(token).toBe('redis-session-token');
-    expect(redisMock.client.set).toHaveBeenCalledWith(
-      expect.stringMatching(/^auth:/),
-      expect.objectContaining({ userId: 'user-1', role: 'user', pwd: hash(NEW_PASSWORD_HASH) }),
-      AUTH_SESSION_TTL,
-    );
   });
 });
 

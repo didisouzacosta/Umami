@@ -11,7 +11,8 @@ const operation1 = defineOperation({
   operation: {
     operationId: 'createUser',
     summary: 'Create a user',
-    description: 'Creates a user account with the supplied username, password, and role.',
+    description:
+      'Creates a user account with the supplied username, email, and role. The user signs in with a magic link sent to that email.',
     tags: ['Users'],
     requestBody: {
       required: true,
@@ -30,11 +31,11 @@ const operation1 = defineOperation({
                 maxLength: 255,
                 description: 'Username of the account.',
               },
-              password: {
+              email: {
                 type: 'string',
-                minLength: 8,
+                format: 'email',
                 maxLength: 255,
-                description: 'Password used to authenticate the account.',
+                description: 'Email address the account signs in with.',
               },
               role: {
                 type: 'string',
@@ -42,7 +43,7 @@ const operation1 = defineOperation({
                 description: 'Permission role assigned to the user.',
               },
             },
-            required: ['username', 'password', 'role'],
+            required: ['username', 'email', 'role'],
           },
         },
       },
@@ -63,12 +64,16 @@ const operation1 = defineOperation({
                   type: 'string',
                   description: 'Username of the account.',
                 },
+                email: {
+                  type: 'string',
+                  description: 'Email address the account signs in with.',
+                },
                 role: {
                   type: 'string',
                   description: 'Permission role assigned to the user.',
                 },
               },
-              required: ['id', 'username', 'role'],
+              required: ['id', 'username', 'email', 'role'],
             },
           },
         },

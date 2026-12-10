@@ -19,6 +19,7 @@ export interface GetUserOptions {
 export interface UserSummary {
   id: string;
   username: string;
+  email: string | null;
   role: string;
   createdAt: Date;
   twoFactorRequired: boolean;
@@ -51,6 +52,7 @@ async function findUser(criteria: Prisma.UserFindUniqueArgs, options: GetUserOpt
     select: {
       id: true,
       username: true,
+      email: true,
       password: includePassword,
       role: true,
       createdAt: true,
@@ -90,6 +92,11 @@ export async function updateUserEmail(userId: string, email: string | null) {
     data: { email: toStoredEmail(email) },
     select: { id: true, username: true, email: true },
   });
+}
+
+/** Apaga os Magic Links ainda não usados do usuário (por exemplo, quando o e-mail muda). */
+export async function deleteMagicLinkTokens(userId: string) {
+  return prisma.client.magicLinkToken.deleteMany({ where: { userId, usedAt: null } });
 }
 
 export async function getUsers(
@@ -132,6 +139,7 @@ export async function createUser(data: {
     select: {
       id: true,
       username: true,
+      email: true,
       role: true,
     },
   });
@@ -146,6 +154,7 @@ export async function updateUser(userId: string, data: Prisma.UserUpdateInput) {
     select: {
       id: true,
       username: true,
+      email: true,
       role: true,
       createdAt: true,
     },

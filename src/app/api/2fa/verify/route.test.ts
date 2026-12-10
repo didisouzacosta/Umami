@@ -168,6 +168,8 @@ test('POST accepts a token-only payload and completes 2FA verification', async (
     },
   });
   expect(data.user).not.toHaveProperty('password');
+  // UMI-4.6: no password to change, so no flag in the session user.
+  expect(data.user).not.toHaveProperty('passwordChangeRequired');
   expect(response.status).toBe(200);
 });
 

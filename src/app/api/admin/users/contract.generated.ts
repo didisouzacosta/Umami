@@ -95,6 +95,10 @@ const operation1 = defineOperation({
                         type: 'string',
                         description: 'Username of the account.',
                       },
+                      email: {
+                        type: 'string',
+                        description: 'Email address the account signs in with.',
+                      },
                       role: {
                         type: 'string',
                         description: 'Permission role assigned to the user.',
@@ -118,7 +122,7 @@ const operation1 = defineOperation({
                         required: ['websites'],
                       },
                     },
-                    required: ['id', 'username', 'role', 'createdAt', 'twoFactorRequired'],
+                    required: ['id', 'username', 'email', 'role', 'createdAt', 'twoFactorRequired'],
                   },
                   description: 'Data returned by the operation.',
                 },

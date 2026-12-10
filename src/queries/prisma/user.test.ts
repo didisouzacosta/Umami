@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import {
   createUser,
+  deleteMagicLinkTokens,
   deleteUser,
   getUserByEmail,
   getUserByUsername,
@@ -61,6 +62,7 @@ describe('getUserByUsername', () => {
       select: {
         id: true,
         username: true,
+        email: true,
         password: true,
         role: true,
         createdAt: true,
@@ -79,6 +81,7 @@ describe('getUserByUsername', () => {
       select: {
         id: true,
         username: true,
+        email: true,
         password: false,
         role: true,
         createdAt: true,
@@ -105,6 +108,7 @@ describe('getUserByEmail', () => {
       select: {
         id: true,
         username: true,
+        email: true,
         password: false,
         role: true,
         createdAt: true,
@@ -213,6 +217,17 @@ describe('normalização do e-mail na escrita', () => {
     expect(updateMock.mock.calls[0][0].data).toEqual({ email: 'pessoa@exemplo.com' });
   });
 
+  // UMI-4.6: a lista e a edição de usuários mostram o e-mail; o hash da senha nunca sai.
+  test('createUser e updateUser devolvem o e-mail, sem a senha', async () => {
+    await createUser({ id: 'u1', username: 'pessoa', password: 'hash', role: 'user' });
+    await updateUser('u1', { username: 'pessoa' });
+
+    for (const { select } of [createMock.mock.calls[0][0], updateMock.mock.calls[0][0]]) {
+      expect(select).toMatchObject({ id: true, username: true, email: true, role: true });
+      expect(select).not.toHaveProperty('password');
+    }
+  });
+
   test('updateUser sem e-mail não mexe no campo', async () => {
     await updateUser('u1', { username: 'pessoa' });
 
@@ -248,5 +263,15 @@ describe('deleteUser em CLOUD_MODE', () => {
     await deleteUser('u1');
 
     expect(tokenDeleteManyMock).toHaveBeenCalledWith({ where: { userId: 'u1' } });
+  });
+});
+
+describe('deleteMagicLinkTokens', () => {
+  test('apaga os tokens ainda não usados do usuário', async () => {
+    tokenDeleteManyMock.mockReset().mockResolvedValue({ count: 2 });
+
+    await deleteMagicLinkTokens('u1');
+
+    expect(tokenDeleteManyMock).toHaveBeenCalledWith({ where: { userId: 'u1', usedAt: null } });
   });
 });

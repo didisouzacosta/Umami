@@ -3345,6 +3345,14 @@ export const operations = {
     queryParams: [],
     hasBody: false,
   },
+  revokeMySessions: {
+    operationId: 'revokeMySessions',
+    method: 'post',
+    path: '/api/me/sessions/revoke',
+    pathParams: [],
+    queryParams: [],
+    hasBody: false,
+  },
   saveWebsiteReplay: {
     operationId: 'saveWebsiteReplay',
     method: 'post',
@@ -3390,14 +3398,6 @@ export const operations = {
     method: 'post',
     path: '/api/links/{linkId}',
     pathParams: ['linkId'],
-    queryParams: [],
-    hasBody: true,
-  },
-  updateMyPassword: {
-    operationId: 'updateMyPassword',
-    method: 'post',
-    path: '/api/me/password',
-    pathParams: [],
     queryParams: [],
     hasBody: true,
   },
@@ -3725,7 +3725,7 @@ export abstract class GeneratedUmamiClient {
 
   /**
    * Create a user
-   * Creates a user account with the supplied username, password, and role.
+   * Creates a user account with the supplied username, email, and role. The user signs in with a magic link sent to that email.
    * `POST /api/users`
    */
   createUser(
@@ -3977,7 +3977,7 @@ export abstract class GeneratedUmamiClient {
 
   /**
    * Disable two-factor authentication
-   * Disables two-factor authentication for the current user after verifying their password and authenticator code. Rejected when an administrator or team requires it.
+   * Disables two-factor authentication for the current user after verifying a code from their authenticator app. Rejected when an administrator or team requires it.
    * `POST /api/2fa/disable`
    */
   disableTwoFactor(
@@ -5489,6 +5489,18 @@ export abstract class GeneratedUmamiClient {
   }
 
   /**
+   * Sign out of every device
+   * Ends every session of the current user, including the one making the request. API keys keep working.
+   * `POST /api/me/sessions/revoke`
+   */
+  revokeMySessions(
+    input?: OperationInput<'revokeMySessions'>,
+    options?: RequestOptions,
+  ): Promise<OperationOutput<'revokeMySessions'>> {
+    return this.execute('revokeMySessions', input, options);
+  }
+
+  /**
    * Save or unsave a session replay
    * Adds a replay to the website's saved replays with an optional name, or removes it when isSaved is false.
    * `POST /api/websites/{websiteId}/replays/saved/{replayId}`
@@ -5555,18 +5567,6 @@ export abstract class GeneratedUmamiClient {
   }
 
   /**
-   * Change my password
-   * Verifies the current password and replaces it with the supplied new password.
-   * `POST /api/me/password`
-   */
-  updateMyPassword(
-    input: OperationInput<'updateMyPassword'>,
-    options?: RequestOptions,
-  ): Promise<OperationOutput<'updateMyPassword'>> {
-    return this.execute('updateMyPassword', input, options);
-  }
-
-  /**
    * Update a tracking pixel
    * Updates a tracking pixel's name or slug.
    * `POST /api/pixels/{pixelId}`
@@ -5616,7 +5616,7 @@ export abstract class GeneratedUmamiClient {
 
   /**
    * Update a user
-   * Updates a user's password. Administrators can also change the username and role.
+   * Updates a user. Only administrators can change the username, email, and role.
    * `POST /api/users/{userId}`
    */
   updateUser(

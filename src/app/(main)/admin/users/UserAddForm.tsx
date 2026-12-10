@@ -5,7 +5,6 @@ import {
   FormField,
   FormSubmitButton,
   ListItem,
-  PasswordField,
   Select,
   TextField,
 } from '@umami/react-zen';
@@ -14,7 +13,7 @@ import { ROLES } from '@/lib/constants';
 
 export function UserAddForm({ onSave, onClose }) {
   const { mutateAsync, error, isPending } = useUpdateQuery(`/users`);
-  const { t, labels, messages, getErrorMessage } = useMessages();
+  const { t, labels, getErrorMessage } = useMessages();
 
   const handleSubmit = async (data: any) => {
     await mutateAsync(data, {
@@ -34,15 +33,8 @@ export function UserAddForm({ onSave, onClose }) {
       >
         <TextField autoComplete="new-username" data-test="input-username" />
       </FormField>
-      <FormField
-        label={t(labels.password)}
-        name="password"
-        rules={{
-          required: t(labels.required),
-          minLength: { value: 8, message: t(messages.minPasswordLength, { n: '8' }) },
-        }}
-      >
-        <PasswordField autoComplete="new-password" data-test="input-password" />
+      <FormField label={t(labels.email)} name="email" rules={{ required: t(labels.required) }}>
+        <TextField type="email" autoComplete="off" data-test="input-email" />
       </FormField>
       <FormField label={t(labels.role)} name="role" rules={{ required: t(labels.required) }}>
         <Select>
