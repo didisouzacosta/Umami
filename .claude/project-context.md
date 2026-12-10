@@ -69,6 +69,9 @@ Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md
 - `APP_URL` é obrigatória em produção: o link do e-mail é montado só a partir dela, nunca do host do pedido.
 - `ADMIN_EMAIL` é um segredo do Worker (`wrangler secret put ADMIN_EMAIL`), nunca no repositório. Ele libera o primeiro acesso do admin mais antigo.
 - Os textos do e-mail ficam no namespace `magicLink` de `public/intl/messages`.
+- Rotas: `POST /api/auth/magic-link` (pede o link; resposta sempre igual, envio em `after()`) e `POST /api/auth/magic-link/verify` (gasta o token e abre a sessão com `openSession`, de `src/lib/magic-link/session.ts`). `POST /api/auth/login` responde 410.
+- Testes de `cloudflare/` rodam no `pnpm test` (`cloudflare/**/*.test.ts` no `vitest.config.ts`).
+- O lint do CI cobre também `src/app/api/auth`.
 
 **Provedor de e-mail novo:** a porta (`src/lib/mail/index.ts`) não conhece provedor nenhum. Cada provedor é um adaptador em `src/lib/mail/providers/`, uma fábrica `{ name, allowedInProduction, create(env) }`. O `create` recebe o ambiente inteiro (bindings e variáveis), lê só a própria configuração e devolve `null` quando ela falta. Para acrescentar um: crie o arquivo com o teste unitário ao lado e acrescente uma linha na lista de `providers/index.ts` (a ordem da lista é a prioridade sem `MAIL_PROVIDER`). Quem envia importa só `sendMail` e os tipos de `@/lib/mail`. Se o provedor escolhido falhar, a porta devolve `send_failed` sem tentar o próximo. Detalhes e exemplo em `CLOUDFLARE.md` ("Adding an e-mail provider").
 
