@@ -23,6 +23,7 @@ Fork do **Umami** (analytics sem cookie, Next.js 16 + React 19 + `@umami/react-z
   - O push na `main` publica sozinho (GitHub Actions).
   - A `develop` só é promovida quando está 100% funcional no local e o dono pede.
 - **Tarefas pequenas, com grooming:** toda demanda vira tarefa no Kaneo e passa pela skill `grooming` (conceito revisado, decisões com o dono, subtarefas pequenas, layout à parte quando houver tela) antes de qualquer execução. Depois segue o ciclo de `.claude/development-workflow.md`.
+- **Design system e layout só no FigCraft.** Tokens, componentes e todo quadro de tela são criados no FigCraft (app de design local, arquivos `.figcraft`), pelo MCP `figcraft-app`. Nada é desenhado no Figma nem por outro caminho; sem o FigCraft na sessão, pare e avise o dono.
 - **Tokens, não valores soltos.** Cores, espaçamentos, raios e tipografia vêm do design system (`--zen-*` e os tokens do redesign). Nada de hex ou medida solta nas telas.
 - **Todo texto visível passa pelo i18n** (`useMessages`, `components/messages.ts`; 54 idiomas em `public/intl/messages`).
 - **Segurança acima de conveniência:** nenhum segredo no repositório, nenhum dado pessoal em log, nada que abra caminho no Access. A coleta (`script.js`, `/api/send`, `/api/batch`) nunca pode quebrar.

@@ -80,10 +80,11 @@ Antes de qualquer código:
 ### 3. Layout (só quando a tarefa tem interface)
 
 - O layout é feito **na execução**, como uma subtarefa própria, e não no grooming.
-- **Todo layout é criado pelo MCP do FigCraft instalado localmente** (servidor `figcraft-app`), usando apenas componentes e tokens do design system (`.claude/redesign/design-system.md`). Se o FigCraft não estiver disponível na sessão, pare e avise o dono: o layout não é feito por outro caminho.
+- **Todo layout é criado pelo MCP do FigCraft instalado localmente** (servidor `figcraft-app`), usando apenas componentes e tokens do design system (`.claude/redesign/design-system.md`). **O próprio design system (variáveis, estilos e componentes) também é feito no FigCraft.** Nada é desenhado no Figma. Se o FigCraft não estiver disponível na sessão, pare e avise o dono: nem o layout nem o design system são feitos por outro caminho.
+- Para o MCP funcionar, o app precisa estar aberto com `figcraft --control 7979` e o servidor `figcraft-app` (`figcraft-cli mcp --attach 7979`) configurado para este projeto no Claude Code.
 - Cubra os estados: carregando, vazio, erro, com dados, e os modais e menus que a tela abre.
 - Cubra os tamanhos 375, 768 e 1440 px e os temas claro e escuro.
-- **O dono aprova o layout antes da implementação.** Sem aprovação, a tarefa não avança. Registre o link do quadro aprovado na tarefa.
+- **O dono aprova o layout antes da implementação.** Sem aprovação, a tarefa não avança. Registre na tarefa o arquivo e o nome do quadro aprovado.
 - O layout aprovado é a referência da comparação visual da etapa 5: a implementação precisa ser **igual ou superior a 95%** a ele.
 
 ### 4. Testes primeiro (TDD, vermelho)
