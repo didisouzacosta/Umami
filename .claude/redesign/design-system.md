@@ -1,11 +1,11 @@
 # Design system do Umami
 
-> **Status: a definir na etapa E0** (tarefas `E0.1` a `E0.7` no Kaneo). Este arquivo vira a fonte única do design system quando a E0 for aprovada. Até lá, nenhuma tela é redesenhada.
+> **Status: E0.1 aprovada em 2026-12-10** (base react-zen 0.255, accent violeta, texto padrão de 13 px; ver [Escolha da base e decisões](#escolha-da-base-e-decisões-e013)). E0.2 a E0.7 a fazer. Este arquivo vira a fonte única do design system quando a E0 for aprovada. Até lá, nenhuma tela é redesenhada.
 
 ## Ponto de partida
 
 - **Referência visual:** o painel do Sentinel, descrito em [`sentinel-reference.md`](sentinel-reference.md) (tokens, layout, componentes, padrões e processo). A linha visual é a mesma; o código não é compartilhado (o Sentinel é Vue + Tailwind; o Umami é React + `@umami/react-zen`).
-- **Onde o tema mora:** os tokens `--zen-*` do react-zen, sobrescritos em um único arquivo de tema (hoje, `src/app/global.css`). A seção 7 da referência traz uma proposta de mapeamento `--zen-*` → token do Sentinel, ainda a validar na E0.1.
+- **Onde o tema mora:** os tokens `--zen-*` do react-zen, sobrescritos em um único arquivo de tema nosso (`src/app/theme.css`, criado na E0.2). O mapeamento validado está em [Mapeamento de tokens](#mapeamento-de-tokens-sentinel--react-zen-0255).
 - **Componentes próprios:** `src/components/ds/`, só onde o react-zen não cobre o padrão (shell, page header, section nav, stat, empty state, confirmação, toaster etc.).
 
 ## Onde estamos
@@ -188,6 +188,63 @@ DATABASE_URL=postgresql://umami:umami@127.0.0.1:25433/umami APP_SECRET=<teste> A
 # limpeza
 cd - && git worktree remove --force /private/tmp/umr-70-exp && git worktree prune && git branch -D exp/umr-70-upstream-redesign
 ```
+
+## Escolha da base e decisões (E0.1.3)
+
+Decidido com o Adriano em 2026-12-10 (`UMR-71`), a partir de [Onde estamos](#onde-estamos) e de [Redesign do upstream (avaliação)](#redesign-do-upstream-avaliação).
+
+### Base: react-zen 0.255
+
+- **O redesign segue sobre o `@umami/react-zen` 0.255**, que é o que está no código hoje. A base nova do upstream (react-zen 1.0, Tailwind 4 e Recharts) não passou nos critérios da E0.1: o critério 1 ficou parcial, o 2 reprovou (servidor do Worker +16,2%) e o 3 ficou parcial. A branch dela também não está na `master` do upstream. Esperar o upstream deixaria o UMR parado por prazo desconhecido.
+- **Defesas contra o conflito com o upstream:** tema num único arquivo nosso, componentes próprios em `src/components/ds/` e telas trocadas inteiras, nunca remendadas.
+- **Reavaliação:** quando o redesign do upstream entrar na `master` dele, uma tarefa do `UMI` reavalia a base: migrar para ela ou parar de trazer a interface do upstream.
+- O CSS compilado do zen 0.255 (`styles.full.css`) lê as variáveis de tema do Tailwind 4 que vem dentro dele: `--text-*` (9 usos de `--text-sm`), `--radius-*`, `--spacing` (1.328 usos), `--font-weight-*` e `--default-transition-duration`. Então a linha do Sentinel também entra no 0.255 por sobrescrita, sem fork nem reescrita do zen.
+
+### Mapeamento de tokens: Sentinel → react-zen 0.255
+
+Os valores do Sentinel estão na seção 1.1 de [`sentinel-reference.md`](sentinel-reference.md). O zen define os tokens em quatro seletores (`:root`, `[data-theme="light"]`, `[data-theme="dark"]` e `.dark`). Por isso o nosso arquivo de tema sobrescreve os quatro e é carregado depois do zen. Os tokens que o zen não tem viram tokens nossos com o prefixo `--ds-*`. A E0.2 confere o mapeamento tela a tela, nas capturas.
+
+| Sentinel | react-zen 0.255 | Cobre? |
+|---|---|---|
+| canvas | `--zen-surface-sunken`; fundo do `body` (hoje `--zen-surface-raised`) passa a usar `--ds-canvas` | Sim, com o token nosso para o fundo da página |
+| surface | `--zen-surface` | Sim |
+| raised | `--zen-surface-raised`, `--zen-surface-overlay` | Sim |
+| subtle | `--zen-interactive-bg`, `--zen-interactive-bg-hover` | Sim |
+| sidebar | — | Não: `--ds-sidebar` |
+| border | `--zen-border`, `--zen-border-muted` | Sim |
+| border-strong | `--zen-border-strong` | Sim |
+| fg / fg-muted | `--zen-fg` / `--zen-fg-muted` | Sim |
+| fg-subtle | — (`--zen-fg-disabled` tem outro sentido) | Não: `--ds-fg-subtle` |
+| accent / accent-fg | `--zen-primary`, `--zen-focus-ring` / `--zen-primary-fg` | Sim |
+| accent-hover / accent-subtle / accent-text | — | Não: `--ds-accent-hover`, `--ds-accent-subtle`, `--ds-accent-text` |
+| error / warning / info / success (+ `-bg`) | `--zen-status-{error,warning,info,success}` com `-bg` e `-fg` | Sim (melhor que no zen 1.0, que não tem `-bg`) |
+| fatal / debug (+ `-bg`) | — | Não: `--ds-fatal`, `--ds-debug` (só se o Umami precisar desses níveis) |
+| backdrop | — (`--zen-layer-backdrop` é z-index) | Não: `--ds-backdrop` |
+| shadow-overlay | `--zen-shadow` (um único uso no zen) | Sim |
+| fontes | `--zen-font-family` (Inter), `--zen-font-family-mono` | Sim |
+| raios | `--zen-radius` (hoje 6 px) e `--radius-*` do Tailwind | Sim: `--zen-radius` 8 px (controles), `--radius-md` 6, `--radius-lg` 8, `--radius-xl` 12 (diálogo); cartão 10 px em `--ds-radius-card` |
+| tipografia | `--text-*` do Tailwind (o zen usa `text-sm` nos controles) | Sim: `--text-sm` vira 13 px/18 px (`body-s`), os outros estilos viram tokens `--ds-text-*` |
+| espaçamento | `--spacing` (4 px) | Sim, igual ao Sentinel |
+| movimento | `--default-transition-duration` (150 ms) | Sim; menus e toasts com as durações do Sentinel no componente |
+| camadas (z-index) | `--zen-layer-*` | Sim, mantidas |
+| paleta neutra | `--zen-palette-*` (5 paletas) | Fica: os tokens semânticos deixam de apontar para ela |
+
+### Decisões técnicas
+
+| Tema | Decisão | Por quê | Impacto no bundle do Worker |
+|---|---|---|---|
+| Arquivo de tema | `src/app/theme.css` (novo, nosso), importado em `src/app/layout.tsx` depois do zen e do `global.css`. O `global.css` do upstream fica como está; a sobrescrita do accent sai dele na E0.2 | Conflito mínimo: um arquivo que o upstream não tem | Nenhum (CSS estático) |
+| Cor de destaque | **Violeta do Sentinel** (`#5b4ce6` claro, `#6a59ee` escuro) como accent único em `--zen-primary`, foco, abas e gráficos. Substitui o azul de hoje, que nem era o mesmo no tema e nos gráficos | Linha do Sentinel, decidida com o Adriano | Nenhum |
+| Tipografia | **Escala do Sentinel, com 13 px como texto padrão** (`body-s`): `--text-sm` = 13 px/18 px e corpo em 0.8125 rem; os demais estilos (overline 11, caption 12, body 14, heading-s 14, heading-m 16, heading-l 20, display 28, metric 28) como tokens `--ds-text-*`; `tabular-nums` em números | Densidade igual à do Sentinel, decidida com o Adriano | Nenhum |
+| Fontes | Inter (já existe) e **JetBrains Mono pelo `next/font/google`**, baixadas no build e servidas pelo próprio app, sem CDN e sem dependência nova | Sem chamada externa em tempo de execução, sem pacote novo | Nenhum no código do Worker: a fonte vai como arquivo estático |
+| Tema claro e escuro | Fica o `useTheme` do zen (`data-theme` no `<html>`, `localStorage` `theme`, segue o sistema sem escolha); só os tokens mudam | Não mudar funcionalidade | Nenhum |
+| Ícones | `lucide-react` pelo `src/components/icons.ts`; ícone novo → `node cloudflare/stubs/generate-lucide-react.mjs` | O Worker só embarca os ícones do stub | Mínimo (um ícone por vez no stub) |
+| Gráficos | **Chart.js continua**; `THEME_COLORS` e `CHART_COLORS` passam a vir dos tokens, lidos no navegador (`getComputedStyle`) quando o gráfico é criado; paleta categórica em `--ds-chart-1…12`, com o accent na primeira | O gráfico já nasce só no navegador (stub no servidor, UMI-24.2); o Recharts entraria no servidor | Nenhum: o Chart.js segue fora do Worker |
+| Modais e confirmações | `Modal`/`Dialog` do zen (react-aria: foco preso e devolvido, Esc, `aria`) com o visual pelos tokens; confirmação padronizada num componente `ds`; bottom sheet no celular por CSS | Trocar 64 modais por `<dialog>` nativo arriscaria o comportamento | Nenhum (componentes já no bundle) |
+| Toasts | `useToast`/`ToastProvider` do zen, com o visual pelos tokens e a posição do Sentinel (inferior direita; topo no celular) | O zen já tem posição configurável | Nenhum |
+| Componentes próprios | `src/components/ds/`, só onde o zen não cobre o padrão: shell, page header, section nav, stat, empty state, confirmação. Nomes iguais aos do FigCraft | Pasta que o upstream não tem | Pequeno, só o que for criado |
+| Tokens próprios | Prefixo `--ds-*`, no `theme.css` | Separa o que é nosso do que é do zen | Nenhum |
+| Testes | Contraste WCAG AA (≥ 4,5:1) dos pares principais, nos dois temas, como teste unitário que lê o `theme.css` (E0.2); teste de padrões contra hex e medida solta (E0.7) | Só testes unitários (regra do fork) | Nenhum (não vai para o Worker) |
 
 ## O que a E0 precisa fechar aqui
 
