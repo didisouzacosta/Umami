@@ -19,7 +19,7 @@ Fork do **Umami** (analytics sem cookie, Next.js 16 + React 19 + `@umami/react-z
 - **Worktree terminada é apagada na hora:** `git worktree remove`, `git worktree prune` e a branch local integrada também. Nada fica ocupando disco. Detalhes em `.claude/development-workflow.md`.
 - **Uma branch por tarefa, PR mergeado na `develop`; `main` é produção.**
   - Toda tarefa nasce numa branch própria e termina num PR para a `develop`, mergeado.
-  - A `develop` não tem CI: testes, lint e build rodam localmente antes do PR.
+  - A `develop` não tem CI: o `pnpm verify` (lint do fork, testes, build e Gitleaks, os mesmos passos do CI) roda localmente antes do PR.
   - O push na `main` publica sozinho (GitHub Actions).
   - A `develop` só é promovida quando está 100% funcional no local e o dono pede.
 - **Tarefas pequenas, com grooming:** toda demanda vira tarefa no Kaneo e passa pela skill `grooming` (conceito revisado, decisões com o dono, subtarefas pequenas, layout à parte quando houver tela) antes de qualquer execução. Depois segue o ciclo de `.claude/development-workflow.md`.
@@ -41,6 +41,7 @@ Fork do **Umami** (analytics sem cookie, Next.js 16 + React 19 + `@umami/react-z
 pnpm install
 pnpm dev             # precisa de .env com DATABASE_URL (Postgres local)
 pnpm test            # vitest
+pnpm verify          # antes de todo PR: lint do fork, pacotes, testes, build e Gitleaks (como o CI)
 pnpm lint            # biome
 pnpm check:messages  # i18n
 pnpm build           # build da Cloudflare
@@ -49,4 +50,4 @@ pnpm run deploy      # produção: migrações + deploy do Worker (normalmente q
 
 ## Definição de pronto
 
-Está em [`.claude/development-workflow.md`](.claude/development-workflow.md#definição-de-pronto). Resumo: testes primeiro e passando, lint e build ok, tela com 95% ou mais de similaridade com o layout aprovado (375, 768 e 1440 px, claro e escuro), `/code-review` e `/security-review` sem achados, docs de `.claude/` atualizados e tarefa do Kaneo comentada e em `done`.
+Está em [`.claude/development-workflow.md`](.claude/development-workflow.md#definição-de-pronto). Resumo: testes primeiro e passando, `pnpm verify` ok, tela com 95% ou mais de similaridade com o layout aprovado (375, 768 e 1440 px, claro e escuro), `/code-review` e `/security-review` sem achados, docs de `.claude/` atualizados e tarefa do Kaneo comentada e em `done`.

@@ -105,6 +105,7 @@ O pnpm 12 é o gerenciador (`packageManager`).
 pnpm install
 pnpm dev               # next dev (precisa de .env com DATABASE_URL); acrescenta um bloco nextjs-agent-rules no AGENTS.md: não commite
 pnpm test              # vitest
+pnpm verify            # antes de todo PR: os passos do CI (lint do fork, pacotes, testes, build) e o Gitleaks
 pnpm lint              # biome lint
 pnpm check:messages    # chaves de i18n faltando
 pnpm build             # build da Cloudflare (OpenNext/webpack); é o que o deploy usa

@@ -12,10 +12,10 @@ Gerenciador de tarefas: **Kaneo**, workspace *Personal*.
 | Branch | Para quê | O que o GitHub Actions faz (`.github/workflows/cloudflare.yml`) |
 |---|---|---|
 | branch da tarefa | Cada tarefa (ou subtarefa) nasce numa branch própria, criada a partir da `develop` (ex.: `umi-4-2-magic-link-core`). | Nada |
-| `develop` | **Integração.** Só recebe PRs das branches de tarefa, mergeados. Nada de commit direto. | Nada: a verificação é local (testes, lint dos arquivos tocados e build), antes do PR |
+| `develop` | **Integração.** Só recebe PRs das branches de tarefa, mergeados. Nada de commit direto. | Nada: a verificação é local, com o `pnpm verify` (os mesmos passos do CI e o Gitleaks), antes do PR |
 | `main` | Produção. Só recebe a `develop` promovida. | PRs para a `main`: testes, lint do código do fork, build e busca de segredos (`gitleaks.yml`). Push: o mesmo e, se passar, migrations + deploy em `analytics.adrianosouzacosta.com.br` |
 
-- **Promover `develop` → `main` só quando a `develop` estiver 100% funcional no local** (testes, build e conferência nas telas) e o dono pedir. A promoção é um merge *fast-forward* (`git checkout main && git merge --ff-only develop && git push`), e o push da `main` publica sozinho.
+- **Promover `develop` → `main` só quando a `develop` estiver 100% funcional no local** (`pnpm verify` e conferência nas telas) e o dono pedir. A promoção é um merge *fast-forward* (`git checkout main && git merge --ff-only develop && git push`), e o push da `main` publica sozinho.
 - Nunca commit direto na `main`, exceto documentação pedida pelo dono.
 - **Worktree terminada é apagada na hora.** Vale para qualquer worktree: de sessão, de subagente (`isolation: worktree`) ou criada à mão. Assim que o trabalho dela é integrado na `develop` (ou descartado):
   1. `git worktree remove <caminho>`;
@@ -94,7 +94,9 @@ Antes de qualquer código:
 - Siga as convenções do `AGENTS.md`: tokens em vez de valores soltos, textos em i18n e nenhuma mudança de API, rota ou query no redesign.
 - No redesign, **o componente antigo sai no mesmo ciclo**. Quando a tela nova entra, o código visual velho que só ela usava é apagado. Não deixe duas versões vivas.
 - **Comparação visual (só quando a tarefa tem tela), no fim da implementação:** capture a tela implementada e o quadro aprovado no mesmo tamanho (375, 768 e 1440 px, claro e escuro) e compare pixel a pixel. **Cada par precisa de similaridade igual ou superior a 95%.** Abaixo disso, a implementação continua. A comparação é local e nunca roda no CI. As porcentagens vão para o comentário da tarefa.
-- Rode `pnpm test`, o lint dos arquivos tocados (`pnpm exec biome lint <arquivos>`; o lint do repositório inteiro tem erros herdados do upstream) e `pnpm build` (o build da Cloudflare) antes de pedir revisão.
+- Rode o **`pnpm verify`** antes de pedir revisão. Ele reproduz o job "Testes e build" do CI e para no primeiro erro: `pnpm install --frozen-lockfile` (pega o `package.json` alterado sem o lockfile), lint do código do fork (as pastas do CI; o lint do repositório inteiro tem erros herdados do upstream), `pnpm build:packages`, `pnpm test`, `pnpm build` (o build da Cloudflare) e, por fim, o Gitleaks.
+  - **Gitleaks:** escaneia os commits `origin/develop..HEAD`, as mudanças staged e não staged e os arquivos novos não rastreados, com `--redact`. Sem o binário no PATH, só avisa (instale com `brew install gitleaks`). Outra base: `VERIFY_BASE=origin/main pnpm verify`.
+  - Arquivos tocados fora das pastas do lint do CI: rode também `pnpm exec biome lint <arquivos>`.
 - Move para `in-review`.
 
 ### 6. Code review
@@ -118,7 +120,7 @@ Antes de qualquer código:
 
 - Commit na branch da tarefa, com mensagem que explica o porquê e cita a tarefa (ex.: `UMI-7`).
 - **PR para a `develop`:** push da branch e `gh pr create --repo didisouzacosta/Umami --base develop`. Sem `--repo`, o `gh` aponta para o upstream.
-- **Merge do PR:** a `develop` não tem CI, então testes, lint e build rodam localmente antes. Depois do merge, a branch é apagada (remota e local) e a `develop` local é atualizada.
+- **Merge do PR:** a `develop` não tem CI, então o `pnpm verify` roda localmente antes. Depois do merge, a branch é apagada (remota e local) e a `develop` local é atualizada.
 - Se a branch foi criada numa worktree, a worktree é apagada na hora (ver "Branches e publicação").
 - Na tarefa: comentário com o que foi feito, o commit, as capturas e qualquer pendência ou dependência descoberta (que vira tarefa nova, se for o caso).
 - Move para `done`.
@@ -128,7 +130,7 @@ Antes de qualquer código:
 ## Definição de pronto
 
 - [ ] Testes unitários escritos antes e passando (`pnpm test`). Nenhum teste de interface novo.
-- [ ] Lint dos arquivos tocados e `pnpm build` passam localmente.
+- [ ] `pnpm verify` passa localmente (lint do fork, pacotes, testes, build e Gitleaks).
 - [ ] PR da branch da tarefa mergeado na `develop`, e a branch apagada.
 - [ ] Tela com 95% ou mais de similaridade com o layout aprovado em 375, 768 e 1440 px, claro e escuro (comparação local, fora do CI).
 - [ ] Critérios de aceite da tarefa conferidos (no redesign, a função original da tela).
