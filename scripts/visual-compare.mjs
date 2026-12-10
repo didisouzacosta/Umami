@@ -1,9 +1,11 @@
 #!/usr/bin/env node
-// Comparação visual local (fora do CI) das telas do Magic Link (UMI-4.5) com o layout aprovado em
-// design/umi-4-magic-link/. Cada tela × largura × tema precisa de 95% ou mais de pixels iguais.
+// Comparação visual local (fora do CI) das telas com o layout aprovado em design/. Cada tela ×
+// largura × tema precisa de 95% ou mais de pixels iguais. Suítes:
+//   - magic-link: login e Magic Link (UMI-4.5), em design/umi-4-magic-link/;
+//   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/.
 //
 //   pnpm dev                                    # em outro terminal
-//   node scripts/visual-compare.mjs [--url http://localhost:3000] [--only login,check-email]
+//   node scripts/visual-compare.mjs [--url http://localhost:3000] [--suite usuarios] [--only users]
 //
 // As respostas da API são simuladas no navegador (page.route), então não precisa de banco nem de
 // e-mail. As capturas e os diffs ficam em .visual-compare/ (ignorada pelo git).
@@ -15,7 +17,6 @@ import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const designDir = join(root, 'design', 'umi-4-magic-link');
 const outDir = join(root, '.visual-compare');
 const THRESHOLD = 95;
 const EMAIL = 'voce@exemplo.com';
@@ -27,6 +28,7 @@ const argValue = name => {
 };
 const baseUrl = (argValue('--url') ?? 'http://localhost:3000').replace(/\/$/, '');
 const only = argValue('--only')?.split(',');
+const onlySuite = argValue('--suite');
 
 const VIEWPORTS = [
   { width: 375, height: 812 },
@@ -49,7 +51,7 @@ async function clickSignIn(page) {
 }
 
 // Cada tela: a rota, a resposta simulada da API e como chegar ao estado.
-const SCREENS = {
+const MAGIC_LINK_SCREENS = {
   login: { path: '/login', ready: page => page.getByLabel('E-mail').waitFor() },
   'login-sending': {
     path: '/login',
@@ -104,6 +106,128 @@ const SCREENS = {
   },
 };
 
+// UMI-4.6: telas logadas. Toda a API é simulada com um admin e três usuários (um sem e-mail).
+const CREATED = '2026-11-02T12:00:00.000Z';
+const LOGIN = {
+  id: '00000000-0000-4000-8000-000000000001',
+  username: 'admin',
+  email: 'admin@exemplo.com',
+  role: 'admin',
+  createdAt: CREATED,
+  isAdmin: true,
+  twoFactorRequired: false,
+  teams: [],
+};
+const USERS = [
+  { ...LOGIN, _count: { websites: 4 } },
+  {
+    id: '00000000-0000-4000-8000-000000000002',
+    username: 'maria',
+    email: 'maria@exemplo.com',
+    role: 'user',
+    createdAt: CREATED,
+    twoFactorRequired: false,
+    _count: { websites: 2 },
+  },
+  {
+    id: '00000000-0000-4000-8000-000000000003',
+    username: 'joao',
+    email: null,
+    role: 'view-only',
+    createdAt: CREATED,
+    twoFactorRequired: false,
+    _count: { websites: 0 },
+  },
+];
+const paged = data => ({ data, count: data.length, page: 1, pageSize: 20 });
+
+function usersApi(path, method) {
+  if (path === '/api/auth/verify') return LOGIN;
+  if (path === '/api/me') return { user: LOGIN, authType: 'session' };
+  if (path === '/api/2fa/status') {
+    return { isEnabled: true, isRequired: false, isConfigured: true, requiredReason: null };
+  }
+  if (path === '/api/admin/users') return paged(USERS);
+  const user = USERS.find(item => path === `/api/users/${item.id}`);
+  if (user && method === 'GET') return user;
+  if (method === 'GET') return paged([]);
+  return { ok: true };
+}
+
+const signOutButton = page => page.getByRole('button', { name: 'Sair de todos os aparelhos' });
+
+const USERS_SCREENS = {
+  users: {
+    path: '/admin/users',
+    ready: page => page.getByText('maria@exemplo.com').waitFor(),
+  },
+  'user-add': {
+    path: '/admin/users',
+    act: async page => {
+      await page.getByText('maria@exemplo.com').waitFor();
+      await page.getByRole('button', { name: /Criar usuário/ }).click();
+    },
+    ready: page => page.getByRole('dialog').getByText('E-mail').waitFor(),
+    blur: true,
+  },
+  'user-edit': {
+    path: `/admin/users/${USERS[1].id}`,
+    ready: page => page.locator('input[value="maria@exemplo.com"]').waitFor(),
+  },
+  'user-edit-no-email': {
+    path: `/admin/users/${USERS[2].id}`,
+    ready: page => page.locator('input[value="joao"]').waitFor(),
+  },
+  profile: {
+    path: '/settings/profile',
+    ready: page => page.getByText('admin@exemplo.com').waitFor(),
+  },
+  security: {
+    path: '/settings/security',
+    ready: page => signOutButton(page).waitFor(),
+  },
+  'security-sign-out': {
+    path: '/settings/security',
+    act: page => signOutButton(page).click(),
+    ready: page => page.getByRole('dialog').getByText('Todas as suas sessões').waitFor(),
+    blur: true,
+  },
+  'security-2fa-disable': {
+    path: '/settings/security',
+    act: async page => {
+      await signOutButton(page).waitFor();
+      await page.getByRole('switch').click();
+    },
+    ready: page => page.getByRole('dialog').getByText('Insira o código de verificação').waitFor(),
+    blur: true,
+  },
+};
+
+const SUITES = {
+  'magic-link': {
+    designDir: join(root, 'design', 'umi-4-magic-link'),
+    screens: MAGIC_LINK_SCREENS,
+    auth: null,
+    routes: page =>
+      page.route(
+        '**/api/auth/verify',
+        json(401, { error: { message: 'Unauthorized', status: 401 } }),
+      ),
+  },
+  usuarios: {
+    designDir: join(root, 'design', 'umi-4-6-usuarios'),
+    screens: USERS_SCREENS,
+    // Qualquer token serve: a API inteira é simulada e não vê o valor.
+    auth: 'visual-compare-token',
+    routes: page =>
+      page.route('**/api/**', route => {
+        const request = route.request();
+        const body = usersApi(new URL(request.url()).pathname, request.method());
+        return json(200, body)(route);
+      }),
+  },
+};
+
 function compare(actualPath, expectedPath, diffPath) {
   const actual = PNG.sync.read(readFileSync(actualPath));
   const expected = PNG.sync.read(readFileSync(expectedPath));
@@ -125,7 +249,7 @@ function compare(actualPath, expectedPath, diffPath) {
   return 100 * (1 - different / (width * height));
 }
 
-async function capture(browser, name, screen, viewport, theme) {
+async function capture(browser, suite, name, screen, viewport, theme) {
   const context = await browser.newContext({
     viewport,
     deviceScaleFactor: 1,
@@ -136,20 +260,21 @@ async function capture(browser, name, screen, viewport, theme) {
 
   // O app lê o tema e o idioma do localStorage, como depois de escolher nas configurações.
   await context.addInitScript(
-    ([themeValue]) => {
+    ([themeValue, authValue]) => {
       localStorage.setItem('umami.theme', JSON.stringify(themeValue));
       localStorage.setItem('umami.locale', JSON.stringify('pt-BR'));
-      localStorage.removeItem('umami.auth');
+      if (authValue) {
+        localStorage.setItem('umami.auth', JSON.stringify(authValue));
+      } else {
+        localStorage.removeItem('umami.auth');
+      }
     },
-    [theme],
+    [theme, suite.auth],
   );
 
   const page = await context.newPage();
 
-  await page.route(
-    '**/api/auth/verify',
-    json(401, { error: { message: 'Unauthorized', status: 401 } }),
-  );
+  await suite.routes(page);
   for (const [path, handler] of Object.entries(screen.api ?? {})) {
     await page.route(`**${path}`, handler);
   }
@@ -183,21 +308,27 @@ async function main() {
   const rows = [];
 
   try {
-    for (const [name, screen] of Object.entries(SCREENS)) {
-      if (only && !only.includes(name)) continue;
+    for (const [suiteName, suite] of Object.entries(SUITES)) {
+      if (onlySuite && onlySuite !== suiteName) continue;
 
-      for (const viewport of VIEWPORTS) {
-        for (const theme of THEMES) {
-          const key = `${name}-${viewport.width}-${theme}`;
-          const actual = await capture(browser, name, screen, viewport, theme);
-          const score = compare(
-            actual,
-            join(designDir, `${key}.png`),
-            join(outDir, `${key}-diff.png`),
-          );
+      for (const [name, screen] of Object.entries(suite.screens)) {
+        if (only && !only.includes(name)) continue;
 
-          rows.push({ key, score });
-          console.log(`${score >= THRESHOLD ? 'ok  ' : 'FAIL'} ${key} ${score.toFixed(2)}%`);
+        for (const viewport of VIEWPORTS) {
+          for (const theme of THEMES) {
+            const key = `${name}-${viewport.width}-${theme}`;
+            const actual = await capture(browser, suite, name, screen, viewport, theme);
+            const score = compare(
+              actual,
+              join(suite.designDir, `${key}.png`),
+              join(outDir, `${key}-diff.png`),
+            );
+
+            rows.push({ key: `${suiteName}/${key}`, score });
+            console.log(
+              `${score >= THRESHOLD ? 'ok  ' : 'FAIL'} ${suiteName}/${key} ${score.toFixed(2)}%`,
+            );
+          }
         }
       }
     }

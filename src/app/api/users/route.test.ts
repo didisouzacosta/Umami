@@ -139,7 +139,7 @@ test('POST rejects an email that is already in use', async () => {
 
   expect(response.status).toBe(400);
   await expect(response.json()).resolves.toMatchObject({
-    error: { message: 'Email already in use' },
+    error: { code: 'email-already-in-use', message: 'Email already in use' },
   });
   expect(mocks.getUserByEmail).toHaveBeenCalledWith('maria@example.com', { showDeleted: true });
   expect(mocks.createUser).not.toHaveBeenCalled();
@@ -157,7 +157,7 @@ test('POST answers 400 when a concurrent create wins the unique index', async ()
 
   expect(response.status).toBe(400);
   await expect(response.json()).resolves.toMatchObject({
-    error: { message: 'Email already in use' },
+    error: { code: 'email-already-in-use', message: 'Email already in use' },
   });
 });
 

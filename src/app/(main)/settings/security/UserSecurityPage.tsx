@@ -9,6 +9,7 @@ import { Panel } from '@/components/common/Panel';
 import { useMessages, useTwoFactorStatusQuery } from '@/components/hooks';
 import { TwoFactorDisableModal } from '@/components/modals/TwoFactorDisableModal';
 import { TwoFactorSetupModal } from '@/components/modals/TwoFactorSetupModal';
+import { SignOutEverywhereButton } from './SignOutEverywhereButton';
 
 export function UserSecurityPage() {
   const { t, labels, messages } = useMessages();
@@ -106,6 +107,15 @@ export function UserSecurityPage() {
                 {t(messages.twoFactorRequiredMessage)}
               </Text>
             )}
+          </Column>
+        </Panel>
+        <Panel>
+          <Column gap="4">
+            <Text weight="bold">{t(labels.sessions)}</Text>
+            <Text>{t(messages.signOutEverywhereDescription)}</Text>
+            <Row>
+              <SignOutEverywhereButton />
+            </Row>
           </Column>
         </Panel>
       </Column>

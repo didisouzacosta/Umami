@@ -12,7 +12,7 @@ import {
   getUserByUsername,
   updateUser,
 } from '@/queries/prisma';
-import { userConflictResponse } from '../conflict';
+import { emailInUseResponse, userConflictResponse } from '../conflict';
 
 export async function GET(request: Request, { params }: { params: Promise<{ userId: string }> }) {
   const { auth, error } = await parseRequest(request);
@@ -75,7 +75,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ use
     const owner = await getUserByEmail(email, { showDeleted: true });
 
     if (owner && owner.id !== userId) {
-      return badRequest({ message: 'Email already in use' });
+      return emailInUseResponse();
     }
 
     data.email = email;
