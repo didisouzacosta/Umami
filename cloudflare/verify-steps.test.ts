@@ -30,12 +30,24 @@ describe('pnpmCommand', () => {
       prefix: ['/x/pnpm.cjs'],
     });
   });
+
+  it('ignora o npm_execpath de outro gerenciador (npm, yarn) e usa o pnpm do PATH', () => {
+    expect(pnpmCommand({ npm_execpath: '/x/npm/bin/npm-cli.js' }, '/usr/bin/node')).toEqual({
+      cmd: 'pnpm',
+      prefix: [],
+    });
+    expect(pnpmCommand({ npm_execpath: '/x/yarn/bin/yarn.js' }, '/usr/bin/node')).toEqual({
+      cmd: 'pnpm',
+      prefix: [],
+    });
+  });
 });
 
 describe('verifySteps', () => {
   it('segue a ordem do job "Testes e build" do CI', () => {
     const steps = verifySteps(PNPM);
     expect(steps.map(s => [s.cmd, ...s.args].join(' '))).toEqual([
+      'pnpm install --frozen-lockfile',
       `pnpm exec biome lint ${FORK_LINT_PATHS.join(' ')}`,
       'pnpm build:packages',
       'pnpm test',
@@ -53,9 +65,21 @@ describe('verifySteps', () => {
   });
 
   it('prefixa os argumentos quando o pnpm roda pelo node', () => {
-    const [lint] = verifySteps({ cmd: '/usr/bin/node', prefix: ['/x/pnpm.cjs'] });
-    expect(lint.cmd).toBe('/usr/bin/node');
-    expect(lint.args.slice(0, 3)).toEqual(['/x/pnpm.cjs', 'exec', 'biome']);
+    for (const step of verifySteps({ cmd: '/usr/bin/node', prefix: ['/x/pnpm.cjs'] })) {
+      expect(step.cmd).toBe('/usr/bin/node');
+      expect(step.args[0]).toBe('/x/pnpm.cjs');
+    }
+  });
+
+  it('mostra no log só "pnpm" e os argumentos, sem o caminho do binário', () => {
+    const steps = verifySteps({ cmd: '/longo/store/pnpm', prefix: [] });
+    expect(steps.map(s => s.label)).toEqual([
+      'pnpm install --frozen-lockfile',
+      `pnpm exec biome lint ${FORK_LINT_PATHS.join(' ')}`,
+      'pnpm build:packages',
+      'pnpm test',
+      'pnpm build',
+    ]);
   });
 
   it('dá nome a todos os passos', () => {

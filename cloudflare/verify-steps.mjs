@@ -24,26 +24,35 @@ const GITLEAKS_FLAGS = ['--redact', '--no-banner', '--verbose'];
 
 /**
  * O pnpm que chamou o script. Dentro de `pnpm verify` o pnpm nem sempre está no PATH, mas o
- * `npm_execpath` aponta para ele (binário nativo ou arquivo JavaScript).
+ * `npm_execpath` aponta para ele (binário nativo ou arquivo JavaScript). O de outro gerenciador
+ * (`npm run verify`) é ignorado: os passos usam comandos do pnpm.
  * @param {Record<string, string | undefined>} env
  * @param {string} nodePath
  * @returns {{ cmd: string, prefix: string[] }}
  */
 export function pnpmCommand(env, nodePath) {
   const execPath = env.npm_execpath;
-  if (!execPath) return { cmd: 'pnpm', prefix: [] };
+  if (!execPath || !/(^|[\\/])pnpm[^\\/]*$/.test(execPath)) return { cmd: 'pnpm', prefix: [] };
   if (/\.[cm]?js$/.test(execPath)) return { cmd: nodePath, prefix: [execPath] };
   return { cmd: execPath, prefix: [] };
 }
 
 /**
- * Os passos do job "Testes e build", na ordem do CI.
+ * Os passos do job "Testes e build", na ordem do CI. O install com lockfile congelado pega o
+ * package.json alterado sem o pnpm-lock.yaml, que o node_modules local esconderia.
+ * `label` é o que vai para o log, sem o caminho longo do binário.
  * @param {{ cmd: string, prefix: string[] }} pnpm
- * @returns {{ name: string, cmd: string, args: string[] }[]}
+ * @returns {{ name: string, label: string, cmd: string, args: string[] }[]}
  */
 export function verifySteps(pnpm) {
-  const run = (name, ...args) => ({ name, cmd: pnpm.cmd, args: [...pnpm.prefix, ...args] });
+  const run = (name, ...args) => ({
+    name,
+    label: ['pnpm', ...args].join(' '),
+    cmd: pnpm.cmd,
+    args: [...pnpm.prefix, ...args],
+  });
   return [
+    run('Dependências (lockfile congelado)', 'install', '--frozen-lockfile'),
     run('Lint (código do fork)', 'exec', 'biome', 'lint', ...FORK_LINT_PATHS),
     run('Pacotes do workspace', 'build:packages'),
     run('Testes', 'test'),

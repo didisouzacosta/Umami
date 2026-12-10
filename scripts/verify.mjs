@@ -1,5 +1,6 @@
 // `pnpm verify`: a conferência local antes de todo PR (a develop não tem CI).
-// Roda os passos do job "Testes e build" do CI e, por fim, o Gitleaks; para no primeiro erro.
+// Roda os passos do job "Testes e build" do CI (do install com lockfile congelado ao build) e, por
+// fim, o Gitleaks; para no primeiro erro.
 // A lógica (passos, ordem, decisão do Gitleaks, intervalo) fica em cloudflare/verify-steps.mjs.
 //
 // Gitleaks: sem o binário no PATH, só avisa e segue. Com ele, escaneia os commits
@@ -19,8 +20,8 @@ import {
 const root = fileURLToPath(new URL('..', import.meta.url));
 const env = { ...process.env, ...CI_ENV };
 
-function run({ name, cmd, args }) {
-  console.log(`\n[verify] ▶ ${name}\n[verify]   ${[cmd, ...args].join(' ')}`);
+function run({ name, label, cmd, args }) {
+  console.log(`\n[verify] ▶ ${name}\n[verify]   ${label ?? [cmd, ...args].join(' ')}`);
   const result = spawnSync(cmd, args, { cwd: root, env, stdio: 'inherit' });
   if (result.status !== 0) {
     const reason = result.error ? result.error.message : `saiu com código ${result.status}`;

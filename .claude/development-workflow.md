@@ -15,7 +15,7 @@ Gerenciador de tarefas: **Kaneo**, workspace *Personal*.
 | `develop` | **Integração.** Só recebe PRs das branches de tarefa, mergeados. Nada de commit direto. | Nada: a verificação é local, com o `pnpm verify` (os mesmos passos do CI e o Gitleaks), antes do PR |
 | `main` | Produção. Só recebe a `develop` promovida. | PRs para a `main`: testes, lint do código do fork, build e busca de segredos (`gitleaks.yml`). Push: o mesmo e, se passar, migrations + deploy em `analytics.adrianosouzacosta.com.br` |
 
-- **Promover `develop` → `main` só quando a `develop` estiver 100% funcional no local** (testes, build e conferência nas telas) e o dono pedir. A promoção é um merge *fast-forward* (`git checkout main && git merge --ff-only develop && git push`), e o push da `main` publica sozinho.
+- **Promover `develop` → `main` só quando a `develop` estiver 100% funcional no local** (`pnpm verify` e conferência nas telas) e o dono pedir. A promoção é um merge *fast-forward* (`git checkout main && git merge --ff-only develop && git push`), e o push da `main` publica sozinho.
 - Nunca commit direto na `main`, exceto documentação pedida pelo dono.
 - **Worktree terminada é apagada na hora.** Vale para qualquer worktree: de sessão, de subagente (`isolation: worktree`) ou criada à mão. Assim que o trabalho dela é integrado na `develop` (ou descartado):
   1. `git worktree remove <caminho>`;
@@ -94,7 +94,7 @@ Antes de qualquer código:
 - Siga as convenções do `AGENTS.md`: tokens em vez de valores soltos, textos em i18n e nenhuma mudança de API, rota ou query no redesign.
 - No redesign, **o componente antigo sai no mesmo ciclo**. Quando a tela nova entra, o código visual velho que só ela usava é apagado. Não deixe duas versões vivas.
 - **Comparação visual (só quando a tarefa tem tela), no fim da implementação:** capture a tela implementada e o quadro aprovado no mesmo tamanho (375, 768 e 1440 px, claro e escuro) e compare pixel a pixel. **Cada par precisa de similaridade igual ou superior a 95%.** Abaixo disso, a implementação continua. A comparação é local e nunca roda no CI. As porcentagens vão para o comentário da tarefa.
-- Rode o **`pnpm verify`** antes de pedir revisão. Ele reproduz o job "Testes e build" do CI e para no primeiro erro: lint do código do fork (as pastas do CI; o lint do repositório inteiro tem erros herdados do upstream), `pnpm build:packages`, `pnpm test`, `pnpm build` (o build da Cloudflare) e, por fim, o Gitleaks.
+- Rode o **`pnpm verify`** antes de pedir revisão. Ele reproduz o job "Testes e build" do CI e para no primeiro erro: `pnpm install --frozen-lockfile` (pega o `package.json` alterado sem o lockfile), lint do código do fork (as pastas do CI; o lint do repositório inteiro tem erros herdados do upstream), `pnpm build:packages`, `pnpm test`, `pnpm build` (o build da Cloudflare) e, por fim, o Gitleaks.
   - **Gitleaks:** escaneia os commits `origin/develop..HEAD`, as mudanças staged e não staged e os arquivos novos não rastreados, com `--redact`. Sem o binário no PATH, só avisa (instale com `brew install gitleaks`). Outra base: `VERIFY_BASE=origin/main pnpm verify`.
   - Arquivos tocados fora das pastas do lint do CI: rode também `pnpm exec biome lint <arquivos>`.
 - Move para `in-review`.
