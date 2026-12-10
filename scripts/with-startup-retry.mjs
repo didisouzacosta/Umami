@@ -6,7 +6,8 @@
 //
 // A saída do comando vai para o log em tempo real, como antes; uma cópia do fim dela fica em
 // memória só para a decisão. Na nova tentativa sai um aviso (::warning::) e uma linha no resumo do
-// job ($GITHUB_STEP_SUMMARY), só com códigos e tempos de startup.
+// job ($GITHUB_STEP_SUMMARY), só com códigos e tempos de startup. Startup acima de 600 ms também
+// gera aviso, sem reprovar (UMI-24).
 import { spawn } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -15,6 +16,7 @@ import {
   retrySummary,
   shouldRetry,
   startupTimeMs,
+  startupWarning,
 } from '../cloudflare/startup-retry.mjs';
 
 // O erro de validação aparece no fim da saída; o começo (upload dos assets) pode ser longo.
@@ -69,5 +71,14 @@ if (attempts.length > 1 && process.env.GITHUB_STEP_SUMMARY) {
   appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${retrySummary(attempts)}\n`);
 }
 
+// Startup alto avisa sem reprovar (UMI-24): o limite é 1 s, mas a folga some aos poucos.
 const last = attempts.at(-1);
+const warning = last.code === 0 ? startupWarning(last.startupMs) : null;
+if (warning) {
+  console.log(`::warning::${warning}`);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Startup alto\n\n${warning}\n`);
+  }
+}
+
 process.exit(last.code ?? 1);

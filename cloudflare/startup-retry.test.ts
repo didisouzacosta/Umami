@@ -3,8 +3,10 @@ import {
   isStartupCpuLimit,
   MAX_ATTEMPTS,
   retrySummary,
+  STARTUP_WARNING_MS,
   shouldRetry,
   startupTimeMs,
+  startupWarning,
 } from './startup-retry.mjs';
 
 const ESC = String.fromCharCode(27);
@@ -105,5 +107,21 @@ describe('retrySummary', () => {
       { code: 1, startupMs: null },
     ]);
     expect(text).toContain('Tentativa 2: falhou');
+  });
+});
+
+describe('startupWarning', () => {
+  it('avisa acima de 600 ms, com o tempo e o limite', () => {
+    expect(STARTUP_WARNING_MS).toBe(600);
+    const text = startupWarning(601);
+    expect(text).toContain('601 ms');
+    expect(text).toContain('600 ms');
+    expect(text).toContain('UMI-24');
+  });
+
+  it('não avisa até 600 ms nem sem tempo informado', () => {
+    expect(startupWarning(600)).toBeNull();
+    expect(startupWarning(347)).toBeNull();
+    expect(startupWarning(null)).toBeNull();
   });
 });
