@@ -6,10 +6,10 @@
 |---|---|---|
 | `/settings` | redirect (`next.config.ts`) | Vai para `/settings/preferences` |
 | `/settings/preferences` | `preferences/PreferencesPage.tsx`, `PreferenceSettings` | Período padrão, fuso, formato de hora, idioma, tema e versão |
-| `/settings/profile` | `profile/ProfilePage.tsx`, `ProfileHeader`, `ProfileSettings` | Usuário e papel (só leitura) |
+| `/settings/profile` | `profile/ProfilePage.tsx`, `ProfileHeader`, `ProfileSettings` | Usuário, e-mail e papel (só leitura). Sem e-mail, o aviso "Sem e-mail: não consegue entrar" |
 | `/settings/teams` (e `/teams`) | `teams/TeamsSettingsPage.tsx`, `TeamsHeader`, `TeamsDataTable` | Meus times: Join (código de acesso), Create e uma tabela com nome, dono, membros e sites |
 | `/settings/teams/{teamId}` | `teams/[teamId]/TeamSettings.tsx` | Time: editar (ID, nome, código de acesso com Regenerate), membros (editar papel, remover), Leave e excluir |
-| `/settings/security` | `security/UserSecurityPage.tsx`, `PasswordChangeButton`, `PasswordEditForm` | Trocar a senha e ligar ou desligar o 2FA (modais Setup, Success e Disable) |
+| `/settings/security` | `security/UserSecurityPage.tsx`, `SignOutEverywhereButton` | Liga ou desliga o 2FA (modais Setup, Success e Disable); desativar pede só o código TOTP. Painel "Sessões" com "Sair de todos os aparelhos". Não há troca de senha (UMI-4.6) |
 | `/settings/api-keys` | `api-keys/ApiKeysPage.tsx`, `ApiKeysTable`, `ApiKeyAddForm` | Criar e excluir chaves de API |
 | `/settings/websites` | `websites/WebsitesSettingsPage.tsx` | **Órfã:** nada aponta para ela |
 
@@ -18,8 +18,8 @@
 | URL | Arquivo | O que faz |
 |---|---|---|
 | `/admin` | redirect | Vai para `/admin/users` |
-| `/admin/users` | `users/UsersPage.tsx`, `UsersTable`, `UserAddForm` | Usuários: "Add user" (usuário, senha, papel) e uma tabela com menu Editar/Excluir |
-| `/admin/users/{id}` | `users/[userId]/UserPage.tsx`, `UserHeader`, `UserSettings` | Abas Details (`UserEditForm`), Websites (`UserWebsites`) e Security (exigir ou resetar o 2FA) |
+| `/admin/users` | `users/UsersPage.tsx`, `UsersTable`, `UserAddForm` | Usuários: "Criar usuário" (nome, e-mail, papel) e uma tabela com nome, e-mail (sem e-mail: badge `warning` "Sem e-mail: não consegue entrar"), papel, data e o menu Editar/Excluir |
+| `/admin/users/{id}` | `users/[userId]/UserPage.tsx`, `UserHeader`, `UserSettings` | Abas Details (`UserEditForm`: nome, e-mail com o mesmo aviso quando vazio, papel), Websites (`UserWebsites`) e Security (exigir ou resetar o 2FA) |
 | `/admin/websites` | `websites/AdminWebsitesPage.tsx`, `AdminWebsitesTable` | Todos os sites: nome, domínio, dono, criado, Editar/Excluir |
 | `/admin/teams` | `teams/AdminTeamsPage.tsx`, `AdminTeamsTable` | Todos os times: "Add team" (com dono) e CRUD |
 | `/admin/teams/{id}` | `TeamSettings` (modo admin) | Time com "Add member" e o 2FA do time |
@@ -29,14 +29,20 @@
 
 - **Preferências** (período, fuso, formato de hora, idioma, tema) são **locais ao navegador** (localStorage).
 - **Chave de API:** aparece **uma única vez**, logo depois de criada, com copiar.
-- **Senha:** mínimo de 8 caracteres. Trocar a senha invalida as outras sessões.
+- **Sem senha (UMI-4.6):** criar usuário pede nome, e-mail e papel; a coluna `password` recebe um valor aleatório. Ninguém troca senha, nem o admin. "Sair de todos os aparelhos" grava um valor aleatório novo e derruba todas as sessões do usuário.
 - **Times:** entra-se por código de acesso. Criar exige não ser view-only (o admin escolhe o dono). Editar: admin, dono ou manager (não view-only). O código de acesso só aparece para quem edita. "Add member" só no admin. Papéis atribuíveis: manager, member, view-only. Leave para quem não é dono (fora do admin). Excluir: só o dono, digitando a confirmação.
 - **Usuários:** papéis view-only, user, admin. O admin não muda o próprio papel. Resetar o 2FA de alguém pede confirmação digitada.
+  - **E-mail na criação:** obrigatório e único (conferido também contra usuários apagados). Duplicado dá 400 `{ code: 'email-already-in-use' }`, que a tela traduz (`message.email-already-in-use`). Nome duplicado ainda dá o genérico "Requisição inválida", como no upstream.
+  - **Corrida no índice único:** o P2002 vira o mesmo 400 em vez de 500 (`src/app/api/users/conflict.ts`).
+  - **Quem troca o e-mail:** só o admin (decisão 15). O usuário comum não troca nem o próprio; o campo é ignorado. E-mail vazio na edição não mexe no campo, porque usuários antigos podem estar sem e-mail.
+  - **Troca de e-mail:** apaga os Magic Links pendentes do usuário (`deleteMagicLinkTokens`).
+  - **Quem devolve o e-mail:** `GET /api/admin/users`, `GET /api/users/{id}`, a criação e a edição devolvem o `email`, nunca o hash. Ele também aparece no `auth.user` (`/api/me`, `/api/auth/verify`), só para o próprio usuário.
 - **2FA obrigatório:** global (`/admin/security`), por time (no admin do time) ou por usuário. Sem `TWO_FACTOR_ENCRYPTION_KEY`, mostra o erro de configuração e desabilita o switch.
 - Código morto ou duplicado: `SettingsButton`, `ProfileButton`, `AdminWebsitePage`, `TeamWebsitesDataTable`, `WebsiteMenu`, `/settings/websites` (órfã) e `/teams` (repete `/settings/teams`). O redesign não precisa redesenhá-los; a limpeza deles é decidida na etapa final.
 
 ## Testes existentes
 
 - E2E: `tests/e2e/user.spec.ts` (criar, editar e excluir usuário; `data-test` `dropdown-item-{viewOnly,user,admin}`).
-- Unitários: `ProfileSettings.test.tsx`, `PasswordEditForm.test.tsx`, `UserSecurityPage.test.tsx` e `AdminTeamsTable.test.tsx`.
+- Unitários: `AdminTeamsTable.test.tsx` e os testes de rota de `api/users` e `api/me/sessions/revoke`. Saíram `ProfileSettings.test.tsx`, `PasswordEditForm.test.tsx` e `UserSecurityPage.test.tsx` (do upstream, quebraram na UMI-4.5 e 4.6).
+- E2E e API: `tests/e2e/admin.setup.ts` e `tests/api/account.spec.ts` ainda usam `/api/me/password`; saem ou são reescritos na UMI-4.7.
 - API: admin, users, teams e two-factor em `tests/api`.
