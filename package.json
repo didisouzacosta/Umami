@@ -57,6 +57,7 @@
     "pretest": "pnpm generate:db:client",
     "test": "vitest run",
     "test:watch": "vitest",
+    "verify": "node scripts/verify.mjs",
     "test:api": "tsx scripts/test-api.ts",
     "test:api:clickhouse": "tsx scripts/test-api.ts --clickhouse",
     "test:api:run": "playwright test -c playwright.api.config.ts",
