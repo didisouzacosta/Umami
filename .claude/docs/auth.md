@@ -108,7 +108,8 @@ A autenticação é só por **Magic Link, sem senha**. As decisões estão na UM
 - **A UMI-4 terminou com a UMI-4.7.** Os pré-requisitos para produção mandar o link estão prontos desde 2026-12-10, e a `develop` pode ser promovida para a `main` quando o dono pedir:
   - UMI-3.3: projeto `umami` no Mailer (staging e produção), remetente `Umami <umami@analytics.adrianosouzacosta.com.br>`, domínio `analytics.adrianosouzacosta.com.br` em Email Sending; envio de teste pelo `mailer-preview` chegou;
   - segredo `ADMIN_EMAIL` gravado no Worker `umami` (`wrangler secret put ADMIN_EMAIL --config wrangler.adriano.jsonc`);
-  - `APP_URL` no `wrangler.adriano.jsonc`.
+  - `APP_URL` no `wrangler.adriano.jsonc`;
+  - segredos do GitHub Actions gravados em 2026-12-10: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` (token "GitHub Actions · Umami deploy", modelo "Edit Cloudflare Workers" limitado à conta e à zona `adrianosouzacosta.com.br`, **vence em 2027-12-10**) e `DIRECT_DATABASE_URL` (papel `github-actions-migrations` do PlanetScale, com o papel `postgres` para as migrações). Nesta promoção a `DIRECT_DATABASE_URL` é obrigatória: sem ela o workflow pula as migrações e o login quebra.
 - **A UMI-4.2 manda o link sempre para o e-mail gravado no banco,** nunca para o texto digitado.
 
 ## Regras
