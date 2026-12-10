@@ -1,22 +1,21 @@
 import bcrypt from 'bcryptjs';
 
 const SALT_ROUNDS = 10;
-const SYSTEM_USER_ID = '41e2b680-648e-4b09-bcd7-3e2b10c06264';
-const SYSTEM_USER_PASSWORD_HASH = '$2b$10$BUli0c.muyCW1ErNJc3jL.vFRFtFJWrT8/GcR4A.sUdCznaXiqFXa';
+const RANDOM_SECRET_BYTES = 32;
 
 export function hashPassword(password: string, rounds = SALT_ROUNDS) {
   return bcrypt.hashSync(password, rounds);
 }
 
-export function checkPassword(password: string, passwordHash: string) {
-  return bcrypt.compareSync(password, passwordHash);
-}
+/**
+ * UMI-4.6: ninguém entra por senha (só Magic Link). A coluna `password` continua
+ * obrigatória e recebe o bcrypt de 32 bytes aleatórios que são descartados na hora,
+ * como fez a migração 28. Gravar um valor novo derruba todas as sessões do usuário,
+ * porque o JWT carrega a impressão dele (`pwd`).
+ */
+export function randomPasswordHash() {
+  const bytes = globalThis.crypto.getRandomValues(new Uint8Array(RANDOM_SECRET_BYTES));
+  const secret = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
 
-export function hasDefaultPassword(user: { id: string; password: string } | null | undefined) {
-  // Cloud accounts are not created by the seed migration.
-  if (process.env.CLOUD_MODE) {
-    return false;
-  }
-
-  return user?.id === SYSTEM_USER_ID && user.password === SYSTEM_USER_PASSWORD_HASH;
+  return hashPassword(secret);
 }

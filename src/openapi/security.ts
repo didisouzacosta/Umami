@@ -6,7 +6,7 @@ export const securitySchemes = {
     scheme: 'bearer',
     bearerFormat: 'JWT',
     description:
-      'Token returned by POST /api/auth/login, or an API key (`umami_…`) created under Settings → API keys (self-hosted only).',
+      'Token returned by POST /api/auth/magic-link/verify, or an API key (`umami_…`) created under Settings → API keys (self-hosted only).',
   },
   shareToken: {
     type: 'apiKey' as const,

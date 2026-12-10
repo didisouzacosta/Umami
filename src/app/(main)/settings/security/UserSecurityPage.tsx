@@ -6,14 +6,13 @@ import { Badge } from '@/components/common/Badge';
 import { PageBody } from '@/components/common/PageBody';
 import { PageHeader } from '@/components/common/PageHeader';
 import { Panel } from '@/components/common/Panel';
-import { useConfig, useMessages, useTwoFactorStatusQuery } from '@/components/hooks';
+import { useMessages, useTwoFactorStatusQuery } from '@/components/hooks';
 import { TwoFactorDisableModal } from '@/components/modals/TwoFactorDisableModal';
 import { TwoFactorSetupModal } from '@/components/modals/TwoFactorSetupModal';
-import { PasswordChangeButton } from './PasswordChangeButton';
+import { SignOutEverywhereButton } from './SignOutEverywhereButton';
 
 export function UserSecurityPage() {
   const { t, labels, messages } = useMessages();
-  const { cloudMode } = useConfig();
   const { data: status, isLoading } = useTwoFactorStatusQuery(true);
   const queryClient = useQueryClient();
   const [showSetup, setShowSetup] = useState(false);
@@ -48,18 +47,6 @@ export function UserSecurityPage() {
     <PageBody>
       <Column gap="6">
         <PageHeader title={t(labels.security)} />
-        {!cloudMode && (
-          <Panel>
-            <Column gap="4">
-              <Row alignItems="center" gap="3">
-                <Text weight="bold">{t(labels.password)}</Text>
-              </Row>
-              <Row>
-                <PasswordChangeButton />
-              </Row>
-            </Column>
-          </Panel>
-        )}
         <Panel>
           <Column gap="4">
             <Row alignItems="center" gap="3">
@@ -120,6 +107,15 @@ export function UserSecurityPage() {
                 {t(messages.twoFactorRequiredMessage)}
               </Text>
             )}
+          </Column>
+        </Panel>
+        <Panel>
+          <Column gap="4">
+            <Text weight="bold">{t(labels.sessions)}</Text>
+            <Text>{t(messages.signOutEverywhereDescription)}</Text>
+            <Row>
+              <SignOutEverywhereButton />
+            </Row>
           </Column>
         </Panel>
       </Column>

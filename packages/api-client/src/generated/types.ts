@@ -13,7 +13,7 @@ export interface paths {
     put?: never;
     /**
      * Disable two-factor authentication
-     * @description Disables two-factor authentication for the current user after verifying their password and authenticator code. Rejected when an administrator or team requires it.
+     * @description Disables two-factor authentication for the current user after verifying a code from their authenticator app. Rejected when an administrator or team requires it.
      */
     post: operations['disableTwoFactor'];
     delete?: never;
@@ -260,8 +260,9 @@ export interface paths {
     get?: never;
     put?: never;
     /**
-     * Log in
-     * @description Authenticates a user with a username and password. Users with two-factor authentication receive a short-lived partial token to complete sign-in.
+     * Log in (removed)
+     * @deprecated
+     * @description Password sign-in was removed: this endpoint always responds 410 Gone. Sign in with a magic link, or authenticate scripts with an API key.
      */
     post: operations['login'];
     delete?: never;
@@ -284,6 +285,46 @@ export interface paths {
      * @description Ends the current authentication session by removing its stored token when Redis-backed sessions are enabled.
      */
     post: operations['logout'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/magic-link': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Request a magic link
+     * @description Emails a single-use sign-in link, valid for 15 minutes, to the account with this address. The response is the same whether or not the account exists.
+     */
+    post: operations['requestMagicLink'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/magic-link/verify': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Sign in with a magic link
+     * @description Spends the single-use token from a magic link and signs the user in. Users with two-factor authentication receive a short-lived partial token to complete sign-in.
+     */
+    post: operations['verifyMagicLink'];
     delete?: never;
     options?: never;
     head?: never;
@@ -670,7 +711,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/me/password': {
+  '/api/me/sessions/revoke': {
     parameters: {
       query?: never;
       header?: never;
@@ -680,10 +721,10 @@ export interface paths {
     get?: never;
     put?: never;
     /**
-     * Change my password
-     * @description Verifies the current password and replaces it with the supplied new password.
+     * Sign out of every device
+     * @description Ends every session of the current user, including the one making the request. API keys keep working.
      */
-    post: operations['updateMyPassword'];
+    post: operations['revokeMySessions'];
     delete?: never;
     options?: never;
     head?: never;
@@ -1189,7 +1230,7 @@ export interface paths {
     put?: never;
     /**
      * Create a user
-     * @description Creates a user account with the supplied username, password, and role.
+     * @description Creates a user account with the supplied username, email, and role. The user signs in with a magic link sent to that email.
      */
     post: operations['createUser'];
     delete?: never;
@@ -1213,7 +1254,7 @@ export interface paths {
     put?: never;
     /**
      * Update a user
-     * @description Updates a user's password. Administrators can also change the username and role.
+     * @description Updates a user. Only administrators can change the username, email, and role.
      */
     post: operations['updateUser'];
     /**
@@ -3154,12 +3195,6 @@ export interface components {
       /** @description ID of the associated team. */
       teamId?: string | null;
     };
-    LoginRequest: {
-      /** @description Umami password. */
-      password: string;
-      /** @description Umami username. */
-      username: string;
-    };
     LoginResponse:
       | {
           /** @description Temporary login token used to complete two-factor authentication. */
@@ -3202,6 +3237,16 @@ export interface components {
       teams: components['schemas']['LoginTeam'][];
       /** @description Username of the account. */
       username: string;
+    };
+    MagicLinkRequest: {
+      /** @description Email address of the account. */
+      email: string;
+      /** @description Locale of the sign-in page (e.g. `pt-BR`), used for the email text. */
+      locale?: string;
+    };
+    MagicLinkVerifyRequest: {
+      /** @description Token from the magic link. */
+      token: string;
     };
     MetricRow: {
       t?: string;
@@ -3650,8 +3695,6 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': {
-          /** @description Password used to authenticate the account. */
-          password: string;
           token: string;
         };
       };
@@ -4203,7 +4246,6 @@ export interface operations {
                   id: string;
                   /** @description Whether the user has administrator privileges. */
                   isAdmin: boolean;
-                  passwordChangeRequired: boolean;
                   /** @description Permission role assigned to the user. */
                   role: string;
                   /** @description Teams associated with the user. */
@@ -4679,6 +4721,8 @@ export interface operations {
                * @description Date and time the record was created.
                */
               createdAt: string;
+              /** @description Email address the account signs in with. */
+              email: string;
               /** @description Unique identifier of the resource. */
               id: string;
               /** @description Permission role assigned to the user. */
@@ -5157,23 +5201,10 @@ export interface operations {
       path?: never;
       cookie?: never;
     };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['LoginRequest'];
-      };
-    };
+    requestBody?: never;
     responses: {
-      /** @description Authenticated successfully. */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['LoginResponse'];
-        };
-      };
-      /** @description Bad request. */
-      400: {
+      /** @description Password sign-in was removed. */
+      410: {
         headers: {
           [name: string]: unknown;
         };
@@ -5181,45 +5212,9 @@ export interface operations {
           /**
            * @example {
            *       "error": {
-           *         "code": "bad-request",
-           *         "message": "Bad request.",
-           *         "status": 400
-           *       }
-           *     }
-           */
-          'application/json': components['schemas']['ApiError'];
-        };
-      };
-      /** @description Unauthorized. */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          /**
-           * @example {
-           *       "error": {
-           *         "code": "unauthorized",
-           *         "message": "Unauthorized.",
-           *         "status": 401
-           *       }
-           *     }
-           */
-          'application/json': components['schemas']['ApiError'];
-        };
-      };
-      /** @description Service unavailable. */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          /**
-           * @example {
-           *       "error": {
-           *         "code": "service-unavailable",
-           *         "message": "Service unavailable.",
-           *         "status": 503
+           *         "code": "password-login-removed",
+           *         "message": "Password sign-in was removed. Sign in with a magic link, or use an API key.",
+           *         "status": 410
            *       }
            *     }
            */
@@ -5264,6 +5259,126 @@ export interface operations {
            *         "code": "unauthorized",
            *         "message": "Unauthorized.",
            *         "status": 401
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+    };
+  };
+  requestMagicLink: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MagicLinkRequest'];
+      };
+    };
+    responses: {
+      /** @description The request was accepted. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Ok'];
+        };
+      };
+      /** @description Bad request. */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "bad-request",
+           *         "message": "Bad request.",
+           *         "status": 400
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+    };
+  };
+  verifyMagicLink: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MagicLinkVerifyRequest'];
+      };
+    };
+    responses: {
+      /** @description Signed in, or the TOTP step is required. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LoginResponse'];
+        };
+      };
+      /** @description Bad request. */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "bad-request",
+           *         "message": "Bad request.",
+           *         "status": 400
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+      /** @description The link is invalid, expired or was already used. */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "magic-link-invalid",
+           *         "message": "Unauthorized",
+           *         "status": 401
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+      /** @description Service unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "service-unavailable",
+           *         "message": "Service unavailable.",
+           *         "status": 503
            *       }
            *     }
            */
@@ -5432,7 +5547,6 @@ export interface operations {
         };
         content: {
           'application/json': {
-            passwordChangeRequired: boolean;
             /** @description Teams associated with the user. */
             teams: unknown;
           };
@@ -7501,7 +7615,6 @@ export interface operations {
               name: string;
             };
             authType?: 'session' | 'share' | 'api-key';
-            passwordChangeRequired?: boolean;
             shareToken?: {
               /** @description ID of the board. */
               boardId?: string;
@@ -7791,23 +7904,14 @@ export interface operations {
       };
     };
   };
-  updateMyPassword: {
+  revokeMySessions: {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    requestBody: {
-      content: {
-        'application/json': {
-          /** @description Current account password. */
-          currentPassword: string;
-          /** @description New password to set for the account. */
-          newPassword: string;
-        };
-      };
-    };
+    requestBody?: never;
     responses: {
       /** @description The operation completed successfully. */
       200: {
@@ -7816,37 +7920,9 @@ export interface operations {
         };
         content: {
           'application/json': {
-            /**
-             * Format: date-time
-             * @description Date and time the record was created.
-             */
-            createdAt: string;
-            /** @description Unique identifier of the resource. */
-            id: string;
-            /** @description Permission role assigned to the user. */
-            role: string;
-            token: string;
-            /** @description Username of the account. */
-            username: string;
+            /** @description Whether the operation succeeded. */
+            ok: boolean;
           };
-        };
-      };
-      /** @description Bad request. */
-      400: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          /**
-           * @example {
-           *       "error": {
-           *         "code": "bad-request",
-           *         "message": "Bad request.",
-           *         "status": 400
-           *       }
-           *     }
-           */
-          'application/json': components['schemas']['ApiError'];
         };
       };
       /** @description Unauthorized. */
@@ -7861,24 +7937,6 @@ export interface operations {
            *         "code": "unauthorized",
            *         "message": "Unauthorized.",
            *         "status": 401
-           *       }
-           *     }
-           */
-          'application/json': components['schemas']['ApiError'];
-        };
-      };
-      /** @description Not found. */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          /**
-           * @example {
-           *       "error": {
-           *         "code": "not-found",
-           *         "message": "Not found.",
-           *         "status": 404
            *       }
            *     }
            */
@@ -11548,12 +11606,15 @@ export interface operations {
       content: {
         'application/json': {
           /**
+           * Format: email
+           * @description Email address the account signs in with.
+           */
+          email: string;
+          /**
            * Format: uuid
            * @description Unique identifier of the resource.
            */
           id?: string;
-          /** @description Password used to authenticate the account. */
-          password: string;
           /**
            * @description Permission role assigned to the user.
            * @enum {string}
@@ -11572,6 +11633,8 @@ export interface operations {
         };
         content: {
           'application/json': {
+            /** @description Email address the account signs in with. */
+            email: string;
             /** @description Unique identifier of the resource. */
             id: string;
             /** @description Permission role assigned to the user. */
@@ -11647,6 +11710,7 @@ export interface operations {
               createdBy: number;
               /** @description Tracked links associated with the user. */
               links: number;
+              magicLinkTokens: number;
               /** @description Tracking pixels associated with the user. */
               pixels: number;
               /** @description Saved reports associated with the user. */
@@ -11787,6 +11851,8 @@ export interface operations {
               /** @description ID of the associated user. */
               userId: string;
             }[];
+            /** @description Email address the account signs in with. */
+            email: string;
             /** @description Unique identifier of the resource. */
             id: string;
             /** @description Tracked links associated with the user. */
@@ -11816,6 +11882,28 @@ export interface operations {
               updatedAt: string;
               /** @description URL associated with the resource. */
               url: string;
+              /** @description ID of the associated user. */
+              userId: string;
+            }[];
+            magicLinkTokens: {
+              /**
+               * Format: date-time
+               * @description Date and time the record was created.
+               */
+              createdAt: string;
+              /**
+               * Format: date-time
+               * @description Date and time the credential expires.
+               */
+              expiresAt: string;
+              /** @description Unique identifier of the resource. */
+              id: string;
+              tokenHash: string;
+              /**
+               * Format: date-time
+               * @description Date and time the code was used.
+               */
+              usedAt: string;
               /** @description ID of the associated user. */
               userId: string;
             }[];
@@ -12073,8 +12161,11 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': {
-          /** @description Password used to authenticate the account. */
-          password?: string;
+          /**
+           * Format: email
+           * @description Email address the account signs in with.
+           */
+          email?: string;
           /**
            * @description Permission role assigned to the user.
            * @enum {string}
@@ -12098,6 +12189,8 @@ export interface operations {
              * @description Date and time the record was created.
              */
             createdAt: string;
+            /** @description Email address the account signs in with. */
+            email: string;
             /** @description Unique identifier of the resource. */
             id: string;
             /** @description Permission role assigned to the user. */

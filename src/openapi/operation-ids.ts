@@ -12,7 +12,7 @@ export const OPERATION_ID_OVERRIDES: Record<string, string> = {
   'GET /api/me/api-keys': 'getMyApiKeys',
   'POST /api/me/api-keys': 'createMyApiKey',
   'DELETE /api/me/api-keys/{keyId}': 'deleteMyApiKey',
-  'POST /api/me/password': 'updateMyPassword',
+  'POST /api/me/sessions/revoke': 'revokeMySessions',
   'GET /api/me/teams': 'getMyTeams',
   'GET /api/me/websites': 'getMyWebsites',
 

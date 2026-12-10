@@ -11,11 +11,19 @@ Gerenciador de tarefas: **Kaneo**, workspace *Personal*.
 
 | Branch | Para quê | O que o GitHub Actions faz (`.github/workflows/cloudflare.yml`) |
 |---|---|---|
-| `develop` | **Todo o trabalho acontece aqui.** Cada tarefa (ou subtarefa) fecha com um commit na `develop`. | Testes, lint do código do fork e build da Cloudflare |
-| `main` | Produção. Só recebe a `develop` promovida. | O mesmo e, se passar, migrations + deploy em `analytics.adrianosouzacosta.com.br` |
+| branch da tarefa | Cada tarefa (ou subtarefa) nasce numa branch própria, criada a partir da `develop` (ex.: `umi-4-2-magic-link-core`). | Nada |
+| `develop` | **Integração.** Só recebe PRs das branches de tarefa, mergeados. Nada de commit direto. | Nada: a verificação é local (testes, lint dos arquivos tocados e build), antes do PR |
+| `main` | Produção. Só recebe a `develop` promovida. | PRs para a `main`: testes, lint do código do fork, build e busca de segredos (`gitleaks.yml`). Push: o mesmo e, se passar, migrations + deploy em `analytics.adrianosouzacosta.com.br` |
 
 - **Promover `develop` → `main` só quando a `develop` estiver 100% funcional no local** (testes, build e conferência nas telas) e o dono pedir. A promoção é um merge *fast-forward* (`git checkout main && git merge --ff-only develop && git push`), e o push da `main` publica sozinho.
 - Nunca commit direto na `main`, exceto documentação pedida pelo dono.
+- **Worktree terminada é apagada na hora.** Vale para qualquer worktree: de sessão, de subagente (`isolation: worktree`) ou criada à mão. Assim que o trabalho dela é integrado na `develop` (ou descartado):
+  1. `git worktree remove <caminho>`;
+  2. `git worktree prune`;
+  3. apagar a branch local se ela já foi integrada (`git branch -d <branch>`);
+  4. conferir que a pasta saiu de `.claude/worktrees`.
+
+  Sessão com worktree é arquivada ao terminar, porque arquivar também limpa a worktree dela. Nenhuma worktree fica ocupando disco. Quando não há motivo para isolar, crie a branch da tarefa na própria pasta, sem worktree.
 - Segredos do deploy ficam só no GitHub (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `DIRECT_DATABASE_URL`); sem eles o deploy é pulado.
 
 ## Colunas do Kaneo e o que significam
@@ -28,13 +36,14 @@ Gerenciador de tarefas: **Kaneo**, workspace *Personal*.
 | In Review | `in-review` | a implementação acabou e está no code review e na análise de segurança |
 | Testing | `testing` | as revisões passaram; falta o teste manual nas telas e a aprovação do dono |
 | Blocked | `blocked` | depende de algo fora da tarefa; o motivo fica num comentário |
-| Done | `done` | aprovada, com commit na `develop` (e publicada quando a `develop` for promovida) |
+| Done | `done` | aprovada, com o PR mergeado na `develop` (e publicada quando a `develop` for promovida) |
 
 ## O ciclo
 
 ```
-1 Análise → 2 Tarefa → 3 Layout (se houver UI) → 4 Testes (vermelho) → 5 Implementação (verde)
-   → 6 Code review → 7 Análise de segurança → 8 Aprovação → 9 Fechamento
+1 Análise → 2 Tarefa → 2b Grooming (skill grooming, com o dono) → 3 Layout (se houver UI)
+   → 4 Testes (vermelho) → 5 Implementação (verde) → 6 Code review → 7 Análise de segurança
+   → 8 Aprovação → 9 Fechamento
         ↑                    │ reprovou               │ reprovou
         └────────────────────┴────────────────────────┘
 ```
@@ -56,32 +65,42 @@ Antes de qualquer código:
 - Dependências entre tarefas viram relação `blocks` no Kaneo.
 - Move para `to-do`.
 
+### 2b. Grooming (obrigatório)
+
+- **Nenhuma tarefa é executada sem grooming.** Rode a skill `grooming` (`.claude/skills/grooming/SKILL.md`).
+- Ela revisa o conceito da tarefa (problema real, alternativa mais simples, princípios, segurança, impacto) e leva as decisões ao dono com o `/grill-me` (skill `grilling`): rodadas de perguntas, cada uma com uma recomendação.
+- Depois grava no Kaneo: seção "Grooming", critérios de aceite verificáveis, plano de testes e subtarefas pequenas (layout à parte quando houver tela).
+- A execução só começa depois que o dono confirma o resultado do grooming.
+
 ### 3. Layout (só quando a tarefa tem interface)
 
+- O layout é feito **na execução**, como uma subtarefa própria, e não no grooming.
 - Desenhe no Figma, usando apenas componentes e tokens do design system (`.claude/redesign/design-system.md`).
 - Cubra os estados: carregando, vazio, erro, com dados, e os modais e menus que a tela abre.
 - Cubra os tamanhos 375, 768 e 1440 px e os temas claro e escuro.
 - **O dono aprova o layout antes da implementação.** Sem aprovação, a tarefa não avança. Registre o link do quadro aprovado na tarefa.
+- O layout aprovado é a referência da comparação visual da etapa 5: a implementação precisa ser **igual ou superior a 95%** a ele.
 
 ### 4. Testes primeiro (TDD, vermelho)
 
 - Escreva os testes que descrevem o comportamento esperado **antes** de mudar o código, e veja-os falhar pelo motivo certo.
-- Lógica e componentes: Vitest (`pnpm test`), arquivos `*.test.ts(x)` ao lado do código.
-- Fluxos de tela: Playwright (`pnpm test:e2e`), em `tests/`.
-- No redesign, escreva primeiro o teste que **trava o comportamento atual** (o que a tela mostra e faz). Ele precisa passar antes e depois da troca visual. Depois vêm os testes dos componentes novos.
+- **Só testes unitários** (Vitest, `pnpm test`, arquivos `*.test.ts` ao lado do código): regras, hooks, funções, rotas da API, queries.
+- **O app não tem testes de interface.** Não se escreve teste que renderiza tela ou componente, nem e2e de fluxo de tela. A tela é conferida pela comparação visual no fim da implementação (etapa 5).
+- No redesign, a função da tela fica travada por testes unitários da lógica dela (dados, permissões, estado na URL), escritos antes da troca visual.
 
 ### 5. Implementação (verde)
 
 - Implemente o mínimo para os testes passarem; depois refatore com os testes verdes.
 - Siga as convenções do `AGENTS.md`: tokens em vez de valores soltos, textos em i18n e nenhuma mudança de API, rota ou query no redesign.
 - No redesign, **o componente antigo sai no mesmo ciclo**. Quando a tela nova entra, o código visual velho que só ela usava é apagado. Não deixe duas versões vivas.
+- **Comparação visual (só quando a tarefa tem tela), no fim da implementação:** capture a tela implementada e o quadro aprovado no mesmo tamanho (375, 768 e 1440 px, claro e escuro) e compare pixel a pixel. **Cada par precisa de similaridade igual ou superior a 95%.** Abaixo disso, a implementação continua. A comparação é local e nunca roda no CI. As porcentagens vão para o comentário da tarefa.
 - Rode `pnpm test`, o lint dos arquivos tocados (`pnpm exec biome lint <arquivos>`; o lint do repositório inteiro tem erros herdados do upstream) e `pnpm build` (o build da Cloudflare) antes de pedir revisão.
 - Move para `in-review`.
 
 ### 6. Code review
 
 - Rode `/code-review` sobre o diff da tarefa.
-- Confira também: a tela bate com o layout aprovado (capturas em 375 e 1440, claro e escuro), não sobrou código morto, os textos novos estão nos arquivos de idioma, e há testes cobrindo o que mudou.
+- Confira também: a comparação visual deu 95% ou mais em todos os tamanhos e temas, não sobrou código morto, os textos novos estão nos arquivos de idioma, e há testes cobrindo o que mudou.
 - Achado relevante → volta para a etapa 5 (ou 3, se o problema for de layout).
 
 ### 7. Análise de segurança
@@ -97,16 +116,21 @@ Antes de qualquer código:
 
 ### 9. Fechamento
 
-- Commit na `develop`, com mensagem que explica o porquê e cita a tarefa (ex.: `UMI-7`). Uma tarefa (ou subtarefa) por commit, com antes e depois na tarefa. Push da `develop` para o CI conferir.
+- Commit na branch da tarefa, com mensagem que explica o porquê e cita a tarefa (ex.: `UMI-7`).
+- **PR para a `develop`:** push da branch e `gh pr create --repo didisouzacosta/Umami --base develop`. Sem `--repo`, o `gh` aponta para o upstream.
+- **Merge do PR:** a `develop` não tem CI, então testes, lint e build rodam localmente antes. Depois do merge, a branch é apagada (remota e local) e a `develop` local é atualizada.
+- Se a branch foi criada numa worktree, a worktree é apagada na hora (ver "Branches e publicação").
 - Na tarefa: comentário com o que foi feito, o commit, as capturas e qualquer pendência ou dependência descoberta (que vira tarefa nova, se for o caso).
 - Move para `done`.
 - Se a mudança alterou uma regra, uma tela ou o fluxo, atualize o doc correspondente em `.claude/` no mesmo commit.
+- **Sessão limpa a cada subtarefa:** o estado fica todo no commit e no comentário do Kaneo. O agente abre a próxima subtarefa numa **sessão nova, com contexto limpo**, ligada à conversa atual, e passa como instrução a tarefa do Kaneo e este ciclo. O agente não consegue rodar o `/compact` sozinho.
 
 ## Definição de pronto
 
-- [ ] Testes escritos antes e passando: `pnpm test`, e `pnpm test:e2e` quando a tarefa tem fluxo de tela.
-- [ ] Lint dos arquivos tocados e `pnpm build` passam; o CI da `develop` está verde.
-- [ ] Tela igual ao layout aprovado em 375, 768 e 1440 px, claro e escuro.
+- [ ] Testes unitários escritos antes e passando (`pnpm test`). Nenhum teste de interface novo.
+- [ ] Lint dos arquivos tocados e `pnpm build` passam localmente.
+- [ ] PR da branch da tarefa mergeado na `develop`, e a branch apagada.
+- [ ] Tela com 95% ou mais de similaridade com o layout aprovado em 375, 768 e 1440 px, claro e escuro (comparação local, fora do CI).
 - [ ] Critérios de aceite da tarefa conferidos (no redesign, a função original da tela).
 - [ ] `/code-review` e `/security-review` sem achados abertos.
 - [ ] Código visual antigo removido; nenhum valor solto fora dos tokens.

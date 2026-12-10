@@ -1,18 +1,21 @@
 import { z } from 'zod';
 import { ROLES } from '@/lib/constants';
 import { uuid } from '@/lib/crypto';
-import { hashPassword } from '@/lib/password';
+import { randomPasswordHash } from '@/lib/password';
 import { parseRequest } from '@/lib/request';
 import { badRequest, json, unauthorized } from '@/lib/response';
-import { userRoleParam } from '@/lib/schema';
+import { userEmailParam, userRoleParam } from '@/lib/schema';
 import { canCreateUser } from '@/permissions';
-import { createUser, getUserByUsername } from '@/queries/prisma';
+import { createUser, getUserByEmail, getUserByUsername } from '@/queries/prisma';
+import { emailInUseResponse, userConflictResponse } from './conflict';
 
+// UMI-4.6: criar usuário pede nome e e-mail. Ninguém entra por senha: a coluna `password`
+// recebe um valor aleatório que ninguém conhece.
 export async function POST(request: Request) {
   const schema = z.object({
     id: z.uuid().optional(),
     username: z.string().max(255),
-    password: z.string().min(8).max(255),
+    email: userEmailParam,
     role: userRoleParam,
   });
 
@@ -26,7 +29,7 @@ export async function POST(request: Request) {
     return unauthorized();
   }
 
-  const { id, username, password, role } = body;
+  const { id, username, email, role } = body;
 
   const existingUser = await getUserByUsername(username, { showDeleted: true });
 
@@ -34,12 +37,27 @@ export async function POST(request: Request) {
     return badRequest({ message: 'User already exists' });
   }
 
-  const user = await createUser({
-    id: id || uuid(),
-    username: username.toLowerCase(),
-    password: hashPassword(password),
-    role: role ?? ROLES.user,
-  });
+  if (await getUserByEmail(email, { showDeleted: true })) {
+    return emailInUseResponse();
+  }
 
-  return json(user);
+  try {
+    const user = await createUser({
+      id: id || uuid(),
+      username: username.toLowerCase(),
+      email,
+      password: randomPasswordHash(),
+      role: role ?? ROLES.user,
+    });
+
+    return json(user);
+  } catch (e) {
+    const conflict = userConflictResponse(e);
+
+    if (conflict) {
+      return conflict;
+    }
+
+    throw e;
+  }
 }

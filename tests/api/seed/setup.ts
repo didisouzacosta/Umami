@@ -1,6 +1,6 @@
 import type { ApiClient } from '../client';
-import { login } from '../helpers/auth';
-import { ADMIN_USER } from '../helpers/constants';
+import { signIn } from '../helpers/auth';
+import { ADMIN_EMAIL, ADMIN_USER } from '../helpers/constants';
 import { assertStatus } from '../helpers/entities';
 import { buildDataset, CURRENCY, type Dataset, HOSTNAME } from './dataset';
 import {
@@ -19,7 +19,7 @@ const READINESS_TIMEOUT_MS = 60_000;
 
 async function ensureUser(
   admin: ApiClient,
-  credentials: { username: string; password: string; role: string },
+  credentials: { username: string; email: string; role: string },
 ): Promise<SeedCredentials> {
   const created = await admin.post('/api/users', credentials);
 
@@ -197,10 +197,10 @@ async function waitForAnalytics(admin: ApiClient, dataset: Dataset, ingested: In
 export async function seedEnvironment(api: ApiClient): Promise<SeedState> {
   const db = process.env.UMAMI_TEST_DB === 'clickhouse' ? 'clickhouse' : 'postgres';
 
-  const admin = api.bearer(await login(api, ADMIN_USER));
+  const admin = api.bearer(await signIn(api, ADMIN_USER.id));
   const user = await ensureUser(admin, SEED_USERS.user);
   const viewer = await ensureUser(admin, SEED_USERS.viewer);
-  const userApi = api.bearer(await login(api, SEED_USERS.user));
+  const userApi = api.bearer(await signIn(api, user.id));
 
   const website = await recreateWebsite(admin, SEED_IDS.website, SEED_WEBSITES.primary);
   const website2 = await recreateWebsite(userApi, SEED_IDS.website2, SEED_WEBSITES.secondary);
@@ -235,7 +235,7 @@ export async function seedEnvironment(api: ApiClient): Promise<SeedState> {
   return {
     db,
     createdAt: new Date().toISOString(),
-    admin: { ...ADMIN_USER },
+    admin: { ...ADMIN_USER, email: ADMIN_EMAIL },
     user,
     viewer,
     website: { id: website.id, name: website.name, domain: website.domain },

@@ -10,16 +10,14 @@ import {
 import { reserveAttempt, resetRateLimit } from '@/lib/two-factor/rate-limit';
 import { claimOtp } from '@/lib/two-factor/replay-prevention';
 import { verifyTotp } from '@/lib/two-factor/totp';
-import { checkPassword } from '@/lib/password';
-import { getUser } from '@/queries/prisma/user';
 
 export async function POST(request: Request) {
   if (process.env.CLOUD_MODE) {
     return notFound();
   }
 
+  // UMI-4.6 (decisão 14): sem senha, o código TOTP é a prova de posse.
   const schema = z.object({
-    password: z.string(),
     token: z.string().length(6),
   });
 
@@ -34,7 +32,7 @@ export async function POST(request: Request) {
   }
 
   const userId = auth.user.id;
-  const { password, token } = body;
+  const { token } = body;
 
   // Globally required
   const globalSetting = await prisma.client.appSetting.findUnique({
@@ -64,15 +62,6 @@ export async function POST(request: Request) {
     return forbidden({
       code: 'two-factor-error-disable-not-allowed',
       message: '2FA is required and cannot be disabled',
-    });
-  }
-
-  // Verify password
-  const userWithPw = await getUser(userId, { includePassword: true });
-  if (!userWithPw || !checkPassword(password, userWithPw.password)) {
-    return badRequest({
-      code: 'two-factor-error-incorrect-password',
-      message: 'Incorrect password',
     });
   }
 

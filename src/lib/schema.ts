@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { DATE_PERIODS, isValidTimezone, normalizeTimezone } from '@/lib/date';
+import { EMAIL_PATTERN } from '@/lib/mail/address';
 import { DATA_TYPE, FIELD_LENGTH, UNIT_TYPES } from './constants';
 
 export const timezoneParam = z
@@ -161,6 +162,9 @@ export const sortingParams = {
 };
 
 export const userRoleParam = z.enum(['admin', 'user', 'view-only']);
+
+// UMI-4.6: e-mail de quem entra pelo Magic Link (mesmo padrão da porta de e-mail).
+export const userEmailParam = z.string().trim().max(255).regex(EMAIL_PATTERN);
 
 export const teamRoleParam = z.enum(['team-member', 'team-view-only', 'team-manager']);
 

@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { login } from './helpers/auth';
+import { plantMagicLinkToken, signIn, verifyMagicLink } from './helpers/auth';
 import { createUser, deleteUser } from './helpers/entities';
 import { nextCode, wrongCode } from './helpers/totp';
 
@@ -13,7 +13,6 @@ test.describe('Two-factor authentication', () => {
 
   let userId = '';
   let username = '';
-  let password = '';
   /** Regular session token for the throwaway user (issued before 2FA was enabled). */
   let sessionToken = '';
   let secret = '';
@@ -26,8 +25,7 @@ test.describe('Two-factor authentication', () => {
 
     userId = created.id;
     username = created.username;
-    password = created.password;
-    sessionToken = await login(api, { username, password });
+    sessionToken = await signIn(api, userId);
   });
 
   test.afterAll(async ({ admin }) => {
@@ -171,17 +169,20 @@ test.describe('Two-factor authentication', () => {
     expect(response.body.error.code).toBe('two-factor-error-already-enabled');
   });
 
-  test('POST /api/auth/login returns a partial token when 2FA is enabled', async ({ api }) => {
-    const response = await api.post('/api/auth/login', { username, password });
+  test('POST /api/auth/magic-link/verify returns a partial token when 2FA is enabled', async ({
+    api,
+  }) => {
+    const response = await verifyMagicLink(api, plantMagicLinkToken(userId));
 
     expect(response.status).toBe(200);
     expect(response.body).toEqual({ requiresTwoFactor: true, partialToken: expect.any(String) });
 
     partialToken = response.body.partialToken;
 
-    // NOTE: the partial token is currently accepted as a full session by
-    // checkAuth (it only looks at payload.userId, not payload.type), which
-    // bypasses the second factor. Not asserted here; reported as a bug.
+    // The partial token is not a session: it only completes the challenge at /api/2fa/verify.
+    const me = await api.bearer(partialToken).get('/api/me');
+
+    expect(me.status).toBe(401);
   });
 
   test('POST /api/2fa/verify rejects missing, invalid and non-partial tokens', async ({
@@ -251,11 +252,11 @@ test.describe('Two-factor authentication', () => {
   });
 
   test('POST /api/2fa/verify accepts a backup code once', async ({ api }) => {
-    const loginResponse = await api.post('/api/auth/login', { username, password });
+    const linkResponse = await verifyMagicLink(api, plantMagicLinkToken(userId));
 
-    expect(loginResponse.body.requiresTwoFactor).toBe(true);
+    expect(linkResponse.body.requiresTwoFactor).toBe(true);
 
-    const partial = api.bearer(loginResponse.body.partialToken);
+    const partial = api.bearer(linkResponse.body.partialToken);
     const response = await partial.post('/api/2fa/verify', { backupCode: backupCodes[0] });
 
     expect(response.status).toBe(200);
@@ -263,33 +264,23 @@ test.describe('Two-factor authentication', () => {
 
     // Backup codes are single-use (this counts as one failed attempt).
     const reused = await api
-      .bearer((await api.post('/api/auth/login', { username, password })).body.partialToken)
+      .bearer((await verifyMagicLink(api, plantMagicLinkToken(userId))).body.partialToken)
       .post('/api/2fa/verify', { backupCode: backupCodes[0] });
 
     expect(reused.status).toBe(400);
     expect(reused.body.error.code).toBe('two-factor-error-invalid-backup-code');
   });
 
-  test('POST /api/2fa/disable validates the body and password', async ({ api, apiKey }) => {
+  test('POST /api/2fa/disable validates the body', async ({ api, apiKey }) => {
+    // Only the TOTP code proves possession; there is no password (decision 14).
     const session = api.bearer(sessionToken);
-    const missingToken = await session.post('/api/2fa/disable', { password });
-    const missingPassword = await session.post('/api/2fa/disable', { token: '000000' });
-    const shortToken = await session.post('/api/2fa/disable', { password, token: '123' });
-    const wrongPassword = await session.post('/api/2fa/disable', {
-      password: 'wrong-password',
-      token: '000000',
-    });
-    const anonymous = await api.post('/api/2fa/disable', { password, token: '000000' });
-    const viaApiKey = await apiKey.post('/api/2fa/disable', { password, token: '000000' });
+    const missingToken = await session.post('/api/2fa/disable', {});
+    const shortToken = await session.post('/api/2fa/disable', { token: '123' });
+    const anonymous = await api.post('/api/2fa/disable', { token: '000000' });
+    const viaApiKey = await apiKey.post('/api/2fa/disable', { token: '000000' });
 
     expect(missingToken.status).toBe(400);
-    expect(missingPassword.status).toBe(400);
     expect(shortToken.status).toBe(400);
-    expect(wrongPassword.status).toBe(400);
-    expect(wrongPassword.body.error).toMatchObject({
-      code: 'two-factor-error-incorrect-password',
-      message: 'Incorrect password',
-    });
     expect(anonymous.status).toBe(401);
     expect(viaApiKey.status).toBe(401);
   });
@@ -302,7 +293,7 @@ test.describe('Two-factor authentication', () => {
 
     try {
       const status = await session.get('/api/2fa/status');
-      const response = await session.post('/api/2fa/disable', { password, token: '000000' });
+      const response = await session.post('/api/2fa/disable', { token: '000000' });
 
       expect(status.body).toMatchObject({
         isEnabled: true,
@@ -324,7 +315,7 @@ test.describe('Two-factor authentication', () => {
   test('POST /api/2fa/disable turns 2FA off', async ({ api, admin }) => {
     const session = api.bearer(sessionToken);
     const code = await nextCode(secret, lastCode);
-    const response = await session.post('/api/2fa/disable', { password, token: code });
+    const response = await session.post('/api/2fa/disable', { token: code });
 
     expect(response.status).toBe(200);
     expect(response.body).toEqual({ ok: true });
@@ -333,15 +324,15 @@ test.describe('Two-factor authentication', () => {
 
     const status = await session.get('/api/2fa/status');
     const adminView = await admin.get(`/api/admin/users/${userId}/2fa`);
-    const loginResponse = await api.post('/api/auth/login', { username, password });
-    const again = await session.post('/api/2fa/disable', { password, token: code });
+    const linkResponse = await verifyMagicLink(api, plantMagicLinkToken(userId));
+    const again = await session.post('/api/2fa/disable', { token: code });
 
     expect(status.body).toMatchObject({ isEnabled: false, isRequired: false });
     expect(adminView.body).toEqual({ isEnabled: false });
-    // Login is back to a single step.
-    expect(loginResponse.status).toBe(200);
-    expect(loginResponse.body.token).toEqual(expect.any(String));
-    expect(loginResponse.body).not.toHaveProperty('requiresTwoFactor');
+    // Signing in is back to a single step.
+    expect(linkResponse.status).toBe(200);
+    expect(linkResponse.body.token).toEqual(expect.any(String));
+    expect(linkResponse.body).not.toHaveProperty('requiresTwoFactor');
     expect(again.status).toBe(400);
     expect(again.body.error.code).toBe('two-factor-error-not-enabled');
   });

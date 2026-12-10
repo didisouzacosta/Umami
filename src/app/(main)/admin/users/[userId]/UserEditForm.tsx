@@ -4,10 +4,10 @@ import {
   FormField,
   FormSubmitButton,
   ListItem,
-  PasswordField,
   Select,
   TextField,
 } from '@umami/react-zen';
+import { Badge } from '@/components/common/Badge';
 import { useLoginQuery, useMessages, useUpdateQuery, useUser } from '@/components/hooks';
 import { ROLES } from '@/lib/constants';
 
@@ -18,8 +18,9 @@ export function UserEditForm({ userId, onSave }: { userId: string; onSave?: () =
 
   const { mutateAsync, error, toast, touch } = useUpdateQuery(`/users/${userId}`);
 
-  const handleSubmit = async (data: any) => {
-    await mutateAsync(data, {
+  const handleSubmit = async ({ email, ...data }: any) => {
+    // Users created before UMI-4 may have no email yet; an empty field leaves it unchanged.
+    await mutateAsync(email?.trim() ? { ...data, email } : data, {
       onSuccess: async () => {
         toast(t(messages.saved));
         touch('users');
@@ -30,19 +31,18 @@ export function UserEditForm({ userId, onSave }: { userId: string; onSave?: () =
   };
 
   return (
-    <Form onSubmit={handleSubmit} error={getErrorMessage(error)} values={user}>
+    <Form
+      onSubmit={handleSubmit}
+      error={getErrorMessage(error)}
+      values={{ ...user, email: user.email ?? '' }}
+    >
       <FormField name="username" label={t(labels.username)}>
         <TextField data-test="input-username" />
       </FormField>
-      <FormField
-        name="password"
-        label={t(labels.password)}
-        rules={{
-          minLength: { value: 8, message: t(messages.minPasswordLength, { n: '8' }) },
-        }}
-      >
-        <PasswordField autoComplete="new-password" data-test="input-password" />
+      <FormField name="email" label={t(labels.email)}>
+        <TextField type="email" autoComplete="off" data-test="input-email" />
       </FormField>
+      {!user.email && <Badge variant="warning">{t(messages.userCannotSignIn)}</Badge>}
 
       {user.id !== login.id && (
         <FormField name="role" label={t(labels.role)} rules={{ required: t(labels.required) }}>

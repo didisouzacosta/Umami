@@ -19,7 +19,6 @@ import {
 } from '@/lib/constants';
 import { createAuthKey, hash, secret } from '@/lib/crypto';
 import { createSecureToken, parseSecureToken, parseToken } from '@/lib/jwt';
-import { hasDefaultPassword } from '@/lib/password';
 import prisma from '@/lib/prisma';
 import redis from '@/lib/redis';
 import { ensureArray } from '@/lib/utils';
@@ -101,9 +100,10 @@ export async function checkAuth(request: Request) {
     user = await getUser(userId, { includePassword: true });
     twoFactorSetup = !!payload.twoFactorSetup;
 
-    // Reject tokens issued before the current password.
-    // Allow legacy stateless tokens that were minted without a password fingerprint.
-    if (user && payload.pwd && hash(user.password) !== payload.pwd) {
+    // Fork (UMI-4): every session carries the fingerprint of the user's random password, and a
+    // new one ("sign out everywhere", migration 28) must end it. A token without it cannot be
+    // ended that way, so it is refused.
+    if (user && (!payload.pwd || hash(user.password) !== payload.pwd)) {
       user = null;
     }
   } else if (redis.enabled && authKey) {
@@ -113,8 +113,8 @@ export async function checkAuth(request: Request) {
       user = await getUser(key.userId, { includePassword: true });
       twoFactorSetup = !!key.twoFactorSetup;
 
-      // Only enforce password-change invalidation for sessions that include a password fingerprint.
-      if (user && key.pwd && hash(user.password) !== key.pwd) {
+      // Same rule as above: no fingerprint, no session.
+      if (user && (!key.pwd || hash(user.password) !== key.pwd)) {
         user = null;
       }
 
@@ -158,8 +158,6 @@ export async function checkAuth(request: Request) {
     }
   }
 
-  const passwordChangeRequired = hasDefaultPassword(user);
-
   if (user) {
     delete user.password;
     user.isAdmin = user.role === ROLES.admin;
@@ -172,7 +170,6 @@ export async function checkAuth(request: Request) {
     user,
     authType: user ? ('session' as const) : ('share' as const),
     twoFactorSetupPending,
-    passwordChangeRequired,
   };
 }
 
@@ -187,13 +184,6 @@ export async function saveAuth(data: any, expire = AUTH_SESSION_TTL) {
   }
 
   return createSecureToken({ authKey }, secret());
-}
-
-export async function createSessionToken(user: { id: string; role: string; password: string }) {
-  // Bind token to password hash so a password change invalidates old tokens.
-  const session = { userId: user.id, role: user.role, pwd: hash(user.password) };
-
-  return redis.enabled ? saveAuth(session) : createSecureToken(session, secret());
 }
 
 export function hasPermission(role: string, permission: string | string[]) {

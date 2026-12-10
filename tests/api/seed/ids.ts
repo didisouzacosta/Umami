@@ -11,9 +11,9 @@ export const SEED_IDS = {
 
 export const SEED_USERS = {
   /** Regular user; owns the secondary website. */
-  user: { username: 'api-user', password: 'api-user-password', role: 'user' },
+  user: { username: 'api-user', email: 'api-user@example.test', role: 'user' },
   /** View-only user that owns nothing — used for permission-denied cases. */
-  viewer: { username: 'api-viewer', password: 'api-viewer-password', role: 'view-only' },
+  viewer: { username: 'api-viewer', email: 'api-viewer@example.test', role: 'view-only' },
 } as const;
 
 export const SEED_WEBSITES = {

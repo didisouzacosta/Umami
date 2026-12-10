@@ -13,8 +13,8 @@ Fork do Umami **v3.5.1** (`didisouzacosta/Umami`, branch `main`) rodando na Clou
 | i18n | `next-intl`; 54 idiomas em `public/intl/messages/*.json` (`en-US` é a base); chaves em `components/messages.ts` |
 | Banco | Postgres via Prisma 7 + `@prisma/adapter-pg`. No Worker, um client por requisição pelo Hyperdrive (`lib/prisma.ts`) |
 | Lint | Biome 2 (`biome.json`): 2 espaços, 100 colunas, aspas simples |
-| Testes | Vitest (jsdom), Playwright (e2e e API) |
-| Deploy | OpenNext (`@opennextjs/cloudflare`) → um Worker; Wrangler. Automático pelo GitHub Actions no push da `main` (`.github/workflows/cloudflare.yml`); a `develop` só roda CI |
+| Testes | Vitest (unitários); Playwright só nos testes de API (`tests/api`) e na comparação visual (`scripts/visual-compare.mjs`). **Sem testes de interface** (regra do fork) |
+| Deploy | OpenNext (`@opennextjs/cloudflare`) → um Worker; Wrangler. Automático pelo GitHub Actions no push da `main` (`.github/workflows/cloudflare.yml`); a `develop` não tem CI (verificação local) |
 
 ## 2. Cloudflare (o que é deste fork)
 
@@ -39,7 +39,7 @@ Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md
 | `components/common/` | Contêineres (`PageBody` com max 1320 px, `PageHeader`, `Panel`, `GridRow`), `DataGrid`, `Empty`, confirmações |
 | `components/input/` | Filtros, seletor de datas, selects, `DialogButton`, `UserButton`, `TeamsButton` |
 | `components/metrics/`, `components/charts/` | MetricsBar, tabelas de métricas, mapa, gráficos |
-| `components/modals/` | Modais globais (troca de senha obrigatória, 2FA) |
+| `components/modals/` | Modais globais (2FA) |
 | `permissions/` | Regras de acesso por entidade |
 | `queries/` | Consultas (Prisma/SQL) |
 | `tracker/`, `recorder/` | `script.js` e `recorder.js` |
@@ -47,7 +47,7 @@ Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md
 
 ## 4. Autenticação e permissões
 
-- JWT assinado com `APP_SECRET`, enviado como `Authorization: Bearer`, guardado no `localStorage` (`umami.auth`), sessão de 30 dias, invalidado quando a senha muda. Detalhes em [`docs/auth.md`](docs/auth.md).
+- JWT assinado com `APP_SECRET`, enviado como `Authorization: Bearer`, guardado no `localStorage` (`umami.auth`), sessão de 30 dias, invalidado em "Sair de todos os aparelhos" (a impressão `pwd` do `password` aleatório muda). Detalhes em [`docs/auth.md`](docs/auth.md).
 - Papéis globais: `admin`, `user`, `view-only`. Papéis de time: `team-owner`, `team-manager`, `team-member`, `team-view-only`. Um `view-only` global nunca ganha escrita por papel de time. A UI esconde botões com as mesmas regras, **mas quem decide é a API** (`permissions/*.ts`).
 - O contexto de time é o prefixo `/teams/{teamId}/…`, um rewrite para a mesma rota. `renderUrl()` mantém o prefixo.
 
@@ -63,14 +63,39 @@ Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md
 | `TWO_FACTOR_ENCRYPTION_KEY` | Sem ela, o 2FA aparece como "não configurado" | conferir |
 | `LINKS_URL`, `PIXELS_URL` | Host dos links curtos e pixels | padrão (`/q`, `/p`) |
 
+**E-mail (`src/lib/mail`, só do fork):** binding `MAILER` (Mailer compartilhado, projeto em `MAILER_PROJECT`, padrão `umami`; na instalação do Adriano o projeto `umami` existe no Mailer desde 2026-12-10, remetente `umami@analytics.adrianosouzacosta.com.br`) ou binding `EMAIL` (`send_email` do Email Service) com o remetente em `MAIL_FROM`. `MAIL_PROVIDER` força um deles (`mailer`, `cloudflare`, `log`). Fora de produção, sem binding, o provedor é o `log` (a mensagem sai no console); em produção sem binding, `sendMail` devolve `not_configured`. Em produção nunca loga destinatário, assunto ou corpo; o `log` de desenvolvimento mostra o corpo (para ler o código) e o destinatário mascarado.
+
+**Magic Link (`src/lib/magic-link`, só do fork):**
+- `APP_URL` é obrigatória em produção: o link do e-mail é montado só a partir dela, nunca do host do pedido.
+- `ADMIN_EMAIL` é um segredo do Worker (`wrangler secret put ADMIN_EMAIL`), nunca no repositório. Ele libera o primeiro acesso do admin mais antigo.
+- Os textos do e-mail ficam no namespace `magicLink` de `public/intl/messages`.
+- Rotas: `POST /api/auth/magic-link` (pede o link; resposta sempre igual, envio em `after()`) e `POST /api/auth/magic-link/verify` (gasta o token e abre a sessão com `openSession`, de `src/lib/magic-link/session.ts`). `POST /api/auth/login` responde 410.
+- Testes de `cloudflare/` rodam no `pnpm test` (`cloudflare/**/*.test.ts` no `vitest.config.ts`).
+- O lint do CI cobre também `src/app/api/auth`.
+- Telas: `/login` (pede o link) e `/login/magic-link` (gasta o token no POST do botão "Entrar"). A lógica sem React fica em `app/login/magic-link-flow.ts`. A validade mostrada vem de `src/lib/magic-link/ttl.ts` (`TOKEN_TTL_MINUTES`), que o núcleo também usa.
+- `next.config.ts` manda `Referrer-Policy: no-referrer` só em `/login/magic-link`.
+- Senha: a coluna `password` existe só para a impressão `pwd` das sessões. `randomPasswordHash()` (`src/lib/password.ts`) gera o valor na criação do usuário e em `POST /api/me/sessions/revoke` ("Sair de todos os aparelhos"). Não existe rota de troca de senha.
+- `userEmailParam` (`src/lib/schema.ts`): e-mail validado com o `EMAIL_PATTERN` da porta de e-mail, até 255 caracteres depois do trim. A inferência do OpenAPI o conhece (`knownSchemas` em `src/openapi/source-analysis.ts`).
+- **Pegadinha (OpenAPI):** `pnpm openapi:contracts` também reescreve contratos que não mudaram (reordena as propriedades de `links`). Antes de commitar, desfaça os `contract.generated.ts` sem relação com a tarefa.
+
+**Provedor de e-mail novo:** a porta (`src/lib/mail/index.ts`) não conhece provedor nenhum. Cada provedor é um adaptador em `src/lib/mail/providers/`, uma fábrica `{ name, allowedInProduction, create(env) }`. O `create` recebe o ambiente inteiro (bindings e variáveis), lê só a própria configuração e devolve `null` quando ela falta. Para acrescentar um: crie o arquivo com o teste unitário ao lado e acrescente uma linha na lista de `providers/index.ts` (a ordem da lista é a prioridade sem `MAIL_PROVIDER`). Quem envia importa só `sendMail` e os tipos de `@/lib/mail`. Se o provedor escolhido falhar, a porta devolve `send_failed` sem tentar o próximo. Detalhes e exemplo em `CLOUDFLARE.md` ("Adding an e-mail provider").
+
 **Telas que não existem neste fork:** Search Console e Google Ads (só Cloud), SSO (precisa de Redis), cobrança e placeholders de upgrade. Não entram no redesign.
 
 ## 6. Testes
 
-- **Unitários:** `pnpm test` (Vitest; gera o Prisma client antes). 196 arquivos e 1559 testes (09/12/2026). UI em `*.test.tsx` ao lado do componente.
-- **E2E:** `pnpm test:e2e` (Playwright, `tests/e2e`, sobe o `pnpm dev`). `testIdAttribute: 'data-test'`. **Os atributos `data-test` precisam sobreviver ao redesign.** Hoje existem `input-username`, `input-password`, `button-submit`, `button-profile`, `input-name`, `input-domain`, `text-field-websiteId`, `button-delete`, `link-button-edit`, `link-button-delete` e `dropdown-item-{viewOnly,user,admin}`.
-- **API:** `pnpm test:api` (Docker, `docker-compose.test.yml`, servidor em `:3100`).
-- O e2e precisa de um Postgres local (`DATABASE_URL` no `.env`).
+- **Unitários:** `pnpm test` (Vitest; gera o Prisma client antes). 207 arquivos e 1736 testes (10/12/2026, UMI-4.6). Numa worktree nova, construa antes os pacotes do workspace (`pnpm --filter @umami/api-client build` e `pnpm --filter @umami/mcp build`), senão `src/app/mcp/route.test.ts` não acha os imports. Sem `.env`, o `prisma generate` do `pnpm test` aceita um `DATABASE_URL` de mentira (`postgresql://x:x@127.0.0.1:5432/x`), porque nenhum teste abre conexão; o `pnpm dev` também exige `APP_SECRET`. UI em `*.test.tsx` ao lado do componente.
+- **Sem testes de interface (regra do fork):**
+  - Nada de teste novo que renderiza tela ou componente, nem e2e.
+  - Os 38 `*.test.tsx` do upstream ficam até uma mudança nossa quebrar um deles; aí ele é apagado, não reescrito.
+  - Não há suíte e2e (saiu na UMI-4.7).
+  - A tela é conferida por comparação visual com o layout aprovado (95% ou mais), localmente e fora do CI. Ver `.claude/development-workflow.md`.
+- **Comparação visual:** `node scripts/visual-compare.mjs [--url …] [--suite magic-link|usuarios] [--only tela,…]` com o `pnpm dev` de pé. Suítes: `magic-link` (`design/umi-4-magic-link/`) e `usuarios` (`design/umi-4-6-usuarios/`, simula a API inteira com um admin e três usuários, um sem e-mail). Usa Playwright (Chromium) e `pixelmatch`/`pngjs` (só devDependencies), simula a API no navegador e grava capturas e diffs em `.visual-compare/`. Nunca roda no CI. Telas novas entram como suíte nova. Na UMI-4.6: 96 pares, mínimo 99,25%.
+- **Lint:** `pnpm lint` (`biome lint .`) acusa 9 erros herdados do upstream (`scripts/seed-data.ts`, `Heatmap.tsx`, `not-found.tsx` etc.). O lint do CI (só o código do fork) passa; rode `biome check` nos arquivos tocados.
+- **Banco local para o `pnpm dev`:** se o Postgres do `.env` estiver fechado, um PGlite serve (`@electric-sql/pglite` com `pgcrypto`, exposto por `@electric-sql/pglite-socket`), com `prisma migrate deploy` e `ADMIN_EMAIL` no `.env`: pedir o link com o `ADMIN_EMAIL` entra como o admin (primeiro acesso), e o link sai no console (provedor `log`).
+- **API:** `tests/api` (Playwright, só `request`). Entra por Magic Link: `tests/api/helpers/auth.ts` planta o token (só o SHA-256) em `magic_link_token` pelo serviço `db` do `docker-compose.test.yml` e o gasta no verify de verdade. API key não serve para tudo, porque é bloqueada em `/api/users`, `/api/admin`, `/api/2fa`, `/api/auth` e `/api/me/api-keys`.
+  - **A imagem Docker do `pnpm test:api` não monta neste fork** (o `Dockerfile` copia `/app/generated`, que só o `build:prisma:client` cria, e esse passo não funciona com o runtime `cloudflare`). Rode a suíte contra o `pnpm dev` com o Postgres do compose, como em `CLOUDFLARE.md` ("API test suite"): `docker compose -f docker-compose.test.yml -p umami-api-test up -d --wait db` (porta 55432 no loopback, `UMAMI_TEST_DB_PORT`), `db:migrate`, `openapi:generate`, `pnpm dev` na 3100 com as variáveis do compose (inclusive `ADMIN_EMAIL=admin@example.test`) e `PLAYWRIGHT_BASE_URL=http://localhost:3100 UMAMI_TEST_DB=postgres pnpm test:api:run`.
+  - Resultado na UMI-4.7: 273 passaram, 2 falharam (pré-existentes do upstream: `event-data.spec.ts:253` com o campo novo `grandTotal`, e `replays.spec.ts:99` com 500 do `gunzipSync`), 4 não rodaram (resto do describe serial de replays).
 
 ## 7. Comandos
 
@@ -78,9 +103,8 @@ O pnpm 12 é o gerenciador (`packageManager`).
 
 ```bash
 pnpm install
-pnpm dev               # next dev (precisa de .env com DATABASE_URL)
+pnpm dev               # next dev (precisa de .env com DATABASE_URL); acrescenta um bloco nextjs-agent-rules no AGENTS.md: não commite
 pnpm test              # vitest
-pnpm test:e2e          # playwright
 pnpm lint              # biome lint
 pnpm check:messages    # chaves de i18n faltando
 pnpm build             # build da Cloudflare (OpenNext/webpack); é o que o deploy usa

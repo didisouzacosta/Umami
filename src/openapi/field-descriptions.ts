@@ -32,6 +32,7 @@ const fieldDescriptions: Record<string, string> = {
   entityId: 'ID of the resource being shared.',
   slug: 'URL slug used to access the resource.',
   username: 'Username of the account.',
+  email: 'Email address the account signs in with.',
   user: 'User associated with the resource.',
   team: 'Team associated with the resource.',
   teams: 'Teams associated with the user.',

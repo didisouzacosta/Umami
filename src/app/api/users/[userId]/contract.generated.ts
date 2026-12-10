@@ -186,6 +186,10 @@ const operation2 = defineOperation({
                   type: 'string',
                   description: 'Password used to authenticate the account.',
                 },
+                email: {
+                  type: 'string',
+                  description: 'Email address the account signs in with.',
+                },
                 role: {
                   type: 'string',
                   description: 'Permission role assigned to the user.',
@@ -452,6 +456,10 @@ const operation2 = defineOperation({
                   items: {
                     type: 'object',
                     properties: {
+                      url: {
+                        type: 'string',
+                        description: 'URL associated with the resource.',
+                      },
                       id: {
                         type: 'string',
                         description: 'Unique identifier of the resource.',
@@ -483,16 +491,13 @@ const operation2 = defineOperation({
                         type: 'string',
                         description: 'ID of the associated team.',
                       },
-                      url: {
-                        type: 'string',
-                        description: 'URL associated with the resource.',
-                      },
                       slug: {
                         type: 'string',
                         description: 'URL slug used to access the resource.',
                       },
                     },
                     required: [
+                      'url',
                       'id',
                       'userId',
                       'createdAt',
@@ -500,7 +505,6 @@ const operation2 = defineOperation({
                       'deletedAt',
                       'name',
                       'teamId',
-                      'url',
                       'slug',
                     ],
                   },
@@ -914,6 +918,41 @@ const operation2 = defineOperation({
                   },
                   description: 'API keys associated with the user.',
                 },
+                magicLinkTokens: {
+                  type: 'array',
+                  items: {
+                    type: 'object',
+                    properties: {
+                      id: {
+                        type: 'string',
+                        description: 'Unique identifier of the resource.',
+                      },
+                      userId: {
+                        type: 'string',
+                        description: 'ID of the associated user.',
+                      },
+                      createdAt: {
+                        type: 'string',
+                        format: 'date-time',
+                        description: 'Date and time the record was created.',
+                      },
+                      expiresAt: {
+                        type: 'string',
+                        format: 'date-time',
+                        description: 'Date and time the credential expires.',
+                      },
+                      tokenHash: {
+                        type: 'string',
+                      },
+                      usedAt: {
+                        type: 'string',
+                        format: 'date-time',
+                        description: 'Date and time the code was used.',
+                      },
+                    },
+                    required: ['id', 'userId', 'createdAt', 'expiresAt', 'tokenHash', 'usedAt'],
+                  },
+                },
                 _count: {
                   type: 'object',
                   properties: {
@@ -960,6 +999,9 @@ const operation2 = defineOperation({
                       type: 'number',
                       description: 'API keys associated with the user.',
                     },
+                    magicLinkTokens: {
+                      type: 'number',
+                    },
                   },
                   required: [
                     'websites',
@@ -974,6 +1016,7 @@ const operation2 = defineOperation({
                     'twoFactorOtpUseds',
                     'twoFactorRateLimit',
                     'apiKeys',
+                    'magicLinkTokens',
                   ],
                 },
               },
@@ -984,6 +1027,7 @@ const operation2 = defineOperation({
                 'createdAt',
                 'username',
                 'password',
+                'email',
                 'role',
                 'twoFactorRequired',
                 'websites',
@@ -996,6 +1040,7 @@ const operation2 = defineOperation({
                 'twoFactorBackupCodes',
                 'twoFactorOtpUseds',
                 'apiKeys',
+                'magicLinkTokens',
                 '_count',
               ],
             },
@@ -1031,7 +1076,7 @@ const operation3 = defineOperation({
   operation: {
     operationId: 'updateUser',
     summary: 'Update a user',
-    description: "Updates a user's password. Administrators can also change the username and role.",
+    description: 'Updates a user. Only administrators can change the username, email, and role.',
     tags: ['Users'],
     parameters: [
       {
@@ -1056,11 +1101,11 @@ const operation3 = defineOperation({
                 maxLength: 255,
                 description: 'Username of the account.',
               },
-              password: {
+              email: {
                 type: 'string',
-                minLength: 8,
+                format: 'email',
                 maxLength: 255,
-                description: 'Password used to authenticate the account.',
+                description: 'Email address the account signs in with.',
               },
               role: {
                 type: 'string',
@@ -1093,12 +1138,16 @@ const operation3 = defineOperation({
                   type: 'string',
                   description: 'Username of the account.',
                 },
+                email: {
+                  type: 'string',
+                  description: 'Email address the account signs in with.',
+                },
                 role: {
                   type: 'string',
                   description: 'Permission role assigned to the user.',
                 },
               },
-              required: ['id', 'createdAt', 'username', 'role'],
+              required: ['id', 'createdAt', 'username', 'email', 'role'],
             },
           },
         },

@@ -11,7 +11,7 @@ export const operationDescriptions: Record<string, OperationDescription> = {
   'POST /api/2fa/disable': {
     summary: 'Disable two-factor authentication',
     description:
-      'Disables two-factor authentication for the current user after verifying their password and authenticator code. Rejected when an administrator or team requires it.',
+      'Disables two-factor authentication for the current user after verifying a code from their authenticator app. Rejected when an administrator or team requires it.',
   },
   'POST /api/2fa/setup/cancel': {
     summary: 'Cancel two-factor authentication setup',
@@ -78,9 +78,19 @@ export const operationDescriptions: Record<string, OperationDescription> = {
       'Returns a paginated, searchable list of websites across users and teams for administration.',
   },
   'POST /api/auth/login': {
-    summary: 'Log in',
+    summary: 'Log in (removed)',
     description:
-      'Authenticates a user with a username and password. Users with two-factor authentication receive a short-lived partial token to complete sign-in.',
+      'Password sign-in was removed: this endpoint always responds 410 Gone. Sign in with a magic link, or authenticate scripts with an API key.',
+  },
+  'POST /api/auth/magic-link': {
+    summary: 'Request a magic link',
+    description:
+      'Emails a single-use sign-in link, valid for 15 minutes, to the account with this address. The response is the same whether or not the account exists.',
+  },
+  'POST /api/auth/magic-link/verify': {
+    summary: 'Sign in with a magic link',
+    description:
+      'Spends the single-use token from a magic link and signs the user in. Users with two-factor authentication receive a short-lived partial token to complete sign-in.',
   },
   'POST /api/auth/logout': {
     summary: 'Log out',
@@ -213,9 +223,10 @@ export const operationDescriptions: Record<string, OperationDescription> = {
     description:
       'Deletes an API key belonging to the current user, revoking its access. Available on self-hosted installations.',
   },
-  'POST /api/me/password': {
-    summary: 'Change my password',
-    description: 'Verifies the current password and replaces it with the supplied new password.',
+  'POST /api/me/sessions/revoke': {
+    summary: 'Sign out of every device',
+    description:
+      'Ends every session of the current user, including the one making the request. API keys keep working.',
   },
   'GET /api/me/teams': {
     summary: 'List my team memberships',
@@ -377,7 +388,8 @@ export const operationDescriptions: Record<string, OperationDescription> = {
   },
   'POST /api/users': {
     summary: 'Create a user',
-    description: 'Creates a user account with the supplied username, password, and role.',
+    description:
+      'Creates a user account with the supplied username, email, and role. The user signs in with a magic link sent to that email.',
   },
   'DELETE /api/users/{userId}': {
     summary: 'Delete a user',
@@ -391,7 +403,7 @@ export const operationDescriptions: Record<string, OperationDescription> = {
   },
   'POST /api/users/{userId}': {
     summary: 'Update a user',
-    description: "Updates a user's password. Administrators can also change the username and role.",
+    description: 'Updates a user. Only administrators can change the username, email, and role.',
   },
   'GET /api/users/{userId}/teams': {
     summary: "List a user's teams",

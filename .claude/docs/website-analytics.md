@@ -24,11 +24,11 @@ Todas as telas ficam em `app/(main)/websites/[websiteId]/` e usam o layout `Webs
 - A variação (`ChangeLabel`) só aparece com comparação e fora de "All time". Algumas métricas invertem a cor (`reverseColors`, ex.: bounce).
 - O filtro de bounce só existe no overview. Os filtros de propriedade de evento, só em `/events`.
 - O gráfico e a tabela de eventos mostram até 50 eventos. Os sufixos numéricos do nome da propriedade são preservados.
-- O modal da sessão abre por `?session=` e fecha com `router.replace` sem rolar a página. Clicar fora fecha (coberto por e2e).
+- O modal da sessão abre por `?session=` e fecha com `router.replace` sem rolar a página. Clicar fora fecha.
 - Excluir sessão: só no Postgres (é o caso do fork), só para quem pode excluir o site (`canDelete`), nunca em share.
 - O `ActiveUsers` do cabeçalho leva ao Realtime (sem link em share).
 - Os gráficos respeitam reduced-motion (`hooks/useReducedMotion.ts`).
 
 ## Testes existentes
 
-`WebsiteChart.test.tsx`, `AnnotationsModal.test.tsx`, `CompareTables.test.tsx`, `SessionProfile.test.tsx`, `BarChart.test.tsx`, `DataGrid.test.tsx`, `FilterEditForm.test.tsx`, `FieldFilters.test.tsx`, `DatePickerForm.test.tsx` e `MetricLabel.test.tsx`; e2e `session-modal-dismiss.spec.ts`.
+`WebsiteChart.test.tsx`, `AnnotationsModal.test.tsx`, `CompareTables.test.tsx`, `SessionProfile.test.tsx`, `BarChart.test.tsx`, `DataGrid.test.tsx`, `FilterEditForm.test.tsx`, `FieldFilters.test.tsx`, `DatePickerForm.test.tsx` e `MetricLabel.test.tsx`.

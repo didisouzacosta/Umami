@@ -18,7 +18,11 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    include: ['src/**/*.test.{ts,tsx}', 'tests/api/coverage/**/*.test.ts'],
+    include: [
+      'src/**/*.test.{ts,tsx}',
+      'cloudflare/**/*.test.ts',
+      'tests/api/coverage/**/*.test.ts',
+    ],
     setupFiles: ['./src/test/setup.ts'],
   },
 });

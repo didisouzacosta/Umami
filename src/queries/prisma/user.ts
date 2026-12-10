@@ -1,6 +1,7 @@
 import { Prisma } from '@/generated/prisma/client';
 import { ROLES } from '@/lib/constants';
 import { getRandomChars } from '@/lib/generate';
+import { normalizeEmail } from '@/lib/mail/address';
 import prisma from '@/lib/prisma';
 import redis from '@/lib/redis';
 import { sanitizeSortFilters } from '@/lib/sort';
@@ -18,12 +19,25 @@ export interface GetUserOptions {
 export interface UserSummary {
   id: string;
   username: string;
+  email: string | null;
   role: string;
   createdAt: Date;
   twoFactorRequired: boolean;
   _count?: {
     websites: number;
   };
+}
+
+/** O e-mail como vai para o banco: normalizado, e vazio vira null (sem e-mail). */
+function toStoredEmail(email: string | null): string | null {
+  return email ? normalizeEmail(email) || null : null;
+}
+
+/** Normaliza o e-mail de um update do Prisma, venha como valor ou como `{ set }`. */
+function withStoredEmail(data: Prisma.UserUpdateInput): Prisma.UserUpdateInput {
+  const email = typeof data.email === 'object' && data.email !== null ? data.email.set : data.email;
+
+  return typeof email === 'string' ? { ...data, email: toStoredEmail(email) } : data;
 }
 
 async function findUser(criteria: Prisma.UserFindUniqueArgs, options: GetUserOptions = {}) {
@@ -38,6 +52,7 @@ async function findUser(criteria: Prisma.UserFindUniqueArgs, options: GetUserOpt
     select: {
       id: true,
       username: true,
+      email: true,
       password: includePassword,
       role: true,
       createdAt: true,
@@ -59,6 +74,29 @@ export async function getUser(userId: string, options: GetUserOptions = {}) {
 
 export async function getUserByUsername(username: string, options: GetUserOptions = {}) {
   return findUser({ where: { username: username.toLowerCase() } }, options);
+}
+
+export async function getUserByEmail(email: string, options: GetUserOptions = {}) {
+  const normalized = normalizeEmail(email);
+
+  if (!normalized) {
+    return null;
+  }
+
+  return findUser({ where: { email: normalized } }, options);
+}
+
+export async function updateUserEmail(userId: string, email: string | null) {
+  return prisma.client.user.update({
+    where: { id: userId },
+    data: { email: toStoredEmail(email) },
+    select: { id: true, username: true, email: true },
+  });
+}
+
+/** Apaga os Magic Links ainda não usados do usuário (por exemplo, quando o e-mail muda). */
+export async function deleteMagicLinkTokens(userId: string) {
+  return prisma.client.magicLinkToken.deleteMany({ where: { userId, usedAt: null } });
 }
 
 export async function getUsers(
@@ -92,12 +130,16 @@ export async function createUser(data: {
   username: string;
   password: string;
   role: Role;
+  email?: string | null;
 }) {
+  const { email, ...rest } = data;
+
   return prisma.client.user.create({
-    data,
+    data: email === undefined ? rest : { ...rest, email: toStoredEmail(email) },
     select: {
       id: true,
       username: true,
+      email: true,
       role: true,
     },
   });
@@ -108,10 +150,11 @@ export async function updateUser(userId: string, data: Prisma.UserUpdateInput) {
     where: {
       id: userId,
     },
-    data,
+    data: withStoredEmail(data),
     select: {
       id: true,
       username: true,
+      email: true,
       role: true,
       createdAt: true,
     },
@@ -183,12 +226,15 @@ export async function deleteUser(userId: string) {
       client.user.update({
         data: {
           username: getRandomChars(32),
+          // Libera o e-mail (índice único) para outro usuário.
+          email: null,
           deletedAt: new Date(),
         },
         where: {
           id: userId,
         },
       }),
+      client.magicLinkToken.deleteMany({ where: { userId } }),
       client.share.deleteMany({ where: { entityId: { in: entityIds } } }),
       // deletedAt: null avoids restamping rows that were already soft-deleted earlier.
       client.link.updateMany({

@@ -3311,7 +3311,7 @@ export const operations = {
     path: '/api/auth/login',
     pathParams: [],
     queryParams: [],
-    hasBody: true,
+    hasBody: false,
   },
   logout: {
     operationId: 'logout',
@@ -3329,11 +3329,27 @@ export const operations = {
     queryParams: [],
     hasBody: true,
   },
+  requestMagicLink: {
+    operationId: 'requestMagicLink',
+    method: 'post',
+    path: '/api/auth/magic-link',
+    pathParams: [],
+    queryParams: [],
+    hasBody: true,
+  },
   resetWebsite: {
     operationId: 'resetWebsite',
     method: 'post',
     path: '/api/websites/{websiteId}/reset',
     pathParams: ['websiteId'],
+    queryParams: [],
+    hasBody: false,
+  },
+  revokeMySessions: {
+    operationId: 'revokeMySessions',
+    method: 'post',
+    path: '/api/me/sessions/revoke',
+    pathParams: [],
     queryParams: [],
     hasBody: false,
   },
@@ -3382,14 +3398,6 @@ export const operations = {
     method: 'post',
     path: '/api/links/{linkId}',
     pathParams: ['linkId'],
-    queryParams: [],
-    hasBody: true,
-  },
-  updateMyPassword: {
-    operationId: 'updateMyPassword',
-    method: 'post',
-    path: '/api/me/password',
-    pathParams: [],
     queryParams: [],
     hasBody: true,
   },
@@ -3488,6 +3496,14 @@ export const operations = {
     pathParams: [],
     queryParams: [],
     hasBody: false,
+  },
+  verifyMagicLink: {
+    operationId: 'verifyMagicLink',
+    method: 'post',
+    path: '/api/auth/magic-link/verify',
+    pathParams: [],
+    queryParams: [],
+    hasBody: true,
   },
   verifyTwoFactor: {
     operationId: 'verifyTwoFactor',
@@ -3709,7 +3725,7 @@ export abstract class GeneratedUmamiClient {
 
   /**
    * Create a user
-   * Creates a user account with the supplied username, password, and role.
+   * Creates a user account with the supplied username, email, and role. The user signs in with a magic link sent to that email.
    * `POST /api/users`
    */
   createUser(
@@ -3961,7 +3977,7 @@ export abstract class GeneratedUmamiClient {
 
   /**
    * Disable two-factor authentication
-   * Disables two-factor authentication for the current user after verifying their password and authenticator code. Rejected when an administrator or team requires it.
+   * Disables two-factor authentication for the current user after verifying a code from their authenticator app. Rejected when an administrator or team requires it.
    * `POST /api/2fa/disable`
    */
   disableTwoFactor(
@@ -5412,12 +5428,13 @@ export abstract class GeneratedUmamiClient {
   }
 
   /**
-   * Log in
-   * Authenticates a user with a username and password. Users with two-factor authentication receive a short-lived partial token to complete sign-in.
+   * Log in (removed)
+   * @deprecated See the operation description for migration details.
+   * Password sign-in was removed: this endpoint always responds 410 Gone. Sign in with a magic link, or authenticate scripts with an API key.
    * `POST /api/auth/login`
    */
   login(
-    input: OperationInput<'login'>,
+    input?: OperationInput<'login'>,
     options?: RequestOptions,
   ): Promise<OperationOutput<'login'>> {
     return this.execute('login', input, options);
@@ -5448,6 +5465,18 @@ export abstract class GeneratedUmamiClient {
   }
 
   /**
+   * Request a magic link
+   * Emails a single-use sign-in link, valid for 15 minutes, to the account with this address. The response is the same whether or not the account exists.
+   * `POST /api/auth/magic-link`
+   */
+  requestMagicLink(
+    input: OperationInput<'requestMagicLink'>,
+    options?: RequestOptions,
+  ): Promise<OperationOutput<'requestMagicLink'>> {
+    return this.execute('requestMagicLink', input, options);
+  }
+
+  /**
    * Reset website analytics
    * Clears the website's collected analytics data while keeping the website configuration.
    * `POST /api/websites/{websiteId}/reset`
@@ -5457,6 +5486,18 @@ export abstract class GeneratedUmamiClient {
     options?: RequestOptions,
   ): Promise<OperationOutput<'resetWebsite'>> {
     return this.execute('resetWebsite', input, options);
+  }
+
+  /**
+   * Sign out of every device
+   * Ends every session of the current user, including the one making the request. API keys keep working.
+   * `POST /api/me/sessions/revoke`
+   */
+  revokeMySessions(
+    input?: OperationInput<'revokeMySessions'>,
+    options?: RequestOptions,
+  ): Promise<OperationOutput<'revokeMySessions'>> {
+    return this.execute('revokeMySessions', input, options);
   }
 
   /**
@@ -5526,18 +5567,6 @@ export abstract class GeneratedUmamiClient {
   }
 
   /**
-   * Change my password
-   * Verifies the current password and replaces it with the supplied new password.
-   * `POST /api/me/password`
-   */
-  updateMyPassword(
-    input: OperationInput<'updateMyPassword'>,
-    options?: RequestOptions,
-  ): Promise<OperationOutput<'updateMyPassword'>> {
-    return this.execute('updateMyPassword', input, options);
-  }
-
-  /**
    * Update a tracking pixel
    * Updates a tracking pixel's name or slug.
    * `POST /api/pixels/{pixelId}`
@@ -5587,7 +5616,7 @@ export abstract class GeneratedUmamiClient {
 
   /**
    * Update a user
-   * Updates a user's password. Administrators can also change the username and role.
+   * Updates a user. Only administrators can change the username, email, and role.
    * `POST /api/users/{userId}`
    */
   updateUser(
@@ -5679,6 +5708,18 @@ export abstract class GeneratedUmamiClient {
     options?: RequestOptions,
   ): Promise<OperationOutput<'verify'>> {
     return this.execute('verify', input, options);
+  }
+
+  /**
+   * Sign in with a magic link
+   * Spends the single-use token from a magic link and signs the user in. Users with two-factor authentication receive a short-lived partial token to complete sign-in.
+   * `POST /api/auth/magic-link/verify`
+   */
+  verifyMagicLink(
+    input: OperationInput<'verifyMagicLink'>,
+    options?: RequestOptions,
+  ): Promise<OperationOutput<'verifyMagicLink'>> {
+    return this.execute('verifyMagicLink', input, options);
   }
 
   /**
