@@ -1,8 +1,11 @@
 name: Gitleaks
 
+# Fork: só na main (decisão do dono, 2026-12-09). A develop e as branches de tarefa não rodam CI.
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
