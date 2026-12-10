@@ -16,6 +16,13 @@ Gerenciador de tarefas: **Kaneo**, workspace *Personal*.
 
 - **Promover `develop` → `main` só quando a `develop` estiver 100% funcional no local** (testes, build e conferência nas telas) e o dono pedir. A promoção é um merge *fast-forward* (`git checkout main && git merge --ff-only develop && git push`), e o push da `main` publica sozinho.
 - Nunca commit direto na `main`, exceto documentação pedida pelo dono.
+- **Worktree terminada é apagada na hora.** Vale para qualquer worktree: de sessão, de subagente (`isolation: worktree`) ou criada à mão. Assim que o trabalho dela é integrado na `develop` (ou descartado):
+  1. `git worktree remove <caminho>`;
+  2. `git worktree prune`;
+  3. apagar a branch local se ela já foi integrada (`git branch -d <branch>`);
+  4. conferir que a pasta saiu de `.claude/worktrees`.
+
+  Sessão com worktree é arquivada ao terminar, porque arquivar também limpa a worktree dela. Nenhuma worktree fica ocupando disco. Quando não há motivo para isolar, prefira trabalhar direto na `develop`, sem worktree.
 - Segredos do deploy ficam só no GitHub (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `DIRECT_DATABASE_URL`); sem eles o deploy é pulado.
 
 ## Colunas do Kaneo e o que significam
