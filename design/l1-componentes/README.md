@@ -18,3 +18,15 @@ Quadros exportados da página **Componentes** do `design/umami-redesign.figcraft
 - **Foco:** anel de 2 px em `accent` com folga de 2 px em `surface`. **Desabilitado:** opacidade 50%.
 - **Fonte:** o rótulo está em SemiBold porque a Inter Medium não está instalada no Mac do FigCraft; o código usa
   500 (Medium). Trocar no arquivo quando a fonte estiver instalada.
+
+## L1.2 · Campos (aprovado em 2026-12-11)
+
+`l1-2-campos-claro.png`, `l1-2-campos-escuro.png`
+
+- **Campo:** Tipo Texto · Senha (com olho) · Busca (lupa, placeholder em `fg-subtle`) · Select · Combobox
+  (chevron) · Textarea (88 px); Estado Padrão · Hover · Foco · Desabilitado · Inválido. 36 px, raio 8, padding 12,
+  gap 8, texto 13 px.
+- **Cores:** fundo `surface`, borda `border-strong`; hover borda `fg-subtle`; foco borda `accent` com halo de 3 px
+  em `accent-subtle`; desabilitado fundo `subtle`, borda `border`, texto `fg-subtle`; inválido borda `error`.
+- **Campo de formulário (FormField):** rótulo 13 px SemiBold em `fg`, campo, mensagem em caption `fg-muted`; no
+  inválido a mensagem é o erro em `error`. Gap 8. Propriedade: Rótulo.
