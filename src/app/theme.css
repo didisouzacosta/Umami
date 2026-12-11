@@ -3,7 +3,8 @@
  *
  * Carregado em layout.tsx depois do zen e do global.css. O zen define os tokens em quatro
  * seletores (`:root`, `[data-theme="light"]`, `[data-theme="dark"]` e `.dark`); este arquivo
- * sobrescreve os quatro, com o tema escuro por último para vencer o `:root`.
+ * sobrescreve os quatro, com o tema escuro depois do claro para vencer o `:root`. O bloco
+ * `:root` das medidas, no fim, não tem cor: cor nova vai nos blocos de tema, nunca nele.
  *
  * Fonte da verdade: design/tokens.json (FigCraft, coleção "Umami · Cores"). Quem muda um token
  * muda no FigCraft, exporta de novo e ajusta este arquivo até o src/app/theme.test.ts passar.
@@ -120,4 +121,104 @@
   --zen-status-success: #34c77b;
   --zen-status-success-fg: var(--zen-status-success);
   --zen-status-success-bg: #10301f;
+}
+
+/*
+ * Medidas (UMR-76): tipografia, raios e movimento, iguais nos dois temas. Fonte: seções 1.2, 1.4
+ * e 1.8 de .claude/redesign/sentinel-reference.md e a Fundação do FigCraft.
+ *
+ * O zen compila o Tailwind 4 e define `--text-*`, `--radius-*` e `--default-transition-duration`
+ * em `@layer theme`; um `:root` fora de camada vence qualquer camada. Os `--zen-*` ficam num
+ * `:root` sem camada do zen, que este arquivo vence por vir depois.
+ */
+:root {
+  /* Texto padrão da interface (body-s): o zen usa text-sm nos controles */
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.125rem;
+
+  /* Escala do Sentinel: tamanho, entrelinha, peso e letter-spacing de cada estilo */
+  --ds-text-overline: 0.6875rem;
+  --ds-text-overline--line-height: 1rem;
+  --ds-text-overline--font-weight: 600;
+  --ds-text-overline--letter-spacing: 0.05em;
+  --ds-text-caption: 0.75rem;
+  --ds-text-caption--line-height: 1rem;
+  --ds-text-caption--font-weight: 400;
+  --ds-text-caption--letter-spacing: 0em;
+  --ds-text-body-s: 0.8125rem;
+  --ds-text-body-s--line-height: 1.125rem;
+  --ds-text-body-s--font-weight: 400;
+  --ds-text-body-s--letter-spacing: 0em;
+  --ds-text-body: 0.875rem;
+  --ds-text-body--line-height: 1.25rem;
+  --ds-text-body--font-weight: 400;
+  --ds-text-body--letter-spacing: 0em;
+  --ds-text-heading-s: 0.875rem;
+  --ds-text-heading-s--line-height: 1.25rem;
+  --ds-text-heading-s--font-weight: 600;
+  --ds-text-heading-s--letter-spacing: 0em;
+  --ds-text-heading-m: 1rem;
+  --ds-text-heading-m--line-height: 1.5rem;
+  --ds-text-heading-m--font-weight: 600;
+  --ds-text-heading-m--letter-spacing: 0em;
+  --ds-text-heading-l: 1.25rem;
+  --ds-text-heading-l--line-height: 1.75rem;
+  --ds-text-heading-l--font-weight: 600;
+  --ds-text-heading-l--letter-spacing: -0.01em;
+  --ds-text-display: 1.75rem;
+  --ds-text-display--line-height: 2.125rem;
+  --ds-text-display--font-weight: 600;
+  --ds-text-display--letter-spacing: -0.015em;
+  --ds-text-metric: 1.75rem;
+  --ds-text-metric--line-height: 2rem;
+  --ds-text-metric--font-weight: 600;
+  --ds-text-metric--letter-spacing: -0.02em;
+
+  /* Fonte mono: JetBrains Mono, carregada em layout.tsx na variável --font-mono */
+  --zen-font-family-mono:
+    var(--font-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Raios: controles do zen 8 px, cartões 10 px, diálogo 12 px */
+  --zen-radius: 0.5rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --ds-radius-card: 0.625rem;
+
+  /* Movimento: hovers e transições do Tailwind */
+  --default-transition-duration: 150ms;
+}
+
+/* Vence o `body { font-size: 0.875rem }` do global.css, que é do upstream */
+body {
+  font-size: var(--text-sm);
+}
+
+/* Na camada base do zen: vence o preflight dele, mas perde para as classes utilitárias */
+@layer base {
+  td,
+  th,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--zen-font-family-mono);
+  }
+}
+
+/* 0,01 ms em vez de 0: o navegador ainda dispara animationend e transitionend */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
