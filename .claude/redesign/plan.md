@@ -1,6 +1,6 @@
 # Plano do redesign do painel
 
-> Kaneo: projeto **Umami · Redesign do painel** (`UMR`). Mapa das telas: [`screen-map.md`](screen-map.md). Referência visual: [`sentinel-reference.md`](sentinel-reference.md). Design system (criado na etapa 0): [`design-system.md`](design-system.md). Ciclo de cada tarefa: [`../development-workflow.md`](../development-workflow.md).
+> Kaneo: projeto **Umami · Redesign do painel** (`UMR`). Mapa das telas: [`screen-map.md`](screen-map.md). Referência visual: o **Himetrica** (desde 2026-12-11, UMR-80; a referência escrita sai nessa tarefa). Os tokens da E0.2 continuam os do Sentinel ([`sentinel-reference.md`](sentinel-reference.md)), com o accent violeta. Design system (criado na etapa 0): [`design-system.md`](design-system.md). Ciclo de cada tarefa: [`../development-workflow.md`](../development-workflow.md).
 
 ## 1. Objetivo
 
@@ -9,9 +9,9 @@ Repaginar **todas** as telas do painel na mesma linha visual do painel do Sentin
 ## 2. Regras do redesign
 
 1. **Função intocada.** Nada muda em rotas, APIs, queries, permissões, regras de negócio ou textos de produto (salvo ajuste de copy aprovado). O critério de aceite de toda tela é **fazer exatamente o que faz hoje**.
-2. **Design system primeiro.** Nenhuma tela é redesenhada antes do design system estar aprovado no FigCraft e disponível no código (etapa 0).
-3. **Layout aprovado antes do código.** Cada tela tem quadros no FigCraft (375, 768 e 1440 px, claro e escuro, com os estados e modais) aprovados pelo Adriano.
-4. **Uma tela por vez, de ponta a ponta.** Layout, testes, implementação, revisão, aprovação, commit. **O código visual antigo daquela tela sai no mesmo commit.**
+2. **Todo o layout primeiro, depois o código** (decisão do Adriano, 2026-12-11). O redesign inteiro é desenhado no FigCraft antes de qualquer implementação: componentes do design system, shell e todas as telas, com os estados e modais. Só com o layout completo aprovado começa a fase de código. Os tokens da E0.2, já no código, são a exceção.
+3. **Layout aprovado antes do código.** Cada quadro do FigCraft (375, 768 e 1440 px, claro e escuro, com os estados e modais) é aprovado pelo Adriano assim que fica pronto.
+4. **Na implementação, uma tela por vez, de ponta a ponta.** Testes, implementação, revisão, aprovação, commit, contra o quadro já aprovado. **O código visual antigo daquela tela sai no mesmo commit.**
 5. **Tokens, não valores soltos.** Cores, espaçamentos, raios, sombras e tipografia saem dos tokens. Um teste de padrões (como o do Sentinel) falha se uma tela usar hex, `style` com cor ou medida solta, `confirm()` ou `alert()`. Ele tem uma lista de exceções que **só pode encolher** e termina vazia.
 6. **Conflito mínimo com o upstream.** O tema fica nos tokens `--zen-*` em um único arquivo de tema. Os componentes de layout novos ficam em uma pasta própria (`src/components/ds/`). As telas são trocadas inteiras, nunca remendadas linha a linha.
 7. **FigCraft, sempre.** O design system (variáveis, estilos e componentes) e todo layout são feitos no FigCraft, pelo MCP local `figcraft-app`. Nada vai para o Figma. Sem o FigCraft na sessão, a tarefa para e o dono é avisado; não há caminho alternativo.
@@ -35,6 +35,8 @@ Repaginar **todas** as telas do painel na mesma linha visual do painel do Sentin
 
 Cada etapa vira uma ou mais tarefas no Kaneo, e cada tarefa segue o ciclo da rotina de desenvolvimento.
 
+**Duas fases.** Primeiro a **fase de layout** (tarefas `L*` no Kaneo): o desenho de todas as etapas abaixo no FigCraft, na mesma ordem, sem código. Depois a **fase de código**: as tarefas `E*` implementam cada etapa contra os quadros aprovados. A tabela abaixo vale para as duas fases.
+
 | # | Etapa | Entrega |
 |---|---|---|
 | 0 | **Design system** | Diagnóstico do visual atual; tokens claro e escuro mapeados nos `--zen-*`; tipografia, espaçamento, raios, sombras e movimento; componentes no FigCraft e no código (botões, inputs, selects, checkbox e switch, badges, cards, tabelas, abas, menus, modais, confirmação, toasts, alertas, empty state, skeleton, paginação, filtros, seletor de datas, gráficos); regras de layout (largura máxima, grid, breakpoints); galeria de componentes; teste de padrões |
@@ -52,7 +54,9 @@ A ordem exata e as tarefas de cada etapa estão no [`screen-map.md`](screen-map.
 
 ## 5. Ciclo de cada tela (resumo)
 
-Análise da tela atual (o que faz, como chega, permissões, estados) → tarefa no Kaneo com critérios de aceite → layout no FigCraft aprovado → teste que trava o comportamento atual (vermelho/verde) → implementação com o design system → remoção do código visual antigo → `pnpm test`, `pnpm lint` e `pnpm build` → capturas em 375 e 1440, claro e escuro → `/code-review` → `/security-review` → aprovação do Adriano → commit → tarefa em `done`.
+**Fase de layout:** análise da tela atual (o que faz, como chega, permissões, estados) → quadros no FigCraft → aprovação do Adriano, quadro a quadro.
+
+**Fase de código:** tarefa no Kaneo com critérios de aceite e o quadro aprovado → teste que trava o comportamento atual (vermelho/verde) → implementação com o design system → remoção do código visual antigo → `pnpm test`, `pnpm lint` e `pnpm build` → capturas em 375 e 1440, claro e escuro → `/code-review` → `/security-review` → aprovação do Adriano → commit → tarefa em `done`.
 
 ## 6. Riscos
 
