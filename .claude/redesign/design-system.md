@@ -8,6 +8,50 @@
 - **Onde o tema mora:** os tokens `--zen-*` do react-zen, sobrescritos em um único arquivo de tema nosso (`src/app/theme.css`, criado na E0.2). O mapeamento validado está em [Mapeamento de tokens](#mapeamento-de-tokens-sentinel--react-zen-0255).
 - **Componentes próprios:** `src/components/ds/`, só onde o react-zen não cobre o padrão (shell, page header, section nav, stat, empty state, confirmação, toaster etc.).
 
+## Princípio número 1: diagramação
+
+Pedido do Adriano em 2026-12-11: **o primor do redesign é a diagramação do conteúdo; o estilo vem depois.** Antes de
+cor, sombra ou ícone, cada quadro do FigCraft e cada tela no código tem de acertar a relevância do conteúdo, o
+posicionamento, o espaçamento e o alinhamento. Um quadro bonito fora do grid não é aprovado.
+
+- **Hierarquia pela relevância:** o que o usuário mais procura fica em cima e à esquerda, e é o maior. Cada bloco
+  responde a uma pergunta; o que não responde a nada sai ou desce.
+- **Grid de colunas:**
+  - desktop (1024 px ou mais): 12 colunas, gutter 24 px, conteúdo de até 1152 px (12 × 74 + 11 × 24);
+  - tablet (768 a 1023 px): 8 colunas, gutter 16 px, margem 24 px;
+  - celular (até 767 px): 4 colunas, gutter 16 px, margem 16 px.
+
+  Cartões, tabelas e campos ocupam colunas inteiras (3, 4, 6 ou 12 no desktop) e começam e terminam na borda de uma
+  coluna. Nada fica com largura "do jeito que coube".
+- **Espaçamento é a parte principal da diagramação** (pedido de 2026-12-11): nada de conteúdo colado. A escala segue a
+  do iOS: 2, 4, 8, 12, 16, 24, 32, 40, 48 e 64, e nenhum outro valor. O 2 fica só para ajustes finos (trilho do
+  switch, rótulo colado ao valor). Irmãos do mesmo nível têm sempre o mesmo espaço entre si; o espaço cresce com o
+  nível (dentro de um campo < entre campos < entre cartões < entre seções). Na dúvida, o passo maior.
+- **Cantos arredondados em tudo:** botões, campos, chips, cartões, linhas com hover, menus, skeletons e o anel de foco
+  têm raio. Escala de raio: 4 (skeleton, foco de texto), 6 (controles pequenos e linhas de lista), 8 (botões, campos, linhas de tabela, áreas
+  internas), 10 (cartões), 999 (selos, avatares redondos, chips). Nada com canto vivo, a não ser divisórias.
+- **Cantos como os da Apple** (pedido de 2026-12-11; HIG e *Meet Liquid Glass*, WWDC 2025): três tipos de forma, e
+  cada elemento é um deles.
+  - **Concêntrica:** a peça encostada perto da borda de um contêiner tem raio interno = raio externo − recuo, para os
+    cantos correrem paralelos. Exemplos: tabela 10 com recuo 4 e linhas 6; segmentado 10 com recuo 4 e segmentos 6;
+    chip 12 com o botão de remover 8 a 4 px da borda. Quando o recuo é igual ou maior que o raio externo (cartão 10
+    com recuo 24), a peça interna não depende do contêiner e usa o raio da escala dela.
+  - **Fixa:** raio da escala que não muda com o tamanho (botões, campos, cartões).
+  - **Cápsula:** raio igual à metade da altura (999), para selos, chips e avatares.
+  - **Cantos contínuos:** todo raio usa curva contínua (squircle), não o arco circular. No FigCraft é
+    `cornerSmoothing` 0,6, a suavização do iOS. No código, `corner-shape: squircle` (ou `superellipse()`) como
+    melhoria progressiva sobre o `border-radius`: quem não tem suporte vê o canto comum, sem dependência nova.
+  - O anel de foco (sombra com espalhamento) segue o raio do elemento por fora, concêntrico por construção.
+- **Hover em todo elemento interativo:** tudo o que pode ser tocado, selecionado ou movido tem estado de hover no
+  FigCraft e no código (botões, campos, abas, linhas de lista e de tabela, cabeçalhos ordenáveis, chips, tags,
+  segmentos, cartões de métrica clicáveis, itens de menu, controles de arrastar). Cada componente interativo é
+  revisado com a pergunta "onde está o hover?" antes do PNG.
+- **Alinhamento:** tudo se alinha a uma borda de coluna ou à borda de conteúdo do pai. Textos de cartões lado a lado
+  começam na mesma linha de base; cartões da mesma linha têm a mesma altura; números se alinham à direita nas tabelas
+  e nas listas.
+- **No FigCraft:** os quadros usam auto layout ou grid (`layout: grid`, `columnTracks`), nunca posição solta; o
+  `design.audit` roda com grid de 4 px antes de cada PNG.
+
 ## Onde estamos
 
 Diagnóstico do visual atual (E0.1.1, `UMR-69`, medido em 2026-12-10 na `develop` em `944870c5e`). Só fatos: a escolha da base e as decisões ficam para a E0.1.3 (`UMR-71`). A coluna **Medida** aponta o comando de contagem em [Como medir](#como-medir), rodado da raiz do repositório com o `node_modules` instalado.
