@@ -1,59 +1,84 @@
-// Leitura do `design/tokens.json` (exportação das variáveis do FigCraft, coleção "Umami · Cores")
-// para os testes de sincronia e contraste dos tokens. Só os testes importam este módulo.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-export interface Rgba {
-  r: number;
-  g: number;
-  b: number;
-  a: number;
+// Lê o design/tokens.json (exportação das variáveis do FigCraft) para os testes
+// conferirem as constantes do app contra o design system. Só para testes.
+
+export type ThemeMode = 'light' | 'dark';
+
+type RGBA = { r: number; g: number; b: number; a: number };
+
+type TokensFile = {
+  meta: {
+    variableCollections: Record<
+      string,
+      { name: string; modes: { modeId: string; name: string }[] }
+    >;
+    variables: Record<
+      string,
+      {
+        name: string;
+        resolvedType: string;
+        variableCollectionId: string;
+        valuesByMode: Record<string, RGBA>;
+      }
+    >;
+  };
+};
+
+const COLLECTION_NAME = 'Umami · Cores';
+
+const MODE_NAMES: Record<ThemeMode, string> = { light: 'Claro', dark: 'Escuro' };
+
+export function rgbaToHex({ r, g, b, a }: RGBA): string {
+  const toHex = (n: number) =>
+    Math.round(n * 255)
+      .toString(16)
+      .padStart(2, '0');
+
+  const alpha = Math.round(a * 255);
+
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}${alpha < 255 ? toHex(a) : ''}`;
 }
 
-export interface TokenColor {
-  light: string;
-  dark: string;
-}
+export function parseTokens(file: TokensFile): Record<ThemeMode, Record<string, string>> {
+  const [collectionId, collection] =
+    Object.entries(file.meta.variableCollections).find(
+      ([, { name }]) => name === COLLECTION_NAME,
+    ) ?? [];
 
-// O vitest roda a partir da raiz do repositório.
-const TOKENS_PATH = join(process.cwd(), 'design/tokens.json');
+  if (!collection) {
+    throw new Error(`Coleção "${COLLECTION_NAME}" não encontrada no tokens.json`);
+  }
 
-const MODE_NAMES = { light: 'Claro', dark: 'Escuro' } as const;
+  const modeId = (mode: ThemeMode) => {
+    const found = collection.modes.find(({ name }) => name === MODE_NAMES[mode]);
 
-function channel(value: number) {
-  return Math.round(value * 255)
-    .toString(16)
-    .padStart(2, '0');
-}
+    if (!found) {
+      throw new Error(`Modo "${MODE_NAMES[mode]}" não encontrado no tokens.json`);
+    }
 
-// RGBA de 0 a 1 → `#rrggbb`, ou `#rrggbbaa` quando a cor tem transparência.
-export function rgbaToHex({ r, g, b, a }: Rgba) {
-  const hex = `#${channel(r)}${channel(g)}${channel(b)}`;
-  return a < 1 ? `${hex}${channel(a)}` : hex;
-}
+    return found.modeId;
+  };
 
-// Nome do token → hex nos modos Claro e Escuro.
-export function readColorTokens(path = TOKENS_PATH): Record<string, TokenColor> {
-  const { meta } = JSON.parse(readFileSync(path, 'utf8'));
-  const tokens: Record<string, TokenColor> = {};
+  const result: Record<ThemeMode, Record<string, string>> = { light: {}, dark: {} };
 
-  for (const collection of Object.values<any>(meta.variableCollections)) {
-    const modeId = (name: string) =>
-      collection.modes.find((mode: any) => mode.name === name).modeId;
-    const light = modeId(MODE_NAMES.light);
-    const dark = modeId(MODE_NAMES.dark);
+  for (const variable of Object.values(file.meta.variables)) {
+    if (variable.resolvedType !== 'COLOR' || variable.variableCollectionId !== collectionId)
+      continue;
 
-    for (const id of collection.variableIds) {
-      const variable = meta.variables[id];
-      if (variable.resolvedType !== 'COLOR') continue;
-      tokens[variable.name] = {
-        light: rgbaToHex(variable.valuesByMode[light]),
-        dark: rgbaToHex(variable.valuesByMode[dark]),
-      };
+    for (const mode of ['light', 'dark'] as ThemeMode[]) {
+      result[mode][variable.name] = rgbaToHex(variable.valuesByMode[modeId(mode)]);
     }
   }
 
-  return tokens;
+  return result;
+}
+
+export function loadColorTokens(): Record<ThemeMode, Record<string, string>> {
+  const file = JSON.parse(readFileSync(join(process.cwd(), 'design', 'tokens.json'), 'utf8'));
+
+  return parseTokens(file);
 }
 
 // Hex `#rgb`, `#rrggbb` ou `#rrggbbaa` → canais de 0 a 255 (a transparência é ignorada).

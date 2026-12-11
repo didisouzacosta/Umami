@@ -242,34 +242,37 @@ export const ROLE_PERMISSIONS = {
   [ROLES.teamViewOnly]: [],
 } as const;
 
+// Cores dos gráficos, iguais aos tokens do design system (design/tokens.json).
+// O teste em chart-colors.test.ts confere os valores contra os tokens.
 export const THEME_COLORS = {
   light: {
-    primary: '#2680eb',
-    text: '#838383',
-    line: '#d9d9d9',
-    fill: '#f9f9f9',
+    primary: '#5b4ce6', // accent
+    text: '#646c7e', // fg-subtle
+    line: '#e3e6ec', // border
+    fill: '#f6f7f9', // canvas
   },
   dark: {
-    primary: '#2680eb',
-    text: '#7b7b7b',
-    line: '#3a3a3a',
-    fill: '#191919',
+    primary: '#6a59ee', // accent
+    text: '#868ea1', // fg-subtle
+    line: '#262b38', // border
+    fill: '#0b0d12', // canvas
   },
 } as const;
 
+// chart-1 a chart-12, a mesma paleta nos dois temas.
 export const CHART_COLORS = [
-  '#2680eb',
-  '#9256d9',
-  '#44b556',
-  '#e68619',
-  '#e34850',
-  '#f7bd12',
-  '#01bad7',
-  '#6734bc',
-  '#89c541',
-  '#ffc301',
-  '#ec1562',
-  '#ffec16',
+  '#6a59ee',
+  '#2f80ed',
+  '#1f9d55',
+  '#d97706',
+  '#e5484d',
+  '#0d9488',
+  '#d6409f',
+  '#0891b2',
+  '#b7791f',
+  '#9b59d0',
+  '#65a30d',
+  '#7c8597',
 ];
 
 export const DOMAIN_REGEX =

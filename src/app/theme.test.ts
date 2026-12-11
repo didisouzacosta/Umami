@@ -3,14 +3,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { contrastRatio, readColorTokens } from '@/test/design-tokens';
+import { contrastRatio, loadColorTokens, type ThemeMode as Theme } from '@/test/design-tokens';
 
 // O vitest roda a partir da raiz do repositório.
 const appPath = (file: string) => join(process.cwd(), 'src/app', file);
 const read = (file: string) => readFileSync(appPath(file), 'utf8');
 const themePath = appPath('theme.css');
-
-type Theme = 'light' | 'dark';
 
 // Seletores que o zen 0.255 usa para os tokens; o theme.css sobrescreve os quatro.
 const SELECTORS: Record<Theme, string[]> = {
@@ -111,12 +109,12 @@ function blockIndex(selectors: string[]) {
   return css.indexOf(`${selectors.join(',\n')} {`);
 }
 
-const tokens = readColorTokens();
+const tokens = loadColorTokens();
 const themes: Theme[] = ['light', 'dark'];
 
 describe('theme.css', () => {
   it('mapeia todo token de cor do tokens.json, fora os dos gráficos', () => {
-    const semantic = Object.keys(tokens).filter(name => !name.startsWith('chart-'));
+    const semantic = Object.keys(tokens.light).filter(name => !name.startsWith('chart-'));
     expect(semantic.sort()).toEqual(Object.keys(TOKEN_VARIABLES).sort());
   });
 
@@ -150,7 +148,7 @@ describe('theme.css', () => {
       (token, variables) => {
         const declarations = loadTheme(theme);
         for (const variable of variables) {
-          expect(resolveColor(declarations, variable), variable).toBe(tokens[token][theme]);
+          expect(resolveColor(declarations, variable), variable).toBe(tokens[theme][token]);
         }
       },
     );
@@ -193,7 +191,7 @@ describe('layout.tsx', () => {
 
   it.each(themes)('usa o canvas no theme-color do tema %s', theme => {
     const meta = new RegExp(
-      `<meta name="theme-color" content="${tokens.canvas[theme]}" media="\\(prefers-color-scheme: ${theme}\\)"`,
+      `<meta name="theme-color" content="${tokens[theme].canvas}" media="\\(prefers-color-scheme: ${theme}\\)"`,
     );
     expect(layout).toMatch(meta);
   });
