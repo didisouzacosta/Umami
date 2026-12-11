@@ -1,6 +1,6 @@
 # Design system do Umami
 
-> **Status: E0.1 aprovada em 2026-12-10** (base react-zen 0.255, accent violeta, texto padrão de 13 px; ver [Escolha da base e decisões](#escolha-da-base-e-decisões-e013)). E0.2 a E0.7 a fazer. Este arquivo vira a fonte única do design system quando a E0 for aprovada. Até lá, nenhuma tela é redesenhada.
+> **Status: E0.1 concluída em 2026-12-11; aprovada em 2026-12-10** (base react-zen 0.255, accent violeta, texto padrão de 13 px; ver [Escolha da base e decisões](#escolha-da-base-e-decisões-e013)). E0.2 a E0.7 a fazer. Este arquivo vira a fonte única do design system quando a E0 for aprovada. Até lá, nenhuma tela é redesenhada.
 
 ## Ponto de partida
 
@@ -245,6 +245,15 @@ Os valores do Sentinel estão na seção 1.1 de [`sentinel-reference.md`](sentin
 | Componentes próprios | `src/components/ds/`, só onde o zen não cobre o padrão: shell, page header, section nav, stat, empty state, confirmação. Nomes iguais aos do FigCraft | Pasta que o upstream não tem | Pequeno, só o que for criado |
 | Tokens próprios | Prefixo `--ds-*`, no `theme.css` | Separa o que é nosso do que é do zen | Nenhum |
 | Testes | Contraste WCAG AA (≥ 4,5:1) dos pares principais, nos dois temas, como teste unitário que lê o `theme.css` (E0.2); teste de padrões contra hex e medida solta (E0.7) | Só testes unitários (regra do fork) | Nenhum (não vai para o Worker) |
+
+## Arquivo do FigCraft
+
+- **Arquivo:** [`design/umami-redesign.figcraft`](../../design/umami-redesign.figcraft) ("Umami · Redesign do painel"), criado na UMR-72 (2026-12-11) com o FigCraft 0.20.
+- **Páginas:** Fundação (tokens, tipografia, espaçamento, raios, sombras, movimento), Componentes, Telas, Interações e Celular. Abre na Fundação.
+- **Como abrir para agentes:** `open -a /Applications/FigCraft.app --args --control 7979 --automation-write-root <pasta do repositório>` e o MCP `figcraft-app` (`/Applications/FigCraft.app/Contents/MacOS/figcraft-cli mcp --attach 7979`). O CLI precisa ter a mesma versão do app. Sessão aberta antes do app não conecta ao MCP: abra o app primeiro.
+- **Regras:** um editor por vez (arquivo binário); commit a cada quadro aprovado; o dono aprova cada quadro por captura (PNG) antes da implementação.
+- **Conferir:** `/Applications/FigCraft.app/Contents/MacOS/figcraft-cli info design/umami-redesign.figcraft` lista as páginas, os estilos e as variáveis.
+- **Capturas do "antes":** [`design/e0-1-antes/`](../../design/e0-1-antes/) (UMR-73): oito telas em 375 e 1440 px, claro e escuro.
 
 ## O que a E0 precisa fechar aqui
 
