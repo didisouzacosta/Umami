@@ -211,9 +211,13 @@ body {
   }
 }
 
-/* 0,01 ms em vez de 0: o navegador ainda dispara animationend e transitionend */
+/*
+ * 0,01 ms em vez de 0: o navegador ainda dispara animationend e transitionend. Os indicadores de
+ * carregamento (spinner e pontos do zen, animate-spin) continuam animando: parados, parecem
+ * travados. Os skeletons param.
+ */
 @media (prefers-reduced-motion: reduce) {
-  *,
+  *:not(.zen-spinner-svg):not(.zen-spinner-fill):not(.zen-dot):not(.animate-spin),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;

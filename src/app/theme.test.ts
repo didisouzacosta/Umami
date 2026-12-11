@@ -310,14 +310,24 @@ describe('theme.css: medidas', () => {
     expect(toMs(root()['--default-transition-duration'])).toBe(150);
   });
 
+  // Indicadores de carregamento do zen e do Tailwind: parados, parecem travados.
+  const SPINNERS = ['.zen-spinner-svg', '.zen-spinner-fill', '.zen-dot', '.animate-spin'];
+
   it('zera animações e transições com prefers-reduced-motion: reduce', () => {
     const media = css().match(
       /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)\s*\{([\s\S]*?\})\s*\}/,
     );
     expect(media, 'bloco prefers-reduced-motion').not.toBeNull();
 
-    const rule = readRule(media?.[1] ?? '', ['*', '*::before', '*::after']);
-    expect(rule, 'regra para *, *::before e *::after').toBeDefined();
+    const rule = readRule(media?.[1] ?? '', [
+      `*${SPINNERS.map(s => `:not(${s})`).join('')}`,
+      '*::before',
+      '*::after',
+    ]);
+    expect(
+      rule,
+      'regra para *, *::before e *::after, fora os indicadores de carregamento',
+    ).toBeDefined();
 
     // 0,01 ms em vez de 0: o navegador ainda dispara animationend e transitionend.
     for (const property of ['animation-duration', 'transition-duration']) {
