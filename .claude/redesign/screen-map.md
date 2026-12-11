@@ -134,6 +134,14 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 | E7.10 · UMR-64 | Admin: times | `/admin/teams` | idem |
 | E7.11 · UMR-65 | Admin: segurança | `/admin/security` | idem |
 
+**Conexões (funcionalidade nova).** O grupo Conexões da sidebar de Configurações tem Chaves de API (E7.4, que muda de grupo e vem primeiro, com a mesma URL), MCP, SDKs e API. As três páginas novas foram desenhadas na L12 (UMR-108; quadros em [`design/l12-conexoes/`](../../design/l12-conexoes/README.md)) e são implementadas na UMI-30, não numa tarefa `E*`:
+
+| Layout | Tarefa | URL | Doc |
+|---|---|---|---|
+| L12.1 · UMR-109 | MCP e o grupo Conexões | `/settings/connections/mcp` | `settings-teams-admin.md` |
+| L12.2 · UMR-110 | SDKs | `/settings/connections/sdks` | idem |
+| L12.3 · UMR-111 | API | `/settings/connections/api` | idem |
+
 ## E8 · Compartilhamento
 
 | Código | Tarefa | URL | Doc |
