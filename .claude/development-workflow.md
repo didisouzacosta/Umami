@@ -80,6 +80,7 @@ Antes de qualquer código:
 ### 3. Layout (só quando a tarefa tem interface)
 
 - O layout é feito **na execução**, como uma subtarefa própria, e não no grooming.
+- **No redesign, todo o layout vem antes de todo o código** (decisão de 2026-12-11): as tarefas `L*` desenham componentes, shell e todas as telas no FigCraft; as tarefas `E*` só implementam depois, contra os quadros aprovados. Ver `.claude/redesign/plan.md`, regra 2.
 - **Todo layout é criado pelo MCP do FigCraft instalado localmente** (servidor `figcraft-app`), usando apenas componentes e tokens do design system (`.claude/redesign/design-system.md`). **O próprio design system (variáveis, estilos e componentes) também é feito no FigCraft.** Nada é desenhado no Figma. Se o FigCraft não estiver disponível na sessão, pare e avise o dono: nem o layout nem o design system são feitos por outro caminho.
 - Para o MCP funcionar, o app precisa estar aberto com `figcraft --control 7979` e o servidor `figcraft-app` (`figcraft-cli mcp --attach 7979`) configurado para este projeto no Claude Code.
 - Cubra os estados: carregando, vazio, erro, com dados, e os modais e menus que a tela abre.
