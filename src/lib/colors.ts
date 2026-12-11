@@ -91,3 +91,17 @@ export function getThemeColors(theme: string) {
     },
   };
 }
+
+// Intensidade do país com menos tráfego: a fração do caminho entre o fundo "sem dados" e o accent.
+const MAP_MIN_INTENSITY = 0.3;
+
+// Cor do país no mapa-múndi: interpola do fundo "sem dados" (fillColor) até a cor de base,
+// para que qualquer tráfego se distinga do fundo e mais tráfego dê cor mais intensa nos dois temas.
+export function getMapFillColor(fillColor: string, baseColor: string, percent: number) {
+  const t = MAP_MIN_INTENSITY + (1 - MAP_MIN_INTENSITY) * (clamp(percent, 0, 100) / 100);
+  const from = hex2RGB(fillColor);
+  const to = hex2RGB(baseColor);
+  const mix = (a: number, b: number) => Math.round(a + (b - a) * t);
+
+  return rgb2Hex(mix(from.r, to.r), mix(from.g, to.g), mix(from.b, to.b), '#');
+}
