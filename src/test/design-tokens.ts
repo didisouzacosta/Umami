@@ -88,7 +88,8 @@ function hexToRgb(hex: string) {
   return [0, 2, 4].map(i => Number.parseInt(full.slice(i, i + 2), 16));
 }
 
-function relativeLuminance(hex: string) {
+// Luminância relativa da WCAG 2 (0 = preto, 1 = branco).
+export function relativeLuminance(hex: string) {
   const [r, g, b] = hexToRgb(hex).map(c => {
     const s = c / 255;
     return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
