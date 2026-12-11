@@ -255,6 +255,22 @@ Os valores do Sentinel estão na seção 1.1 de [`sentinel-reference.md`](sentin
 - **Conferir:** `/Applications/FigCraft.app/Contents/MacOS/figcraft-cli info design/umami-redesign.figcraft` lista as páginas, os estilos e as variáveis.
 - **Capturas do "antes":** [`design/e0-1-antes/`](../../design/e0-1-antes/) (UMR-73): oito telas em 375 e 1440 px, claro e escuro.
 
+## Fundação (E0.2.1)
+
+Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `design/umami-redesign.figcraft`, com dois quadros: "Fundação · Claro" e "Fundação · Escuro".
+
+- **Variáveis:** coleção "Umami · Cores", modos Claro e Escuro, com 37 variáveis:
+  - 25 tokens semânticos do Sentinel: superfícies, bordas, texto, destaque, os quatro status com o fundo de cada um, `backdrop` e `shadow-overlay`;
+  - as 12 cores dos gráficos, `chart-1` a `chart-12`.
+- **Estilos de texto:** overline, caption, body-s, body, heading-s, heading-m, heading-l, display, metric e mono. Fontes Inter e JetBrains Mono, instaladas no FigCraft pelo Google Fonts.
+- **`design/tokens.json`:** exportação das variáveis (`variable.export`, formato de variáveis locais do FigCraft). É a fonte da verdade para o teste de sincronia do `theme.css` (E0.2.2) e do `CHART_COLORS` (E0.2.4).
+  - As cores vêm em RGBA de 0 a 1 por modo.
+  - Quem mudar um token muda no FigCraft, exporta de novo e ajusta o código até o teste passar.
+- **Imagens aprovadas:** `design/e0-2-fundacao/fundacao-claro.png` e `fundacao-escuro.png`.
+- **Contraste conferido:**
+  - os pares da seção 1.1 de `sentinel-reference.md` dão 4,76:1 ou mais nos dois temas;
+  - as 12 cores dos gráficos dão 3:1 ou mais sobre o surface claro e o escuro.
+
 ## O que a E0 precisa fechar aqui
 
 1. Tokens: cores semânticas (claro e escuro, com o contraste AA testado), tipografia, espaçamento, raios, sombras, z-index e movimento.
