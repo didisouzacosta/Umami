@@ -55,8 +55,9 @@ cartão de métrica e abas têm variante de hover nos dois quadros.
 `l2-3-estados-claro.png`, `l2-3-estados-escuro.png`
 
 - **Abas:** sublinhadas, como as do react-zen hoje. Rótulo 13 px SemiBold: `fg-muted` no padrão, `fg` no hover e na
-  selecionada, com traço `accent` de 2 px. Abas a 24 px uma da outra, sem recuo: o primeiro rótulo começa na borda da
-  coluna. A barra tem divisória `border` embaixo. Estados Padrão · Hover · Selecionado · Foco.
+  selecionada, com traço `accent` de 2 px na largura da aba. Cada aba tem 12 px de recuo dos lados (rótulos a 24 px
+  um do outro), e o anel de foco, com raio 8, nunca encosta no texto. A barra tem divisória `border` embaixo. Estados
+  Padrão · Hover · Selecionado · Foco.
 - **Rótulo e valor:** rótulo 12 px `fg-muted` sobre o valor 13 px `fg`, 4 px entre eles. Em grade: 3 colunas no
   desktop e 2 no celular, com 24 px entre colunas e entre linhas.
 - **Estados vazios:** compacto, dentro de um cartão com dados (só a mensagem, centrada na área do conteúdo); completo,

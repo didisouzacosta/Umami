@@ -42,6 +42,10 @@ posicionamento, o espaçamento e o alinhamento. Um quadro bonito fora do grid n�
     `cornerSmoothing` 0,6, a suavização do iOS. No código, `corner-shape: squircle` (ou `superellipse()`) como
     melhoria progressiva sobre o `border-radius`: quem não tem suporte vê o canto comum, sem dependência nova.
   - O anel de foco (sombra com espalhamento) segue o raio do elemento por fora, concêntrico por construção.
+- **Recuo interno mínimo em tudo** (pedido de 2026-12-11): nenhum conteúdo encosta na borda, no fundo ou no anel de
+  foco do elemento que o contém. Todo elemento com fundo, borda, hover com fundo ou anel de foco tem recuo de pelo menos
+  8 px nos lados (12 em controles com texto, como segmentos e abas) e 4 em cima e embaixo quando a altura não é fixa.
+  Abas sublinhadas também: o recuo fica dentro da aba, e o espaço entre elas vem dele.
 - **Hover em todo elemento interativo:** tudo o que pode ser tocado, selecionado ou movido tem estado de hover no
   FigCraft e no código (botões, campos, abas, linhas de lista e de tabela, cabeçalhos ordenáveis, chips, tags,
   segmentos, cartões de métrica clicáveis, itens de menu, controles de arrastar). Cada componente interativo é
