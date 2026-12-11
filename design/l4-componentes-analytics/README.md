@@ -1,0 +1,129 @@
+# L4 · Componentes de analytics (FigCraft)
+
+Os quadros da fase de layout do redesign (UMR-84) estão no arquivo `design/umami-redesign.figcraft`, página **Componentes**:
+
+- **Paleta e gráficos · Claro / Escuro** (L4.1);
+- **Período e filtros · Claro / Escuro / 375** (L4.2);
+- **Mapa, métricas e online · Claro / Escuro / 375** (L4.3).
+
+O escuro usa instâncias dos mesmos componentes, no modo Escuro das variáveis. As decisões do grooming (de 1 a 18) estão
+na tarefa do Kaneo. Tudo aqui é desenho: funções, estado na URL e regras de período não mudam. A única mudança de função
+aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que já existem.
+
+**Regras que valem em todos os quadros** (de `.claude/redesign/design-system.md`):
+
+- **Grid e espaço:** conteúdo de 1296 px em 12 colunas, com espaços só da escala do iOS (2, 4, 8, 12, 16, 24, 32, 48 e 64).
+- **Cantos:** contínuos (`cornerSmoothing` 0,6) e concêntricos, com cápsula nos chips e selos.
+- **Recuo interno mínimo e hover** em tudo que é interativo.
+- **Tooltip único** para gráfico, mapa e tráfego semanal: o componente "Tooltip de gráfico", com as propriedades Título
+  e Valor.
+
+## L4.1 · Paleta e gráficos
+
+`l4-1-paleta-graficos-claro.png`, `l4-1-paleta-graficos-escuro.png`
+
+- **Paleta (variáveis `chart-1…12`):**
+  - o accent vem em primeiro, com valores no claro e no escuro;
+  - foi validada com o `validate_palette` da skill dataviz contra `surface` nos dois modos: ΔE ≥ 10 para daltonismo e
+    ≥ 18 na visão normal;
+  - no claro, laranja, amarelo e verde-água ficam abaixo de 3:1, então todo gráfico com mais de uma série tem legenda e
+    lista ou tabela.
+- **Gráfico principal:**
+  - a legenda clicável fica à esquerda; a unidade (troca de visão da L2) e as anotações à direita;
+  - as barras ficam em dois tons de accent;
+  - a grade é horizontal, tracejada e em `border`;
+  - os eixos ficam em caption `fg-subtle`;
+  - os marcadores de anotação ficam no eixo.
+- **Comparação (`/compare`):** o período anterior aparece em linha tracejada de 6/4 e 2 px, na cor da série. A linha é
+  uma curva suave (`cubicInterpolationMode: 'monotone'`), sem pontos e com pontas arredondadas.
+- **Rosca:** recorte de 70%, 2 px de `surface` entre as fatias e a legenda em lista.
+- **Barras horizontais:** raio 4 na ponta.
+- **Sparkline da tabela:** 88 × 24, com linha de 2 px em accent e área de 10%.
+- **Estados:**
+  - carregando: o skeleton da L2.3 na forma do gráfico;
+  - vazio: o vazio compacto;
+  - recarregando: a barra indeterminada de 2 px no topo do cartão.
+- **Componentes:** "Gráfico de barras" e "Tooltip de gráfico".
+
+## L4.2 · Período e filtros
+
+`l4-2-periodo-filtros-{claro,escuro,375-claro,375-escuro}.png`
+
+- **Seletor de período:**
+  - um grupo unido ‹ [calendário · rótulo · fuso · ⌄] ›, com as propriedades Rótulo e Fuso;
+  - o fuso é só leitura, em `fg-subtle`;
+  - as setas somem em "Todos os períodos" e no personalizado, como hoje;
+  - no `/compare`, o "vs" é seguido do select.
+- **Lista de presets:** na ordem do `DateFilter`, com separadores e check no item selecionado.
+- **Personalizado:**
+  - modal M com dois meses e a troca "Apenas um dia / Período";
+  - no celular, tela cheia com um mês só;
+  - o novo set "Dia" tem os estados Padrão, Hover, Foco, Hoje, Selecionado, Início, Fim, Intervalo e Desabilitado.
+- **Chips:**
+  - cápsula `accent-subtle`, com a nova propriedade Operador (campo · operador · valor);
+  - o × vira um botão de 20 px com hover (variante "Hover no remover");
+  - a barra fica sem o fundo afundado;
+  - "Salvar segmento" e "Limpar tudo" viram botões de ícone quiet, com tooltip.
+- **Modal de filtros:**
+  - modal G com as abas, a coluna de campos de 180 px e "Corresponder";
+  - "Excluir rejeições" fica no cabeçalho;
+  - no rodapé, Redefinir, Cancelar e Aplicar;
+  - componente novo "Linha de filtro";
+  - no celular, tela cheia com o botão + e o operador e o valor empilhados.
+
+## L4.3 · Mapa, métricas e online
+
+`l4-3-mapa-metricas-online-{claro,escuro,375-claro,375-escuro}.png`
+
+- **Barra de métricas:** unida, com o cartão de métrica da L2 (nova propriedade Legenda) e o selo de variação da L1.4.
+  - "vs. período anterior" só aparece com comparação.
+  - O selecionado só existe em Performance.
+  - No celular, 2 colunas e sem a legenda.
+- **Indicador online:**
+  - uma cápsula com borda, ponto `success` e "N online";
+  - o anel pulsa devagar e fica parado com redução de movimento;
+  - componente novo "Indicador online", com Padrão e Hover.
+- **Mapa:** troca o `react-simple-maps` por um mapa de pontos.
+  - Projeção Equal Earth, sem a Antártida, com grade de 5 px.
+  - País sem dados fica em `border`; com dados, em accent de 15% a 100% de opacidade.
+  - Legenda "Menos / Mais".
+  - Sem arrastar e sem zoom, o que foi aprovado pelo dono.
+- **Modo Online agora:** troca de visão no cabeçalho do cartão do mapa (Visitantes / Online agora).
+  - **Mapa neutro:** cada país com gente online nos últimos 5 minutos ganha o componente novo "Marcador online", no
+    centro do país.
+  - **Marcador:** success, com halo que pulsa e P, M ou G conforme a contagem (1, de 2 a 4, 5 ou mais).
+  - **Painel ao lado** (abaixo no celular):
+    - mostra quem está online, agrupado por cidade;
+    - o marcador filtra o país;
+    - cada visitante (componente "Linha de visitante online": Padrão, Hover e Aberta) mostra a página atual, o
+      navegador, o sistema, o aparelho e o tempo desde o último evento;
+    - aberto, mostra a linha do tempo dos eventos (componente "Evento na linha do tempo": Visualização e Evento) e o
+      botão "Ver sessão", que abre o modal de sessão que já existe.
+  - **Página de tempo real:** o mapa já abre nesse modo.
+- **Tráfego semanal:**
+  - grade de 24 × 7 com quadrados de 12 px, raio 4 e vão de 4;
+  - 6 níveis, de `border` até o accent (componente "Célula semanal");
+  - no celular, quadrados de 8 px e dias alternados.
+
+## Para a implementação (E0.6 e telas)
+
+- **Cores dos gráficos:**
+  - `CHART_COLORS` (`src/lib/constants.ts`) passa a usar a paleta `chart-1…12`;
+  - as linhas de comparação deixam o `#8601B0` e o rosa;
+  - `DistributionBarChart` e `SessionPropertyChart` deixam os rgba fixos.
+- **Ícones:** os ícones lucide novos (calendário, marcador e filtro) exigem rodar
+  `node cloudflare/stubs/generate-lucide-react.mjs`.
+- **Novo mapa:**
+  - gerado no build com d3-geo e topojson-client como devDependencies, a partir do world-atlas 110m (ISO3);
+  - sai como um `<path>` de pontos por país, com 5 a 12 KB gzip;
+  - saem o `react-simple-maps`, o `d3-zoom` e o `d3-selection` (cerca de 33 KB gzip a menos no Worker);
+  - o `WorldMap` é usado em `WebsitePanels`, `RealtimePage`, `LinkPanels`, `PixelPanels` e `boardComponentRegistry`.
+- **Online agora:** só leitura, sem mudança na coleta.
+  - **Cidade:** a sessão já guarda `city` e `region`; `getRealtimeActivity` passa a selecioná-las.
+  - **Ativos:** quem está ativo é calculado como no `RealtimeLog` (`ACTIVE_THRESHOLD_MINUTES` = 5).
+  - **Marcadores:** a contagem por país vem dos mesmos dados.
+  - **Fora da proposta:** posição por cidade no mapa, que exigiria guardar coordenadas na coleta.
+- **Redução de movimento:** o Chart.js não confere `prefers-reduced-motion` hoje. Na E0.6, os gráficos e o pulso do
+  online passam a respeitá-la.
+- **Novos rótulos de i18n:** "Online agora", "Todos os países", "N online agora · N cidades", "Ninguém online agora" e
+  "Ver sessão" (conferir se já existe).
