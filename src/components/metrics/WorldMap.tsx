@@ -1,5 +1,4 @@
 import { Box, Column, type ColumnProps, FloatingTooltip, Text, useTheme } from '@umami/react-zen';
-import { colord } from 'colord';
 import { type CSSProperties, useMemo, useState } from 'react';
 import { ComposableMap, Geographies, Geography, ZoomableGroup } from 'react-simple-maps';
 import {
@@ -8,7 +7,7 @@ import {
   useMessages,
   useWebsiteMetricsQuery,
 } from '@/components/hooks';
-import { getThemeColors } from '@/lib/colors';
+import { getMapFillColor, getThemeColors } from '@/lib/colors';
 import { ISO_COUNTRIES, MAP_FILE } from '@/lib/constants';
 import { percentFilter } from '@/lib/filters';
 import { formatLongNumber } from '@/lib/format';
@@ -46,9 +45,7 @@ export function WorldMap({ websiteId, data, ...props }: WorldMapProps) {
       return colors.map.fillColor;
     }
 
-    return colord(colors.map.baseColor)
-      [theme === 'light' ? 'lighten' : 'darken'](0.4 * (1.0 - country.z / 100))
-      .toHex();
+    return getMapFillColor(colors.map.fillColor, colors.map.baseColor, country.z);
   };
 
   const getOpacity = (code: string) => {
