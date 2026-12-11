@@ -1,19 +1,14 @@
 import { describe, expect, test } from 'vitest';
-import { contrastRatio, loadColorTokens, type ThemeMode } from '@/test/design-tokens';
+import {
+  contrastRatio,
+  loadColorTokens,
+  relativeLuminance as luminance,
+  type ThemeMode,
+} from '@/test/design-tokens';
 import { getMapFillColor, getThemeColors } from './colors';
 
 const tokens = loadColorTokens();
 const MODES: ThemeMode[] = ['light', 'dark'];
-
-// Luminância relativa da WCAG, para comparar o lado (mais escuro ou mais claro) de cada cor.
-function luminance(hex: string) {
-  const value = hex.replace('#', '');
-  const [r, g, b] = [0, 2, 4].map(i => {
-    const s = Number.parseInt(value.slice(i, i + 2), 16) / 255;
-    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
 
 describe.each(MODES)('getMapFillColor no tema %s', mode => {
   const { map } = getThemeColors(mode).colors;
@@ -57,5 +52,9 @@ describe.each(MODES)('getMapFillColor no tema %s', mode => {
   test('porcentagens fora de 0 a 100 ficam nas pontas da escala', () => {
     expect(color(-5)).toBe(color(0));
     expect(color(150)).toBe(color(100));
+  });
+
+  test('porcentagem inválida fica na ponta de baixo da escala', () => {
+    expect(color(Number.NaN)).toBe(color(0));
   });
 });
