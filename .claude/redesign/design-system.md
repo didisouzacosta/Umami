@@ -206,13 +206,13 @@ Os valores do Sentinel estão na seção 1.1 de [`sentinel-reference.md`](sentin
 
 | Sentinel | react-zen 0.255 | Cobre? |
 |---|---|---|
-| canvas | `--zen-surface-sunken`; fundo do `body` (hoje `--zen-surface-raised`) passa a usar `--ds-canvas` | Sim, com o token nosso para o fundo da página |
-| surface | `--zen-surface` | Sim |
+| canvas | `--zen-surface-sunken` e `--ds-canvas` (fundo do `body` e do `TopNav`) | Sim, com o token nosso para o fundo da página |
+| surface | `--zen-surface`, `--zen-focus-offset` | Sim |
 | raised | `--zen-surface-raised`, `--zen-surface-overlay` | Sim |
-| subtle | `--zen-interactive-bg`, `--zen-interactive-bg-hover` | Sim |
+| subtle | `--zen-interactive-bg` | Sim (o hover usa border e o pressionado border-strong, senão o hover sumia; UMR-75) |
 | sidebar | — | Não: `--ds-sidebar` |
-| border | `--zen-border`, `--zen-border-muted` | Sim |
-| border-strong | `--zen-border-strong` | Sim |
+| border | `--zen-border`, `--zen-border-muted`, `--zen-interactive-bg-hover` | Sim |
+| border-strong | `--zen-border-strong`, `--zen-interactive-bg-pressed` | Sim |
 | fg / fg-muted | `--zen-fg` / `--zen-fg-muted` | Sim |
 | fg-subtle | — (`--zen-fg-disabled` tem outro sentido) | Não: `--ds-fg-subtle` |
 | accent / accent-fg | `--zen-primary`, `--zen-focus-ring` / `--zen-primary-fg` | Sim |
@@ -220,7 +220,7 @@ Os valores do Sentinel estão na seção 1.1 de [`sentinel-reference.md`](sentin
 | error / warning / info / success (+ `-bg`) | `--zen-status-{error,warning,info,success}` com `-bg` e `-fg` | Sim (melhor que no zen 1.0, que não tem `-bg`) |
 | fatal / debug (+ `-bg`) | — | Não: `--ds-fatal`, `--ds-debug` (só se o Umami precisar desses níveis) |
 | backdrop | — (`--zen-layer-backdrop` é z-index) | Não: `--ds-backdrop` |
-| shadow-overlay | `--zen-shadow` (um único uso no zen) | Sim |
+| shadow-overlay | `--ds-shadow-overlay` (a sombra inteira, `0 16px 48px <cor>`), lida pelo `--zen-shadow` | Sim |
 | fontes | `--zen-font-family` (Inter), `--zen-font-family-mono` | Sim |
 | raios | `--zen-radius` (hoje 6 px) e `--radius-*` do Tailwind | Sim: `--zen-radius` 8 px (controles), `--radius-md` 6, `--radius-lg` 8, `--radius-xl` 12 (diálogo); cartão 10 px em `--ds-radius-card` |
 | tipografia | `--text-*` do Tailwind (o zen usa `text-sm` nos controles) | Sim: `--text-sm` vira 13 px/18 px (`body-s`), os outros estilos viram tokens `--ds-text-*` |
@@ -270,6 +270,19 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
 - **Contraste conferido:**
   - os pares da seção 1.1 de `sentinel-reference.md` dão 4,76:1 ou mais nos dois temas;
   - as 12 cores dos gráficos dão 3:1 ou mais sobre o surface claro e o escuro.
+
+## Tokens no código (E0.2.2 e E0.2.4)
+
+- **`src/app/theme.css`** (UMR-75, PR #45): carregado em `layout.tsx` depois do zen e do `global.css`, com as cores do `design/tokens.json` nos quatro seletores do zen. O bloco escuro vem depois do claro, e um teste garante essa ordem.
+- **Tokens `--ds-*`:** `--ds-canvas`, `--ds-sidebar`, `--ds-fg-subtle`, `--ds-accent-hover`, `--ds-accent-subtle`, `--ds-accent-text`, `--ds-backdrop` e `--ds-shadow-overlay`.
+- **`global.css`:** perdeu a sobrescrita do accent azul; o fundo passou a `var(--ds-canvas)`. **`TopNav.tsx`:** a barra e o degradê usam `--ds-canvas`.
+- **Gráficos** (UMR-77, PR #44): `THEME_COLORS` usa `accent`, `fg-subtle`, `border` e `canvas` de cada tema; `CHART_COLORS` usa `chart-1` a `chart-12`.
+- **Testes:**
+  - `src/app/theme.test.ts`: sincronia com o `tokens.json`, contraste AA nos 16 pares da seção 1.1 e ordem dos blocos;
+  - `src/lib/chart-colors.test.ts`: paleta igual aos tokens e 3:1 ou mais.
+
+  O helper `src/test/design-tokens.ts` lê o `tokens.json` pelo `process.cwd()`, então o vitest roda da raiz do repositório.
+- **Como mudar um token:** mude no FigCraft, exporte de novo o `tokens.json` (`variable.export`) e ajuste o `theme.css` ou o `constants.ts` até os testes passarem.
 
 ## O que a E0 precisa fechar aqui
 
