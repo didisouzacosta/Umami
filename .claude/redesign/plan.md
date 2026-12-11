@@ -46,7 +46,7 @@ Cada etapa vira uma ou mais tarefas no Kaneo, e cada tarefa segue o ciclo da rot
 | 4 | **Painel do site** | Visão geral (métricas, gráfico, tabelas), filtros, período, comparação, tempo real |
 | 5 | **Análises do site** | Eventos, sessões, gravações, mapa de calor, relatórios (funil, jornada, retenção, UTM, metas, atribuição, receita, desempenho, breakdown, etc.), conforme o mapa |
 | 6 | **Links, pixels e boards** | Se ativos no fork, conforme o mapa |
-| 7 | **Configurações** | Perfil, preferências, sites, equipes, usuários e admin |
+| 7 | **Configurações** | Perfil, preferências, sites, equipes, usuários e admin. Inclui o grupo Conexões (Chaves de API, MCP, SDKs e API): o layout é a L12 e as páginas novas são implementadas na UMI-30 |
 | 8 | **Compartilhamento e público** | Páginas compartilhadas e de erro (404) |
 | 9 | **Limpeza** | Remove os restos do visual antigo, zera a lista de exceções do teste de padrões, roda o axe (WCAG 2.2 AA) em claro e escuro e confere 375, 768 e 1440 |
 
