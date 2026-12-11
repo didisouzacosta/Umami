@@ -11,7 +11,7 @@ Uso **interno e pessoal**: o Adriano mede os próprios projetos web e mobile (Me
 ## Objetivos atuais
 
 1. **Manter a coleta estável e segura**: o `script.js` e o `/api/send` sempre no ar, o painel sempre trancado. Ver `CLOUDFLARE.md` e o projeto `UMI` no Kaneo.
-2. **Redesign do painel**: repaginar todas as telas na mesma linha visual do painel do Sentinel, **sem mudar nenhuma funcionalidade**. Plano em `.claude/redesign/plan.md`, tarefas no projeto `UMR` do Kaneo.
+2. **Redesign do painel**: repaginar todas as telas com a forma do Himetrica e as cores da E0.2 (accent violeta, tokens vindos do Sentinel), **sem mudar nenhuma funcionalidade**. Plano em `.claude/redesign/plan.md`, tarefas no projeto `UMR` do Kaneo.
 3. **Continuar recebendo as versões novas do Umami** (rebase ou merge do `upstream/master`) com o mínimo de conflito.
 
 ## Fora de escopo (até pedido explícito)

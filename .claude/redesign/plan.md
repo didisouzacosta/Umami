@@ -1,10 +1,10 @@
 # Plano do redesign do painel
 
-> Kaneo: projeto **Umami · Redesign do painel** (`UMR`). Mapa das telas: [`screen-map.md`](screen-map.md). Referência visual: o **Himetrica** (desde 2026-12-11, UMR-80; a referência escrita sai nessa tarefa). Os tokens da E0.2 continuam os do Sentinel ([`sentinel-reference.md`](sentinel-reference.md)), com o accent violeta. Design system (criado na etapa 0): [`design-system.md`](design-system.md). Ciclo de cada tarefa: [`../development-workflow.md`](../development-workflow.md).
+> Kaneo: projeto **Umami · Redesign do painel** (`UMR`). Mapa das telas: [`screen-map.md`](screen-map.md). Referência visual: o **Himetrica** ([`himetrica-reference.md`](himetrica-reference.md), desde 2026-12-11, UMR-80). Os tokens da E0.2 continuam os do Sentinel ([`sentinel-reference.md`](sentinel-reference.md)), com o accent violeta. Design system (criado na etapa 0): [`design-system.md`](design-system.md). Ciclo de cada tarefa: [`../development-workflow.md`](../development-workflow.md).
 
 ## 1. Objetivo
 
-Repaginar **todas** as telas do painel na mesma linha visual do painel do Sentinel. Isso inclui conteúdo centralizado com largura máxima, sidebar com seções, submenus claros, modais e confirmações padronizados, toasts, estados de carregando, vazio e erro, e uso confortável no celular. **Nenhuma funcionalidade muda.**
+Repaginar **todas** as telas do painel com a forma do Himetrica (estrutura, navegação, cartões e gráficos) e as cores da E0.2 (accent violeta). Isso inclui conteúdo centralizado com largura máxima, sidebar com seções, submenus claros, modais e confirmações padronizados, toasts, estados de carregando, vazio e erro, e uso confortável no celular. **Nenhuma funcionalidade muda.**
 
 ## 2. Regras do redesign
 
@@ -25,7 +25,7 @@ Repaginar **todas** as telas do painel na mesma linha visual do painel do Sentin
 | Tema | Tokens semânticos do Sentinel (canvas, surface, raised, subtle, border, fg, accent violeta, status), claro e escuro, mapeados nos `--zen-*`, num arquivo nosso (`src/app/theme.css`); o que o zen não tem vira token `--ds-*` | A mesma linha visual sem copiar o código Vue do Sentinel, com conflito mínimo |
 | Componentes próprios | `src/components/ds/`: AppShell, Sidebar, TopBar, PageHeader, PageContainer, SectionNav, Card, Stat, EmptyState, Alert, ConfirmDialog, Toaster, Skeleton | Onde o react-zen não cobre o padrão do Sentinel. Os nomes batem com os componentes do FigCraft |
 | Largura do conteúdo | `max-width` de 1152 px centralizado; telas de formulário com 768 px; padding de 16 px no celular e 24 px a partir de 640 px | É a regra do Sentinel, que o Adriano quer manter |
-| Navegação | Sidebar fixa de 240 px a partir de 1024 px; abaixo disso, gaveta de 288 px. Seções da sidebar por contexto (site, configurações, admin) | Substitui a navegação atual do Umami pela do Sentinel |
+| Navegação | Sidebar fixa de 240 px a partir de 1024 px; abaixo disso, gaveta de 288 px. Seções da sidebar por contexto (site, configurações, admin) | Grupos recolhíveis e seletor de site na sidebar, como no Himetrica (`himetrica-reference.md`, seção 3) |
 | Fontes | Inter (já usada) e JetBrains Mono para ids, códigos e scripts, as duas pelo `next/font` (servidas pelo app, sem dependência nova); texto padrão da interface em 13 px (escala do Sentinel) | É a mesma tipografia do Sentinel |
 | Ícones | `lucide-react` (já usado). Ícone novo → rodar `node cloudflare/stubs/generate-lucide-react.mjs` | O Worker só embarca os ícones listados no stub |
 | Gráficos | Manter o Chart.js e mudar só as cores (lidas dos tokens no navegador), a grade e o tooltip | Os gráficos são função (dados), não visual; o Chart.js fica fora do Worker (stub no servidor) |
