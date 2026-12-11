@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { loadColorTokens, parseTokens, rgbaToHex } from './design-tokens';
+import { contrastRatio, loadColorTokens, parseTokens, rgbaToHex } from './design-tokens';
 
 describe('rgbaToHex', () => {
   test('converte canais de 0 a 1 para hex', () => {
@@ -57,5 +57,17 @@ describe('loadColorTokens', () => {
 
     expect(tokens.light['chart-1']).toMatch(/^#[0-9a-f]{6}$/);
     expect(tokens.dark.surface).toMatch(/^#[0-9a-f]{6}$/);
+  });
+});
+
+describe('contrastRatio', () => {
+  test('dá 21:1 entre preto e branco e 1:1 entre cores iguais', () => {
+    expect(contrastRatio('#000000', '#ffffff')).toBeCloseTo(21, 5);
+    expect(contrastRatio('#ffffff', '#000000')).toBeCloseTo(21, 5);
+    expect(contrastRatio('#5b4ce6', '#5b4ce6')).toBeCloseTo(1, 5);
+  });
+
+  test('segue a fórmula da WCAG 2 para cores intermediárias', () => {
+    expect(contrastRatio('#767676', '#ffffff')).toBeCloseTo(4.54, 2);
   });
 });

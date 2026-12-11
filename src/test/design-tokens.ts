@@ -80,3 +80,26 @@ export function loadColorTokens(): Record<ThemeMode, Record<string, string>> {
 
   return parseTokens(file);
 }
+
+// Hex `#rgb`, `#rrggbb` ou `#rrggbbaa` → canais de 0 a 255 (a transparência é ignorada).
+function hexToRgb(hex: string) {
+  const value = hex.replace('#', '');
+  const full = value.length === 3 ? [...value].map(c => c + c).join('') : value.slice(0, 6);
+  return [0, 2, 4].map(i => Number.parseInt(full.slice(i, i + 2), 16));
+}
+
+function relativeLuminance(hex: string) {
+  const [r, g, b] = hexToRgb(hex).map(c => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+// Razão de contraste da WCAG 2 entre duas cores opacas.
+export function contrastRatio(foreground: string, background: string) {
+  const [lighter, darker] = [relativeLuminance(foreground), relativeLuminance(background)].sort(
+    (a, b) => b - a,
+  );
+  return (lighter + 0.05) / (darker + 0.05);
+}
