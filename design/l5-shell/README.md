@@ -1,0 +1,114 @@
+# L5 · Regras de layout e shell (FigCraft)
+
+Os quadros da L5 (UMR-85) estão em `design/umami-redesign.figcraft`, ao lado dos quadros da L4:
+
+- **L5.1 · Grid 1440 / 768 / 375** e **L5.1 · Contêineres e regras** (UMR-105);
+- **L5.2 · Componentes do shell**, **Sidebar**, **Barra superior e menus** e **Celular e gaveta** (UMR-106);
+- **L5.3 · Shell 1440 / 768 / 375** e **L5.3 · Estados globais** (UMR-107).
+
+Cada quadro tem a versão Escuro, feita com as mesmas instâncias no modo Escuro das variáveis. A exceção é o quadro de
+componentes, que não é duplicado para não repetir componentes principais: o PNG escuro dele foi exportado trocando o
+modo. As decisões do grooming (de 1 a 11) estão na UMR-85.
+
+Tudo aqui é desenho: nenhuma rota entra ou sai, e as permissões não mudam. A única mudança de comportamento aprovada
+pelo dono são os grupos recolhíveis da navegação do site, com o estado guardado no navegador.
+
+**Regras que valem em todos os quadros** (de `.claude/redesign/design-system.md`):
+
+- **Espaço:** só a escala do iOS (2, 4, 8, 12, 16, 24, 32, 40, 48 e 64).
+- **Cantos:** contínuos (`cornerSmoothing` 0,6) e concêntricos, com cápsula nos selos.
+- **Interação:** recuo interno mínimo e hover em tudo que é interativo.
+- **Estilo:** só variáveis e estilos de texto do arquivo.
+
+## L5.1 · Regras de layout e contêineres
+
+`l5-1-grid-{1440,768,375}-{claro,escuro}.png`, `l5-1-conteineres-{claro,escuro}.png`
+
+- **Grid:**
+  - **desktop (1024 px ou mais):** 12 colunas e conteúdo de até 1.152 px, centralizado;
+  - **tablet (768 a 1023 px):** 8 colunas;
+  - **celular:** 4 colunas;
+  - **formulário:** 768 px;
+  - **PageBody:** deixa de ter 1.320 px.
+- **Navegação:** sidebar fixa de 240 px a partir de 1024 px e gaveta de 288 px abaixo disso. A barra superior tem 56 px.
+- **PageContainer:** largura e recuo para cada faixa de tela.
+- **PageHeader:** título, descrição e ações.
+- **Variante do site no PageHeader:**
+  - **à esquerda:** favicon e, em coluna, a cápsula "N online" da L4.3, o nome (24 px SemiBold) e o domínio em
+    `fg-muted`;
+  - **à direita:** o período e Editar, como botão de ícone;
+  - **abaixo:** o filtro e os chips.
+- **Exemplos de ocupação:** cartões em 3, 4, 6 e 12 colunas.
+
+## L5.2 · Componentes do shell
+
+`l5-2-componentes-*.png`, `l5-2-sidebar-*.png`, `l5-2-barra-e-menus-*.png`, `l5-2-celular-*.png`
+
+- **Componentes:**
+  - "Item de navegação" (Completo e Recolhido × Padrão, Hover e Ativo);
+  - "Cabeçalho de grupo" (Aberto, Fechado e Hover);
+  - "Cartão do usuário" (Padrão, Hover e Aberto);
+  - "Segmento do breadcrumb" (Padrão, Hover e Atual);
+  - "Logo";
+  - 36 ícones de navegação de 16 px.
+- **Sidebar:**
+  - **topo:** a marca e o botão de recolher;
+  - "Voltar" nos contextos internos;
+  - **rodapé:** o cartão do usuário, fixo, com a lista rolando por dentro;
+  - **recolhida:** 64 px, só com ícones e tooltip. O estado continua sem ser lembrado.
+- **Os quatro contextos, item a item:**
+  - **principal**, com e sem time;
+  - **site:** cinco grupos recolhíveis, com os itens do Cloud marcados "nuvem";
+  - **configurações;**
+  - **admin.**
+- **Grupos do site:** abertos por padrão, com o estado guardado no `localStorage`. No exemplo, Público aparece fechado.
+- **Breadcrumb:** Time ▾ / Entidade ▾ / Página.
+  - O primeiro nível troca o time; o segundo, a entidade.
+  - O último é texto, sem link.
+  - Nome longo termina em reticências.
+- **Menus:**
+  - **troca de time:** Minha conta, os times, o time inadimplente apagado e "Gerenciar times";
+  - **usuário:** abre para cima, com Configurações, Idioma ▸, Tema ▸ (Claro e Escuro), Admin, Docs e Suporte, e Sair.
+- **Celular:**
+  - barra de 56 px com ☰ e o último nível do breadcrumb;
+  - gaveta de 288 px com a mesma sidebar e o breadcrumb de time e entidade no topo.
+
+## L5.3 · Shell montado e estados globais
+
+`l5-3-shell-{1440,768,375}-{claro,escuro}.png`, `l5-3-estados-{claro,escuro}.png`
+
+- **Shell:** a visão geral de um site em 1440, 768 e 375, com a sidebar, a barra, o PageHeader do site e a ocupação do
+  grid. No exemplo de 1440, só o grupo Tráfego está aberto.
+- **Erro numa página:** dentro do shell, centralizado, com:
+  - o ícone de alerta em `error`;
+  - "Ocorreu um erro." e o código do erro, quando existir;
+  - o botão "Tentar de novo".
+- **404:** tela inteira, fora do shell, com a marca, "Página não encontrada." e "Ir para o início".
+- **ErrorBoundary:**
+  - o mesmo padrão, com a mensagem do erro;
+  - "Detalhes técnicos" recolhido por padrão, que abre a pilha numa caixa mono.
+- **Aviso de nova versão:** o Alerta Info da L3.1, com 600 px de largura, no topo, com a sombra de sobreposição e os
+  botões "Ver mais" e "Fechar".
+- **2FA obrigatório:** modal M sem o X e sem Cancelar, com o conteúdo centralizado na ordem do processo:
+  - o QR de 160 px;
+  - o segredo com "Copiar código";
+  - uma divisória;
+  - o código de 6 dígitos;
+  - "Confirmar" na largura toda, habilitado só com os 6 dígitos.
+- **Time indisponível (só no Cloud):** quando a assinatura do time está em atraso e a pessoa não é dona, aparece no
+  lugar do conteúdo, dentro do shell, com o ícone de cadeado em `warning`.
+
+## Para a implementação (E0.7 e E1.1 a E1.4)
+
+- **Ícones:** todo ícone lucide que o código ainda não importa (como lupa, megafone, alerta, recarregar, casa, cadeado
+  e barra lateral) exige rodar `node cloudflare/stubs/generate-lucide-react.mjs`.
+- **Rótulos novos de i18n:**
+  - "Tentar de novo", "Ir para o início" e "Detalhes técnicos";
+  - os nomes dos grupos da navegação, se ainda não existirem, e o selo "nuvem";
+  - os textos fixos de hoje: "Manage teams", "Light"/"Dark" e os dois textos de "This team is temporarily
+    unavailable".
+- **Textos que ficam como estão:** o texto do 2FA ainda fala em "além de sua senha", embora o login seja só por link
+  mágico. É uma string do i18n e não muda sem pedido.
+- **Comportamento novo:** os grupos recolhíveis do site, com o estado no `localStorage`. A sidebar recolhida passa de
+  60 para 64 px e continua sem ser lembrada.
+- **Sem mudança:** coleta, Access, rotas, permissões e estado na URL.

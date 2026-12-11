@@ -4,7 +4,7 @@
 
 | Peça | Arquivo | Conteúdo hoje |
 |---|---|---|
-| Grid do app | `app/(main)/App.tsx` | Duas colunas no `lg` (SideNav \| conteúdo); no celular, uma linha com o `MobileNav` em cima. Também abre os modais bloqueantes (senha padrão, 2FA obrigatório) e o `UpdateNotice` |
+| Grid do app | `app/(main)/App.tsx` | Duas colunas no `lg` (SideNav \| conteúdo); no celular, uma linha com o `MobileNav` em cima. Também abre o modal bloqueante de 2FA obrigatório (`TwoFactorSetupModal required`) e o `UpdateNotice`. No Cloud, com a assinatura do time em atraso, o dono vai para a cobrança e os demais veem "This team is temporarily unavailable" no lugar do conteúdo. Não existe modal de troca de senha: o login é só por link mágico |
 | SideNav | `app/(main)/SideNav.tsx` | 240 px, ou 60 px recolhida (estado global `sidenav-collapsed`, com tooltip em cada item). O conteúdo muda com a rota: **principal** (Dashboard, só fora de time; Boards; Websites; Links; Pixels), **site** (`WebsiteNav`), **settings** (`SettingsNav`) ou **admin** (`AdminNav`). O `UserButton` fica embaixo |
 | TopNav | `app/(main)/TopNav.tsx` | Barra sticky com o `TeamsButton` (troca a conta ou o time) e, conforme a rota, o seletor da entidade (`WebsiteSelect`, `LinkSelect`, `PixelSelect`, `BoardSelect`) |
 | MobileNav | `app/(main)/MobileNav.tsx` | Gaveta (`MobileMenuButton`) com os mesmos menus e o logo no centro |
@@ -33,3 +33,7 @@
 ## Testes existentes
 
 `MobileNav.test.tsx`, `TopNav.test.tsx`, `UserButton.test.tsx`, `MenuButton.test.tsx`, `WebsiteSelect.test.tsx` e `error.test.tsx`; `data-test` `button-profile`.
+
+## Redesign
+
+O layout aprovado do shell (grid, sidebar, breadcrumb, menus, gaveta e estados globais) está em [`design/l5-shell/README.md`](../../design/l5-shell/README.md).
