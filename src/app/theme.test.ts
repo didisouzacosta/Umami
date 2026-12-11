@@ -207,3 +207,161 @@ describe('TopNav', () => {
     expect(topNav).toMatch(/linear-gradient\(to bottom, var\(--ds-canvas\), transparent\)/);
   });
 });
+
+// Medidas do redesign (UMR-76): seções 1.2, 1.4 e 1.8 do sentinel-reference.md e a Fundação do
+// FigCraft. Valem para os dois temas, então ficam num bloco `:root` próprio.
+describe('theme.css: medidas', () => {
+  const css = () => readFileSync(themePath, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+
+  // `0.8125rem` → 13, `8px` → 8 (o `html` do global.css fixa 1 rem em 16 px).
+  function toPx(value: string | undefined) {
+    const match = value?.trim().match(/^(-?[\d.]+)(rem|px)$/);
+    if (!match) throw new Error(`medida inválida: ${value}`);
+    return Number(match[1]) * (match[2] === 'rem' ? 16 : 1);
+  }
+
+  function toMs(value: string | undefined) {
+    const match = value?.trim().match(/^([\d.]+)(ms|s)$/);
+    if (!match) throw new Error(`duração inválida: ${value}`);
+    return Number(match[1]) * (match[2] === 's' ? 1000 : 1);
+  }
+
+  const root = () => {
+    const declarations = readBlock(css(), [':root']);
+    if (!declarations) throw new Error('theme.css sem o bloco :root das medidas');
+    return declarations;
+  };
+
+  // Propriedades de uma regra cujo seletor é exatamente a lista dada.
+  function readRule(source: string, selectors: string[]) {
+    const rule = [...source.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(([, selector]) => {
+      const list = selector.split(',').map(s => s.trim());
+      return list.length === selectors.length && selectors.every(s => list.includes(s));
+    });
+    if (!rule) return undefined;
+    return Object.fromEntries(
+      [...rule[2].matchAll(/([\w-]+)\s*:\s*([^;]+);/g)].map(([, name, value]) => [
+        name,
+        value.trim(),
+      ]),
+    );
+  }
+
+  // Na camada base, para não vencer as classes utilitárias do zen (`font-sans`, `normal-nums`).
+  const baseLayer = () => css().match(/@layer base\s*\{([\s\S]*?\})\s*\}/)?.[1] ?? '';
+
+  it('põe o text-sm do zen em 13 px com entrelinha de 18 px (body-s)', () => {
+    const declarations = root();
+    expect(toPx(declarations['--text-sm'])).toBe(13);
+    expect(toPx(declarations['--text-sm--line-height'])).toBe(18);
+  });
+
+  // [tamanho, entrelinha, peso, letter-spacing em em]
+  const SCALE: Record<string, [number, number, number, number]> = {
+    overline: [11, 16, 600, 0.05],
+    caption: [12, 16, 400, 0],
+    'body-s': [13, 18, 400, 0],
+    body: [14, 20, 400, 0],
+    'heading-s': [14, 20, 600, 0],
+    'heading-m': [16, 24, 600, 0],
+    'heading-l': [20, 28, 600, -0.01],
+    display: [28, 34, 600, -0.015],
+    metric: [28, 32, 600, -0.02],
+  };
+
+  it.each(Object.entries(SCALE))(
+    '--ds-text-%s tem tamanho, entrelinha, peso e letter-spacing',
+    (style, [size, lineHeight, weight, tracking]) => {
+      const declarations = root();
+      const token = `--ds-text-${style}`;
+      expect(toPx(declarations[token]), token).toBe(size);
+      expect(toPx(declarations[`${token}--line-height`]), 'line-height').toBe(lineHeight);
+      expect(Number(declarations[`${token}--font-weight`]), 'font-weight').toBe(weight);
+
+      const spacing = declarations[`${token}--letter-spacing`]?.match(/^(-?[\d.]+)em$/);
+      expect(spacing, 'letter-spacing em em').not.toBeNull();
+      expect(Number(spacing?.[1])).toBe(tracking);
+    },
+  );
+
+  it('usa o text-sm no texto do body (0.8125 rem)', () => {
+    const body = readRule(css(), ['body']);
+    const size = body?.['font-size'];
+    expect(size === 'var(--text-sm)' || toPx(size) === 13, `font-size: ${size}`).toBe(true);
+  });
+
+  it('alinha os números em colunas em td, th e [data-numeric]', () => {
+    const rule = readRule(baseLayer(), ['td', 'th', '[data-numeric]']);
+    expect(rule?.['font-variant-numeric']).toBe('tabular-nums');
+  });
+
+  it.each([
+    ['--zen-radius', 8],
+    ['--radius-sm', 4],
+    ['--radius-md', 6],
+    ['--radius-lg', 8],
+    ['--radius-xl', 12],
+    ['--ds-radius-card', 10],
+  ])('%s tem %i px', (token, px) => {
+    expect(toPx(root()[token])).toBe(px);
+  });
+
+  it('dá 150 ms às transições do Tailwind', () => {
+    expect(toMs(root()['--default-transition-duration'])).toBe(150);
+  });
+
+  // Indicadores de carregamento do zen e do Tailwind: parados, parecem travados.
+  const SPINNERS = ['.zen-spinner-svg', '.zen-spinner-fill', '.zen-dot', '.animate-spin'];
+
+  it('zera animações e transições com prefers-reduced-motion: reduce', () => {
+    const media = css().match(
+      /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)\s*\{([\s\S]*?\})\s*\}/,
+    );
+    expect(media, 'bloco prefers-reduced-motion').not.toBeNull();
+
+    const rule = readRule(media?.[1] ?? '', [
+      `*${SPINNERS.map(s => `:not(${s})`).join('')}`,
+      '*::before',
+      '*::after',
+    ]);
+    expect(
+      rule,
+      'regra para *, *::before e *::after, fora os indicadores de carregamento',
+    ).toBeDefined();
+
+    // 0,01 ms em vez de 0: o navegador ainda dispara animationend e transitionend.
+    for (const property of ['animation-duration', 'transition-duration']) {
+      const value = rule?.[property] ?? '';
+      expect(value, property).toMatch(/!important$/);
+      expect(toMs(value.replace(/\s*!important$/, '')), property).toBeLessThanOrEqual(0.01);
+    }
+    expect(rule?.['animation-iteration-count']).toMatch(/^1\s*!important$/);
+    expect(rule?.['scroll-behavior']).toMatch(/^auto\s*!important$/);
+  });
+
+  it('liga a mono do zen à JetBrains Mono (--font-mono)', () => {
+    expect(root()['--zen-font-family-mono']).toMatch(/^var\(--font-mono, [\w-]+\),/);
+  });
+
+  it('usa a mono em code, kbd, samp e pre', () => {
+    const rule = readRule(baseLayer(), ['code', 'kbd', 'samp', 'pre']);
+    expect(rule?.['font-family']).toBe('var(--zen-font-family-mono)');
+  });
+});
+
+describe('layout.tsx: JetBrains Mono', () => {
+  const layout = read('layout.tsx');
+
+  it('carrega a JetBrains Mono pelo next/font/google na variável --font-mono', () => {
+    expect(layout).toMatch(/import \{[^}]*\bJetBrains_Mono\b[^}]*\} from 'next\/font\/google'/);
+    expect(layout).toMatch(/JetBrains_Mono\(\{[^}]*variable: '--font-mono'/);
+  });
+
+  it('aplica a variável da mono no <html>', () => {
+    const name = layout.match(/const (\w+) = JetBrains_Mono\(/)?.[1];
+    expect(name).toBeDefined();
+    expect(layout).toMatch(
+      new RegExp(`<html[^>]*className=\\{\x60[^\x60]*\\$\\{${name}\\.variable\\}`),
+    );
+  });
+});
