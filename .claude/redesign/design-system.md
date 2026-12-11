@@ -4,7 +4,7 @@
 
 ## Ponto de partida
 
-- **Referência visual:** o painel do Sentinel, descrito em [`sentinel-reference.md`](sentinel-reference.md) (tokens, layout, componentes, padrões e processo). A linha visual é a mesma; o código não é compartilhado (o Sentinel é Vue + Tailwind; o Umami é React + `@umami/react-zen`).
+- **Referência visual:** desde 2026-12-11 (UMR-80), a **forma** vem do Himetrica ([`himetrica-reference.md`](himetrica-reference.md): estrutura, navegação, cartões, gráficos) e as **cores** continuam as do Sentinel, já aplicadas na E0.2 ([`sentinel-reference.md`](sentinel-reference.md), seção 1). O código não é compartilhado com nenhum dos dois.
 - **Onde o tema mora:** os tokens `--zen-*` do react-zen, sobrescritos em um único arquivo de tema nosso (`src/app/theme.css`, criado na E0.2). O mapeamento validado está em [Mapeamento de tokens](#mapeamento-de-tokens-sentinel--react-zen-0255).
 - **Componentes próprios:** `src/components/ds/`, só onde o react-zen não cobre o padrão (shell, page header, section nav, stat, empty state, confirmação, toaster etc.).
 

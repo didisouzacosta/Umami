@@ -8,7 +8,7 @@ Fork do **Umami** (analytics sem cookie, Next.js 16 + React 19 + `@umami/react-z
 2. [`.claude/project-context.md`](.claude/project-context.md): stack, arquitetura, Cloudflare, auth, permissões, variáveis, testes e comandos.
 3. [`.claude/development-workflow.md`](.claude/development-workflow.md): **a rotina obrigatória de toda tarefa** (análise → tarefa → layout → TDD → implementação → code review → segurança → aprovação → fechamento).
 4. [`.claude/docs/`](.claude/docs/): regras de negócio por área (auth, navegação, sites, painel do site, relatórios, links/pixels/boards, configurações/times/admin, compartilhamento, coleta).
-5. Redesign: [`.claude/redesign/plan.md`](.claude/redesign/plan.md) e [`.claude/redesign/screen-map.md`](.claude/redesign/screen-map.md), com a referência visual do Sentinel em [`.claude/redesign/sentinel-reference.md`](.claude/redesign/sentinel-reference.md).
+5. Redesign: [`.claude/redesign/plan.md`](.claude/redesign/plan.md) e [`.claude/redesign/screen-map.md`](.claude/redesign/screen-map.md), com a referência visual do Himetrica em [`.claude/redesign/himetrica-reference.md`](.claude/redesign/himetrica-reference.md) (forma) e os tokens vindos do Sentinel em [`.claude/redesign/sentinel-reference.md`](.claude/redesign/sentinel-reference.md) (cores).
 6. Infra da Cloudflare: [`CLOUDFLARE.md`](CLOUDFLARE.md) e [`README.md`](README.md).
 7. Tarefas: Kaneo, workspace *Personal*: **Umami · Redesign do painel** (`UMR`) e **Umami · Analytics** (`UMI`).
 
