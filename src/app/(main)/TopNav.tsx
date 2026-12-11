@@ -46,7 +46,7 @@ export function TopNav() {
       paddingRight="5"
       width="100%"
       zIndex={100}
-      backgroundColor="surface-raised"
+      style={{ backgroundColor: 'var(--ds-canvas)' }}
     >
       <Row alignItems="center">
         <TeamsButton />
@@ -112,7 +112,7 @@ export function TopNav() {
           left: 0,
           right: 0,
           height: 16,
-          background: 'linear-gradient(to bottom, var(--zen-surface-raised), transparent)',
+          background: 'linear-gradient(to bottom, var(--ds-canvas), transparent)',
           pointerEvents: 'none',
         }}
       />

@@ -1,0 +1,123 @@
+/*
+ * Tema do redesign (linha do Sentinel) sobre o @umami/react-zen 0.255.
+ *
+ * Carregado em layout.tsx depois do zen e do global.css. O zen define os tokens em quatro
+ * seletores (`:root`, `[data-theme="light"]`, `[data-theme="dark"]` e `.dark`); este arquivo
+ * sobrescreve os quatro, com o tema escuro por último para vencer o `:root`.
+ *
+ * Fonte da verdade: design/tokens.json (FigCraft, coleção "Umami · Cores"). Quem muda um token
+ * muda no FigCraft, exporta de novo e ajusta este arquivo até o src/app/theme.test.ts passar.
+ * Tokens que o zen não tem usam o prefixo `--ds-*`.
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Tokens próprios */
+  --ds-canvas: #f6f7f9;
+  --ds-sidebar: #fbfbfc;
+  --ds-fg-subtle: #646c7e;
+  --ds-accent-hover: #4c3ed6;
+  --ds-accent-subtle: #eceafd;
+  --ds-accent-text: #4c3ed6;
+  --ds-backdrop: #03050a73;
+  --ds-shadow-overlay: 0 16px 48px #0f121c2e;
+
+  /* Sombra: o zen usa uma só (menus e popovers) */
+  --zen-shadow: var(--ds-shadow-overlay);
+
+  /* Superfícies; os controles do zen escurecem um passo no hover e outro ao pressionar */
+  --zen-surface: #ffffff;
+  --zen-surface-raised: #ffffff;
+  --zen-surface-sunken: var(--ds-canvas);
+  --zen-surface-overlay: var(--zen-surface-raised);
+  --zen-interactive-bg: #eef0f4;
+  --zen-interactive-bg-hover: var(--zen-border);
+  --zen-interactive-bg-pressed: var(--zen-border-strong);
+
+  /* Bordas */
+  --zen-border: #e3e6ec;
+  --zen-border-muted: var(--zen-border);
+  --zen-border-strong: #cdd2db;
+
+  /* Texto */
+  --zen-fg: #12151c;
+  --zen-fg-muted: #5b6375;
+
+  /* Destaque */
+  --zen-primary: #5b4ce6;
+  --zen-primary-fg: #ffffff;
+  --zen-focus-ring: var(--zen-primary);
+  --zen-focus-offset: var(--zen-surface);
+
+  /* Status: a cor do nível no status e no -fg, o fundo no -bg */
+  --zen-status-error: #b42318;
+  --zen-status-error-fg: var(--zen-status-error);
+  --zen-status-error-bg: #fde8e8;
+  --zen-status-warning: #8a5a00;
+  --zen-status-warning-fg: var(--zen-status-warning);
+  --zen-status-warning-bg: #fdf2dc;
+  --zen-status-info: #175cd3;
+  --zen-status-info-fg: var(--zen-status-info);
+  --zen-status-info-bg: #e5effd;
+  --zen-status-success: #0e7a43;
+  --zen-status-success-fg: var(--zen-status-success);
+  --zen-status-success-bg: #e2f6ec;
+}
+
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  /* Tokens próprios */
+  --ds-canvas: #0b0d12;
+  --ds-sidebar: #0e1016;
+  --ds-fg-subtle: #868ea1;
+  --ds-accent-hover: #5e4de6;
+  --ds-accent-subtle: #221f3d;
+  --ds-accent-text: #a99ffa;
+  --ds-backdrop: #03050aa6;
+  --ds-shadow-overlay: 0 16px 48px #00000080;
+
+  /* Sombra: o zen usa uma só (menus e popovers) */
+  --zen-shadow: var(--ds-shadow-overlay);
+
+  /* Superfícies; os controles do zen escurecem um passo no hover e outro ao pressionar */
+  --zen-surface: #12151c;
+  --zen-surface-raised: #181c25;
+  --zen-surface-sunken: var(--ds-canvas);
+  --zen-surface-overlay: var(--zen-surface-raised);
+  --zen-interactive-bg: #1e2330;
+  --zen-interactive-bg-hover: var(--zen-border);
+  --zen-interactive-bg-pressed: var(--zen-border-strong);
+
+  /* Bordas */
+  --zen-border: #262b38;
+  --zen-border-muted: var(--zen-border);
+  --zen-border-strong: #343b4c;
+
+  /* Texto */
+  --zen-fg: #e6e8ee;
+  --zen-fg-muted: #9aa1b2;
+
+  /* Destaque */
+  --zen-primary: #6a59ee;
+  --zen-primary-fg: #ffffff;
+  --zen-focus-ring: var(--zen-primary);
+  --zen-focus-offset: var(--zen-surface);
+
+  /* Status: a cor do nível no status e no -fg, o fundo no -bg */
+  --zen-status-error: #f2555a;
+  --zen-status-error-fg: var(--zen-status-error);
+  --zen-status-error-bg: #3a1618;
+  --zen-status-warning: #f5a524;
+  --zen-status-warning-fg: var(--zen-status-warning);
+  --zen-status-warning-bg: #3a2a0e;
+  --zen-status-info: #4c9aff;
+  --zen-status-info-fg: var(--zen-status-info);
+  --zen-status-info-bg: #10264a;
+  --zen-status-success: #34c77b;
+  --zen-status-success-fg: var(--zen-status-success);
+  --zen-status-success-bg: #10301f;
+}
