@@ -104,7 +104,7 @@ O pnpm 12 é o gerenciador (`packageManager`).
 
 ```bash
 pnpm install
-pnpm dev               # next dev (precisa de .env com DATABASE_URL); acrescenta um bloco nextjs-agent-rules no AGENTS.md: não commite
+pnpm dev               # next dev (precisa de .env com DATABASE_URL); não mexe mais no AGENTS.md (agentRules: false)
 pnpm test              # vitest
 pnpm verify            # antes de todo PR: os passos do CI (lint do fork, pacotes, testes, build) e o Gitleaks
 pnpm lint              # biome lint
@@ -112,6 +112,8 @@ pnpm check:messages    # chaves de i18n faltando
 pnpm build             # build da Cloudflare (OpenNext/webpack); é o que o deploy usa
 pnpm run deploy        # migrações + deploy do Worker (produção!)
 ```
+
+**`pnpm dev` recarregando a página sem parar** (o HMR manda `restart` e `reloadPage: HMR hash mismatch` em loop): é o cache de dev do Turbopack velho, visto depois de apagar worktrees de dentro de `.claude/worktrees` (UMR-78). Pare o servidor, apague `.next/dev` e suba de novo.
 
 ## 8. Upstream
 
