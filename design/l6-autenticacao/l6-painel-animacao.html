@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>L6 · Painel de autenticação animado (protótipo)</title>
+<style>
+  /* Protótipo de movimento. O desenho aprovado é o do FigCraft: aqui só entra a animação. */
+  :root {
+    --surface: #fff; --fg: #12151c; --border: #cdd2db;
+    --accent: #5b4ce6; --accent-subtle: #eceafd; --muted: #646c7e;
+  }
+  [data-theme='dark'] {
+    --surface: #12161d; --fg: #e8eaf0; --border: #343b4c;
+    --accent: #6a59ee; --accent-subtle: #221f3d; --muted: #9aa2b4;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: 100vh; padding: 16px;
+    background: var(--surface); color: var(--fg);
+    font: 14px/20px Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  }
+
+  .panel {
+    position: relative; overflow: hidden; container-type: inline-size;
+    border-radius: 24px; background: var(--accent-subtle);
+  }
+  .brand { position: absolute; left: 40px; top: 40px; display: flex; gap: 8px; align-items: center; font-size: 20px; font-weight: 600; line-height: 28px; }
+  .phrase { position: absolute; left: 40px; top: 112px; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.4px; }
+
+  /* Medidas em relação aos 696 px do painel em 1440: o desenho cresce junto com ele. */
+  .wave {
+    --d: calc(var(--size) / 696 * 100cqw);
+    position: absolute; width: var(--d); height: var(--d);
+    left: calc(50% - var(--d) / 2); bottom: calc(var(--d) / -2);
+    animation: breathe 5s ease-in-out var(--delay) infinite alternate;
+  }
+  .disc { position: absolute; inset: 0; border-radius: 50%; background: var(--accent); opacity: var(--o); }
+  .orbit { position: absolute; inset: 0; animation: orbit var(--turn) linear infinite; }
+  .dot {
+    position: absolute; left: calc(50% - var(--s) / 2); top: calc(50% - var(--s) / 2);
+    width: var(--s); height: var(--s); border-radius: 50%; background: var(--accent);
+    transform: rotate(var(--a)) translateX(calc(var(--d) / 2));
+  }
+  @keyframes breathe { to { transform: scale(var(--grow)); } }
+  @keyframes orbit { to { transform: rotate(1turn); } }
+
+  @media (prefers-reduced-motion: reduce) { .wave, .orbit { animation: none; } }
+  .still .wave, .still .orbit { animation: none; }
+
+  .col { display: grid; place-items: center; position: relative; }
+  form { width: 360px; display: grid; gap: 24px; }
+  h1 { font-size: 20px; line-height: 28px; font-weight: 600; text-align: center; letter-spacing: -0.2px; }
+  label { display: grid; gap: 8px; font-size: 13px; font-weight: 600; }
+  input { height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: inherit; font: 13px/18px inherit; }
+  input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-subtle); }
+  .primary { height: 36px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: 600 13px/18px Inter, system-ui, sans-serif; }
+  .demo { position: absolute; bottom: 8px; right: 8px; display: flex; gap: 8px; }
+  .demo button { height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: none; color: var(--muted); font: 12px/16px Inter, system-ui, sans-serif; cursor: pointer; }
+  .demo button:hover { color: var(--fg); border-color: var(--muted); }
+</style>
+</head>
+<body>
+  <section class="panel">
+    <div aria-hidden="true">
+      <div class="wave" style="--size:1120; --o:.06; --delay:1.8s; --grow:1.03">
+        <div class="disc"></div>
+        <div class="orbit" style="--turn:118s">
+          <i class="dot" style="--a:-70deg; --s:10px"></i><i class="dot" style="--a:2deg; --s:10px"></i>
+          <i class="dot" style="--a:74deg; --s:10px"></i><i class="dot" style="--a:146deg; --s:10px"></i>
+          <i class="dot" style="--a:218deg; --s:10px"></i>
+        </div>
+      </div>
+      <div class="wave" style="--size:860; --o:.08; --delay:1.2s; --grow:1.035">
+        <div class="disc"></div>
+        <div class="orbit" style="--turn:90s">
+          <i class="dot" style="--a:-125deg; --s:12px"></i><i class="dot" style="--a:-5deg; --s:12px"></i>
+          <i class="dot" style="--a:115deg; --s:12px"></i>
+        </div>
+      </div>
+      <div class="wave" style="--size:600; --o:.14; --delay:.6s; --grow:1.04">
+        <div class="disc"></div>
+        <div class="orbit" style="--turn:63s">
+          <i class="dot" style="--a:-60deg; --s:16px"></i><i class="dot" style="--a:120deg; --s:16px"></i>
+        </div>
+      </div>
+      <div class="wave" style="--size:340; --o:1; --delay:0s; --grow:1.05"><div class="disc"></div></div>
+    </div>
+    <div class="brand">
+      <svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path d="M3 9a9 8 0 0 1 18 0" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M0 9h24v1a12 12 0 0 1-24 0z" fill="currentColor"/></svg>
+      umami
+    </div>
+    <p class="phrase">Entenda suas visitas.<br>Respeite quem visita.</p>
+  </section>
+
+  <section class="col">
+    <form onsubmit="return false">
+      <h1>Entrar no Umami</h1>
+      <label>E-mail <input type="email" placeholder="voce@exemplo.com"></label>
+      <button class="primary" type="button">Enviar link</button>
+    </form>
+    <div class="demo">
+      <button type="button" id="theme">Trocar tema</button>
+      <button type="button" id="motion">Ver sem movimento</button>
+    </div>
+  </section>
+<script>
+  const root = document.documentElement;
+  document.getElementById('theme').onclick = () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  };
+  document.getElementById('motion').onclick = e => {
+    const still = root.classList.toggle('still');
+    e.target.textContent = still ? 'Ver com movimento' : 'Ver sem movimento';
+  };
+</script>
+</body>
+</html>

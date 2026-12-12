@@ -54,7 +54,7 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 
 | Código | Tarefa | URL | Doc |
 |---|---|---|---|
-| E2.1 · UMR-12 | Login (ponta a ponta; remove o login antigo) | `/login` | `auth.md` |
+| E2.1 · UMR-12 | Login (ponta a ponta; remove o login antigo), com a tela dividida e o painel animado no desktop | `/login`, `/login/magic-link` | `auth.md` |
 | E2.2 · UMR-13 | Login com 2FA | `/login/two-factor` | `auth.md` |
 | E2.3 · UMR-14 | Telas de transição | `/`, `/logout`, `/sso` | `auth.md` |
 
