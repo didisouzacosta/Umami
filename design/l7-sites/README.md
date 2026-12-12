@@ -3,7 +3,7 @@
 Os quadros da L7 (UMR-87) estão em `design/umami-redesign.figcraft`, página Telas, a partir de x 60000 (claro) e
 x 80000 (escuro):
 
-- **L7 · Componentes da lista de sites** e **L7 · Componentes de configurações**;
+- **L7 · Componentes de sites** e **L7 · Componentes de configurações**;
 - **L7.1 · Lista de sites e "Adicionar site"** (UMR-116): tabela, cartões, carregando, vazio, vazio sem permissão,
   busca sem resultado e o modal (preencher, domínio inválido, salvando e código);
 - **L7.2 · Configurações do site** (UMR-117): tudo desligado, só mapas de calor e tudo ligado;
@@ -71,7 +71,7 @@ versão Cloud (`WebsiteAddButton.tsx`). A implementação é da E3.1 (UMR-15). A
 | Duração máxima | "5 minutes" | "5 minutos" |
 | Amostragem | "Replay sample rate", "Heatmap sample rate" | "Taxa de amostragem", dentro do bloco de cada um |
 | Grupo e chave | "Reproduções" | "Replays" (igual à sidebar aprovada na L5) |
-| Links de compartilhamento | sem descrição | "Quem tem o link vê as estatísticas sem entrar no Umami." |
+| Links de compartilhamento | sem descrição | "Quem tem o link e passa pelo Cloudflare Access vê as estatísticas, sem precisar de conta no Umami." |
 | Transferir desabilitado | sem explicação | Site pessoal: "Só quem é dono ou gerente de um time pode transferir o site." Site de time: "Só o dono do time pode transferir o site." |
 
 O termo continua "Código de rastreamento", o que o app já usa. As demais descrições curtas dos quadros também entram

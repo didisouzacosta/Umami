@@ -69,7 +69,7 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
   - "Excluir rejeições" fica no cabeçalho;
   - no rodapé, Redefinir, Cancelar e Aplicar;
   - componente novo "Linha de filtro";
-  - no celular, tela cheia com o botão + e o operador e o valor empilhados.
+  - no celular, tela cheia com o botão + e o operador e o valor empilhados; as abas viram um Select de largura toda.
 
 ## L4.3 · Mapa, métricas e online
 
@@ -103,7 +103,7 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
 - **Tráfego semanal:**
   - grade de 24 × 7 com quadrados de 12 px, raio 4 e vão de 4;
   - 6 níveis, de `border` até o accent (componente "Célula semanal");
-  - no celular, quadrados de 8 px e dias alternados.
+  - no celular, a grade ocupa a largura toda do cartão, com os sete dias e vão de 2 (ajuste da L8.1).
 
 ## Para a implementação (E0.6 e telas)
 

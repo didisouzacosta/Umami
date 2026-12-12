@@ -43,8 +43,8 @@ Cada etapa vira uma ou mais tarefas no Kaneo, e cada tarefa segue o ciclo da rot
 | 1 | **Estrutura do app** | AppShell (sidebar, top bar, breadcrumb, gaveta no celular), PageHeader, PageContainer, menu do usuário (tema, idioma, sair) |
 | 2 | **Autenticação** | Login, 2FA, logout, SSO (ver o mapa). No desktop, tela dividida com o **painel animado** (ondas e bolinhas em CSS), especificado em [`design/l6-autenticacao/README.md`](../../design/l6-autenticacao/README.md#animação-do-painel-aprovada-em-2026-12-12). **O login é a primeira tela de ponta a ponta**: implementa e arranca o código velho do login |
 | 3 | **Entrada e sites** | Lista de sites (vazio e com dados), criar e editar site, código de rastreamento. O modal "Adicionar site" passa a mostrar o código depois de salvar (mudança de função aprovada na L7). Layout em [`design/l7-sites/`](../../design/l7-sites/README.md) |
-| 4 | **Painel do site** | Visão geral (métricas, gráfico, tabelas), filtros, período, comparação, tempo real |
-| 5 | **Análises do site** | Eventos, sessões, gravações, mapa de calor, relatórios (funil, jornada, retenção, UTM, metas, atribuição, receita, desempenho, breakdown, etc.), conforme o mapa |
+| 4 | **Painel do site** | Visão geral (métricas, gráfico, tabelas), notas, visão expandida, filtros, período, comparação, tempo real, eventos e sessões. Layout e quatro mudanças de função aprovadas em [`design/l8-painel-do-site/`](../../design/l8-painel-do-site/README.md#mudanças-de-função-aprovadas) |
+| 5 | **Análises do site** | Gravações, mapa de calor, relatórios (funil, jornada, retenção, UTM, metas, atribuição, receita, desempenho, breakdown, etc.), conforme o mapa |
 | 6 | **Links, pixels e boards** | Se ativos no fork, conforme o mapa |
 | 7 | **Configurações** | Perfil, preferências, sites, equipes, usuários e admin. Inclui o grupo Conexões (Chaves de API, MCP, SDKs e API): o layout é a L12 e as páginas novas são implementadas na UMI-30 |
 | 8 | **Compartilhamento e público** | Páginas compartilhadas e de erro (404) |

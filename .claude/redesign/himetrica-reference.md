@@ -94,7 +94,7 @@ itens, 16–20 px entre seções. Texto de 13 px da E0.2.
 O bloco central da visão geral [visto]:
 
 - Um cartão grande com, no topo, **abas** (ícone + rótulo; a ativa sublinhada na cor de destaque). No Umami só
-  entram abas para conteúdo que já existe; a visão geral provavelmente fica **sem abas** **[a confirmar na L8]**.
+  entram abas para conteúdo que já existe; a visão geral fica **sem abas** (L8).
 - **Faixa de métricas** dividida por linhas verticais finas (4 a 5 colunas). Cada métrica:
   - rótulo pequeno cinza ("Visitors");
   - valor grande (cerca de 28 px, semibold) com complemento pequeno ao lado ("14,184 new");
@@ -102,8 +102,8 @@ O bloco central da visão geral [visto]:
     "vs. previous period" em cinza; neutro em cinza quando 0;
   - **sparkline** de área encostada na base da célula, com ponto final marcado.
 - **Métrica selecionada**: a célula ganha fundo em gradiente suave da cor de destaque e o sparkline nessa cor;
-  as outras ficam com sparkline cinza. No Umami a seleção só aparece se a tela já tiver a escolha de métrica
-  **[a confirmar na L8]**; senão, todas ficam neutras.
+  as outras ficam com sparkline cinza. No Umami a tela não tem escolha de métrica: todas ficam neutras e sem
+  sparkline (L8).
 - **Gráfico principal** logo abaixo, no mesmo cartão: legenda com bolinhas à esquerda; à direita, segmented
   (Hour, Day, Week, Month) e botão de ícone; eixos com texto pequeno cinza, grade horizontal tracejada e
   clara, eixo direito opcional para uma segunda unidade.

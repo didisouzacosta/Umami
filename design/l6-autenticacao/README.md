@@ -22,8 +22,10 @@ falsos, e nenhum texto revela se um e-mail tem conta.
   - **Direita:** o formulário, com 360 px, centralizado e sem cartão.
 - **Tablet (768 a 1023 px):** a marca acima de um cartão de 400 px (`surface`, borda, raio 16, recuo 32), centralizado
   sobre o `canvas`.
-- **Celular (até 767 px):** sem cartão. Largura toda, recuo de 24 px e conteúdo a partir de 64 px do topo, para o
-  teclado não cobrir o campo.
+- **Celular (até 767 px):** a marca e o mesmo cartão do tablet, centralizados na tela (ajuste pedido em 2026-12-12).
+  - O cartão tem a largura toda menos 16 px de margem, raio 16 e recuo 24.
+  - Campos e botões têm 44 px de altura, para o toque.
+  - No código: `min-height: 100dvh` com rolagem, para o campo em foco continuar visível com o teclado aberto.
 - **Carregando:** a marca e o spinner no centro, em qualquer largura. Serve à raiz, ao logout e ao SSO.
 
 ## Componentes novos
