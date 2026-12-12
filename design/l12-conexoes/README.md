@@ -31,10 +31,11 @@ Tudo aqui é desenho. Nenhuma chave real aparece nos quadros: as chaves são `um
 
 `l12-componentes-{claro,escuro}.png`
 
-- **Valor copiável:** valor em fonte mono numa linha, cortado com reticências, e o botão de copiar.
+- **Valor copiável:** valor em fonte mono numa linha, cortado com reticências, e o botão de copiar. No celular, a URL
+  quebra linha e aparece inteira.
   - Variantes **Padrão** e **Copiado**, com o ícone de check em `success`.
 - **Bloco de código:** cabeçalho com a linguagem (`caption`) e o botão de copiar, e o corpo em mono sobre `subtle`.
-  - **No celular**, o código não quebra a linha: o bloco rola na horizontal.
+  - **No celular**, o código quebra linha e aparece inteiro. O botão de copiar leva o texto sem as quebras.
 - **Passo de conexão:** número num círculo `accent-subtle`, título e descrição opcional.
 
 ## L12.1 · MCP
@@ -50,7 +51,7 @@ Tudo aqui é desenho. Nenhuma chave real aparece nos quadros: as chaves são `um
   - **Claude Code:** o comando `claude mcp add --transport http …` com o cabeçalho `Authorization`, e a dica do `/mcp`.
   - **Cursor e VS Code:** botão de um clique ("Adicionar ao …") e o alerta de que a chave vai dentro do link.
   - **Outros:** a URL e o JSON com `mcpServers`.
-  - **No celular**, a fileira de abas rola na horizontal.
+  - **No celular**, as abas viram um Select de largura toda, porque as cinco não cabem.
 - **O que a IA consegue ver:** as 23 ferramentas, só de leitura, em dez grupos (tags) e três exemplos de pergunta.
 - **Desligado:** com o `MCP_ENABLED` desligado, a página mostra o alerta de aviso e esconde os passos.
 

@@ -79,6 +79,7 @@ pelo dono são os grupos recolhíveis da navegação do site, com o estado guard
 
 - **Shell:** a visão geral de um site em 1440, 768 e 375, com a sidebar, a barra, o PageHeader do site e a ocupação do
   grid. No exemplo de 1440, só o grupo Tráfego está aberto.
+  - No celular, Editar fica na linha do nome e o seletor de período ocupa a largura toda na linha de baixo.
 - **Erro numa página:** dentro do shell, centralizado, com:
   - o ícone de alerta em `error`;
   - "Ocorreu um erro." e o código do erro, quando existir;

@@ -46,6 +46,15 @@ posicionamento, o espaçamento e o alinhamento. Um quadro bonito fora do grid n�
   foco do elemento que o contém. Todo elemento com fundo, borda, hover com fundo ou anel de foco tem recuo de pelo menos
   8 px nos lados (12 em controles com texto, como segmentos e abas) e 4 em cima e embaixo quando a altura não é fixa.
   Abas sublinhadas também: o recuo fica dentro da aba, e o espaço entre elas vem dele.
+- **Nada cortado no celular** (pedido de 2026-12-12): em 375 px todo elemento se adapta à largura. Nada passa da
+  margem, some por recorte ou rola na horizontal.
+  - Seletor de período, campos, botões principais e blocos de código ocupam a largura toda do conteúdo.
+  - Chips e grupos de botões quebram linha. Código, URLs e caminhos longos também.
+  - Abas: rótulo curto, para caberem todas. Quando não cabem nem assim (cinco opções, por exemplo), viram um Select de
+    largura toda.
+  - Contêiner de campo não recorta (`overflow: visible`): o anel de foco aparece inteiro nos quatro lados, em
+    qualquer largura.
+  - Antes do PNG, conferir os limites de cada camada contra a largura do quadro.
 - **Hover em todo elemento interativo:** tudo o que pode ser tocado, selecionado ou movido tem estado de hover no
   FigCraft e no código (botões, campos, abas, linhas de lista e de tabela, cabeçalhos ordenáveis, chips, tags,
   segmentos, cartões de métrica clicáveis, itens de menu, controles de arrastar). Cada componente interativo é

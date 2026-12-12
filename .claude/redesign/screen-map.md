@@ -83,6 +83,8 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 | E4.7 · UMR-26 | Sessões | `/sessions` | `website-analytics.md` |
 | E4.8 · UMR-27 | Perfil da sessão (página e modal) | `/sessions/{id}`, `?session=` | `website-analytics.md` |
 
+**Layout (L8, UMR-88):** quadros, textos e as quatro mudanças de função aprovadas em [`design/l8-painel-do-site/`](../../design/l8-painel-do-site/README.md). A L8.1 vale para a E4.1 à E4.3, a L8.2 (notas e visão expandida) para a E4.2 e a E4.3, a L8.3 para a E4.4 e a E4.5, a L8.4 para a E4.6 e a L8.5 para a E4.7 e a E4.8.
+
 ## E5 · Análises do site
 
 | Código | Tarefa | URL | Doc |
