@@ -1,0 +1,78 @@
+# L7 · Sites e configurações do site (FigCraft)
+
+Os quadros da L7 (UMR-87) estão em `design/umami-redesign.figcraft`, página Telas, a partir de x 60000 (claro) e
+x 80000 (escuro):
+
+- **L7 · Componentes da lista de sites** e **L7 · Componentes de configurações**;
+- **L7.1 · Lista de sites e "Adicionar site"** (UMR-116): tabela, cartões, carregando, vazio, vazio sem permissão,
+  busca sem resultado e o modal (preencher, domínio inválido, salvando e código);
+- **L7.2 · Configurações do site** (UMR-117): tudo desligado, só mapas de calor e tudo ligado;
+- **L7.3 · Compartilhamento e zona de perigo** (UMR-118): novo link, editar link, excluir link, transferir, redefinir e
+  excluir o site.
+
+Cada estado existe em 1440, 768 e 375, claro e escuro (a tabela não existe em 375). Os PNGs (escala 2) se chamam
+`l7-{1,2,3}-{estado}-{1440,768,375}-{claro,escuro}.png`. As decisões do grooming estão na UMR-87. Aprovado pelo dono em
+2026-12-12.
+
+Tudo aqui é desenho: rotas, API, permissões e coleta ficam iguais. Os quadros usam só domínios `exemplo` e o ID
+`00000000-0000-0000-0000-000000000000`.
+
+## Lista de sites
+
+- **Tabela** é o padrão em 768 px ou mais, com a troca para cartões ao lado da busca. Em 375, só cartões.
+- Colunas: Nome (com favicon), Domínio, Visitantes nos últimos 7 dias (minigráfico), Criado e editar.
+- **Vazio:** ícone, título e um único botão "Adicionar site"; o botão do cabeçalho some. Quem só tem leitura não vê
+  botão nenhum.
+- **Busca sem resultado:** só a mensagem, com a busca ainda visível.
+
+## "Adicionar site" (mudança de função aprovada)
+
+Depois de salvar, **o mesmo modal mostra o código de rastreamento**, com "Copiar" e "Fechar". Hoje isso só existe na
+versão Cloud (`WebsiteAddButton.tsx`). A implementação é da E3.1 (UMR-15). A lista continua sendo atualizada como hoje.
+
+## Configurações do site
+
+- Página única, coluna de 768 px à esquerda, 24 px entre os cartões, sem abas e com a mesma URL. A sidebar é a do site,
+  sem item ativo.
+- **Cabeçalho:** favicon, nome (leva ao painel do site) e domínio. O breadcrumb substitui o link "voltar".
+- **Ordem:** Dados do site, Código de rastreamento, Replays e mapas de calor, Compartilhar, Zona de perigo.
+- **Replays e mapas de calor:** uma chave para cada um, que grava na hora, como hoje. As opções só aparecem com a chave
+  ligada. O código do gravador (`recorder.js`) aparece uma vez só, porque vale para os dois. "Salvar" grava as opções.
+- **Taxa de amostragem:** mostrada em porcentagem (15%). O valor gravado continua em fração (0,15).
+- **Compartilhar:** linhas com abrir, copiar, editar e excluir; em 375, cada link vira um cartão.
+- **Zona de perigo:** cartão próprio, com borda neutra. Redefinir e Excluir usam o botão de perigo. Transferir
+  desabilitado explica o motivo no próprio texto.
+
+## Diálogos
+
+- O formulário de link tem 600 px (tela cheia em 375) e as seções em duas colunas. "Salvar" fica desabilitado sem nome ou
+  sem nenhuma seção marcada. Na edição, o link copiável vem primeiro.
+- As confirmações têm 400 px e viram painel inferior em 375.
+- `RESET` e `DELETE` continuam sendo as palavras digitadas, em qualquer idioma. O botão só libera com a palavra certa.
+- Transferir mostra aqui a escolha do time. Quando o site é de um time, a tela pergunta "Transferir este site para sua
+  conta?", sem o select, como hoje.
+- **Quem transfere (igual a hoje):** site pessoal, quem é dono ou gerente de pelo menos um time; site de time, só o dono
+  do time. O texto do botão desabilitado acompanha o caso. No admin, a linha Transferir não aparece.
+
+## Componentes novos
+
+- **Lista:** Minigráfico (Variando, Outra semana, Sem visitas, Carregando), Linha de site e Cartão de site (Padrão e
+  Hover, mais os de carregando) e Cabeçalho da tabela de sites.
+- **Configurações:** Linha de compartilhamento (Padrão e Hover) e Cartão de compartilhamento.
+- O Slider passa a esticar com a coluna. Nas telas ele é uma cópia solta do componente, porque o FigCraft não deixa mudar
+  a posição do pegador dentro da instância.
+
+## Textos (para a implementação, pelo i18n)
+
+| Onde | Hoje | No layout |
+|---|---|---|
+| Vazio da lista | sem texto próprio | "Adicione seu primeiro site" |
+| Nível de máscara | "strict", "moderate" | "Rigoroso", "Moderado" |
+| Duração máxima | "5 minutes" | "5 minutos" |
+| Amostragem | "Replay sample rate", "Heatmap sample rate" | "Taxa de amostragem", dentro do bloco de cada um |
+| Grupo e chave | "Reproduções" | "Replays" (igual à sidebar aprovada na L5) |
+| Links de compartilhamento | sem descrição | "Quem tem o link vê as estatísticas sem entrar no Umami." |
+| Transferir desabilitado | sem explicação | Site pessoal: "Só quem é dono ou gerente de um time pode transferir o site." Site de time: "Só o dono do time pode transferir o site." |
+
+O termo continua "Código de rastreamento", o que o app já usa. As demais descrições curtas dos quadros também entram
+como mensagens novas.

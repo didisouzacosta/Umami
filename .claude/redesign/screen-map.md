@@ -68,6 +68,8 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 | E3.4 · UMR-18 | Configurações do site: compartilhamentos | idem | `websites.md`, `sharing.md` |
 | E3.5 · UMR-19 | Configurações do site: transferir, resetar e excluir | idem | `websites.md` |
 
+**Layout aprovado (L7, UMR-87):** quadros e textos em [`design/l7-sites/`](../../design/l7-sites/README.md). A L7.1 vale para a E3.1, a L7.2 para a E3.2 e a E3.3, e a L7.3 para a E3.4 e a E3.5. Única mudança de função aprovada: o modal "Adicionar site" mostra o código de rastreamento depois de salvar (E3.1).
+
 ## E4 · Painel do site
 
 | Código | Tarefa | URL (`/websites/{id}` + …) | Doc |
