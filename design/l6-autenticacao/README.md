@@ -1,6 +1,6 @@
 # L6 · Autenticação (FigCraft)
 
-Os quadros da L6 (UMR-86) estão em `design/umami-redesign.figcraft`, página Componentes, a partir de x 40000 (claro) e
+Os quadros da L6 (UMR-86) estão em `design/umami-redesign.figcraft`, página Telas, a partir de x 40000 (claro) e
 x 50000 (escuro):
 
 - **L6 · Componentes de autenticação** e **L6 · Painel de autenticação**;
