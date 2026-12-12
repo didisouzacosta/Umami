@@ -29,7 +29,7 @@ posicionamento, o espaçamento e o alinhamento. Um quadro bonito fora do grid n�
   nível (dentro de um campo < entre campos < entre cartões < entre seções). Na dúvida, o passo maior.
 - **Cantos arredondados em tudo:** botões, campos, chips, cartões, linhas com hover, menus, skeletons e o anel de foco
   têm raio. Escala de raio: 4 (skeleton, foco de texto), 6 (controles pequenos e linhas de lista), 8 (botões, campos, linhas de tabela, áreas
-  internas), 10 (cartões), 999 (selos, avatares redondos, chips). Nada com canto vivo, a não ser divisórias.
+  internas), 10 (cartões), 16 (cartão da autenticação no tablet), 24 (painéis grandes, como o da autenticação), 999 (selos, avatares redondos, chips). Nada com canto vivo, a não ser divisórias.
 - **Cantos como os da Apple** (pedido de 2026-12-11; HIG e *Meet Liquid Glass*, WWDC 2025): três tipos de forma, e
   cada elemento é um deles.
   - **Concêntrica:** a peça encostada perto da borda de um contêiner tem raio interno = raio externo − recuo, para os
