@@ -1,0 +1,50 @@
+.panel {
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+}
+
+/* Título e ferramentas na mesma linha; a descrição embaixo do título. */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 4);
+}
+
+.heading {
+  display: grid;
+  gap: var(--spacing);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-size: var(--ds-text-heading-s);
+  font-weight: 600;
+  letter-spacing: var(--ds-text-heading-s--letter-spacing);
+  line-height: var(--ds-text-heading-s--line-height);
+}
+
+.description {
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+.tools {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  margin-inline-start: auto;
+}
+
+.fullscreen {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  border: none;
+  border-radius: 0;
+}

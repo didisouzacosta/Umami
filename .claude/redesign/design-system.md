@@ -383,6 +383,13 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   `components/common/Avatar` é o da sessão: um círculo com uma das 12 cores `--ds-chart-*`, calculada a partir do ID
   (`src/lib/avatar.ts`). A cor vem por token: quando a paleta da L4.1, com valores próprios no escuro, entrar no
   `tokens.json` (E0.6), o avatar acompanha. O `@dicebear` saiu do projeto.
+- **Cartão (E0.4.1):** o `Panel`. Título e ferramentas na mesma linha, descrição embaixo do título. Recuo de 24 px (16 no
+  celular). Use `title` e `description` do `Panel`, não um `Heading` solto.
+- **Métrica (E0.4.1):** `MetricCard` dentro de `MetricsBar`, que é uma caixa só com divisórias. Valor e rótulo longos
+  quebram linha. Com `onClick` vira botão: hover em `subtle`, selecionado em `accent-subtle`, anel de foco por dentro na
+  barra (ela recorta) e por fora no cartão solto.
+- **Variação (E0.4.1):** `ChangeLabel`. A seta diz o sentido e a cor diz se é bom (`getChange`, em `src/lib/change.ts`;
+  `reverseColors` quando menos é melhor). Sem variação fica cinza, com traço.
 - **Tabela (E0.3.5):** use o `DataTable` de `components/ds/DataTable`, nunca o do zen (`DataColumn` continua vindo do
   zen). O cabeçalho e as linhas usam as mesmas colunas (subgrid), e **nenhuma coluna fica menor que o próprio nome**: a
   `width` em px é o alvo, e o nome manda quando for maior (`src/lib/table-columns.ts`). Se ainda faltar espaço, a

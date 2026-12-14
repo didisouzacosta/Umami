@@ -4,14 +4,14 @@ import {
   type ColumnProps,
   Heading,
   Icon,
-  Row,
   Text,
   Tooltip,
   TooltipTrigger,
 } from '@umami/react-zen';
-import { type ReactNode, useState } from 'react';
+import { type CSSProperties, type ReactNode, useState } from 'react';
 import { useMessages } from '@/components/hooks';
 import { Maximize, X } from '@/components/icons';
+import styles from './Panel.module.css';
 
 export interface PanelProps extends ColumnProps {
   title?: string;
@@ -20,21 +20,12 @@ export interface PanelProps extends ColumnProps {
   toolbar?: ReactNode;
 }
 
-const fullscreenStyles = {
-  position: 'fixed',
-  width: '100vw',
-  height: '100vh',
-  top: 0,
-  left: 0,
-  border: 'none',
-  zIndex: 9999,
-} as any;
-
 export function Panel({
   title,
   description,
   allowFullscreen,
   toolbar,
+  className,
   style,
   children,
   height,
@@ -50,39 +41,59 @@ export function Panel({
 
   return (
     <Column
-      paddingY="6"
-      paddingX={{ base: '3', md: '6' }}
+      paddingY={{ base: '4', md: '6' }}
+      paddingX={{ base: '4', md: '6' }}
       border
-      borderRadius
       backgroundColor="surface"
       position="relative"
-      gap
+      gap="4"
       {...props}
-      style={{ ...style, ...(isFullscreen ? fullscreenStyles : { height, width }) }}
+      className={[styles.panel, isFullscreen && styles.fullscreen, className]
+        .filter(Boolean)
+        .join(' ')}
+      style={isFullscreen ? style : ({ ...style, height, width } as CSSProperties)}
     >
-      {title && <Heading>{title}</Heading>}
-      {description && <Text color="muted">{description}</Text>}
-      {(allowFullscreen || toolbar) && (
-        <Row justifyContent="flex-end" alignItems="center" gap>
-          {toolbar}
-          {allowFullscreen &&
-            (isFullscreen ? (
-              <Button size="sm" variant="quiet" onPress={handleFullscreen}>
-                <Icon>
-                  <X />
-                </Icon>
-              </Button>
-            ) : (
-              <TooltipTrigger delay={0}>
-                <Button size="sm" variant="quiet" onPress={handleFullscreen}>
-                  <Icon>
-                    <Maximize />
-                  </Icon>
-                </Button>
-                <Tooltip>{t(labels.maximize)}</Tooltip>
-              </TooltipTrigger>
-            ))}
-        </Row>
+      {(title || description || toolbar || allowFullscreen) && (
+        <div className={styles.header}>
+          {(title || description) && (
+            <div className={styles.heading}>
+              {title && <Heading className={styles.title}>{title}</Heading>}
+              {description && <Text className={styles.description}>{description}</Text>}
+            </div>
+          )}
+          {(toolbar || allowFullscreen) && (
+            <div className={styles.tools}>
+              {toolbar}
+              {allowFullscreen &&
+                (isFullscreen ? (
+                  <Button
+                    size="sm"
+                    variant="quiet"
+                    aria-label={t(labels.close)}
+                    onPress={handleFullscreen}
+                  >
+                    <Icon>
+                      <X />
+                    </Icon>
+                  </Button>
+                ) : (
+                  <TooltipTrigger delay={0}>
+                    <Button
+                      size="sm"
+                      variant="quiet"
+                      aria-label={t(labels.maximize)}
+                      onPress={handleFullscreen}
+                    >
+                      <Icon>
+                        <Maximize />
+                      </Icon>
+                    </Button>
+                    <Tooltip>{t(labels.maximize)}</Tooltip>
+                  </TooltipTrigger>
+                ))}
+            </div>
+          )}
+        </div>
       )}
       {children}
     </Column>

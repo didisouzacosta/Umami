@@ -1,31 +1,12 @@
 // Regras do `controls.css` (E0.3): o visual dos controles do zen, conferido contra os estados
 // aprovados na L1 (`design/l1-componentes/README.md`).
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { parseCssRules, readSource, stripCssComments } from '@/test/css-rules';
 
-// O vitest roda a partir da raiz do repositório.
-const appPath = (file: string) => join(process.cwd(), 'src/app', file);
-const read = (file: string) =>
-  existsSync(appPath(file)) ? readFileSync(appPath(file), 'utf8') : '';
+const read = (file: string) => readSource(`src/app/${file}`);
 
-const css = read('controls.css').replace(/\/\*[\s\S]*?\*\//g, '');
-
-type Rule = { selector: string; declarations: Record<string, string> };
-
-const rules: Rule[] = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]) => ({
-  // O formatador quebra linhas dentro dos parênteses.
-  selector: selector
-    .replace(/\s+/g, ' ')
-    .replace(/\( | \)/g, m => m.trim())
-    .trim(),
-  declarations: Object.fromEntries(
-    [...body.matchAll(/([\w-]+)\s*:\s*([^;]+);/g)].map(([, name, value]) => [
-      name,
-      value.replace(/\s+/g, ' ').trim(),
-    ]),
-  ),
-}));
+const css = stripCssComments(read('controls.css'));
+const rules = parseCssRules(css);
 
 // Junta as declarações das regras cujo seletor tem todos os trechos e nenhum outro estado.
 const STATES = [':hover', ':active', ':focus-visible', ':disabled', '[data-loading]'];
@@ -290,9 +271,7 @@ describe('campo', () => {
         ...rules.filter(r => r.selector === ':where([data-field])').map(r => r.declarations),
       ),
     ).toMatchObject({ 'font-weight': '400' });
-    expect(
-      readFileSync(join(process.cwd(), 'src/components/common/MultiSelect.tsx'), 'utf8'),
-    ).toContain('data-field=');
+    expect(readSource('src/components/common/MultiSelect.tsx')).toContain('data-field=');
   });
 });
 
@@ -506,10 +485,7 @@ describe('luz de status', () => {
 
   // O zen não marca o StatusLight com data-slot: se ele mudar estas classes, o halo some.
   it('o zen ainda usa as classes do seletor', () => {
-    const zen = readFileSync(
-      join(process.cwd(), 'node_modules/@umami/react-zen/dist/index.mjs'),
-      'utf8',
-    );
+    const zen = readSource('node_modules/@umami/react-zen/dist/index.mjs');
 
     expect(zen).toContain('className: "relative w-3 h-3"');
     expect(zen).toContain('cn("w-2 h-2", variantColors[variant])');

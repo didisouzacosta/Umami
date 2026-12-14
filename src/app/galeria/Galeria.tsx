@@ -6,6 +6,7 @@ import { ThemeButton } from '@umami/react-zen';
 import type { ReactNode } from 'react';
 import { BotaoDeIconeSection, BotaoSection } from './botoes';
 import { CampoDeFormularioSection, CampoSection, MultiSelectSection } from './campos';
+import { BarraDeMetricasSection, CartaoSection, MetricaSection, VariacaoSection } from './cartoes';
 import styles from './galeria.module.css';
 import {
   AvatarDeSessaoSection,
@@ -81,6 +82,18 @@ export function Galeria() {
       </Section>
       <Section id="avatar-de-sessao" title="Avatar de sessão">
         <AvatarDeSessaoSection />
+      </Section>
+      <Section id="variacao" title="Variação">
+        <VariacaoSection />
+      </Section>
+      <Section id="cartao" title="Cartão">
+        <CartaoSection />
+      </Section>
+      <Section id="cartao-de-metrica" title="Cartão de métrica">
+        <MetricaSection />
+      </Section>
+      <Section id="barra-de-metricas" title="Barra de métricas">
+        <BarraDeMetricasSection />
       </Section>
     </main>
   );

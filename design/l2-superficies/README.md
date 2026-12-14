@@ -17,7 +17,7 @@ escala de raio documentada (2, 4, 6, 8, 10, 12, 14, 18 e cápsula).
 **Hover em tudo que se toca:** linha de lista, linha de tabela, célula de cabeçalho ordenável, troca de visão,
 cartão de métrica e abas têm variante de hover nos dois quadros.
 
-## L2.1 · Cartão e cartão de métrica (aguardando aprovação)
+## L2.1 · Cartão e cartão de métrica (aprovado)
 
 `l2-1-cartoes-claro.png`, `l2-1-cartoes-escuro.png`
 
@@ -31,8 +31,10 @@ cartão de métrica e abas têm variante de hover nos dois quadros.
   padrão). Propriedades: Rótulo, Valor, Dica, Variação.
 - O botão de tela cheia é uma instância do botão de ícone da L1 (quiet sm) com o ícone trocado pela propriedade
   **Ícone** (troca de instância), que o conjunto da L1 ganhou nesta tarefa. A aparência da L1 não mudou.
+- **No código (E0.4.1):** `src/components/common/Panel.tsx`, `src/components/metrics/MetricCard.tsx` e
+  `ChangeLabel.tsx`. A porcentagem continua inteira, como hoje. No celular o recuo do cartão é de 16 px (L4.3).
 
-## L2.2 · Lista, tabela, paginação e DataGrid (aguardando aprovação)
+## L2.2 · Lista, tabela, paginação e DataGrid (aprovado)
 
 `l2-2-tabelas-claro.png`, `l2-2-tabelas-escuro.png`
 
@@ -50,7 +52,7 @@ cartão de métrica e abas têm variante de hover nos dois quadros.
 - **Celular (375 px):** cada linha vira um cartão de linha (nome, ações e campos com rótulo 12 px `fg-muted` sobre o
   valor 13 px). Sem a troca de visão, porque no celular os cartões já são forçados.
 
-## L2.3 · Abas, rótulo e valor, estados vazios e skeleton (aguardando aprovação)
+## L2.3 · Abas, rótulo e valor, estados vazios e skeleton (aprovado)
 
 `l2-3-estados-claro.png`, `l2-3-estados-escuro.png`
 
