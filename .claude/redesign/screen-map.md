@@ -132,7 +132,7 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 |---|---|---|---|
 | E7.1 · UMR-55 | Preferências | `/settings/preferences` | `settings-teams-admin.md` |
 | E7.2 · UMR-56 | Perfil | `/settings/profile` | idem |
-| E7.3 · UMR-57 | Segurança: senha e 2FA | `/settings/security` | idem, `auth.md` |
+| E7.3 · UMR-57 | Segurança: 2FA e sessões | `/settings/security` | idem, `auth.md` |
 | E7.4 · UMR-58 | Chaves de API | `/settings/api-keys` | idem |
 | E7.5 · UMR-59 | Times: lista, criar e entrar | `/settings/teams`, `/teams` | idem |
 | E7.6 · UMR-60 | Time: configurações e membros | `/settings/teams/{id}`, `/admin/teams/{id}` | idem |
@@ -141,6 +141,8 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 | E7.9 · UMR-63 | Admin: sites | `/admin/websites` | idem |
 | E7.10 · UMR-64 | Admin: times | `/admin/teams` | idem |
 | E7.11 · UMR-65 | Admin: segurança | `/admin/security` | idem |
+
+**Layout (L11, UMR-91):** quadros, textos e as mudanças de função aprovadas em [`design/l11-configuracoes-admin-compartilhamento/`](../../design/l11-configuracoes-admin-compartilhamento/README.md). A L11.1 vale para a E7.1 à E7.4, a L11.2 para a E7.5 e a E7.6, e a L11.3 para a E7.6 (no admin) e a E7.7 à E7.11. Na interface, *team* é "equipe". Não há senha: a troca de senha saiu na UMI-4.6.
 
 **Conexões (funcionalidade nova).** O grupo Conexões da sidebar de Configurações tem Chaves de API (E7.4, que muda de grupo e vem primeiro, com a mesma URL), MCP, SDKs e API. As três páginas novas foram desenhadas na L12 (UMR-108; quadros em [`design/l12-conexoes/`](../../design/l12-conexoes/README.md)) e são implementadas na UMI-30, não numa tarefa `E*`:
 
@@ -156,6 +158,8 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 |---|---|---|---|
 | E8.1 · UMR-66 | Share de site | `/share/{slug}/…` | `sharing.md` |
 | E8.2 · UMR-67 | Share de board, link e pixel | `/share/{slug}` | `sharing.md` |
+
+**Layout (L11.4, UMR-137):** quadros, textos e a página do link que não existe mais em [`design/l11-configuracoes-admin-compartilhamento/`](../../design/l11-configuracoes-admin-compartilhamento/README.md#páginas-compartilhadas-l114).
 
 ## E9 · Limpeza
 

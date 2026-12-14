@@ -37,7 +37,9 @@ pelo dono são os grupos recolhíveis da navegação do site, com o estado guard
   - **à esquerda:** favicon e, em coluna, a cápsula "N online" da L4.3, o nome (24 px SemiBold) e o domínio em
     `fg-muted`;
   - **à direita:** o período e Editar, como botão de ícone;
-  - **abaixo:** o filtro e os chips.
+  - **abaixo:** o filtro e os chips;
+  - **no tablet (refeito na L11):** Editar fica na linha do nome, o período na linha do filtro, à direita, e os chips na
+    linha de baixo.
 - **Exemplos de ocupação:** cartões em 3, 4, 6 e 12 colunas.
 
 ## L5.2 · Componentes do shell

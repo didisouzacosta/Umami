@@ -40,6 +40,16 @@
 - **2FA obrigatório:** global (`/admin/security`), por time (no admin do time) ou por usuário. Sem `TWO_FACTOR_ENCRYPTION_KEY`, mostra o erro de configuração e desabilita o switch.
 - Código morto ou duplicado: `SettingsButton`, `ProfileButton`, `AdminWebsitePage`, `TeamWebsitesDataTable`, `WebsiteMenu`, `/settings/websites` (órfã) e `/teams` (repete `/settings/teams`). O redesign não precisa redesenhá-los; a limpeza deles é decidida na etapa final.
 
+## Mudanças aprovadas no redesign (L11, ainda não implementadas)
+
+O layout está em [`design/l11-configuracoes-admin-compartilhamento/`](../../design/l11-configuracoes-admin-compartilhamento/README.md). As mudanças entram com as tarefas E7:
+
+- **Preferências:** "Redefinir" só quando o valor difere do padrão, e o aviso de que valem só naquele navegador.
+- **2FA da conta:** botão "Ativar" ou "Desativar" no lugar do switch. Os textos deixam de falar em senha.
+- **Excluir usuário:** lista o que vai junto e pede `DELETE`. Na própria linha, a ação some.
+- **Código de acesso novo:** aviso de que o antigo para de funcionar ao salvar e de que os membros continuam.
+- **Membros:** editar e remover somem nos casos que a API recusa (papel igual ou maior).
+
 ## Testes existentes
 
 - Unitários: `AdminTeamsTable.test.tsx` e os testes de rota de `api/users` e `api/me/sessions/revoke`. Saíram `ProfileSettings.test.tsx`, `PasswordEditForm.test.tsx` e `UserSecurityPage.test.tsx` (do upstream, quebraram na UMI-4.5 e 4.6).
