@@ -429,6 +429,17 @@ const COMPONENTS = {
     width: 854,
     height: 300,
   },
+  periodo: { ...L4_FILTERS, x: 73, y: 179, width: 930, height: 483 },
+  // No celular vale a tela da L8.1: largura toda e rótulo no centro.
+  'periodo-compacto': {
+    dir: 'l8-painel-do-site',
+    image: 'l8-1-visao-geral-dados-375',
+    scale: 2,
+    x: 16,
+    y: 176,
+    width: 343,
+    height: 36,
+  },
 };
 // Cada componente do bloco, para achar o pior.
 const CELLS = ':scope > * > :not(form), :scope form > *';

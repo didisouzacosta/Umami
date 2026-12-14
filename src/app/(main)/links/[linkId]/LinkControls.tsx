@@ -25,7 +25,7 @@ export function LinkControls({
 
   return (
     <Column gap>
-      <Row alignItems="center" justifyContent="space-between" gap="3">
+      <Row alignItems="center" justifyContent="space-between" gap="3" wrap="wrap">
         {showFilter ? <WebsiteFilterButton websiteId={websiteId} /> : <div />}
         {allowDateFilter && <WebsiteDateFilter websiteId={websiteId} showAllTime={false} />}
         {allowDownload && <ExportButton websiteId={websiteId} />}
