@@ -2,7 +2,6 @@ import { isSameDay } from 'date-fns';
 import { type ReactNode, useCallback, useMemo } from 'react';
 import type { ChartAnnotation } from '@/components/charts/ChartAnnotationMarkers';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
-import { ChartSkeleton } from '@/components/ds/Skeleton';
 import {
   useBarDrillDown,
   useDateParameters,
@@ -145,17 +144,15 @@ export function WebsiteChart({
     [toUtc, onAnnotationMoreClick, unit],
   );
 
+  const isBusy = isLoading || isFetching;
+
+  // O cabeçalho fica enquanto carrega: trocar a unidade pelo teclado não perde o foco.
   return (
-    <LoadingPanel
-      data={data}
-      isFetching={isFetching}
-      isLoading={isLoading}
-      error={error}
-      skeleton={<ChartSkeleton />}
-    >
+    <LoadingPanel data={data} error={isBusy ? undefined : error}>
       <PageviewsChart
         key={value}
         data={chartData}
+        isLoading={isBusy}
         legendActions={legendActions}
         minDate={startDate}
         maxDate={endDate}

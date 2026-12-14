@@ -502,3 +502,42 @@
   max-width: calc(var(--spacing) * 160);
   gap: calc(var(--spacing) * 4);
 }
+
+/* Quadros da L4.1: o gráfico em 1294 px, a comparação em 610 e os estados de 300 de altura. */
+.chartCard {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--spacing) * 6);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background: var(--zen-surface);
+}
+
+.chartCard:has(.chartTooltip) {
+  width: calc(var(--spacing) * 323.5);
+}
+
+/* No quadro, sobre a barra das 18h. */
+.chartTooltip {
+  position: absolute;
+  top: calc(var(--spacing) * 31);
+  left: calc(var(--spacing) * 243);
+}
+
+.comparison {
+  width: calc(var(--spacing) * 152.5);
+}
+
+/* O quadro encosta a primeira e a última barra na borda; o Chart.js deixa meio vão de cada lado. */
+.comparison > div > :last-child {
+  margin-inline: calc(var(--spacing) * -3);
+}
+
+.chartStates {
+  display: grid;
+  width: calc(var(--spacing) * 213.5);
+  height: calc(var(--spacing) * 75);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 6);
+}
