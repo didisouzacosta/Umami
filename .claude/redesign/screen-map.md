@@ -22,7 +22,7 @@ Cada linha é uma tarefa no Kaneo (projeto **Umami · Redesign do painel**, `UMR
                 design,   seções)         edição)       edição)     │  chaves de API)
                 edição)       │                                     ├ /admin/* (usuários, sites,
                               └▶ /websites/{id}/settings            │  times, segurança)
-                                 (dados, código, replay,            ├ idioma / tema
+                                 (dados, código, mapas de calor,    ├ idioma / tema
                                   shares, perigo)                   └ /logout ──▶ /login
 Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de página
 ```
@@ -64,7 +64,7 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 |---|---|---|---|
 | E3.1 · UMR-15 | Lista de sites e "Add website" | `/websites` | `websites.md` |
 | E3.2 · UMR-16 | Configurações do site: dados gerais e código de rastreio | `/websites/{id}/settings` | `websites.md` |
-| E3.3 · UMR-17 | Configurações do site: replay e heatmap | idem | `websites.md` |
+| E3.3 · UMR-17 | Configurações do site: mapas de calor (o replay sai na UMI-43) | idem | `websites.md` |
 | E3.4 · UMR-18 | Configurações do site: compartilhamentos | idem | `websites.md`, `sharing.md` |
 | E3.5 · UMR-19 | Configurações do site: transferir, resetar e excluir | idem | `websites.md` |
 
@@ -100,11 +100,13 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 | E5.9 · UMR-36 | Desempenho | `/performance` | `reports.md` |
 | E5.10 · UMR-37 | Erros: lista | `/errors` | `reports.md` |
 | E5.11 · UMR-38 | Erros: detalhe | `/errors/{issueId}` | `reports.md` |
-| E5.12 · UMR-39 | Gravações: lista e salvas | `/replays` | `reports.md` |
-| E5.13 · UMR-40 | Gravações: player | `/replays/{id}`, `?replay=` | `reports.md` |
+| ~~E5.12 · UMR-39~~ | Gravações: lista e salvas. **Cancelada:** o replay sai do produto (UMI-43) | ~~`/replays`~~ | `reports.md` |
+| ~~E5.13 · UMR-40~~ | Gravações: player. **Cancelada** (UMI-43) | ~~`/replays/{id}`~~ | `reports.md` |
 | E5.14 · UMR-41 | Mapas de calor | `/heatmaps` | `reports.md` |
 | E5.15 · UMR-42 | Segmentos | `/segments` | `reports.md` |
 | E5.16 · UMR-43 | Coortes | `/cohorts` | `reports.md` |
+
+**Layout (L9, UMR-89):** quadros, textos e as mudanças de função aprovadas em [`design/l9-analises-do-site/`](../../design/l9-analises-do-site/README.md). A L9.1 vale para a E5.2 e a E5.3, a L9.2 para a E5.1, a E5.4 e a E5.5, a L9.3 para a E5.6 à E5.8, a L9.4 para a E5.9 à E5.11, a L9.5 para a E5.14 e a L9.6 para a E5.15 e a E5.16.
 
 ## E6 · Links, pixels, boards e painel pessoal
 

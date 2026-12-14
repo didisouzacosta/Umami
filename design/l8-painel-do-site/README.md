@@ -88,13 +88,8 @@ Rotas, API, queries e estado na URL ficam iguais. Os quadros usam só sites, cam
   direita, as abas. Cada coluna rola sozinha.
 - **768:** uma coluna, com os dados em 4 colunas e as abas embaixo. **375:** tela inteira, com rolagem.
 - **Registro de atividades:** por dia, com um ponto da cor de cada visita.
-- **Replays:** o reprodutor fica acima da tabela quando um replay é escolhido.
 - **Página própria** (`/sessions/[sessionId]`): o mesmo conteúdo em cartões, sem "Excluir" nem "Fechar", como hoje.
 - "Sessões vinculadas" só aparece com mais de uma.
-
-## Componentes novos
-
-- **Ícone reproduzir** (lucide `Play`), no grupo "Ícones de navegação".
 
 ## Textos (para a implementação, pelo i18n)
 
@@ -109,5 +104,5 @@ Rotas, API, queries e estado na URL ficam iguais. Os quadros usam só sites, cam
 | Propriedade numérica | "Median" (fixo) | "Mediana" |
 | Propriedade de data | "Top weekday", "Top date", "Earliest date", "Latest date" (fixos) | "Dia mais comum", "Data mais comum", "Primeira data", "Última data" |
 | Excluir nota | "Tem certeza de que deseja excluir Nota?" | "Excluir a nota?" e a consequência |
-| Excluir sessão | "Tem certeza de que deseja excluir Sessão?" | "Excluir a sessão?" e "Visualizações, eventos e replays desta sessão são apagados. Isso não pode ser desfeito." |
+| Excluir sessão | "Tem certeza de que deseja excluir Sessão?" | "Excluir a sessão?" e "Visualizações e eventos desta sessão são apagados. Isso não pode ser desfeito." |
 | Propriedades sem escolha | nada | "Escolha um evento para ver as propriedades", "Escolha uma propriedade para ver os valores" |
