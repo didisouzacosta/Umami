@@ -91,7 +91,15 @@ Todas são `raised`, com a sombra `shadow-overlay`.
 - **No código (E0.5.3):** `components/ds/Modal.tsx` e `ProgressBar.tsx`, usados por todo `DialogButton`, com a forma
   de cada largura em `lib/modal.ts`. A opção `fillPhone` abre qualquer tamanho na tela cheia da L4.2, com 16 de
   margem. Os modais ainda montados à mão ganham só a moldura, em `src/app/modals.css`. A confirmação fica para a
-  UMR-150 e o estado de erro, para a UMR-151.
+  UMR-150.
+- **No código (E0.5.5, UMR-151):** `components/ds/ModalForm.tsx`, usado por todo formulário que abre em modal. Os
+  rótulos e bloqueios de cada estado estão em `lib/modal-form.ts`.
+  - **Campos:** 16 px entre eles; enquanto envia, um `fieldset` trava todos de uma vez.
+  - **Rótulo:** salvar vira "Salvando" e, depois de uma falha, "Tentar de novo". Os outros botões (Entrar,
+    Transferir) mantêm o rótulo, com o indicador.
+  - **Erro:** o alerta mostra a mensagem de hoje, e o foco volta no "Tentar de novo".
+  - **Em página:** os formulários de quadro, link e pixel ficam como eram, com os botões no fim e sem rodapé.
+  - **Chave de API criada:** alerta de aviso, a chave com o botão de copiar e "Fechar" no rodapé. Aparece uma vez só.
 
 ## L3.3 · Menu, tooltip, popover e gaveta (aprovada)
 

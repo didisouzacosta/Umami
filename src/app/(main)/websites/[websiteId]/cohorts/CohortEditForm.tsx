@@ -1,17 +1,6 @@
-import {
-  Button,
-  Column,
-  Form,
-  FormButtons,
-  FormField,
-  FormSubmitButton,
-  Grid,
-  Label,
-  Loading,
-  Text,
-  TextField,
-} from '@umami/react-zen';
+import { Column, FormField, Grid, Label, Loading, Text, TextField } from '@umami/react-zen';
 import { useEffect, useState } from 'react';
+import { ModalForm } from '@/components/ds/ModalForm';
 import { useMessages, useUpdateQuery, useWebsiteCohortQuery } from '@/components/hooks';
 import { ActionSelect } from '@/components/input/ActionSelect';
 import { DateFilter } from '@/components/input/DateFilter';
@@ -40,7 +29,7 @@ export function CohortEditForm({
     setCurrentMatch((data?.parameters as any)?.match || 'all');
   }, [data]);
 
-  const { mutateAsync, error, isPending, touch, toast } = useUpdateQuery(
+  const { mutateAsync, error, touch, toast } = useUpdateQuery(
     `/websites/${websiteId}/segments${cohortId ? `/${cohortId}` : ''}`,
     {
       type: 'cohort',
@@ -77,8 +66,9 @@ export function CohortEditForm({
   };
 
   return (
-    <Form
+    <ModalForm
       error={getErrorMessage(error)}
+      onClose={onClose}
       onSubmit={handleSubmit}
       defaultValues={data || defaultValues}
     >
@@ -130,18 +120,9 @@ export function CohortEditForm({
                 />
               </FormField>
             </Column>
-
-            <FormButtons>
-              <Button isDisabled={isPending} onPress={onClose}>
-                {t(labels.cancel)}
-              </Button>
-              <FormSubmitButton variant="primary" data-test="button-submit" isDisabled={isPending}>
-                {t(labels.save)}
-              </FormSubmitButton>
-            </FormButtons>
           </Column>
         );
       }}
-    </Form>
+    </ModalForm>
   );
 }

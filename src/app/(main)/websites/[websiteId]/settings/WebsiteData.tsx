@@ -7,6 +7,7 @@ import {
   useNavigation,
   useUserTeamsQuery,
 } from '@/components/hooks';
+import { DialogButton } from '@/components/input/DialogButton';
 import { ROLES } from '@/lib/constants';
 import { WebsiteDeleteForm } from './WebsiteDeleteForm';
 import { WebsiteResetForm } from './WebsiteResetForm';
@@ -50,16 +51,16 @@ export function WebsiteData({ websiteId, onSave }: { websiteId: string; onSave?:
     <Column gap="6">
       {!isAdmin && (
         <ActionForm label={t(labels.transferWebsite)} description={t(messages.transferWebsite)}>
-          <DialogTrigger>
-            <Button isDisabled={!canTransferWebsite}>{t(labels.transfer)}</Button>
-            <Modal>
-              <Dialog title={t(labels.transferWebsite)} style={{ width: 400 }}>
-                {({ close }) => (
-                  <WebsiteTransferForm websiteId={websiteId} onSave={handleSave} onClose={close} />
-                )}
-              </Dialog>
-            </Modal>
-          </DialogTrigger>
+          <DialogButton
+            label={t(labels.transfer)}
+            title={t(labels.transferWebsite)}
+            size="P"
+            isDisabled={!canTransferWebsite}
+          >
+            {({ close }) => (
+              <WebsiteTransferForm websiteId={websiteId} onSave={handleSave} onClose={close} />
+            )}
+          </DialogButton>
         </ActionForm>
       )}
 

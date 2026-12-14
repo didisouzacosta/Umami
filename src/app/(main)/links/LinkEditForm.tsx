@@ -1,15 +1,6 @@
-import {
-  Button,
-  Form,
-  FormField,
-  FormSubmitButton,
-  Grid,
-  Icon,
-  Loading,
-  Row,
-  TextField,
-} from '@umami/react-zen';
+import { Button, FormField, Grid, Icon, Loading, TextField } from '@umami/react-zen';
 import { useState } from 'react';
+import { ModalForm } from '@/components/ds/ModalForm';
 import { useConfig, useLinkQuery, useMessages } from '@/components/hooks';
 import { useUpdateQuery } from '@/components/hooks/queries/useUpdateQuery';
 import { RefreshCw } from '@/components/icons';
@@ -31,7 +22,7 @@ export function LinkEditForm({
   onClose?: () => void;
 }) {
   const { t, labels, messages, getErrorMessage } = useMessages();
-  const { mutateAsync, error, isPending, touch, toast } = useUpdateQuery(
+  const { mutateAsync, error, touch, toast } = useUpdateQuery(
     linkId ? `/links/${linkId}` : '/links',
     {
       id: linkId,
@@ -69,9 +60,10 @@ export function LinkEditForm({
   }
 
   return (
-    <Form
+    <ModalForm
       onSubmit={handleSubmit}
       error={getErrorMessage(error)}
+      onClose={onClose}
       defaultValues={{ slug: defaultSlug, ...data }}
     >
       {({ setValue, watch }) => {
@@ -130,18 +122,9 @@ export function LinkEditForm({
               isReadOnly
               allowCopy
             />
-
-            <Row justifyContent="flex-end" paddingTop="3" gap="3">
-              {onClose && (
-                <Button isDisabled={isPending} onPress={onClose}>
-                  {t(labels.cancel)}
-                </Button>
-              )}
-              <FormSubmitButton>{t(labels.save)}</FormSubmitButton>
-            </Row>
           </>
         );
       }}
-    </Form>
+    </ModalForm>
   );
 }

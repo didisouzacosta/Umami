@@ -2,11 +2,8 @@ import {
   Button,
   Checkbox,
   Column,
-  Form,
-  FormButtons,
   FormField,
   FormFieldArray,
-  FormSubmitButton,
   Grid,
   Icon,
   ListSeparator,
@@ -16,6 +13,7 @@ import {
   TextField,
 } from '@umami/react-zen';
 import { Fragment, useState } from 'react';
+import { ModalForm } from '@/components/ds/ModalForm';
 import {
   useApi,
   useFunnelDefinitionQuery,
@@ -168,7 +166,7 @@ export function FunnelEditForm({
 }) {
   const { t, labels } = useMessages();
   const { data, isLoading } = useFunnelDefinitionQuery(websiteId, id);
-  const { mutateAsync, error, isPending, touch } = useUpdateQuery(
+  const { mutateAsync, error, touch } = useUpdateQuery(
     `/websites/${websiteId}/funnels${id ? `/${id}` : ''}`,
   );
 
@@ -206,7 +204,12 @@ export function FunnelEditForm({
   };
 
   return (
-    <Form onSubmit={handleSubmit} error={error?.message} defaultValues={defaultValues}>
+    <ModalForm
+      onSubmit={handleSubmit}
+      error={error?.message}
+      onClose={onClose}
+      defaultValues={defaultValues}
+    >
       <FormField name="name" label={t(labels.name)} rules={{ required: t(labels.required) }}>
         <TextField autoFocus />
       </FormField>
@@ -265,12 +268,6 @@ export function FunnelEditForm({
           );
         }}
       </FormFieldArray>
-      <FormButtons style={{ paddingBottom: '16px' }}>
-        <Button onPress={onClose} isDisabled={isPending}>
-          {t(labels.cancel)}
-        </Button>
-        <FormSubmitButton>{t(labels.save)}</FormSubmitButton>
-      </FormButtons>
-    </Form>
+    </ModalForm>
   );
 }

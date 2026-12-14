@@ -1,21 +1,15 @@
-import {
-  Button,
-  Dialog,
-  Icon,
-  Modal,
-  Row,
-} from '@umami/react-zen';
-import { useState } from 'react';
-import { ControlledDialog } from '@/components/common/ControlledDialog';
-import { ConfirmationForm } from '@/components/common/ConfirmationForm';
-import { useDeleteQuery, useMessages, useMobile, useModified } from '@/components/hooks';
+import { Button, Dialog, Icon, Modal, Row } from '@umami/react-zen';
 import { Edit, Trash } from 'lucide-react';
+import { useState } from 'react';
+import { ConfirmationForm } from '@/components/common/ConfirmationForm';
+import { ControlledDialog } from '@/components/common/ControlledDialog';
+import { useDeleteQuery, useMessages, useModified } from '@/components/hooks';
+import { DialogButton } from '@/components/input/DialogButton';
 import { SharedSharesTable } from '@/components/share/SharedSharesTable';
 import { ShareEditForm } from './ShareEditForm';
 
 export function SharesTable({ data = [] }: { data?: any[] }) {
   const { t, labels } = useMessages();
-  const { isMobile } = useMobile();
   const [editShareId, setEditShareId] = useState<string | null>(null);
   const [deleteShare, setDeleteShare] = useState<{ id: string; slug: string } | null>(null);
 
@@ -42,24 +36,16 @@ export function SharesTable({ data = [] }: { data?: any[] }) {
           </Row>
         )}
       />
-      <ControlledDialog>
-        <Modal isOpen={!!editShareId} onOpenChange={isOpen => !isOpen && setEditShareId(null)}>
-          <Dialog
-            title={t(labels.share)}
-            style={{
-              width: isMobile ? '100%' : '600px',
-              height: isMobile ? '100%' : undefined,
-              maxHeight: isMobile ? '100%' : 'min(80dvh, calc(100dvh - 40px))',
-              overflowY: 'auto',
-              padding: '32px',
-            }}
-          >
-            {editShareId && (
-              <ShareEditForm shareId={editShareId} onClose={() => setEditShareId(null)} />
-            )}
-          </Dialog>
-        </Modal>
-      </ControlledDialog>
+      <DialogButton
+        title={t(labels.share)}
+        size="M"
+        isOpen={!!editShareId}
+        onOpenChange={isOpen => !isOpen && setEditShareId(null)}
+      >
+        {editShareId && (
+          <ShareEditForm shareId={editShareId} onClose={() => setEditShareId(null)} />
+        )}
+      </DialogButton>
       {deleteShare && (
         <ShareDeleteDialog
           share={deleteShare}

@@ -1,11 +1,5 @@
-import {
-  Button,
-  Form,
-  FormButtons,
-  FormField,
-  FormSubmitButton,
-  TextField,
-} from '@umami/react-zen';
+import { FormField, TextField } from '@umami/react-zen';
+import { ModalForm } from '@/components/ds/ModalForm';
 import { useMessages, useUpdateQuery } from '@/components/hooks';
 
 export function TeamJoinForm({ onSave, onClose }: { onSave: () => void; onClose: () => void }) {
@@ -23,7 +17,12 @@ export function TeamJoinForm({ onSave, onClose }: { onSave: () => void; onClose:
   };
 
   return (
-    <Form onSubmit={handleSubmit} error={getErrorMessage(error)}>
+    <ModalForm
+      onSubmit={handleSubmit}
+      error={getErrorMessage(error)}
+      onClose={onClose}
+      submitLabel={t(labels.join)}
+    >
       <FormField
         label={t(labels.accessCode)}
         name="accessCode"
@@ -31,10 +30,6 @@ export function TeamJoinForm({ onSave, onClose }: { onSave: () => void; onClose:
       >
         <TextField autoComplete="off" />
       </FormField>
-      <FormButtons>
-        <Button onPress={onClose}>{t(labels.cancel)}</Button>
-        <FormSubmitButton variant="primary">{t(labels.join)}</FormSubmitButton>
-      </FormButtons>
-    </Form>
+    </ModalForm>
   );
 }

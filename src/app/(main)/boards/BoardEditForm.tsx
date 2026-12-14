@@ -1,16 +1,5 @@
-import {
-  Box,
-  Button,
-  Form,
-  FormField,
-  FormSubmitButton,
-  ListItem,
-  Loading,
-  Row,
-  Select,
-  Text,
-  TextField,
-} from '@umami/react-zen';
+import { Box, FormField, ListItem, Loading, Select, Text, TextField } from '@umami/react-zen';
+import { ModalForm } from '@/components/ds/ModalForm';
 import { useBoardQuery, useMessages, useNavigation, useUpdateQuery } from '@/components/hooks';
 import { LinkSelect } from '@/components/input/LinkSelect';
 import { PixelSelect } from '@/components/input/PixelSelect';
@@ -59,7 +48,7 @@ export function BoardEditForm({
   const { teamId: navigationTeamId } = useNavigation();
   const resolvedTeamId = teamId ?? navigationTeamId;
   const { data: board, isLoading } = useBoardQuery(boardId || '');
-  const { mutateAsync, error, isPending, touch, toast } = useUpdateQuery(
+  const { mutateAsync, error, touch, toast } = useUpdateQuery(
     boardId ? `/boards/${boardId}` : '/boards',
     {
       id: boardId,
@@ -88,7 +77,12 @@ export function BoardEditForm({
   }
 
   return (
-    <Form onSubmit={handleSubmit} error={getErrorMessage(error)} values={values}>
+    <ModalForm
+      onSubmit={handleSubmit}
+      error={getErrorMessage(error)}
+      onClose={onClose}
+      values={values}
+    >
       {({ watch, setValue }) => {
         const type = watch('type') as BoardType;
         const entityId = watch('entityId') as string;
@@ -178,17 +172,9 @@ export function BoardEditForm({
                 </Box>
               </FormField>
             )}
-            <Row justifyContent="flex-end" paddingTop="3" gap="3">
-              {onClose && (
-                <Button isDisabled={isPending} onPress={onClose}>
-                  {t(labels.cancel)}
-                </Button>
-              )}
-              <FormSubmitButton isDisabled={isPending}>{t(labels.save)}</FormSubmitButton>
-            </Row>
           </>
         );
       }}
-    </Form>
+    </ModalForm>
   );
 }

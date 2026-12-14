@@ -1,16 +1,7 @@
-import {
-  Button,
-  Column,
-  DatePicker,
-  Form,
-  FormButtons,
-  FormField,
-  FormSubmitButton,
-  Text,
-  TextField,
-} from '@umami/react-zen';
+import { Column, DatePicker, FormField, Text, TextField } from '@umami/react-zen';
 import { startOfDay } from 'date-fns';
 import { useMemo, useState } from 'react';
+import { ModalForm } from '@/components/ds/ModalForm';
 import { useLocale, useMessages, useTimezone, useUpdateQuery } from '@/components/hooks';
 
 export interface Annotation {
@@ -42,7 +33,7 @@ export function AnnotationEditForm({
   );
   const [date, setDate] = useState<Date>(startOfDay(initialDate));
 
-  const { mutateAsync, error, isPending, touch, toast } = useUpdateQuery(
+  const { mutateAsync, error, touch, toast } = useUpdateQuery(
     `/websites/${websiteId}/annotations${annotation ? `/${annotation.id}` : ''}`,
   );
 
@@ -65,8 +56,9 @@ export function AnnotationEditForm({
   };
 
   return (
-    <Form
+    <ModalForm
       error={getErrorMessage(error)}
+      onClose={onClose}
       onSubmit={handleSubmit}
       defaultValues={{ note: annotation?.note || '' }}
     >
@@ -108,18 +100,9 @@ export function AnnotationEditForm({
                 {noteLength} / 500
               </Text>
             </Column>
-
-            <FormButtons>
-              <Button isDisabled={isPending} onPress={onClose}>
-                {t(labels.cancel)}
-              </Button>
-              <FormSubmitButton variant="primary" isDisabled={isPending}>
-                {t(labels.save)}
-              </FormSubmitButton>
-            </FormButtons>
           </Column>
         );
       }}
-    </Form>
+    </ModalForm>
   );
 }

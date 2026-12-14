@@ -325,6 +325,7 @@ const COMPONENTS = {
   'modal-no-fundo': { ...L3_MODAL, x: 73, y: 1239, width: 1296, height: 480 },
   'barra-de-progresso': { ...L3_MODAL, x: 73, y: 2371, width: 504, height: 12 },
   'modal-enviando': { ...L3_MODAL, x: 73, y: 2427, width: 824, height: 289 },
+  'modal-com-erro': { ...L3_MODAL, x: 921, y: 2427, width: 400, height: 371 },
   'modal-com-progresso': { ...L3_MODAL, x: 497, y: 2847, width: 400, height: 229 },
   'painel-inferior': { ...L3_MODAL, x: 73, y: 3267, width: 375, height: 321 },
   'painel-inferior-na-tela': { ...L3_MODAL, x: 73, y: 3637, width: 375, height: 640 },
