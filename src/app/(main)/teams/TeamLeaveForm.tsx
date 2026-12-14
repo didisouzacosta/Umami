@@ -1,4 +1,4 @@
-import { ConfirmationForm } from '@/components/common/ConfirmationForm';
+import { ConfirmationForm } from '@/components/ds/Confirmation';
 import { useDeleteQuery, useMessages, useModified } from '@/components/hooks';
 
 export function TeamLeaveForm({

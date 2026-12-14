@@ -51,6 +51,8 @@ export interface ModalPanelProps {
   /** Tela cheia no celular por opção (L4.2): margem de 16 e cabeçalho sem divisória. */
   isCompact?: boolean;
   isSending?: boolean;
+  /** Título em cima da descrição, sem linha de cabeçalho; a barra de envio fica no rodapé. */
+  isConfirmation?: boolean;
   bodyClassName?: string;
   children?: ReactNode;
 }
@@ -63,6 +65,7 @@ export function ModalPanel({
   shape = 'center',
   isCompact,
   isSending,
+  isConfirmation,
   bodyClassName,
   children,
 }: ModalPanelProps) {
@@ -74,13 +77,16 @@ export function ModalPanel({
       data-slot="modal-panel"
       data-shape={shape}
       data-compact={isCompact || undefined}
+      data-confirmation={isConfirmation || undefined}
       aria-busy={isSending || undefined}
     >
       {shape === 'sheet' && <span className={styles.handle} aria-hidden="true" />}
       <div className={styles.header}>
         <div className={styles.title}>{heading}</div>
         {headerAction && <div className={styles.headerAction}>{headerAction}</div>}
-        {isSending && <ProgressBar thin label={t(labels.loading)} className={styles.sending} />}
+        {isSending && !isConfirmation && (
+          <ProgressBar thin label={t(labels.loading)} className={styles.sending} />
+        )}
       </div>
       <div className={classNames(styles.body, bodyClassName)} data-slot="modal-body">
         {children}
@@ -135,6 +141,8 @@ export interface ModalProps {
   isSending?: boolean;
   /** Obrigatório: sem ×, e nem Esc nem clique fora fecham. */
   isRequired?: boolean;
+  /** Só do `Confirmation`: sem × nem linha de cabeçalho, mas Esc e clique fora fecham. */
+  isConfirmation?: boolean;
   /** No celular, ocupa a tela em qualquer tamanho. */
   fillPhone?: boolean;
   headerAction?: ReactNode;
@@ -150,6 +158,7 @@ export function Modal({
   onOpenChange,
   isSending = false,
   isRequired = false,
+  isConfirmation = false,
   fillPhone = false,
   headerAction,
   bodyClassName,
@@ -178,11 +187,15 @@ export function Modal({
   const content = (
     <ModalPanel
       heading={<ModalTitle render={<h2 />}>{title}</ModalTitle>}
-      closeButton={!isRequired && <ModalClose disabled={sending} render={<ModalCloseButton />} />}
+      closeButton={
+        !isRequired &&
+        !isConfirmation && <ModalClose disabled={sending} render={<ModalCloseButton />} />
+      }
       headerAction={headerAction}
       shape={shape}
       isCompact={fillPhone && shape === 'fullscreen'}
       isSending={sending}
+      isConfirmation={isConfirmation}
       bodyClassName={bodyClassName}
     >
       {typeof children === 'function' ? children({ close: () => changeOpen(false) }) : children}

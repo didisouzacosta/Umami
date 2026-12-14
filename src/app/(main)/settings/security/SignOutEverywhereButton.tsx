@@ -1,5 +1,5 @@
-import { Button, Dialog, DialogTrigger, Icon, Modal, Text } from '@umami/react-zen';
-import { ConfirmationForm } from '@/components/common/ConfirmationForm';
+import { Button, Icon, Text } from '@umami/react-zen';
+import { Confirmation, ConfirmationForm } from '@/components/ds/Confirmation';
 import { useMessages, useUpdateQuery } from '@/components/hooks';
 import { LogOut } from '@/components/icons';
 
@@ -16,28 +16,28 @@ export function SignOutEverywhereButton() {
   };
 
   return (
-    <DialogTrigger>
-      <Button>
-        <Icon>
-          <LogOut />
-        </Icon>
-        <Text>{t(labels.signOutEverywhere)}</Text>
-      </Button>
-      <Modal>
-        <Dialog title={t(labels.signOutEverywhere)} style={{ width: 400 }}>
-          {({ close }) => (
-            <ConfirmationForm
-              message={t(messages.signOutEverywhereConfirm)}
-              buttonLabel={t(labels.signOutEverywhere)}
-              buttonVariant="danger"
-              isLoading={isPending}
-              error={error}
-              onConfirm={handleConfirm}
-              onClose={close}
-            />
-          )}
-        </Dialog>
-      </Modal>
-    </DialogTrigger>
+    <Confirmation
+      isDanger
+      title={t(labels.signOutEverywhere)}
+      trigger={
+        <Button>
+          <Icon>
+            <LogOut />
+          </Icon>
+          <Text>{t(labels.signOutEverywhere)}</Text>
+        </Button>
+      }
+    >
+      {({ close }) => (
+        <ConfirmationForm
+          message={t(messages.signOutEverywhereConfirm)}
+          buttonLabel={t(labels.signOutEverywhere)}
+          isLoading={isPending}
+          error={error}
+          onConfirm={handleConfirm}
+          onClose={close}
+        />
+      )}
+    </Confirmation>
   );
 }

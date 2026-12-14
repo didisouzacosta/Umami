@@ -1,5 +1,6 @@
-import { Button, Dialog, DialogTrigger, Icon, Modal, Text } from '@umami/react-zen';
+import { Button, Icon, Text } from '@umami/react-zen';
 import { useRouter } from 'next/navigation';
+import { Confirmation } from '@/components/ds/Confirmation';
 import { useLoginQuery, useMessages, useModified } from '@/components/hooks';
 import { LogOut } from '@/components/icons';
 import { TeamLeaveForm } from './TeamLeaveForm';
@@ -16,26 +17,26 @@ export function TeamLeaveButton({ teamId, teamName }: { teamId: string; teamName
   };
 
   return (
-    <DialogTrigger>
-      <Button>
-        <Icon>
-          <LogOut />
-        </Icon>
-        <Text>{t(labels.leave)}</Text>
-      </Button>
-      <Modal>
-        <Dialog title={t(labels.leaveTeam)} style={{ width: 400 }}>
-          {({ close }) => (
-            <TeamLeaveForm
-              teamId={teamId}
-              userId={user.id}
-              teamName={teamName}
-              onSave={handleLeave}
-              onClose={close}
-            />
-          )}
-        </Dialog>
-      </Modal>
-    </DialogTrigger>
+    <Confirmation
+      title={t(labels.leaveTeam)}
+      trigger={
+        <Button>
+          <Icon>
+            <LogOut />
+          </Icon>
+          <Text>{t(labels.leave)}</Text>
+        </Button>
+      }
+    >
+      {({ close }) => (
+        <TeamLeaveForm
+          teamId={teamId}
+          userId={user.id}
+          teamName={teamName}
+          onSave={handleLeave}
+          onClose={close}
+        />
+      )}
+    </Confirmation>
   );
 }

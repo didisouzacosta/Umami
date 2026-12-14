@@ -1,20 +1,9 @@
 'use client';
 import { useQueryClient } from '@tanstack/react-query';
-import {
-  Button,
-  Column,
-  Dialog,
-  Modal,
-  Row,
-  Switch,
-  Text,
-  Tooltip,
-  TooltipTrigger,
-} from '@umami/react-zen';
+import { Button, Column, Row, Switch, Text, Tooltip, TooltipTrigger } from '@umami/react-zen';
 import { useState } from 'react';
 import { Badge } from '@/components/common/Badge';
-import { ControlledDialog } from '@/components/common/ControlledDialog';
-import { TypeConfirmationForm } from '@/components/common/TypeConfirmationForm';
+import { Confirmation, ConfirmationForm } from '@/components/ds/Confirmation';
 import {
   useDeleteQuery,
   useMessages,
@@ -119,21 +108,21 @@ export function UserTwoFactorSettings({ userId }: { userId: string }) {
         )}
       </Column>
 
-      <ControlledDialog>
-        <Modal isOpen={showReset} onOpenChange={open => !open && setShowReset(false)}>
-          <Dialog title={t(labels.twoFactorReset)} style={{ width: 400 }}>
-            <TypeConfirmationForm
-              confirmationValue={CONFIRM_VALUE}
-              onConfirm={handleReset}
-              onClose={() => setShowReset(false)}
-              isLoading={isResetting}
-              error={resetError}
-              buttonLabel={t(labels.reset)}
-              buttonVariant="danger"
-            />
-          </Dialog>
-        </Modal>
-      </ControlledDialog>
+      <Confirmation
+        isDanger
+        title={t(labels.twoFactorReset)}
+        isOpen={showReset}
+        onOpenChange={open => !open && setShowReset(false)}
+      >
+        <ConfirmationForm
+          confirmationValue={CONFIRM_VALUE}
+          onConfirm={handleReset}
+          onClose={() => setShowReset(false)}
+          isLoading={isResetting}
+          error={resetError}
+          buttonLabel={t(labels.reset)}
+        />
+      </Confirmation>
     </>
   );
 }

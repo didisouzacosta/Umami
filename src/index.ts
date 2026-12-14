@@ -49,7 +49,6 @@ export * from '@/components/charts/ChartTooltip';
 export * from '@/components/charts/PieChart';
 
 export * from '@/components/common/ActionForm';
-export * from '@/components/common/ConfirmationForm';
 export * from '@/components/common/DataGrid';
 export * from '@/components/common/DateDisplay';
 export * from '@/components/common/DateDistance';
@@ -67,7 +66,7 @@ export * from '@/components/common/PageHeader';
 export * from '@/components/common/Pager';
 export * from '@/components/common/Panel';
 export * from '@/components/common/SectionHeader';
-export * from '@/components/common/TypeConfirmationForm';
+export * from '@/components/ds/Confirmation';
 export * from '@/components/hooks';
 export * from '@/components/input/DateFilter';
 export * from '@/components/input/DialogButton';
