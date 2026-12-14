@@ -15,6 +15,7 @@ import {
   SeloSection,
   TagSection,
 } from './indicadores';
+import { AbasSection, LinhaDeListaSection, ListaSection, RotuloEValorSection } from './listas';
 import { CheckboxSection, SegmentadoSection, SegmentoSection, SwitchSection } from './selecao';
 import {
   CartaoDeLinhaSection,
@@ -112,6 +113,18 @@ export function Galeria() {
       </Section>
       <Section id="cartao-de-linha" title="Cartão de linha">
         <CartaoDeLinhaSection />
+      </Section>
+      <Section id="linha-de-lista" title="Linha de lista">
+        <LinhaDeListaSection />
+      </Section>
+      <Section id="lista" title="Lista do painel">
+        <ListaSection />
+      </Section>
+      <Section id="abas" title="Abas">
+        <AbasSection />
+      </Section>
+      <Section id="rotulo-e-valor" title="Rótulo e valor">
+        <RotuloEValorSection />
       </Section>
     </main>
   );

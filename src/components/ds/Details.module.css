@@ -1,0 +1,44 @@
+/* Rótulo e valor em grade (E0.4.3), conforme a L2.3. */
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 6);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Dentro de um popover não cabem três. */
+.compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.detail {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing);
+  min-width: 0;
+}
+
+.detail > dt {
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+  overflow-wrap: anywhere;
+}
+
+.detail > dd {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  min-width: 0;
+  margin: 0;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+  overflow-wrap: anywhere;
+}

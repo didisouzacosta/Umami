@@ -200,3 +200,49 @@
 .rowCard {
   width: calc(var(--spacing) * 104);
 }
+
+/* Quadros da L2.2 (linha de lista e lista de 636 px) e da L2.3 (abas a cada 119 px e as duas grades). */
+.listRows {
+  display: grid;
+  width: calc(var(--spacing) * 159);
+  gap: calc(var(--spacing) * 2);
+}
+
+/* O quadro mostra só a linha. */
+.listRows > * > * > :first-child {
+  display: none;
+}
+
+.list {
+  width: calc(var(--spacing) * 159);
+}
+
+.tabs {
+  display: grid;
+  width: calc(var(--spacing) * 324);
+  gap: calc(var(--spacing) * 6);
+}
+
+.tabStates {
+  display: grid;
+  grid-template-columns: repeat(4, calc(var(--spacing) * 23.75));
+  gap: calc(var(--spacing) * 6);
+}
+
+/* Os estados soltos não têm a divisória da barra. */
+.tabStates [data-slot="tabs-list"] {
+  box-shadow: none;
+}
+
+.details {
+  display: grid;
+  width: max-content;
+  grid-template-columns: calc(var(--spacing) * 214) calc(var(--spacing) * 104);
+  gap: calc(var(--spacing) * 6);
+}
+
+.details > * {
+  padding: calc(var(--spacing) * 6);
+  border-radius: var(--radius-lg);
+  background: var(--ds-canvas);
+}

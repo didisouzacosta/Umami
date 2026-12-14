@@ -1,8 +1,8 @@
-import { Column, Grid, Icon, Row, Text } from '@umami/react-zen';
-import type { ReactNode } from 'react';
+import { Text } from '@umami/react-zen';
 import { DateDistance } from '@/components/common/DateDistance';
 import { Favicon } from '@/components/common/Favicon';
 import { TypeIcon } from '@/components/common/TypeIcon';
+import { Detail, Details } from '@/components/ds/Details';
 import { useFormat, useLocale, useMessages, useRegionNames } from '@/components/hooks';
 import {
   AppWindow,
@@ -30,20 +30,20 @@ export function SessionInfo({ data }) {
   const stitchedSessionCount = data?.stitchedSessionCount;
 
   return (
-    <Grid columns="repeat(auto-fit, minmax(200px, 1fr)" gap>
-      <Info label={t(labels.distinctId)} icon={<KeyRound />}>
-        {distinctId ? <span style={{ overflowWrap: 'anywhere' }}>{distinctId}</span> : '—'}
-      </Info>
+    <Details>
+      <Detail label={t(labels.distinctId)} icon={<KeyRound />}>
+        {distinctId && <span>{distinctId}</span>}
+      </Detail>
 
-      <Info label={t(labels.lastSeen)} icon={<Calendar />}>
+      <Detail label={t(labels.lastSeen)} icon={<Calendar />}>
         <DateDistance date={new Date(data.lastAt)} />
-      </Info>
+      </Detail>
 
-      <Info label={t(labels.firstSeen)} icon={<Calendar />}>
+      <Detail label={t(labels.firstSeen)} icon={<Calendar />}>
         <DateDistance date={new Date(data.firstAt)} />
-      </Info>
+      </Detail>
 
-      <Info
+      <Detail
         label={t(labels.referrer)}
         icon={data?.referrerDomain ? <Favicon domain={data.referrerDomain} /> : <Share2 />}
       >
@@ -54,31 +54,31 @@ export function SessionInfo({ data }) {
             </a>
           </Text>
         )}
-      </Info>
+      </Detail>
 
-      <Info
+      <Detail
         label={t(labels.country)}
         icon={data?.country ? <TypeIcon type="country" value={data.country} /> : <Earth />}
       >
         {data?.country && formatValue(data.country, 'country')}
-      </Info>
+      </Detail>
 
-      <Info label={t(labels.region)} icon={<MapPin />}>
+      <Detail label={t(labels.region)} icon={<MapPin />}>
         {getRegionName(data?.region)}
-      </Info>
+      </Detail>
 
-      <Info label={t(labels.city)} icon={<Landmark />}>
+      <Detail label={t(labels.city)} icon={<Landmark />}>
         {data?.city}
-      </Info>
+      </Detail>
 
-      <Info
+      <Detail
         label={t(labels.browser)}
         icon={data?.browser ? <TypeIcon type="browser" value={data.browser} /> : <AppWindow />}
       >
         {data?.browser && formatValue(data.browser, 'browser')}
-      </Info>
+      </Detail>
 
-      <Info
+      <Detail
         label={t(labels.os)}
         icon={
           data?.os ? (
@@ -89,40 +89,20 @@ export function SessionInfo({ data }) {
         }
       >
         {data?.os && formatValue(data.os, 'os')}
-      </Info>
+      </Detail>
 
-      <Info
+      <Detail
         label={t(labels.device)}
         icon={data?.device ? <TypeIcon type="device" value={data.device} /> : <Laptop />}
       >
         {data?.device && formatValue(data.device, 'device')}
-      </Info>
+      </Detail>
 
       {distinctId && stitchedSessionCount > 1 && (
-        <Info label="Linked sessions" icon={<Network />}>
+        <Detail label="Linked sessions" icon={<Network />}>
           {stitchedSessionCount}
-        </Info>
+        </Detail>
       )}
-    </Grid>
+    </Details>
   );
 }
-
-const Info = ({
-  label,
-  icon,
-  children,
-}: {
-  label: string;
-  icon?: ReactNode;
-  children: ReactNode;
-}) => {
-  return (
-    <Column gap="2" minWidth="0">
-      <Text weight="bold">{label}</Text>
-      <Row alignItems="center" gap>
-        {icon && <Icon>{icon}</Icon>}
-        {children || '—'}
-      </Row>
-    </Column>
-  );
-};
