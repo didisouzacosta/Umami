@@ -1,10 +1,10 @@
-import { Column, Heading, Text } from '@umami/react-zen';
+import { Column, Heading, Text, useTheme } from '@umami/react-zen';
 import { useEffect, useRef, useState } from 'react';
 import { PieChart } from '@/components/charts/PieChart';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { useDateRange, useMessages, useTimezone, useUTMMetricsQuery } from '@/components/hooks';
 import { ListTable } from '@/components/metrics/ListTable';
-import { CHART_COLORS } from '@/lib/constants';
+import { getChartColor } from '@/lib/colors';
 
 const STACKED_LAYOUT_WIDTH = 900;
 
@@ -23,6 +23,7 @@ export function BoardUTM({
   const {
     dateRange: { startDate, endDate },
   } = useDateRange({ timezone });
+  const { theme } = useTheme();
   const { t, labels } = useMessages();
   const { data, error, isLoading } = useUTMMetricsQuery({
     type: param,
@@ -41,7 +42,7 @@ export function BoardUTM({
     datasets: [
       {
         data: items.map(({ views }) => views),
-        backgroundColor: CHART_COLORS,
+        backgroundColor: items.map((_, index) => getChartColor(theme, index)),
         borderWidth: 0,
       },
     ],

@@ -50,22 +50,18 @@ export function SessionPropertyChart({
                   {
                     label: t(labels.visitors),
                     values: chartData.map(row => row.values.sessions),
-                    backgroundColor: 'rgba(59, 130, 246, 0.80)',
                   },
                   {
                     label: t(labels.visits),
                     values: chartData.map(row => row.values.visits),
-                    backgroundColor: 'rgba(16, 185, 129, 0.80)',
                   },
                   {
                     label: t(labels.views),
                     values: chartData.map(row => row.values.views),
-                    backgroundColor: 'rgba(245, 158, 11, 0.80)',
                   },
                   {
                     label: t(labels.events),
                     values: chartData.map(row => row.values.events),
-                    backgroundColor: 'rgba(244, 114, 182, 0.80)',
                   },
                 ]}
                 stacked={true}

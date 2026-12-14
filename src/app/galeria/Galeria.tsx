@@ -9,6 +9,7 @@ import { CampoDeFormularioSection, CampoSection, MultiSelectSection } from './ca
 import { BarraDeMetricasSection, CartaoSection, MetricaSection, VariacaoSection } from './cartoes';
 import { ErroSection, EstadosVaziosSection, SkeletonSection } from './estados';
 import styles from './galeria.module.css';
+import { PaletaSection, SeriesSection, TooltipSection } from './graficos';
 import {
   AvatarDeSessaoSection,
   AvatarSection,
@@ -135,6 +136,15 @@ export function Galeria() {
       </Section>
       <Section id="erro" title="Erro ao carregar e skeleton em cartões">
         <ErroSection />
+      </Section>
+      <Section id="paleta-dos-graficos" title="Paleta dos gráficos">
+        <PaletaSection />
+      </Section>
+      <Section id="tooltip-dos-graficos" title="Tooltip dos gráficos">
+        <TooltipSection />
+      </Section>
+      <Section id="series" title="Treze séries, texto longo e tema ao vivo">
+        <SeriesSection />
       </Section>
     </main>
   );

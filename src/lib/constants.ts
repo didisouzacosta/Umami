@@ -250,30 +250,49 @@ export const THEME_COLORS = {
     text: '#646c7e', // fg-subtle
     line: '#e3e6ec', // border
     fill: '#f6f7f9', // canvas
+    other: '#cdd2db', // border-strong
   },
   dark: {
     primary: '#6a59ee', // accent
     text: '#868ea1', // fg-subtle
     line: '#262b38', // border
     fill: '#0b0d12', // canvas
+    other: '#343b4c', // border-strong
   },
 } as const;
 
-// chart-1 a chart-12, a mesma paleta nos dois temas.
-export const CHART_COLORS = [
-  '#6a59ee',
-  '#2f80ed',
-  '#1f9d55',
-  '#d97706',
-  '#e5484d',
-  '#0d9488',
-  '#d6409f',
-  '#0891b2',
-  '#b7791f',
-  '#9b59d0',
-  '#65a30d',
-  '#7c8597',
-];
+// chart-1 a chart-12 de cada tema, em ordem fixa. Quem desenha pega a cor com getChartColor
+// (lib/colors), pelo lugar da série na paleta.
+export const CHART_COLORS = {
+  light: [
+    '#5b4ce6', // violeta
+    '#f47230', // laranja
+    '#257de0', // azul
+    '#f2a600', // amarelo
+    '#00b894', // verde-água
+    '#b7791f', // âmbar
+    '#e24d8b', // magenta
+    '#008a17', // verde
+    '#0891b2', // ciano
+    '#ec4647', // vermelho
+    '#b03fc4', // roxo
+    '#65a30d', // lima
+  ],
+  dark: [
+    '#6a59ee', // violeta
+    '#e76624', // laranja
+    '#338ced', // azul
+    '#d28e05', // amarelo
+    '#00a888', // verde-água
+    '#c88a2e', // âmbar
+    '#e24d8b', // magenta
+    '#0aac23', // verde
+    '#22a6c9', // ciano
+    '#eb6263', // vermelho
+    '#c565d6', // roxo
+    '#5f9a12', // lima
+  ],
+} as const;
 
 export const DOMAIN_REGEX =
   /^(localhost(:[1-9]\d{0,4})?|[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?|((?=[a-z0-9-_]{1,63}\.)(xn--)?[a-z0-9-_]+(-[a-z0-9-_]+)*\.)+(xn--)?[a-z0-9-_]{2,63})$/;

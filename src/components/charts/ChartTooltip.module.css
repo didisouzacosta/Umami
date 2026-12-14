@@ -1,0 +1,45 @@
+/* Tooltip dos gráficos (E0.6.1), conforme a L4.1. */
+
+/* O balão do zen só posiciona, a 10 px do cursor; o recuo de baixo completa os 12 do quadro. */
+.floating {
+  padding: 0 0 calc(var(--spacing) * 0.5);
+  background-color: transparent;
+}
+
+.card {
+  display: grid;
+  gap: var(--spacing);
+  width: max-content;
+  max-width: 100%;
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface-raised);
+  box-shadow: var(--ds-shadow-overlay);
+  overflow-wrap: anywhere;
+}
+
+.title {
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 2);
+  color: var(--zen-fg);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+/* No meio da primeira linha, quando o valor quebra. */
+.dot {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 2);
+  margin-top: calc((var(--ds-text-body-s--line-height) - var(--spacing) * 2) / 2);
+  border-radius: 50%;
+}

@@ -1,4 +1,4 @@
-import { Column } from '@umami/react-zen';
+import { Column, useTheme } from '@umami/react-zen';
 import { useEffect, useRef, useState } from 'react';
 import { PieChart } from '@/components/charts/PieChart';
 import { Empty } from '@/components/common/Empty';
@@ -9,10 +9,10 @@ import {
   getOtherTotal,
   getPropertyTableData,
 } from '@/components/property-data/getPropertyTableData';
-import { CHART_COLORS, DATA_TYPE } from '@/lib/constants';
+import { getChartColor } from '@/lib/colors';
+import { DATA_TYPE, THEME_COLORS } from '@/lib/constants';
 
 const STACKED_LAYOUT_WIDTH = 900;
-const OTHER_COLOR = '#a0a0a0';
 
 export function BoardEventProperties({
   websiteId,
@@ -29,6 +29,7 @@ export function BoardEventProperties({
 }) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [isStacked, setIsStacked] = useState(false);
+  const { theme } = useTheme();
   const { t, labels } = useMessages();
   const { data, error, isLoading, isFetching } = usePropertyValuesQuery(
     'event',
@@ -58,8 +59,8 @@ export function BoardEventProperties({
       {
         data: [...items.map(({ count }) => count), ...(otherTotal ? [otherTotal] : [])],
         backgroundColor: [
-          ...items.map((_, index) => CHART_COLORS[index % CHART_COLORS.length]),
-          OTHER_COLOR,
+          ...items.map((_, index) => getChartColor(theme, index)),
+          THEME_COLORS[theme].other,
         ],
         borderWidth: 0,
       },
