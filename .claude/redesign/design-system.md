@@ -301,7 +301,7 @@ Os valores do Sentinel estão na seção 1.1 de [`sentinel-reference.md`](sentin
 | Fontes | Inter (já existe) e **JetBrains Mono pelo `next/font/google`**, baixadas no build e servidas pelo próprio app, sem CDN e sem dependência nova | Sem chamada externa em tempo de execução, sem pacote novo | Nenhum no código do Worker: a fonte vai como arquivo estático |
 | Tema claro e escuro | Fica o `useTheme` do zen (`data-theme` no `<html>`, `localStorage` `theme`, segue o sistema sem escolha); só os tokens mudam | Não mudar funcionalidade | Nenhum |
 | Ícones | `lucide-react` pelo `src/components/icons.ts`; ícone novo → `node cloudflare/stubs/generate-lucide-react.mjs` | O Worker só embarca os ícones do stub | Mínimo (um ícone por vez no stub) |
-| Gráficos | **Chart.js continua**; `THEME_COLORS` e `CHART_COLORS` passam a vir dos tokens, lidos no navegador (`getComputedStyle`) quando o gráfico é criado; paleta categórica em `--ds-chart-1…12`, com o accent na primeira | O gráfico já nasce só no navegador (stub no servidor, UMI-24.2); o Recharts entraria no servidor | Nenhum: o Chart.js segue fora do Worker |
+| Gráficos | **Chart.js continua**; `THEME_COLORS` e `CHART_COLORS` têm os valores dos tokens, um conjunto por tema, e um teste cobra que sejam iguais; a cor sai de `getChartColor(theme, lugar)` (E0.6.1); paleta categórica em `--ds-chart-1…12`, com o accent na primeira | O gráfico já nasce só no navegador (stub no servidor, UMI-24.2); o Recharts entraria no servidor | Nenhum: o Chart.js segue fora do Worker |
 | Modais e confirmações | `Modal`/`Dialog` do zen (Base UI: foco preso e devolvido, Esc, `aria`) com o visual pelos tokens; confirmação padronizada num componente `ds`; bottom sheet no celular por CSS; estados de envio no próprio modal (barra indeterminada, comandos bloqueados, botão Carregando, erro num alerta), só nos fluxos que já esperam o servidor (L3.2) | Trocar 64 modais por `<dialog>` nativo arriscaria o comportamento | Nenhum (componentes já no bundle) |
 | Toasts | `useToast`/`ToastProvider` do zen, com o visual pelos tokens e a posição do Sentinel (inferior direita; topo no celular) | O zen já tem posição configurável | Nenhum |
 | Componentes próprios | `src/components/ds/`, só onde o zen não cobre o padrão: shell, page header, section nav, stat, empty state, confirmação. Nomes iguais aos do FigCraft | Pasta que o upstream não tem | Pequeno, só o que for criado |
@@ -331,17 +331,19 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
 - **Imagens aprovadas:** `design/e0-2-fundacao/fundacao-claro.png` e `fundacao-escuro.png`.
 - **Contraste conferido:**
   - os pares da seção 1.1 de `sentinel-reference.md` dão 4,76:1 ou mais nos dois temas;
-  - as 12 cores dos gráficos dão 3:1 ou mais sobre o surface claro e o escuro.
+  - as 12 cores dos gráficos dão 3:1 ou mais sobre o surface, menos laranja, amarelo e verde-água (`chart-2`, `chart-4` e
+    `chart-5`) no claro, exceção aprovada na L4.1. Por isso, gráfico com mais de uma série sempre tem legenda.
 
 ## Tokens no código (E0.2.2 e E0.2.4)
 
 - **`src/app/theme.css`** (UMR-75, PR #45): carregado em `layout.tsx` depois do zen e do `global.css`, com as cores do `design/tokens.json` nos quatro seletores do zen. O bloco escuro vem depois do claro, e um teste garante essa ordem.
 - **Tokens `--ds-*`:** `--ds-canvas`, `--ds-sidebar`, `--ds-fg-subtle`, `--ds-accent-hover`, `--ds-accent-subtle`, `--ds-accent-text`, `--ds-backdrop` e `--ds-shadow-overlay`.
 - **`global.css`:** perdeu a sobrescrita do accent azul; o fundo passou a `var(--ds-canvas)`. **`TopNav.tsx`:** a barra e o degradê usam `--ds-canvas`.
-- **Gráficos** (UMR-77, PR #44): `THEME_COLORS` usa `accent`, `fg-subtle`, `border` e `canvas` de cada tema; `CHART_COLORS` usa `chart-1` a `chart-12`.
+- **Gráficos** (UMR-77, PR #44): `THEME_COLORS` usa `accent`, `fg-subtle`, `border`, `canvas` e `border-strong` (`other`) de cada tema; `CHART_COLORS` usa `chart-1` a `chart-12`, com uma lista por tema desde a E0.6.1.
 - **Testes:**
   - `src/app/theme.test.ts`: sincronia com o `tokens.json`, contraste AA nos 16 pares da seção 1.1 e ordem dos blocos;
-  - `src/lib/chart-colors.test.ts`: paleta igual aos tokens e 3:1 ou mais.
+  - `src/lib/chart-colors.test.ts`: paleta igual aos tokens nos dois temas, 3:1 com a exceção escrita, cinza da 13ª série
+    em diante, cor pelo nome da série e nenhuma cor solta nos arquivos de gráfico.
 
   O helper `src/test/design-tokens.ts` lê o `tokens.json` pelo `process.cwd()`, então o vitest roda da raiz do repositório.
 - **Como mudar um token:** mude no FigCraft, exporte de novo o `tokens.json` (`variable.export`) e ajuste o `theme.css` ou o `constants.ts` até os testes passarem.
@@ -381,8 +383,7 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   dele; um teste avisa se o zen mudar essas classes. Com cor livre (`color`), não há halo.
 - **Avatar (E0.3.4):** `components/ds/Avatar` é o das iniciais (pessoa redondo, site quadrado), ainda sem uso nas telas.
   `components/common/Avatar` é o da sessão: um círculo com uma das 12 cores `--ds-chart-*`, calculada a partir do ID
-  (`src/lib/avatar.ts`). A cor vem por token: quando a paleta da L4.1, com valores próprios no escuro, entrar no
-  `tokens.json` (E0.6), o avatar acompanha. O `@dicebear` saiu do projeto.
+  (`src/lib/avatar.ts`). A cor vem por token (`var(--ds-chart-N)`), então o avatar segue sozinho a paleta de cada tema. O `@dicebear` saiu do projeto.
 - **Cartão (E0.4.1):** o `Panel`. Título e ferramentas na mesma linha, descrição embaixo do título. Recuo de 24 px (16 no
   celular). Use `title` e `description` do `Panel`, não um `Heading` solto.
 - **Métrica (E0.4.1):** `MetricCard` dentro de `MetricsBar`, que é uma caixa só com divisórias. Valor e rótulo longos
@@ -419,6 +420,33 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   só ficam nos painéis compostos, até a tela de cada um. Pulsa só sem `prefers-reduced-motion`.
 - **Erro de carregamento (E0.4.4):** `ErrorMessage`. Com `onRetry`, ganha o botão "Tentar de novo" e `role="alert"`; hoje só o
   `DataGrid` (listas com busca e paginação) passa.
+- **Alerta (E0.5.1):** `Alert`, em `components/ds/Alert`, nunca o do zen. `variant` `info` (padrão), `success`, `warning` ou
+  `error`, com `title`, `description` e `actions` (botões `sm`: o principal em outline, o outro em quiet). O título quebra
+  linha, nunca corta. O erro que o `Form` do zen mostra já tem o mesmo visual. Tudo em `src/app/feedback.css`.
+- **Aviso de atualização (E0.5.1):** `UpdateNotice`, um alerta de informação fixo a 16 px do topo, com até 600 px.
+- **Toast (E0.5.1):** o `toast()` do zen. Sem `variant` é sucesso; no erro, passe `{ variant: 'error' }`. Fica 3 s, com
+  pausa no hover. No celular, no topo e na largura da tela; a partir de 768 px, no canto inferior direito, com 380 px.
+- **Ícones de status (E0.5.1):** entram por máscara no CSS (`--ds-icon-*`, em `feedback.css`), com o traçado do lucide,
+  porque o toast e o erro do `Form` não aceitam ícone. O zen não marca a variante: o erro sai pelas classes dele, e
+  `feedback.test.ts` avisa se uma versão nova do zen as mudar.
+- **Paleta dos gráficos (E0.6.1):** `CHART_COLORS` (`src/lib/constants.ts`) tem 12 cores por tema, iguais aos
+  `--ds-chart-1…12` e ao `design/tokens.json`. Quem desenha pega o tema com `useTheme` e a cor com
+  `getChartColor(theme, lugar)`, com `theme` nas dependências do `useMemo`. Barra empilhada usa `getChartBarColors` (60%
+  no fundo, 70% na borda). Quando a cor segue o nome da série, `getChartColorIndexes` escolhe o lugar. Da 13ª série em
+  diante a cor é o cinza `THEME_COLORS[theme].other`, sempre opaco: a paleta nunca se repete.
+- **Tooltip dos gráficos (E0.6.1):** `ChartTooltip` é o único. Cartão `raised`, borda, raio 10, recuo 8/12 e sombra de
+  sobreposição. Título em caption `fg-muted` e uma linha com o ponto de 8 px e o valor em 13 px. Fica a 12 px do cursor,
+  e nome longo quebra linha. `ChartTooltipCard` é o cartão sem posição, usado na galeria.
+- **Modal (E0.5.3):** `components/ds/Modal`, usado por todo `DialogButton`. `size`: P 400, M 600, G 800 (o padrão) e `full`
+  até 1320; nunca largura ou altura soltas. No celular (menos de 768 px), P e M viram painel inferior e G e `full` ocupam
+  a tela; `fillPhone` força a tela cheia da L4.2, com 16 de margem. `headerAction` põe um controle antes do × e
+  `ModalFooter` prende os botões embaixo, com `start` para o da esquerda. `isRequired` tira o × e qualquer saída.
+- **Modal enviando (E0.5.3):** `isSending` ou, dentro do formulário, `useModalSending(isPending)`. Corre a barra de 2 px e
+  Esc, × e clique fora param de fechar; o `close` do conteúdo continua fechando. Regras em `src/lib/modal.ts`.
+- **Barra de progresso (E0.5.3):** `components/ds/ProgressBar`. Com `value` (0 a 100) mostra o andamento; sem ele, corre.
+  `thin` é a de 2 px. Com `prefers-reduced-motion`, pulsa em vez de correr.
+- **Modais montados à mão (E0.5.3):** os que ainda usam o `Modal` e o `Dialog` do zen ganham só a moldura e o fundo, em
+  `src/app/modals.css`, até passarem para o `components/ds/Modal`.
 - **Cabeçalho de página (E0.3.5):** com `inlineActions`, o `PageHeader` põe a ação na linha do título em qualquer
   largura, com o `label` (o "online" do site) acima dele. Vale para o site e para as listas com um botão só. Sem a
   prop, as ações descem para a linha de baixo no celular (Link, Pixel, Quadro e Equipes, que têm mais de uma).
