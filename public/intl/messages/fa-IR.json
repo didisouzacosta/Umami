@@ -89,6 +89,7 @@
     "delete-team": "حذف تیم",
     "delete-user": "حذف کاربر",
     "delete-website": "حذف وب‌سایت",
+    "deleting": "در حال حذف",
     "description": "توضیحات",
     "desktop": "دسکتاپ",
     "destination-url": "URL مقصد",
@@ -207,6 +208,7 @@
     "match-any": "هر",
     "maximize": "گسترش",
     "medium": "متوسط",
+    "menu": "منو",
     "member": "عضو",
     "members": "اعضا",
     "min": "حداقل",
@@ -293,8 +295,11 @@
     "save-cohort": "ذخیره گروه",
     "save-replay": "ذخیره پخش مجدد",
     "save-segment": "ذخیره بخش",
+    "saving": "در حال ذخیره",
     "sample-rate": "نرخ نمونه‌گیری",
     "sample-size": "اندازه نمونه",
+    "scale-less": "کمتر",
+    "scale-more": "بیشتر",
     "screen": "صفحه نمایش",
     "screens": "صفحه",
     "scroll-down": "پیمایش به پایین",
@@ -449,7 +454,9 @@
     "deny": "رد کردن",
     "recorder-code": "کد پخش مجدد نشست",
     "replay-enabled": "بازپخش فعال است",
-    "sign-out-everywhere": "خروج از همه دستگاه‌ها"
+    "sign-out-everywhere": "خروج از همه دستگاه‌ها",
+    "try-again": "دوباره تلاش کنید",
+    "loading": "در حال بارگذاری"
   },
   "message": {
     "action-confirmation": "برای تأیید این عملیات، لطفاً {confirmation} را تایپ کنید.",

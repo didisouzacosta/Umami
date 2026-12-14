@@ -89,6 +89,7 @@
     "delete-team": "Csapat törlése",
     "delete-user": "Felhasználó törlése",
     "delete-website": "Weboldal eltávolítása",
+    "deleting": "Törlés folyamatban",
     "description": "Leírás",
     "desktop": "Asztali számítógép",
     "destination-url": "Cél URL",
@@ -207,6 +208,7 @@
     "match-any": "Bármelyik",
     "maximize": "Kibontás",
     "medium": "Közepes",
+    "menu": "Menü",
     "member": "Tag",
     "members": "Tagok",
     "min": "Minimum",
@@ -295,8 +297,11 @@
     "save-cohort": "Kohorsz mentése",
     "save-replay": "Újrajátszás mentése",
     "save-segment": "Szegmens mentése",
+    "saving": "Mentés folyamatban",
     "sample-rate": "Mintavételi arány",
     "sample-size": "Mintaméret",
+    "scale-less": "Kevesebb",
+    "scale-more": "Több",
     "screen": "Képernyő",
     "screens": "Képernyők",
     "scroll-down": "Görgetés lefelé",
@@ -449,7 +454,9 @@
     "copy": "Másolás",
     "authorize": "Engedélyezés",
     "deny": "Elutasítás",
-    "sign-out-everywhere": "Kijelentkezés minden eszközről"
+    "sign-out-everywhere": "Kijelentkezés minden eszközről",
+    "try-again": "Próbálja újra",
+    "loading": "Betöltés"
   },
   "message": {
     "action-confirmation": "Írja be a(z) {confirmation} szót az alábbi mezőbe a megerősítéshez.",

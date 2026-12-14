@@ -1,6 +1,14 @@
-import { Column, DataColumn, DataTable, Text } from '@umami/react-zen';
+import { Column, DataColumn, Text } from '@umami/react-zen';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
-import { useBreakdownQuery, useFields, useFormat, useMessages } from '@/components/hooks';
+import { DataTable } from '@/components/ds/DataTable';
+import { TableSkeleton } from '@/components/ds/Skeleton';
+import {
+  useBreakdownQuery,
+  useFields,
+  useFormat,
+  useMessages,
+  useMobile,
+} from '@/components/hooks';
 import { formatShortTime } from '@/lib/format';
 
 export interface BreakdownProps {
@@ -14,6 +22,7 @@ export function Breakdown({ websiteId, selectedFields = [], startDate, endDate }
   const { t, labels } = useMessages();
   const { formatValue } = useFormat();
   const { fields } = useFields();
+  const { isMobile } = useMobile();
   const { data, error, isLoading } = useBreakdownQuery(
     {
       websiteId,
@@ -25,9 +34,14 @@ export function Breakdown({ websiteId, selectedFields = [], startDate, endDate }
   );
 
   return (
-    <LoadingPanel data={data} isLoading={isLoading} error={error}>
+    <LoadingPanel
+      data={data}
+      isLoading={isLoading}
+      error={error}
+      skeleton={<TableSkeleton displayMode={isMobile ? 'cards' : 'table'} />}
+    >
       <Column overflow="auto" minHeight="0" height="100%">
-        <DataTable data={data} style={{ tableLayout: 'fixed' }}>
+        <DataTable data={data} displayMode={isMobile ? 'cards' : 'table'}>
           {selectedFields.map(field => {
             return (
               <DataColumn

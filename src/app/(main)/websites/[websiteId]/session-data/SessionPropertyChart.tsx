@@ -1,9 +1,10 @@
 'use client';
-import { Column, DataColumn, DataTable, Grid, Row, Text } from '@umami/react-zen';
+import { Column, DataColumn, Grid, Row, Text } from '@umami/react-zen';
 import { useMemo } from 'react';
 import { DistributionBarChart } from '@/components/charts/DistributionBarChart';
 import { Empty } from '@/components/common/Empty';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { DataTable } from '@/components/ds/DataTable';
 import { useMessages, useMobile, useSessionDataActivityStatsQuery } from '@/components/hooks';
 import { formatLongNumber } from '@/lib/format';
 import type { PropertyFilter } from '@/lib/types';
@@ -49,22 +50,18 @@ export function SessionPropertyChart({
                   {
                     label: t(labels.visitors),
                     values: chartData.map(row => row.values.sessions),
-                    backgroundColor: 'rgba(59, 130, 246, 0.80)',
                   },
                   {
                     label: t(labels.visits),
                     values: chartData.map(row => row.values.visits),
-                    backgroundColor: 'rgba(16, 185, 129, 0.80)',
                   },
                   {
                     label: t(labels.views),
                     values: chartData.map(row => row.values.views),
-                    backgroundColor: 'rgba(245, 158, 11, 0.80)',
                   },
                   {
                     label: t(labels.events),
                     values: chartData.map(row => row.values.events),
-                    backgroundColor: 'rgba(244, 114, 182, 0.80)',
                   },
                 ]}
                 stacked={true}
@@ -81,7 +78,7 @@ export function SessionPropertyChart({
                 <Empty />
               ) : isPhone ? (
                 <Column minWidth="0" width="100%">
-                  <DataTable data={activeTable} style={{ width: '100%' }}>
+                  <DataTable data={activeTable} style={{ width: '100%' }} displayMode="table">
                     <DataColumn id="label" label={propertyName} width="1fr" align="start">
                       {row => (
                         <Row overflow="hidden" minWidth="0" width="100%">

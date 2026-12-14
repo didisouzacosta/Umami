@@ -4,6 +4,7 @@ import createNextIntlPlugin from 'next-intl/plugin';
 import pkg from './package.json' with { type: 'json' };
 import { serverStubAliases } from './cloudflare/server-stubs.mjs';
 import { getContentSecurityPolicy } from './src/lib/csp';
+import { getPageExtensions } from './src/lib/page-extensions';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
@@ -235,6 +236,8 @@ if (isProd && cloudMode) {
 /** @type {import('next').NextConfig} */
 export default withNextIntl({
   reactStrictMode: false,
+  // AGENTS.md is curated by hand; keep `next dev` from adding its managed agent-rules block.
+  agentRules: false,
   devIndicators: {
     position: 'bottom-right',
   },
@@ -251,6 +254,7 @@ export default withNextIntl({
   },
   basePath,
   output: isVercel ? undefined : 'standalone',
+  pageExtensions: getPageExtensions(),
   // Cloudflare Workers caps the bundle size, and OpenNext ships every traced file (it even
   // attaches every traced .wasm). These are build tools or engines Umami never loads at runtime.
   ...(isCloudflare

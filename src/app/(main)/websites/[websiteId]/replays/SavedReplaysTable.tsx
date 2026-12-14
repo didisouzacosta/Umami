@@ -1,9 +1,9 @@
-import { Button, DataColumn, DataTable, type DataTableProps, Icon } from '@umami/react-zen';
+import { Button, DataColumn, type DataTableProps, Icon } from '@umami/react-zen';
 import { Play } from 'lucide-react';
-import { DateDistance } from '@/components/common/DateDistance';
-import { useMessages, useNavigation } from '@/components/hooks';
-
 import { useEffect } from 'react';
+import { DateDistance } from '@/components/common/DateDistance';
+import { DataTable } from '@/components/ds/DataTable';
+import { useMessages, useNavigation } from '@/components/hooks';
 import { clearReplays, setReplays } from '@/store/replays';
 
 export function SavedReplaysTable({ websiteId, ...props }: DataTableProps & { websiteId: string }) {

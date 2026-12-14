@@ -91,7 +91,7 @@ Detalhes e motivos em [`../CLOUDFLARE.md`](../CLOUDFLARE.md) e no [`../README.md
   - Os 38 `*.test.tsx` do upstream ficam até uma mudança nossa quebrar um deles; aí ele é apagado, não reescrito.
   - Não há suíte e2e (saiu na UMI-4.7).
   - A tela é conferida por comparação visual com o layout aprovado (95% ou mais), localmente e fora do CI. Ver `.claude/development-workflow.md`.
-- **Comparação visual:** `node scripts/visual-compare.mjs [--url …] [--suite magic-link|usuarios] [--only tela,…]` com o `pnpm dev` de pé. Suítes: `magic-link` (`design/umi-4-magic-link/`) e `usuarios` (`design/umi-4-6-usuarios/`, simula a API inteira com um admin e três usuários, um sem e-mail). Usa Playwright (Chromium) e `pixelmatch`/`pngjs` (só devDependencies), simula a API no navegador e grava capturas e diffs em `.visual-compare/`. Nunca roda no CI. Telas novas entram como suíte nova. Na UMI-4.6: 96 pares, mínimo 99,25%.
+- **Comparação visual:** `node scripts/visual-compare.mjs [--url …] [--suite magic-link|usuarios|componentes] [--only tela,…]` com o `pnpm dev` de pé. Suítes: `magic-link` (`design/umi-4-magic-link/`), `usuarios` (`design/umi-4-6-usuarios/`, simula a API inteira com um admin e três usuários, um sem e-mail) e `componentes` (a galeria `/galeria` contra `design/l1-componentes/`). Usa Playwright (Chromium) e `pixelmatch`/`pngjs` (só devDependencies), simula a API no navegador e grava capturas e diffs em `.visual-compare/`. Nunca roda no CI. Telas novas entram como suíte nova. Na UMI-4.6: 96 pares, mínimo 99,25%.
 - **Lint:** `pnpm lint` (`biome lint .`) acusa 9 erros herdados do upstream (`scripts/seed-data.ts`, `Heatmap.tsx`, `not-found.tsx` etc.). O lint do CI (só o código do fork) passa; rode `biome check` nos arquivos tocados.
 - **Banco local para o `pnpm dev`:** se o Postgres do `.env` estiver fechado, um PGlite serve (`@electric-sql/pglite` com `pgcrypto`, exposto por `@electric-sql/pglite-socket`), com `prisma migrate deploy` e `ADMIN_EMAIL` no `.env`: pedir o link com o `ADMIN_EMAIL` entra como o admin (primeiro acesso), e o link sai no console (provedor `log`).
 - **API:** `tests/api` (Playwright, só `request`). Entra por Magic Link: `tests/api/helpers/auth.ts` planta o token (só o SHA-256) em `magic_link_token` pelo serviço `db` do `docker-compose.test.yml` e o gasta no verify de verdade. API key não serve para tudo, porque é bloqueada em `/api/users`, `/api/admin`, `/api/2fa`, `/api/auth` e `/api/me/api-keys`.
@@ -104,7 +104,7 @@ O pnpm 12 é o gerenciador (`packageManager`).
 
 ```bash
 pnpm install
-pnpm dev               # next dev (precisa de .env com DATABASE_URL); acrescenta um bloco nextjs-agent-rules no AGENTS.md: não commite
+pnpm dev               # next dev (precisa de .env com DATABASE_URL); não mexe mais no AGENTS.md (agentRules: false)
 pnpm test              # vitest
 pnpm verify            # antes de todo PR: os passos do CI (lint do fork, pacotes, testes, build) e o Gitleaks
 pnpm lint              # biome lint
@@ -112,6 +112,8 @@ pnpm check:messages    # chaves de i18n faltando
 pnpm build             # build da Cloudflare (OpenNext/webpack); é o que o deploy usa
 pnpm run deploy        # migrações + deploy do Worker (produção!)
 ```
+
+**`pnpm dev` recarregando a página sem parar** (o HMR manda `restart` e `reloadPage: HMR hash mismatch` em loop): é o cache de dev do Turbopack velho, visto depois de apagar worktrees de dentro de `.claude/worktrees` (UMR-78). Pare o servidor, apague `.next/dev` e suba de novo.
 
 ## 8. Upstream
 

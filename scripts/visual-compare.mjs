@@ -2,7 +2,9 @@
 // Comparação visual local (fora do CI) das telas com o layout aprovado em design/. Cada tela ×
 // largura × tema precisa de 95% ou mais de pixels iguais. Suítes:
 //   - magic-link: login e Magic Link (UMI-4.5), em design/umi-4-magic-link/;
-//   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/.
+//   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/;
+//   - componentes: a galeria (/galeria) contra os quadros da L1 à L4, em design/. Mostra
+//     também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
 //   pnpm dev                                    # em outro terminal
 //   node scripts/visual-compare.mjs [--url http://localhost:3000] [--suite usuarios] [--only users]
@@ -228,6 +230,386 @@ const SUITES = {
   },
 };
 
+// Quadros exportados em 2x: as medidas continuam em px da tela.
+const L3_MODAL = { dir: 'l3-sobreposicoes', image: 'l3-2-modal-confirmacao', scale: 2 };
+const L3_MENU = { dir: 'l3-sobreposicoes', image: 'l3-3-menu-tooltip-gaveta' };
+const L4_FILTERS = { dir: 'l4-componentes-analytics', image: 'l4-2-periodo-filtros' };
+const L4_MAP = { dir: 'l4-componentes-analytics', image: 'l4-3-mapa-metricas-online' };
+const L4_FILTERS_PHONE = { ...L4_FILTERS, image: 'l4-2-periodo-filtros-375', scale: 2 };
+
+// Cada bloco da galeria (`data-gallery`) e onde ele fica no quadro do layout, sem a borda tracejada que
+// o FigCraft desenha em volta do conjunto. `darkY`: quando o quadro escuro tem outra altura.
+const COMPONENTS = {
+  botao: { image: 'l1-1-botao', x: 25, y: 79, width: 1056, height: 536 },
+  'botao-de-icone': { image: 'l1-1-botao', x: 25, y: 743, width: 300, height: 352 },
+  campo: { image: 'l1-2-campos', x: 25, y: 97, width: 1272, height: 416 },
+  'campo-de-formulario': { image: 'l1-2-campos', x: 25, y: 641, width: 640, height: 146 },
+  checkbox: { image: 'l1-3-selecao', x: 25, y: 79, width: 720, height: 146 },
+  switch: { image: 'l1-3-selecao', x: 25, y: 353, width: 800, height: 106 },
+  segmento: { image: 'l1-3-selecao', x: 25, y: 605, width: 544, height: 76 },
+  segmentado: { image: 'l1-3-selecao', x: 25, y: 697, width: 248, height: 36 },
+  selo: { image: 'l1-4-indicadores', x: 25, y: 97, width: 600, height: 68 },
+  tag: { image: 'l1-4-indicadores', x: 25, y: 395, width: 264, height: 72 },
+  'luz-de-status': { image: 'l1-4-indicadores', x: 25, y: 687, width: 800, height: 64 },
+  avatar: { image: 'l1-4-indicadores', x: 25, y: 897, width: 172, height: 128 },
+  variacao: { image: 'l1-4-indicadores', x: 25, y: 181, width: 496, height: 68 },
+  cartao: { dir: 'l2-superficies', image: 'l2-1-cartoes', x: 24, y: 96, width: 1296, height: 316 },
+  'cartao-de-metrica': {
+    dir: 'l2-superficies',
+    image: 'l2-1-cartoes',
+    x: 20,
+    y: 552,
+    width: 1304,
+    height: 142,
+  },
+  ordenacao: {
+    dir: 'l2-superficies',
+    image: 'l2-2-tabelas',
+    x: 24,
+    y: 492,
+    width: 372,
+    height: 36,
+  },
+  'troca-de-visao': {
+    dir: 'l2-superficies',
+    image: 'l2-2-tabelas',
+    x: 464,
+    y: 502,
+    width: 344,
+    height: 36,
+  },
+  tabela: { dir: 'l2-superficies', image: 'l2-2-tabelas', x: 48, y: 946, width: 849, height: 278 },
+  'cartao-de-linha': {
+    dir: 'l2-superficies',
+    image: 'l2-2-tabelas',
+    x: 904,
+    y: 502,
+    width: 416,
+    height: 116,
+  },
+  'linha-de-lista': {
+    dir: 'l2-superficies',
+    image: 'l2-2-tabelas',
+    x: 24,
+    y: 96,
+    width: 636,
+    height: 72,
+  },
+  lista: { dir: 'l2-superficies', image: 'l2-2-tabelas', x: 684, y: 96, width: 636, height: 208 },
+  abas: { dir: 'l2-superficies', image: 'l2-3-estados', x: 24, y: 104, width: 1296, height: 104 },
+  'rotulo-e-valor': {
+    dir: 'l2-superficies',
+    image: 'l2-3-estados',
+    x: 24,
+    y: 334,
+    width: 1296,
+    height: 148,
+  },
+  'estados-vazios': {
+    dir: 'l2-superficies',
+    image: 'l2-3-estados',
+    x: 24,
+    y: 626,
+    width: 1296,
+    height: 360,
+  },
+  skeleton: {
+    dir: 'l2-superficies',
+    image: 'l2-3-estados',
+    x: 24,
+    y: 1120,
+    width: 1296,
+    height: 726,
+  },
+  modal: { ...L3_MODAL, x: 73, y: 153, width: 1296, height: 951 },
+  'modal-no-fundo': { ...L3_MODAL, x: 73, y: 1239, width: 1296, height: 480 },
+  'barra-de-progresso': { ...L3_MODAL, x: 73, y: 2371, width: 504, height: 12 },
+  'modal-enviando': { ...L3_MODAL, x: 73, y: 2427, width: 824, height: 289 },
+  'modal-com-progresso': { ...L3_MODAL, x: 497, y: 2847, width: 400, height: 229 },
+  'painel-inferior': { ...L3_MODAL, x: 73, y: 3267, width: 375, height: 321 },
+  'painel-inferior-na-tela': { ...L3_MODAL, x: 73, y: 3637, width: 375, height: 640 },
+  'modal-tela-cheia': { ...L3_MODAL, x: 871, y: 3637, width: 375, height: 640 },
+  // Do modal de filtros, só o cabeçalho e o rodapé: o conteúdo é da E0.6.
+  'modal-cabecalho': { ...L4_FILTERS, x: 320, y: 1925, darkY: 1917, width: 800, height: 64 },
+  'modal-rodape': { ...L4_FILTERS, x: 320, y: 2470, darkY: 2462, width: 800, height: 76 },
+  'modal-compacto-cabecalho': { ...L4_FILTERS_PHONE, x: 471, y: 82, width: 375, height: 104 },
+  'modal-compacto-rodape': { ...L4_FILTERS_PHONE, x: 471, y: 816, width: 375, height: 77 },
+  'modal-compacto-rodape-inteiro': {
+    ...L4_FILTERS_PHONE,
+    x: 48,
+    y: 816,
+    width: 375,
+    height: 77,
+  },
+  alerta: {
+    dir: 'l3-sobreposicoes',
+    image: 'l3-1-alerta-toast',
+    x: 73,
+    y: 153,
+    width: 1294,
+    height: 156,
+  },
+  'aviso-de-atualizacao': {
+    dir: 'l3-sobreposicoes',
+    image: 'l3-1-alerta-toast',
+    x: 420,
+    y: 389,
+    width: 600,
+    height: 110,
+  },
+  toast: {
+    dir: 'l3-sobreposicoes',
+    image: 'l3-1-alerta-toast',
+    x: 73,
+    y: 677,
+    width: 784,
+    height: 58,
+  },
+  'itens-de-menu': { ...L3_MENU, x: 73, y: 153, width: 688, height: 152 },
+  menus: { ...L3_MENU, x: 73, y: 353, width: 972, height: 176 },
+  'tooltip-e-popover': { ...L3_MENU, x: 73, y: 706, width: 888, height: 188 },
+  gaveta: { ...L3_MENU, x: 73, y: 1046, width: 375, height: 560 },
+  'icones-de-menu': { ...L3_MENU, x: 73, y: 1734, width: 304, height: 16 },
+  'paleta-dos-graficos': {
+    dir: 'l4-componentes-analytics',
+    image: 'l4-1-paleta-graficos',
+    x: 73,
+    y: 153,
+    width: 1294,
+    height: 127,
+  },
+  'tooltip-dos-graficos': {
+    dir: 'l4-componentes-analytics',
+    image: 'l4-1-paleta-graficos',
+    x: 73,
+    y: 1095,
+    width: 494,
+    height: 56,
+  },
+  mapa: { ...L4_MAP, x: 73, y: 1563, darkY: 1561, width: 728, height: 401 },
+  'mapa-compacto': {
+    ...L4_MAP,
+    image: 'l4-3-mapa-metricas-online-375',
+    scale: 2,
+    x: 505,
+    y: 152,
+    width: 311,
+    height: 190,
+  },
+  // O skeleton do quadro é mais baixo que a proporção do mapa, que é a que vale.
+  'mapa-carregando': { ...L4_MAP, x: 849, y: 1637, darkY: 1635, width: 408, height: 170 },
+  'grafico-principal': {
+    dir: 'l4-componentes-analytics',
+    image: 'l4-1-paleta-graficos',
+    x: 73,
+    y: 451,
+    width: 1294,
+    height: 454,
+  },
+  comparacao: {
+    dir: 'l4-componentes-analytics',
+    image: 'l4-1-paleta-graficos',
+    x: 757,
+    y: 1075,
+    width: 610,
+    height: 276,
+  },
+  'estados-do-grafico': {
+    dir: 'l4-componentes-analytics',
+    image: 'l4-1-paleta-graficos',
+    x: 73,
+    y: 1880,
+    width: 854,
+    height: 300,
+  },
+};
+// Cada componente do bloco, para achar o pior.
+const CELLS = ':scope > * > :not(form), :scope form > *';
+const FRAME_BORDER = 2;
+// O anel de foco passa 4 px do componente.
+const CELL_MARGIN = 5;
+const THEME_SUFFIX = { light: 'claro', dark: 'escuro' };
+
+function cropPng(source, { x, y, width, height }) {
+  const target = new PNG({ width, height });
+  PNG.bitblt(source, target, x, y, width, height, 0, 0);
+  return target;
+}
+
+function similarity(actual, expected, diff) {
+  const { width, height } = expected;
+  const different = pixelmatch(actual.data, expected.data, diff?.data, width, height, {
+    threshold: 0.1,
+  });
+  return 100 * (1 - different / (width * height));
+}
+
+// Estado da galeria (`data-state`, no botão ou em volta do campo) → pseudoclasses forçadas.
+const FORCED_STATES = {
+  hover: ['hover'],
+  active: ['hover', 'active'],
+  'focus-visible': ['focus-visible'],
+};
+const FORCED_FIELD_STATES = [
+  ['[data-state="hover"] :is([data-slot="input-group"], [data-slot="select-trigger"])', 'hover'],
+  ['[data-state="focus"] [data-slot="input-group"]', 'focus-within'],
+  ['[data-state="focus"] [data-slot="select-trigger"]', 'focus-visible'],
+  ['[data-state="hover"] :is([data-slot="checkbox"], [data-slot="switch"])', 'hover'],
+  ['[data-state="focus"] :is([data-slot="checkbox"], [data-slot="switch"])', 'focus-visible'],
+  ['[data-state="hover"] [data-slot="tag"]', 'hover'],
+  ['[data-state="hover"] > [role="button"]', 'hover'],
+  ['[data-state="focus"] > [role="button"]', 'focus-visible'],
+  ['[data-state="hover"] > button[aria-pressed]', 'hover'],
+  ['[data-state="hover"][data-list-row] > * > :last-child > *', 'hover'],
+  ['[data-list] > * > :last-child > :nth-child(2)', 'hover'],
+  ['[data-state="hover"] [data-slot="tabs-trigger"]', 'hover'],
+  ['[data-state="focus"] [data-slot="tabs-trigger"]', 'focus-visible'],
+  ['[data-state="hover"] [data-slot="toggle-group-item"]:not([data-pressed])', 'hover'],
+];
+
+// Força os estados pelo protocolo do navegador, todos ao mesmo tempo.
+async function forceStates(page) {
+  const session = await page.context().newCDPSession(page);
+  await session.send('DOM.enable');
+  await session.send('CSS.enable');
+  const { root: documentNode } = await session.send('DOM.getDocument');
+
+  const targets = [
+    ...Object.entries(FORCED_STATES).map(([state, forced]) => [
+      `button[data-state="${state}"]`,
+      forced,
+    ]),
+    ...FORCED_FIELD_STATES.map(([selector, state]) => [selector, [state]]),
+  ];
+
+  for (const [selector, forcedPseudoClasses] of targets) {
+    const { nodeIds } = await session.send('DOM.querySelectorAll', {
+      nodeId: documentNode.nodeId,
+      selector,
+    });
+    for (const nodeId of nodeIds) {
+      await session.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses });
+    }
+  }
+}
+
+// Recorte em px da tela → px da imagem.
+const scaled = (box, scale) =>
+  Object.fromEntries(Object.entries(box).map(([key, value]) => [key, value * scale]));
+
+async function compareComponents(browser, theme, scale) {
+  const components = Object.entries(COMPONENTS).filter(
+    ([name, component]) => (component.scale ?? 1) === scale && (!only || only.includes(name)),
+  );
+  if (!components.length) return [];
+
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 11000 / scale },
+    deviceScaleFactor: scale,
+    colorScheme: theme,
+    reducedMotion: 'reduce',
+  });
+  await context.addInitScript(value => {
+    localStorage.setItem('umami.theme', JSON.stringify(value));
+    localStorage.setItem('umami.locale', JSON.stringify('pt-BR'));
+  }, theme);
+
+  const page = await context.newPage();
+  const response = await page.goto(`${baseUrl}/galeria`, { waitUntil: 'networkidle' });
+  if (!response?.ok()) {
+    const message = `componentes: ${baseUrl}/galeria não abriu (ela só existe no pnpm dev)`;
+    if (onlySuite === 'componentes') throw new Error(message);
+    console.log(`PULO ${message}`);
+    await context.close();
+    return [];
+  }
+  // O spinner fica parado em três quartos de volta, como no layout (a volta tem 40π).
+  await page.addStyleTag({
+    content: `nextjs-portal { display: none !important; }
+      .zen-spinner-svg { animation: none !important; transform: rotate(-90deg); }
+      .zen-spinner-fill { animation: none !important; stroke-dasharray: 94 126 !important; }`,
+  });
+  await page.evaluate(() => document.fonts.ready);
+  await forceStates(page);
+  await page.waitForTimeout(400);
+
+  const rows = [];
+
+  for (const [name, component] of components) {
+    const { dir = 'l1-componentes', image, darkY, width, height, x } = component;
+    const y = theme === 'dark' ? (darkY ?? component.y) : component.y;
+    const frame = { x, y, width, height };
+    const key = `${name}-${theme}`;
+    const block = page.locator(`[data-gallery="${name}"]`);
+    // Na página inteira: o bloco pode estar fora da janela.
+    const origin = await block.evaluate(element => {
+      const box = element.getBoundingClientRect();
+      return { x: box.x + window.scrollX, y: box.y + window.scrollY };
+    });
+    const cells = await block.locator(CELLS).evaluateAll((elements, margin) => {
+      const parent = elements[0].closest('[data-gallery]').getBoundingClientRect();
+      return elements.map(element => {
+        const box = element.getBoundingClientRect();
+        return {
+          x: Math.max(0, Math.round(box.x - parent.x) - margin),
+          y: Math.max(0, Math.round(box.y - parent.y) - margin),
+          width: Math.round(box.width) + 2 * margin,
+          height: Math.round(box.height) + 2 * margin,
+        };
+      });
+    }, CELL_MARGIN);
+
+    const file = join(outDir, `${key}.png`);
+    const inner = {
+      x: FRAME_BORDER,
+      y: FRAME_BORDER,
+      width: frame.width - 2 * FRAME_BORDER,
+      height: frame.height - 2 * FRAME_BORDER,
+    };
+    const shot = await page.screenshot({
+      clip: { x: origin.x, y: origin.y, width: frame.width, height: frame.height },
+      fullPage: true,
+      animations: 'disabled',
+      caret: 'hide',
+    });
+    const actual = PNG.sync.read(shot);
+    const expected = cropPng(
+      PNG.sync.read(readFileSync(join(root, 'design', dir, `${image}-${THEME_SUFFIX[theme]}.png`))),
+      scaled(frame, scale),
+    );
+    writeFileSync(file, PNG.sync.write(actual));
+    writeFileSync(join(outDir, `${key}-layout.png`), PNG.sync.write(expected));
+
+    const innerArea = scaled(inner, scale);
+    const diff = new PNG({ width: innerArea.width, height: innerArea.height });
+    const score = similarity(cropPng(actual, innerArea), cropPng(expected, innerArea), diff);
+    writeFileSync(join(outDir, `${key}-diff.png`), PNG.sync.write(diff));
+
+    const scores = cells.map((box, index) => {
+      const cell = scaled(
+        {
+          ...box,
+          width: Math.min(box.width, frame.width - box.x),
+          height: Math.min(box.height, frame.height - box.y),
+        },
+        scale,
+      );
+      return { index, score: similarity(cropPng(actual, cell), cropPng(expected, cell)) };
+    });
+    const worst = scores.reduce((a, b) => (b.score < a.score ? b : a));
+
+    rows.push({ key: `componentes/${key}`, score, worst, cells: scores });
+    console.log(
+      `${score >= THRESHOLD ? 'ok  ' : 'FAIL'} componentes/${key} ${score.toFixed(2)}% ` +
+        `(pior: item ${worst.index + 1}, ${worst.score.toFixed(2)}%)`,
+    );
+  }
+
+  await context.close();
+
+  return rows;
+}
+
 function compare(actualPath, expectedPath, diffPath) {
   const actual = PNG.sync.read(readFileSync(actualPath));
   const expected = PNG.sync.read(readFileSync(expectedPath));
@@ -308,6 +690,12 @@ async function main() {
   const rows = [];
 
   try {
+    if (!onlySuite || onlySuite === 'componentes') {
+      for (const theme of THEMES) {
+        for (const scale of [1, 2]) rows.push(...(await compareComponents(browser, theme, scale)));
+      }
+    }
+
     for (const [suiteName, suite] of Object.entries(SUITES)) {
       if (onlySuite && onlySuite !== suiteName) continue;
 

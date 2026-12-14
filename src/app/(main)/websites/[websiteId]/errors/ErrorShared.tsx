@@ -1,5 +1,5 @@
 'use client';
-import { Column, Grid, ListItem, Loading, Select, useDebounce } from '@umami/react-zen';
+import { Column, Grid, ListItem, Loading, Select, useDebounce, useTheme } from '@umami/react-zen';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { BarChart } from '@/components/charts/BarChart';
@@ -14,7 +14,7 @@ import { useNavigation } from '@/components/hooks/useNavigation';
 import { MetricCard } from '@/components/metrics/MetricCard';
 import { MetricsBar } from '@/components/metrics/MetricsBar';
 import { renderDateLabels } from '@/lib/charts';
-import { CHART_COLORS } from '@/lib/constants';
+import { getChartColor } from '@/lib/colors';
 
 export function useErrorFilters() {
   const { startAt, endAt } = useDateParameters();
@@ -167,6 +167,7 @@ export function ErrorStats({
   endAt: number;
 }) {
   const t = useTranslations('errorTracking');
+  const { theme } = useTheme();
   const { locale } = useLocale();
   const chartData = useMemo(() => {
     const counts = new Map((data.series || []).map(row => [row.date, row.occurrences]));
@@ -176,8 +177,8 @@ export function ErrorStats({
       datasets: [
         {
           label: t('occurrences'),
-          backgroundColor: CHART_COLORS[0],
-          borderColor: CHART_COLORS[0],
+          backgroundColor: getChartColor(theme, 0),
+          borderColor: getChartColor(theme, 0),
           data: Array.from({ length: days }, (_, index) => {
             const date = new Date(start + index * 86400000).toISOString().slice(0, 10);
             // The API groups by UTC calendar day; preserve that day in the chart's local date labels.
@@ -186,7 +187,7 @@ export function ErrorStats({
         },
       ],
     };
-  }, [data.series, startAt, endAt, t]);
+  }, [data.series, startAt, endAt, t, theme]);
   const renderXLabel = useMemo(() => renderDateLabels('day', locale), [locale]);
 
   return (

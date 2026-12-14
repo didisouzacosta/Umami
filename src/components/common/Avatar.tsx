@@ -1,21 +1,22 @@
-import { Avatar as DiceAvatar, Style } from '@dicebear/core';
-import lorelei from '@dicebear/styles/lorelei.json';
-import { useMemo } from 'react';
-import { getColor, getPastel } from '@/lib/colors';
+import { useMessages } from '@/components/hooks';
+import { getAvatarColor } from '@/lib/avatar';
 
-const style = new Style(lorelei);
+// Sessão: um círculo com a cor calculada a partir do ID. Pessoa e site usam o ds/Avatar.
+export function Avatar({ seed, size = 128 }: { seed: string; size?: number }) {
+  const { t, labels } = useMessages();
 
-export function Avatar({ seed, size = 128, ...props }: { seed: string; size?: number }) {
-  const backgroundColor = getPastel(getColor(seed), 4);
-
-  const avatar = useMemo(() => {
-    return new DiceAvatar(style, {
-      ...props,
-      seed,
-      size,
-      backgroundColor: [backgroundColor],
-    }).toDataUri();
-  }, []);
-
-  return <img src={avatar} alt="Avatar" style={{ borderRadius: '100%', width: size }} />;
+  return (
+    <span
+      role="img"
+      aria-label={t(labels.session)}
+      style={{
+        display: 'block',
+        flexShrink: 0,
+        width: size,
+        height: size,
+        borderRadius: '50%',
+        backgroundColor: getAvatarColor(seed),
+      }}
+    />
+  );
 }

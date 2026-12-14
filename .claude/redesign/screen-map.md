@@ -22,7 +22,7 @@ Cada linha é uma tarefa no Kaneo (projeto **Umami · Redesign do painel**, `UMR
                 design,   seções)         edição)       edição)     │  chaves de API)
                 edição)       │                                     ├ /admin/* (usuários, sites,
                               └▶ /websites/{id}/settings            │  times, segurança)
-                                 (dados, código, replay,            ├ idioma / tema
+                                 (dados, código, mapas de calor,    ├ idioma / tema
                                   shares, perigo)                   └ /logout ──▶ /login
 Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de página
 ```
@@ -33,7 +33,7 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 
 | Código | Tarefa | Entrega |
 |---|---|---|
-| E0.1 · UMR-1 | Diagnóstico do visual atual e decisões do design system | Tabela "onde estamos", decisões técnicas e criação do arquivo Figma |
+| E0.1 · UMR-1 | Diagnóstico do visual atual e decisões do design system | Tabela "onde estamos", decisões técnicas e criação do arquivo do FigCraft |
 | E0.2 · UMR-2 | Fundação: tokens de cor, tipografia, espaçamento, raios, sombras e movimento | `--zen-*` mapeados nos tokens do Sentinel (claro e escuro); fontes; teste de contraste |
 | E0.3 · UMR-3 | Componentes base | Botões, campos, selects, checkbox, switch, segmented, badges, tags e avatar |
 | E0.4 · UMR-4 | Superfícies e dados | Card, métrica, tabela/DataGrid, paginação, abas, lista de descrição, vazio e skeleton |
@@ -54,7 +54,7 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 
 | Código | Tarefa | URL | Doc |
 |---|---|---|---|
-| E2.1 · UMR-12 | Login (ponta a ponta; remove o login antigo) | `/login` | `auth.md` |
+| E2.1 · UMR-12 | Login (ponta a ponta; remove o login antigo), com a tela dividida e o painel animado no desktop | `/login`, `/login/magic-link` | `auth.md` |
 | E2.2 · UMR-13 | Login com 2FA | `/login/two-factor` | `auth.md` |
 | E2.3 · UMR-14 | Telas de transição | `/`, `/logout`, `/sso` | `auth.md` |
 
@@ -64,9 +64,11 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 |---|---|---|---|
 | E3.1 · UMR-15 | Lista de sites e "Add website" | `/websites` | `websites.md` |
 | E3.2 · UMR-16 | Configurações do site: dados gerais e código de rastreio | `/websites/{id}/settings` | `websites.md` |
-| E3.3 · UMR-17 | Configurações do site: replay e heatmap | idem | `websites.md` |
+| E3.3 · UMR-17 | Configurações do site: mapas de calor (o replay sai na UMI-43) | idem | `websites.md` |
 | E3.4 · UMR-18 | Configurações do site: compartilhamentos | idem | `websites.md`, `sharing.md` |
 | E3.5 · UMR-19 | Configurações do site: transferir, resetar e excluir | idem | `websites.md` |
+
+**Layout aprovado (L7, UMR-87):** quadros e textos em [`design/l7-sites/`](../../design/l7-sites/README.md). A L7.1 vale para a E3.1, a L7.2 para a E3.2 e a E3.3, e a L7.3 para a E3.4 e a E3.5. Única mudança de função aprovada: o modal "Adicionar site" mostra o código de rastreamento depois de salvar (E3.1).
 
 ## E4 · Painel do site
 
@@ -80,6 +82,8 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 | E4.6 · UMR-25 | Eventos | `/events` | `website-analytics.md` |
 | E4.7 · UMR-26 | Sessões | `/sessions` | `website-analytics.md` |
 | E4.8 · UMR-27 | Perfil da sessão (página e modal) | `/sessions/{id}`, `?session=` | `website-analytics.md` |
+
+**Layout (L8, UMR-88):** quadros, textos e as quatro mudanças de função aprovadas em [`design/l8-painel-do-site/`](../../design/l8-painel-do-site/README.md). A L8.1 vale para a E4.1 à E4.3, a L8.2 (notas e visão expandida) para a E4.2 e a E4.3, a L8.3 para a E4.4 e a E4.5, a L8.4 para a E4.6 e a L8.5 para a E4.7 e a E4.8.
 
 ## E5 · Análises do site
 
@@ -96,11 +100,13 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 | E5.9 · UMR-36 | Desempenho | `/performance` | `reports.md` |
 | E5.10 · UMR-37 | Erros: lista | `/errors` | `reports.md` |
 | E5.11 · UMR-38 | Erros: detalhe | `/errors/{issueId}` | `reports.md` |
-| E5.12 · UMR-39 | Gravações: lista e salvas | `/replays` | `reports.md` |
-| E5.13 · UMR-40 | Gravações: player | `/replays/{id}`, `?replay=` | `reports.md` |
+| ~~E5.12 · UMR-39~~ | Gravações: lista e salvas. **Cancelada:** o replay sai do produto (UMI-43) | ~~`/replays`~~ | `reports.md` |
+| ~~E5.13 · UMR-40~~ | Gravações: player. **Cancelada** (UMI-43) | ~~`/replays/{id}`~~ | `reports.md` |
 | E5.14 · UMR-41 | Mapas de calor | `/heatmaps` | `reports.md` |
 | E5.15 · UMR-42 | Segmentos | `/segments` | `reports.md` |
 | E5.16 · UMR-43 | Coortes | `/cohorts` | `reports.md` |
+
+**Layout (L9, UMR-89):** quadros, textos e as mudanças de função aprovadas em [`design/l9-analises-do-site/`](../../design/l9-analises-do-site/README.md). A L9.1 vale para a E5.2 e a E5.3, a L9.2 para a E5.1, a E5.4 e a E5.5, a L9.3 para a E5.6 à E5.8, a L9.4 para a E5.9 à E5.11, a L9.5 para a E5.14 e a L9.6 para a E5.15 e a E5.16.
 
 ## E6 · Links, pixels, boards e painel pessoal
 
@@ -118,13 +124,15 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 | E6.10 · UMR-53 | Boards: edição de dados e compartilhamento | `/boards/{id}/edit` | idem |
 | E6.11 · UMR-54 | Painel pessoal: visualização e edição | `/dashboard`, `/dashboard/edit` | idem |
 
+**Layout (L10, UMR-90):** quadros, textos e as mudanças de função aprovadas em [`design/l10-links-pixels-quadros/`](../../design/l10-links-pixels-quadros/README.md). A L10.1 vale para a E6.1 à E6.6, a L10.2 para a E6.7 e a E6.10, a L10.3 para a E6.8 e a visualização da E6.11, e a L10.4 para a E6.9 e a edição da E6.11. Na interface, *board* é "quadro" e "painel" é só o pessoal.
+
 ## E7 · Configurações, times e admin
 
 | Código | Tarefa | URL | Doc |
 |---|---|---|---|
 | E7.1 · UMR-55 | Preferências | `/settings/preferences` | `settings-teams-admin.md` |
 | E7.2 · UMR-56 | Perfil | `/settings/profile` | idem |
-| E7.3 · UMR-57 | Segurança: senha e 2FA | `/settings/security` | idem, `auth.md` |
+| E7.3 · UMR-57 | Segurança: 2FA e sessões | `/settings/security` | idem, `auth.md` |
 | E7.4 · UMR-58 | Chaves de API | `/settings/api-keys` | idem |
 | E7.5 · UMR-59 | Times: lista, criar e entrar | `/settings/teams`, `/teams` | idem |
 | E7.6 · UMR-60 | Time: configurações e membros | `/settings/teams/{id}`, `/admin/teams/{id}` | idem |
@@ -134,12 +142,24 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 | E7.10 · UMR-64 | Admin: times | `/admin/teams` | idem |
 | E7.11 · UMR-65 | Admin: segurança | `/admin/security` | idem |
 
+**Layout (L11, UMR-91):** quadros, textos e as mudanças de função aprovadas em [`design/l11-configuracoes-admin-compartilhamento/`](../../design/l11-configuracoes-admin-compartilhamento/README.md). A L11.1 vale para a E7.1 à E7.4, a L11.2 para a E7.5 e a E7.6, e a L11.3 para a E7.6 (no admin) e a E7.7 à E7.11. Na interface, *team* é "equipe". Não há senha: a troca de senha saiu na UMI-4.6.
+
+**Conexões (funcionalidade nova).** O grupo Conexões da sidebar de Configurações tem Chaves de API (E7.4, que muda de grupo e vem primeiro, com a mesma URL), MCP, SDKs e API. As três páginas novas foram desenhadas na L12 (UMR-108; quadros em [`design/l12-conexoes/`](../../design/l12-conexoes/README.md)) e são implementadas na UMI-30, não numa tarefa `E*`:
+
+| Layout | Tarefa | URL | Doc |
+|---|---|---|---|
+| L12.1 · UMR-109 | MCP e o grupo Conexões | `/settings/connections/mcp` | `settings-teams-admin.md` |
+| L12.2 · UMR-110 | SDKs | `/settings/connections/sdks` | idem |
+| L12.3 · UMR-111 | API | `/settings/connections/api` | idem |
+
 ## E8 · Compartilhamento
 
 | Código | Tarefa | URL | Doc |
 |---|---|---|---|
 | E8.1 · UMR-66 | Share de site | `/share/{slug}/…` | `sharing.md` |
 | E8.2 · UMR-67 | Share de board, link e pixel | `/share/{slug}` | `sharing.md` |
+
+**Layout (L11.4, UMR-137):** quadros, textos e a página do link que não existe mais em [`design/l11-configuracoes-admin-compartilhamento/`](../../design/l11-configuracoes-admin-compartilhamento/README.md#páginas-compartilhadas-l114).
 
 ## E9 · Limpeza
 

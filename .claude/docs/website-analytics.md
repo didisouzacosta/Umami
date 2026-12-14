@@ -27,7 +27,7 @@ Todas as telas ficam em `app/(main)/websites/[websiteId]/` e usam o layout `Webs
 - O modal da sessão abre por `?session=` e fecha com `router.replace` sem rolar a página. Clicar fora fecha.
 - Excluir sessão: só no Postgres (é o caso do fork), só para quem pode excluir o site (`canDelete`), nunca em share.
 - O `ActiveUsers` do cabeçalho leva ao Realtime (sem link em share).
-- Os gráficos respeitam reduced-motion (`hooks/useReducedMotion.ts`).
+- Os números animados (`MetricCard`, `ListTable`) respeitam reduced-motion (`hooks/useReducedMotion.ts`). Os gráficos do Chart.js ainda não conferem `prefers-reduced-motion`; o ajuste fica para a E0.6 (UMR-6).
 
 ## Testes existentes
 

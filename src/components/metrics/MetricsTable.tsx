@@ -1,10 +1,9 @@
 import { Grid, Row } from '@umami/react-zen';
 import { useEffect, useMemo } from 'react';
-import { IconLabel } from '@/components/common/IconLabel';
 import { LinkButton } from '@/components/common/LinkButton';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { ListSkeleton } from '@/components/ds/Skeleton';
 import { useMessages, useNavigation, useWebsiteMetricsQuery } from '@/components/hooks';
-import { Maximize } from '@/components/icons';
 import { MetricLabel } from '@/components/metrics/MetricLabel';
 import { percentFilter } from '@/lib/filters';
 import { ListTable, type ListTableProps } from './ListTable';
@@ -76,14 +75,14 @@ export function MetricsTable({
       isFetching={isFetching}
       isLoading={isLoading}
       error={error}
-      minHeight="400px"
+      skeleton={<ListSkeleton />}
     >
-      <Grid padding="2">
+      <Grid>
         {data && <ListTable {...props} data={filteredData} renderLabel={renderLabel} />}
         {showMore && limit && (
-          <Row justifyContent="center" alignItems="flex-end" paddingTop="4">
-            <LinkButton href={updateParams({ view: type })} variant="quiet">
-              <IconLabel icon={<Maximize />}>{t(labels.more)}</IconLabel>
+          <Row paddingTop="1">
+            <LinkButton href={updateParams({ view: type })} variant="quiet" size="sm">
+              {t(labels.more)}
             </LinkButton>
           </Row>
         )}

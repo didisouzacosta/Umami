@@ -89,6 +89,7 @@
     "delete-team": "מחק צוות",
     "delete-user": "מחק משתמש",
     "delete-website": "הסרת אתר",
+    "deleting": "מוחק",
     "description": "תיאור",
     "desktop": "מחשב שולחני",
     "destination-url": "כתובת יעד",
@@ -207,6 +208,7 @@
     "match-any": "כלשהו",
     "maximize": "הרחב",
     "medium": "בינוני",
+    "menu": "תפריט",
     "member": "חבר",
     "members": "חברים",
     "min": "מינימום",
@@ -295,8 +297,11 @@
     "save-cohort": "שמור קוהורטה",
     "save-replay": "שמור שידור חוזר",
     "save-segment": "שמור מקטע",
+    "saving": "שומר",
     "sample-rate": "קצב דגימה",
     "sample-size": "גודל מדגם",
+    "scale-less": "פחות",
+    "scale-more": "יותר",
     "screen": "מסך",
     "screens": "מסכים",
     "scroll-down": "גלילה למטה",
@@ -449,7 +454,9 @@
     "copy": "העתקה",
     "authorize": "אישור גישה",
     "deny": "דחייה",
-    "sign-out-everywhere": "התנתקות מכל המכשירים"
+    "sign-out-everywhere": "התנתקות מכל המכשירים",
+    "try-again": "נסו שוב",
+    "loading": "טוען"
   },
   "message": {
     "action-confirmation": "הקלידו {confirmation} בתיבה למטה לאישור.",

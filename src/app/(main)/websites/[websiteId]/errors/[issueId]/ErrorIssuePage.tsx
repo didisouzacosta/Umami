@@ -1,16 +1,6 @@
 'use client';
 import { useQueryClient } from '@tanstack/react-query';
-import {
-  Button,
-  Code,
-  Column,
-  DataColumn,
-  DataTable,
-  Grid,
-  Label,
-  Row,
-  Text,
-} from '@umami/react-zen';
+import { Button, Code, Column, DataColumn, Label, Row, Text } from '@umami/react-zen';
 import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/common/Badge';
 import { DataGrid } from '@/components/common/DataGrid';
@@ -21,6 +11,8 @@ import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { PageHeader } from '@/components/common/PageHeader';
 import { Panel } from '@/components/common/Panel';
 import { TypeIcon } from '@/components/common/TypeIcon';
+import { DataTable } from '@/components/ds/DataTable';
+import { Detail, Details } from '@/components/ds/Details';
 import { useApi } from '@/components/hooks/useApi';
 import { useFormat } from '@/components/hooks/useFormat';
 import { useNavigation } from '@/components/hooks/useNavigation';
@@ -109,7 +101,7 @@ export function ErrorIssuePage({ websiteId, issueId }: { websiteId: string; issu
       </LoadingPanel>
       <Panel title={t('occurrences')}>
         <ErrorFilters websiteId={websiteId} issueId={issueId} />
-        <DataGrid query={events} allowSearch searchWidth={280} autoFocus={false}>
+        <DataGrid query={events} allowSearch autoFocus={false}>
           {({ data }) => (
             <DataTable data={data}>
               <DataColumn id="createdAt" label={t('time')}>
@@ -171,34 +163,26 @@ export function ErrorIssuePage({ websiteId, issueId }: { websiteId: string; issu
                   <Text color="muted">{t('noReplay')}</Text>
                 )}
               </Row>
-              <Column gap="1">
-                <Label>{t('urlPath')}</Label>
-                <Text style={{ overflowWrap: 'anywhere' }}>{event.urlPath || '—'}</Text>
-              </Column>
-              <Grid columns="repeat(auto-fit, minmax(160px, 1fr))" gap>
+              <Detail label={t('urlPath')}>{event.urlPath}</Detail>
+              <Details>
                 {['release', 'environment'].map(key => (
-                  <Column key={key} gap="1">
-                    <Label>{t(key)}</Label>
-                    <Text style={{ overflowWrap: 'anywhere' }}>{event[key] || '—'}</Text>
-                  </Column>
+                  <Detail key={key} label={t(key)}>
+                    {event[key]}
+                  </Detail>
                 ))}
                 {(['browser', 'os', 'device'] as const).map(key => (
-                  <Column key={key} gap="1">
-                    <Label>{t(key)}</Label>
-                    {event[key] ? (
+                  <Detail key={key} label={t(key)}>
+                    {event[key] && (
                       <TypeIcon type={key} value={event[key]}>
                         <Text>{formatValue(event[key], key)}</Text>
                       </TypeIcon>
-                    ) : (
-                      <Text>—</Text>
                     )}
-                  </Column>
+                  </Detail>
                 ))}
-                <Column gap="1">
-                  <Label>{t('capture')}</Label>
-                  <Text>{event.handled ? t('handled') : t('unhandled')}</Text>
-                </Column>
-              </Grid>
+                <Detail label={t('capture')}>
+                  {event.handled ? t('handled') : t('unhandled')}
+                </Detail>
+              </Details>
               <Text weight="bold" style={{ overflowWrap: 'anywhere' }}>
                 {event.name}: {event.message}
               </Text>

@@ -1,14 +1,16 @@
+import { Button, Column, DataColumn, Icon, Row, SearchField } from '@umami/react-zen';
+import { type ReactNode, useEffect, useState } from 'react';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { OverlayScrollArea } from '@/components/common/OverlayScrollArea';
 import { Pager } from '@/components/common/Pager';
-import { useMessages, useWebsiteExpandedMetricsQuery } from '@/components/hooks';
+import { DataTable } from '@/components/ds/DataTable';
+import { TableSkeleton } from '@/components/ds/Skeleton';
+import { useMessages, useMobile, useWebsiteExpandedMetricsQuery } from '@/components/hooks';
 import { X } from '@/components/icons';
 import { DownloadButton } from '@/components/input/DownloadButton';
 import { MetricLabel } from '@/components/metrics/MetricLabel';
 import { DEFAULT_PAGE_SIZE, SESSION_COLUMNS } from '@/lib/constants';
 import { formatShortTime } from '@/lib/format';
-import { Button, Column, DataColumn, DataTable, Icon, Row, SearchField } from '@umami/react-zen';
-import { type ReactNode, useEffect, useState } from 'react';
 
 export interface MetricsExpandedTableProps {
   websiteId: string;
@@ -37,6 +39,7 @@ export function MetricsExpandedTable({
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const { t, labels } = useMessages();
+  const { isMobile } = useMobile();
   const isType = ['browser', 'country', 'device', 'os'].includes(type);
   const showBounceDuration = SESSION_COLUMNS.includes(type);
 
@@ -83,33 +86,35 @@ export function MetricsExpandedTable({
         error={error}
         height="100%"
         loadingIcon="spinner"
+        skeleton={<TableSkeleton displayMode={isMobile ? 'cards' : 'table'} />}
       >
         <OverlayScrollArea
           orientation="both"
           style={{
             height: '100%',
             minHeight: 0,
-            ['--overlay-scrollbar-viewport-padding-right' as string]: '14px',
+            // Em cartões, a margem direita é igual à esquerda.
+            ['--overlay-scrollbar-viewport-padding-right' as string]: isMobile ? '0px' : '14px',
             ['--overlay-scrollbar-vertical-margin-right' as string]: '6px',
           }}
         >
-          <Column paddingRight="3">
+          <Column paddingRight={isMobile ? undefined : '3'}>
             {pageItems && (
-              <DataTable data={pageItems}>
-                <DataColumn id="label" label={title} width="minmax(200px, 2fr)" align="start">
+              <DataTable data={pageItems} displayMode={isMobile ? 'cards' : 'table'}>
+                <DataColumn id="label" label={title} width="minmax(150px, 2fr)" align="start">
                   {row => (
                     <Row overflow="hidden">
                       <MetricLabel type={type} data={row} />
                     </Row>
                   )}
                 </DataColumn>
-                <DataColumn id="visitors" label={t(labels.visitors)} align="end" width="120px">
+                <DataColumn id="visitors" label={t(labels.visitors)} align="end" width="96px">
                   {row => row?.visitors?.toLocaleString()}
                 </DataColumn>
-                <DataColumn id="visits" label={t(labels.visits)} align="end" width="120px">
+                <DataColumn id="visits" label={t(labels.visits)} align="end" width="72px">
                   {row => row?.visits?.toLocaleString()}
                 </DataColumn>
-                <DataColumn id="pageviews" label={t(labels.views)} align="end" width="120px">
+                <DataColumn id="pageviews" label={t(labels.views)} align="end" width="96px">
                   {row => row?.pageviews?.toLocaleString()}
                 </DataColumn>
                 {showBounceDuration && [
@@ -118,7 +123,7 @@ export function MetricsExpandedTable({
                     id="bounceRate"
                     label={t(labels.bounceRate)}
                     align="end"
-                    width="120px"
+                    width="96px"
                   >
                     {row => {
                       const n = (Math.min(row?.visits, row?.bounces) / row?.visits) * 100;
@@ -131,7 +136,7 @@ export function MetricsExpandedTable({
                     id="visitDuration"
                     label={t(labels.visitDuration)}
                     align="end"
-                    width="120px"
+                    width="96px"
                   >
                     {row => {
                       const n = row?.totaltime / row?.visits;

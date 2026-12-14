@@ -89,6 +89,7 @@
     "delete-team": "팀 삭제",
     "delete-user": "사용자 삭제",
     "delete-website": "웹사이트 삭제",
+    "deleting": "삭제 중",
     "description": "설명",
     "desktop": "데스크톱",
     "destination-url": "도착 URL",
@@ -207,6 +208,7 @@
     "match-any": "일부",
     "maximize": "확장",
     "medium": "미디엄",
+    "menu": "메뉴",
     "member": "멤버",
     "members": "멤버",
     "min": "최소",
@@ -295,8 +297,11 @@
     "save-cohort": "코호트 저장",
     "save-replay": "다시보기 저장",
     "save-segment": "세그먼트 저장",
+    "saving": "저장 중",
     "sample-rate": "샘플링 비율",
     "sample-size": "샘플 크기",
+    "scale-less": "적음",
+    "scale-more": "많음",
     "screen": "화면",
     "screens": "화면",
     "scroll-down": "아래로 스크롤",
@@ -449,7 +454,9 @@
     "copy": "복사",
     "authorize": "승인",
     "deny": "거부",
-    "sign-out-everywhere": "모든 기기에서 로그아웃"
+    "sign-out-everywhere": "모든 기기에서 로그아웃",
+    "try-again": "다시 시도",
+    "loading": "불러오는 중"
   },
   "message": {
     "action-confirmation": "확인을 위해 아래 상자에 {confirmation}을(를) 입력하세요.",

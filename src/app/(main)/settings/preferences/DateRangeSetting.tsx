@@ -24,7 +24,7 @@ export function DateRangeSetting() {
       <DateFilter
         value={date}
         onChange={handleChange}
-        buttonProps={{ style: { minWidth: '250px' } }}
+        buttonProps={{ style: { minWidth: 'min(calc(var(--spacing) * 62.5), 50vw)' } }}
       />
       <Button onPress={handleReset}>{t(labels.reset)}</Button>
     </Row>

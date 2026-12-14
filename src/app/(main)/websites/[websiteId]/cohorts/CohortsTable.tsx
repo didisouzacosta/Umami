@@ -1,8 +1,9 @@
-import { DataColumn, DataTable, type DataTableProps, Row } from '@umami/react-zen';
+import { DataColumn, type DataTableProps, Row } from '@umami/react-zen';
 import { CohortDeleteButton } from '@/app/(main)/websites/[websiteId]/cohorts/CohortDeleteButton';
 import { CohortEditButton } from '@/app/(main)/websites/[websiteId]/cohorts/CohortEditButton';
 import { DateDistance } from '@/components/common/DateDistance';
 import Link from '@/components/common/Link';
+import { DataTable } from '@/components/ds/DataTable';
 import { useMessages, useNavigation } from '@/components/hooks';
 import { filtersObjectToArray } from '@/lib/params';
 

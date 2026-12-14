@@ -89,6 +89,7 @@
     "delete-team": "टीम हटाएं",
     "delete-user": "उपयोगकर्ता हटाएं",
     "delete-website": "वेबसाइट हटाएं",
+    "deleting": "हटाया जा रहा है",
     "description": "विवरण",
     "desktop": "डेस्कटॉप",
     "destination-url": "गंतव्य URL",
@@ -207,6 +208,7 @@
     "match-any": "कोई भी",
     "maximize": "विस्तार करें",
     "medium": "मध्यम",
+    "menu": "मेनू",
     "member": "सदस्य",
     "members": "सदस्यगण",
     "min": "न्यूनतम",
@@ -295,8 +297,11 @@
     "save-cohort": "कोहॉर्ट सहेजें",
     "save-replay": "रीप्ले सहेजें",
     "save-segment": "सेगमेंट सहेजें",
+    "saving": "सहेजा जा रहा है",
     "sample-rate": "नमूना दर",
     "sample-size": "नमूना आकार",
+    "scale-less": "कम",
+    "scale-more": "ज़्यादा",
     "screen": "स्क्रीन",
     "screens": "स्क्रीन",
     "scroll-down": "नीचे स्क्रॉल करें",
@@ -449,7 +454,9 @@
     "copy": "कॉपी करें",
     "authorize": "अधिकृत करें",
     "deny": "अस्वीकार करें",
-    "sign-out-everywhere": "सभी डिवाइस से साइन आउट करें"
+    "sign-out-everywhere": "सभी डिवाइस से साइन आउट करें",
+    "try-again": "फिर से कोशिश करें",
+    "loading": "लोड हो रहा है"
   },
   "message": {
     "action-confirmation": "पुष्टि करने के लिए नीचे बॉक्स में {confirmation} टाइप करें।",

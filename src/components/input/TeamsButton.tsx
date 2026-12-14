@@ -69,7 +69,7 @@ export function TeamsButton() {
           <ChevronRight />
         </Icon>
       </Button>
-      <Menu className="min-w-[300px]" selectionMode="single" selectedKeys={selectedKeys}>
+      <Menu selectionMode="single" selectedKeys={selectedKeys}>
         <MenuSection title={t(labels.myAccount)}>
           <MenuItem id="user" onAction={handleAction}>
             <IconLabel icon={<User />} label={user.username} />
@@ -84,9 +84,7 @@ export function TeamsButton() {
               onAction={() => handleNavigate(getUrl(`/teams/${id}`))}
               style={billingStatus === 'past_due' ? { opacity: 0.5 } : undefined}
             >
-              <IconLabel icon={<Users />}>
-                <Text wrap="nowrap">{name}</Text>
-              </IconLabel>
+              <IconLabel icon={<Users />} label={name} />
             </MenuItem>
           ))}
           <MenuSeparator />

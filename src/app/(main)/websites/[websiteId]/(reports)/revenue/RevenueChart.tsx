@@ -1,9 +1,10 @@
+import { useTheme } from '@umami/react-zen';
 import { colord } from 'colord';
 import { useCallback, useMemo } from 'react';
 import { BarChart } from '@/components/charts/BarChart';
 import { useBarDrillDown, useLocale, useMessages } from '@/components/hooks';
 import { renderDateLabels } from '@/lib/charts';
-import { CHART_COLORS } from '@/lib/constants';
+import { getChartBarColors, getChartColor } from '@/lib/colors';
 import { DATE_FORMATS, DATE_FUNCTIONS, formatDate, generateTimeSeries } from '@/lib/date';
 
 export interface RevenueChartProps {
@@ -25,6 +26,7 @@ export function RevenueChart({
   currency,
   allowBarDrill,
 }: RevenueChartProps) {
+  const { theme } = useTheme();
   const { t, labels } = useMessages();
   const handleBarClick = useBarDrillDown(unit, allowBarDrill);
   const { locale, dateLocale } = useLocale();
@@ -72,7 +74,7 @@ export function RevenueChart({
         };
       });
 
-      const color = colord(CHART_COLORS[0]);
+      const color = colord(getChartColor(theme, 0));
 
       return {
         datasets: [
@@ -114,18 +116,14 @@ export function RevenueChart({
     );
 
     return {
-      datasets: Object.keys(map).map((key, index) => {
-        const color = colord(CHART_COLORS[index % CHART_COLORS.length]);
-        return {
-          label: key,
-          data: generateTimeSeries(map[key], minDate, maxDate, unit, dateLocale),
-          backgroundColor: color.alpha(0.6).toRgbString(),
-          borderColor: color.alpha(0.7).toRgbString(),
-          borderWidth: 1,
-        };
-      }),
+      datasets: Object.keys(map).map((key, index) => ({
+        label: key,
+        data: generateTimeSeries(map[key], minDate, maxDate, unit, dateLocale),
+        ...getChartBarColors(theme, index),
+        borderWidth: 1,
+      })),
     };
-  }, [data, minDate, maxDate, unit, dateLocale, isCumulative, t, labels.revenue]);
+  }, [data, minDate, maxDate, unit, dateLocale, isCumulative, t, labels.revenue, theme]);
 
   const renderXLabel = useCallback(renderDateLabels(unit, locale), [unit, locale]);
 

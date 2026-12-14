@@ -89,6 +89,7 @@
     "delete-team": "Баг устгах",
     "delete-user": "Хэрэглэгч устгах",
     "delete-website": "Веб устгах",
+    "deleting": "Устгаж байна",
     "description": "Тайлбар",
     "desktop": "Суурин компьютер",
     "destination-url": "Очих URL",
@@ -207,6 +208,7 @@
     "match-any": "Ямар ч",
     "maximize": "Өргөтгөх",
     "medium": "Дунд",
+    "menu": "Цэс",
     "member": "Гишүүн",
     "members": "Гишүүд",
     "min": "Доод",
@@ -295,8 +297,11 @@
     "save-cohort": "Когорт хадгалах",
     "save-replay": "Дахин тоглуулахыг хадгалах",
     "save-segment": "Сегмент хадгалах",
+    "saving": "Хадгалж байна",
     "sample-rate": "Дээжлэлтийн хурд",
     "sample-size": "Дээжний хэмжээ",
+    "scale-less": "Бага",
+    "scale-more": "Их",
     "screen": "Дэлгэц",
     "screens": "Дэлгэц",
     "scroll-down": "Доош гүйлгэх",
@@ -449,7 +454,9 @@
     "copy": "Хуулах",
     "authorize": "Зөвшөөрөх",
     "deny": "Татгалзах",
-    "sign-out-everywhere": "Бүх төхөөрөмжөөс гарах"
+    "sign-out-everywhere": "Бүх төхөөрөмжөөс гарах",
+    "try-again": "Дахин оролдох",
+    "loading": "Ачаалж байна"
   },
   "message": {
     "action-confirmation": "Доорх хэсэгт {confirmation} гэж бичин баталгаажуулна уу.",

@@ -89,6 +89,7 @@
     "delete-team": "Șterge echipă",
     "delete-user": "Șterge utilizator",
     "delete-website": "Șterge site web",
+    "deleting": "Se șterge",
     "description": "Descriere",
     "desktop": "Desktop",
     "destination-url": "URL destinație",
@@ -207,6 +208,7 @@
     "match-any": "Oricare",
     "maximize": "Extinde",
     "medium": "Mediu",
+    "menu": "Meniu",
     "member": "Membru",
     "members": "Membri",
     "min": "Min",
@@ -295,8 +297,11 @@
     "save-cohort": "Salvează cohorta",
     "save-replay": "Salvează reluarea",
     "save-segment": "Salvează segmentul",
+    "saving": "Se salvează",
     "sample-rate": "Rată de eșantionare",
     "sample-size": "Dimensiunea eșantionului",
+    "scale-less": "Mai puțin",
+    "scale-more": "Mai mult",
     "screen": "Ecran",
     "screens": "Ecrane",
     "scroll-down": "Derulează în jos",
@@ -449,7 +454,9 @@
     "copy": "Copiază",
     "authorize": "Autorizează",
     "deny": "Refuză",
-    "sign-out-everywhere": "Deconectare de pe toate dispozitivele"
+    "sign-out-everywhere": "Deconectare de pe toate dispozitivele",
+    "try-again": "Încearcă din nou",
+    "loading": "Se încarcă"
   },
   "message": {
     "action-confirmation": "Scrie {confirmation} în câmpul de mai jos pentru a confirma.",

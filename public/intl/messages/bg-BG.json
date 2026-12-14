@@ -89,6 +89,7 @@
     "delete-team": "Изтрий екип",
     "delete-user": "Изтрий потребител",
     "delete-website": "Изтрий уебсайт",
+    "deleting": "Изтриване",
     "description": "Описание",
     "desktop": "Десктоп",
     "destination-url": "URL на местоназначение",
@@ -207,6 +208,7 @@
     "match-any": "Някои",
     "maximize": "Разшири",
     "medium": "Среден",
+    "menu": "Меню",
     "member": "Член",
     "members": "Членове",
     "min": "Минимум",
@@ -295,8 +297,11 @@
     "save-cohort": "Запази кохорта",
     "save-replay": "Запазване на повторение",
     "save-segment": "Запази сегмент",
+    "saving": "Запазване",
     "sample-rate": "Честота на извадката",
     "sample-size": "Размер на извадката",
+    "scale-less": "По-малко",
+    "scale-more": "Повече",
     "screen": "Екран",
     "screens": "Екрани",
     "scroll-down": "Превъртане надолу",
@@ -449,7 +454,9 @@
     "copy": "Копирай",
     "authorize": "Разреши",
     "deny": "Откажи",
-    "sign-out-everywhere": "Изход от всички устройства"
+    "sign-out-everywhere": "Изход от всички устройства",
+    "try-again": "Опитайте отново",
+    "loading": "Зареждане"
   },
   "message": {
     "action-confirmation": "Въведете {confirmation} в полето по-долу, за да потвърдите.",

@@ -89,6 +89,7 @@
     "delete-team": "කණ්ඩායම මකන්න",
     "delete-user": "පරිශීලකයා මකන්න",
     "delete-website": "වෙබ් අඩවිය මකන්න",
+    "deleting": "මකමින්",
     "description": "විස්තරය",
     "desktop": "ඩෙස්ක්ටොප්",
     "destination-url": "ගමනාන්ත URL",
@@ -207,6 +208,7 @@
     "match-any": "ඕනෑම",
     "maximize": "Expand",
     "medium": "මාධ්‍යය",
+    "menu": "මෙනුව",
     "member": "සාමාජිකයා",
     "members": "සාමාජිකයින්",
     "min": "අවම",
@@ -295,8 +297,11 @@
     "save-cohort": "සමූහය සුරකින්න",
     "save-replay": "නැවත ධාවනය සුරකින්න",
     "save-segment": "ඛණ්ඩය සුරකින්න",
+    "saving": "සුරකිමින්",
     "sample-rate": "සාම්පල් අනුපාතය",
     "sample-size": "සාම්පල් ප්‍රමාණය",
+    "scale-less": "අඩු",
+    "scale-more": "වැඩි",
     "screen": "තිරය",
     "screens": "තිර",
     "scroll-down": "පහළට අනුචලනය කරන්න",
@@ -449,7 +454,9 @@
     "copy": "පිටපත් කරන්න",
     "authorize": "අවසර දෙන්න",
     "deny": "ප්‍රතික්ෂේප කරන්න",
-    "sign-out-everywhere": "සියලු උපාංගවලින් වරන්න"
+    "sign-out-everywhere": "සියලු උපාංගවලින් වරන්න",
+    "try-again": "නැවත උත්සාහ කරන්න",
+    "loading": "පූරණය වෙමින්"
   },
   "message": {
     "action-confirmation": "තහවුරු කිරීමට පහත කොටුවේ {confirmation} ටයිප් කරන්න.",

@@ -89,6 +89,7 @@
     "delete-team": "দল মুছুন",
     "delete-user": "ব্যবহারকারী মুছুন",
     "delete-website": "ওয়েবসাইট মুছুন",
+    "deleting": "মুছে ফেলা হচ্ছে",
     "description": "বর্ণনা",
     "desktop": "ডেস্কটপ",
     "destination-url": "গন্তব্য URL",
@@ -207,6 +208,7 @@
     "match-any": "যেকোনো",
     "maximize": "বিস্তৃত করুন",
     "medium": "মাঝারি",
+    "menu": "মেনু",
     "member": "সদস্য",
     "members": "সদস্যগণ",
     "min": "সর্বনিম্ন",
@@ -295,8 +297,11 @@
     "save-cohort": "কোহর্ট সংরক্ষণ করুন",
     "save-replay": "রিপ্লে সংরক্ষণ করুন",
     "save-segment": "সেগমেন্ট সংরক্ষণ করুন",
+    "saving": "সংরক্ষণ করা হচ্ছে",
     "sample-rate": "নমুনার হার",
     "sample-size": "নমুনার আকার",
+    "scale-less": "কম",
+    "scale-more": "বেশি",
     "screen": "স্ক্রিন",
     "screens": "স্ক্রিনগুলি",
     "scroll-down": "নিচে স্ক্রল করুন",
@@ -449,7 +454,9 @@
     "copy": "কপি করুন",
     "authorize": "অনুমোদন করুন",
     "deny": "প্রত্যাখ্যান করুন",
-    "sign-out-everywhere": "সব ডিভাইস থেকে সাইন আউট"
+    "sign-out-everywhere": "সব ডিভাইস থেকে সাইন আউট",
+    "try-again": "আবার চেষ্টা করুন",
+    "loading": "লোড হচ্ছে"
   },
   "message": {
     "action-confirmation": "নিশ্চিত করতে নিচের বক্সে {confirmation} টাইপ করুন।",

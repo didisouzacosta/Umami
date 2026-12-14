@@ -2,6 +2,8 @@
 
 Pastas: `app/(main)/websites/[websiteId]/(reports)/*`, `replays/`, `errors/`, `segments/` e `cohorts/`. Quase todas abrem com o `WebsiteControls` (ver [`website-analytics.md`](website-analytics.md)).
 
+API em `src/app/api/websites/[websiteId]/{breakdown,goals,funnels,journeys,retention,utm,revenue,attribution,performance,errors,replays,heatmaps,segments}` e consultas em `src/queries/sql/*`. O layout novo de todas estas telas está em [`design/l9-analises-do-site/`](../../design/l9-analises-do-site/README.md).
+
 | URL (`/websites/{id}` + ...) | Arquivo | O que faz |
 |---|---|---|
 | `/breakdown` | `(reports)/breakdown/BreakdownPage.tsx`, `Breakdown`, `FieldSelectForm` | Tabela dinâmica por campos: botão "Fields" (modal), painel de 900 px com tela cheia e download em CSV |
@@ -30,7 +32,8 @@ Pastas: `app/(main)/websites/[websiteId]/(reports)/*`, `replays/`, `errors/`, `s
 - **Breakdown:** campo inicial `path`; a consulta só roda com ≥ 1 campo; download em CSV.
 - **Attribution:** modelo first-click ou last-click; tipo página ou evento; trocar o tipo limpa o passo; sem passo, mostra `Empty`.
 - **Revenue:** a moeda fica no localStorage (`CURRENCY_CONFIG`; padrão `DEFAULT_CURRENCY`, senão USD); o modo período/acumulado fica na URL (`?revenueChart=`).
-- **Performance e Errors:** dependem de `data-performance` / `data-errors` no script. Status de issue: unresolved, resolved, ignored (badge warning, good, gray); só muda com `canUpdate`.
+- **Performance e Errors:** dependem de `data-performance` / `data-errors` no script. Status de issue: unresolved, resolved, ignored (badge warning, good, gray); só muda com `canUpdate`. Errors não tem o filtro geral (usa os filtros próprios: status, versão, ambiente, navegador e caminho) e não entra em share.
+- **Replays (a remover):** em 2026-12-14 o dono decidiu tirar o replay por completo (UMI-43). Até lá as telas existem no código, mas não entram no redesign nem em tarefa nova. Os mapas de calor ficam: têm tabela e eventos próprios.
 - **Replays e Heatmaps:** dependem do `recorder.js` e do `replayConfig` do site (ligado nas configurações do site). **No fork, `/recorder.js` e `/api/record` estão atrás do Access**, então em produção essas telas ficam vazias. Para desenhar e testar, use dados locais.
 - **Segments e Cohorts:** sem filtro de período; tabela e modais de adicionar, editar e excluir.
 - Os painéis grandes (Breakdown, Journeys, Heatmaps) têm 900 px e tela cheia.

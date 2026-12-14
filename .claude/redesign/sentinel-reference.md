@@ -258,6 +258,8 @@ Props: `icon` (ícone à esquerda, 16px md / 14px sm), `loading` (troca ícone p
 ---
 
 ## 5. Figma
+> **No Umami a ferramenta é o FigCraft**, não o Figma (ver `plan.md`, regra 7). Esta seção descreve só como o Sentinel organizou o arquivo dele; a estrutura de páginas e a regra de nomes iguais entre design e código valem, a ferramenta não.
+
 - Arquivo **"Sentinel · Redesign do painel"**: https://www.figma.com/design/Q0WqtHyVVZQ5upP3aRar0n (citado em `docs/plano-integracoes-painel.md`).
 - Páginas/quadros citados: **Fundação** (cores claro/escuro, tipografia, espaçamento, raio, níveis); **Componentes** (incl. quadro "Componentes · integrações"); **Telas** (desktop, tema escuro; ex. "12 · Integrations", telas 12a–12g, versões claras "…L", debug files 13a–13e); **Interações** (modal de formulário, confirmação destrutiva, menu Snooze, toasts); **Celular** (375px; M6, M7). Variáveis: coleção **"Sentinel · Cores"** (modos Escuro/Claro). Ícones como `Icon/*`.
 - Regra: cada componente do Figma tem um componente de código **com o mesmo nome e as mesmas props/variantes** (`Button` ↔ `UiButton` variant/size/icon/loading; `App/Sidebar`, `NavItem`, `App/TopBar`, `App/PageHeader`, `App/Subnav`, `App/Stat`, `App/SetupStep`, `Status`, `ExternalLink`…). Existe uma galeria dev (`views/dev/UiGallery.vue`) com os mesmos nomes/variantes. Code Connect ficou opcional e não foi feito.

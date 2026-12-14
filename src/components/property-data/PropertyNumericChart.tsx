@@ -3,6 +3,7 @@ import { Column, useTheme } from '@umami/react-zen';
 import { useCallback, useMemo } from 'react';
 import { BarChart } from '@/components/charts/BarChart';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { ChartSkeleton, MetricsSkeleton } from '@/components/ds/Skeleton';
 import {
   useDateRange,
   useLocale,
@@ -93,8 +94,10 @@ export function PropertyNumericChart({
           ),
           barPercentage: 0.9,
           categoryPercentage: 0.9,
-          ...colors.chart.visitors,
+          // A média nunca passa da soma: fica na frente, em cor cheia.
+          ...colors.chart.views,
           borderWidth: 1,
+          order: 2,
         },
         {
           type: 'bar',
@@ -108,8 +111,9 @@ export function PropertyNumericChart({
           ),
           barPercentage: 0.9,
           categoryPercentage: 0.9,
-          ...colors.chart.views,
+          ...colors.chart.visitors,
           borderWidth: 1,
+          order: 1,
         },
       ],
     };
@@ -137,7 +141,7 @@ export function PropertyNumericChart({
         isLoading={sumQuery.isLoading || avgQuery.isLoading || statsQuery.isLoading}
         isFetching={sumQuery.isFetching || avgQuery.isFetching || statsQuery.isFetching}
         error={sumQuery.error || avgQuery.error || statsQuery.error}
-        minHeight="100px"
+        skeleton={<MetricsSkeleton count={5} />}
       >
         <MetricsBar>
           <MetricCard
@@ -166,7 +170,7 @@ export function PropertyNumericChart({
       <LoadingPanel
         isLoading={sumQuery.isLoading || avgQuery.isLoading || statsQuery.isLoading}
         error={sumQuery.error || avgQuery.error || statsQuery.error}
-        minHeight="400px"
+        skeleton={<ChartSkeleton />}
       >
         {chartData && (
           <BarChart

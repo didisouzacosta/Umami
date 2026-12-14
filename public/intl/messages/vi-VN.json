@@ -89,6 +89,7 @@
     "delete-team": "Xóa nhóm",
     "delete-user": "Xóa người dùng",
     "delete-website": "Xóa website",
+    "deleting": "Đang xóa",
     "description": "Mô tả",
     "desktop": "Máy tính để bàn",
     "destination-url": "URL đích",
@@ -207,6 +208,7 @@
     "match-any": "Bất kỳ",
     "maximize": "Phóng to",
     "medium": "Phương tiện",
+    "menu": "Menu",
     "member": "Thành viên",
     "members": "Các thành viên",
     "min": "Tối thiểu",
@@ -295,8 +297,11 @@
     "save-cohort": "Lưu nhóm thuần tập",
     "save-replay": "Lưu phát lại",
     "save-segment": "Lưu phân đoạn",
+    "saving": "Đang lưu",
     "sample-rate": "Tỷ lệ mẫu",
     "sample-size": "Kích thước mẫu",
+    "scale-less": "Ít hơn",
+    "scale-more": "Nhiều hơn",
     "screen": "Màn hình",
     "screens": "Màn hình",
     "scroll-down": "Cuộn xuống",
@@ -449,7 +454,9 @@
     "copy": "Sao chép",
     "authorize": "Cấp quyền",
     "deny": "Từ chối",
-    "sign-out-everywhere": "Đăng xuất khỏi mọi thiết bị"
+    "sign-out-everywhere": "Đăng xuất khỏi mọi thiết bị",
+    "try-again": "Thử lại",
+    "loading": "Đang tải"
   },
   "message": {
     "action-confirmation": "Nhập {confirmation} vào ô bên dưới để xác nhận.",

@@ -1,10 +1,11 @@
-import { Column, Grid, Heading, Text } from '@umami/react-zen';
+import { Column, Grid, Heading, Text, useTheme } from '@umami/react-zen';
 import { PieChart } from '@/components/charts/PieChart';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { Panel } from '@/components/common/Panel';
 import { useMessages, useUTMMetricsQuery } from '@/components/hooks';
 import { ListTable } from '@/components/metrics/ListTable';
-import { CHART_COLORS, UTM_PARAMS } from '@/lib/constants';
+import { getChartColor } from '@/lib/colors';
+import { UTM_PARAMS } from '@/lib/constants';
 
 export interface UTMProps {
   websiteId: string;
@@ -23,6 +24,7 @@ export function UTM(props: UTMProps) {
 }
 
 function UTMDimension({ websiteId, startDate, endDate, param }: UTMProps & { param: string }) {
+  const { theme } = useTheme();
   const { t, labels } = useMessages();
   const {
     data: items = [],
@@ -34,7 +36,7 @@ function UTMDimension({ websiteId, startDate, endDate, param }: UTMProps & { par
     datasets: [
       {
         data: items.map(({ views }) => views),
-        backgroundColor: CHART_COLORS,
+        backgroundColor: items.map((_, index) => getChartColor(theme, index)),
         borderWidth: 0,
       },
     ],

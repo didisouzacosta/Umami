@@ -89,6 +89,7 @@
     "delete-team": "Izbriši tim",
     "delete-user": "Izbriši korisnika",
     "delete-website": "Izbriši web stranicu",
+    "deleting": "Brisanje",
     "description": "Opis",
     "desktop": "Desktop",
     "destination-url": "Odredišni URL",
@@ -207,6 +208,7 @@
     "match-any": "Bilo koje",
     "maximize": "Proširi",
     "medium": "Srednje",
+    "menu": "Meni",
     "member": "Član",
     "members": "Članovi",
     "min": "Min",
@@ -295,8 +297,11 @@
     "save-cohort": "Spremi kohortu",
     "save-replay": "Sačuvaj ponavljanje",
     "save-segment": "Spremi segment",
+    "saving": "Spremanje",
     "sample-rate": "Stopa uzorkovanja",
     "sample-size": "Veličina uzorka",
+    "scale-less": "Manje",
+    "scale-more": "Više",
     "screen": "Ekran",
     "screens": "Ekrani",
     "scroll-down": "Pomjeri prema dolje",
@@ -449,7 +454,9 @@
     "copy": "Kopiraj",
     "authorize": "Autoriziraj",
     "deny": "Odbij",
-    "sign-out-everywhere": "Odjava sa svih uređaja"
+    "sign-out-everywhere": "Odjava sa svih uređaja",
+    "try-again": "Pokušaj ponovo",
+    "loading": "Učitavanje"
   },
   "message": {
     "action-confirmation": "Unesite {confirmation} ispod da potvrdite.",

@@ -1,7 +1,9 @@
-import { colord } from 'colord';
+import { useTheme } from '@umami/react-zen';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BarChart, type BarChartProps } from '@/components/charts/BarChart';
+import { Empty } from '@/components/common/Empty';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { ChartSkeleton } from '@/components/ds/Skeleton';
 import {
   useBarDrillDown,
   useDateRange,
@@ -10,8 +12,7 @@ import {
   useWebsiteEventsSeriesQuery,
 } from '@/components/hooks';
 import { renderDateLabels } from '@/lib/charts';
-import { hex6 } from '@/lib/colors';
-import { CHART_COLORS } from '@/lib/constants';
+import { getChartBarColors, getChartColorIndexes } from '@/lib/colors';
 import { generateTimeSeries } from '@/lib/date';
 
 export interface EventsChartProps extends BarChartProps {
@@ -22,6 +23,7 @@ export interface EventsChartProps extends BarChartProps {
 }
 
 export function EventsChart({ websiteId, focusLabel, limit, allowBarDrill }: EventsChartProps) {
+  const { theme } = useTheme();
   const { timezone } = useTimezone();
   const {
     dateRange: { startDate, endDate, unit },
@@ -54,53 +56,19 @@ export function EventsChart({ websiteId, focusLabel, limit, allowBarDrill }: Eve
       return obj;
     }, {});
 
-    if (!map || Object.keys(map).length === 0) {
-      return {
-        datasets: [
-          {
-            data: generateTimeSeries([], startDate, endDate, unit, dateLocale),
-            lineTension: 0,
-            borderWidth: 1,
-          },
-        ],
-      };
-    } else {
-      const colorByKey: Record<string, string> = {};
-      const used = new Set<string>();
-      const hashOf = Object.fromEntries(
-        Object.keys(map).map(key => [key, parseInt(hex6(key), 16)]),
-      );
-      const orderedKeys = [...Object.keys(map)].sort((a, b) => hashOf[a] - hashOf[b]);
-      for (const key of orderedKeys) {
-        const start = (hashOf[key] >>> 4) % CHART_COLORS.length;
-        let chosen = CHART_COLORS[start];
-        for (let i = 0; i < CHART_COLORS.length; i++) {
-          const candidate = CHART_COLORS[(start + i) % CHART_COLORS.length];
-          if (!used.has(candidate)) {
-            chosen = candidate;
-            break;
-          }
-        }
-        used.add(chosen);
-        colorByKey[key] = chosen;
-      }
+    const colorIndexes = getChartColorIndexes(Object.keys(map));
 
-      return {
-        datasets: Object.keys(map).map(key => {
-          const color = colord(colorByKey[key]);
-          return {
-            label: key,
-            data: generateTimeSeries(map[key], startDate, endDate, unit, dateLocale),
-            lineTension: 0,
-            backgroundColor: color.alpha(0.6).toRgbString(),
-            borderColor: color.alpha(0.7).toRgbString(),
-            borderWidth: 1,
-          };
-        }),
-        focusLabel,
-      };
-    }
-  }, [data, startDate, endDate, unit, focusLabel]);
+    return {
+      datasets: Object.keys(map).map(key => ({
+        label: key,
+        data: generateTimeSeries(map[key], startDate, endDate, unit, dateLocale),
+        lineTension: 0,
+        ...getChartBarColors(theme, colorIndexes[key]),
+        borderWidth: 1,
+      })),
+      focusLabel,
+    };
+  }, [data, startDate, endDate, unit, focusLabel, theme]);
 
   useEffect(() => {
     if (label !== focusLabel) {
@@ -111,7 +79,7 @@ export function EventsChart({ websiteId, focusLabel, limit, allowBarDrill }: Eve
   const renderXLabel = useCallback(renderDateLabels(unit, locale), [unit, locale]);
 
   return (
-    <LoadingPanel isLoading={isLoading} error={error} minHeight="400px">
+    <LoadingPanel isLoading={isLoading} error={error} skeleton={<ChartSkeleton />}>
       {chartData && (
         <BarChart
           chartData={chartData}
@@ -124,6 +92,7 @@ export function EventsChart({ websiteId, focusLabel, limit, allowBarDrill }: Eve
           hiddenLabels={hiddenLabels}
           onLegendClick={handleLegendClick}
           onBarClick={handleBarClick}
+          placeholder={data?.length ? undefined : <Empty />}
         />
       )}
     </LoadingPanel>

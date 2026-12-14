@@ -89,6 +89,7 @@
     "delete-team": "Team ကိုဖျက်မည်",
     "delete-user": "အသုံးပြုသူကိုဖျက်မည်",
     "delete-website": "ဝက်ဘ်ဆိုဒ်ကိုဖျက်မည်",
+    "deleting": "ဖျက်နေသည်",
     "description": "ရှင်းပြချက်",
     "desktop": "စားပွဲတင်ကွန်ပျူတာ",
     "destination-url": "ဦးတည်ရာ URL",
@@ -207,6 +208,7 @@
     "match-any": "တစ်ခုခု",
     "maximize": "Expand",
     "medium": "မီဒီယမ်",
+    "menu": "မီနူး",
     "member": "အဖွဲ့ဝင်",
     "members": "အဖွဲ့ဝင်များ",
     "min": "အနည်းဆုံး",
@@ -295,8 +297,11 @@
     "save-cohort": "အုပ်စုသိမ်းမည်",
     "save-replay": "ပြန်လည်ပြသခြင်းကို သိမ်းဆည်းပါ။",
     "save-segment": "အပိုင်းခွဲသိမ်းမည်",
+    "saving": "သိမ်းဆည်းနေသည်",
     "sample-rate": "နမူနာနှုန်း",
     "sample-size": "နမူနာအရွယ်အစား",
+    "scale-less": "နည်း",
+    "scale-more": "များ",
     "screen": "မျက်နှာပြင်",
     "screens": "မြင်ကွင်းများ",
     "scroll-down": "အောက်သို့ လှိမ့်မည်",
@@ -449,7 +454,9 @@
     "copy": "ကူးယူမည်",
     "authorize": "ခွင့်ပြုမည်",
     "deny": "ငြင်းပယ်မည်",
-    "sign-out-everywhere": "စက်ပစ္စည်းအားလုံးမှ ထွက်ရန်"
+    "sign-out-everywhere": "စက်ပစ္စည်းအားလုံးမှ ထွက်ရန်",
+    "try-again": "ထပ်ကြိုးစားပါ",
+    "loading": "ဖွင့်နေသည်"
   },
   "message": {
     "action-confirmation": "အတည်ပြုရန် အောက်ပါအကွက်တွင် {confirmation} ကို ရိုက်ထည့်ပါ။",

@@ -89,6 +89,7 @@
     "delete-team": "Poista tiimi",
     "delete-user": "Poista käyttäjä",
     "delete-website": "Poista verkkosivu",
+    "deleting": "Poistetaan",
     "description": "Kuvaus",
     "desktop": "Pöytäkone",
     "destination-url": "Kohde-URL",
@@ -207,6 +208,7 @@
     "match-any": "Mikä tahansa",
     "maximize": "Laajenna",
     "medium": "Keskitaso",
+    "menu": "Valikko",
     "member": "Jäsen",
     "members": "Jäsenet",
     "min": "Minimi",
@@ -295,8 +297,11 @@
     "save-cohort": "Tallenna kohortti",
     "save-replay": "Tallenna toisto",
     "save-segment": "Tallenna segmentti",
+    "saving": "Tallennetaan",
     "sample-rate": "Näytteenottotaajuus",
     "sample-size": "Otoskoko",
+    "scale-less": "Vähemmän",
+    "scale-more": "Enemmän",
     "screen": "Näyttö",
     "screens": "Näytöt",
     "scroll-down": "Vieritä alas",
@@ -449,7 +454,9 @@
     "copy": "Kopioi",
     "authorize": "Valtuuta",
     "deny": "Hylkää",
-    "sign-out-everywhere": "Kirjaudu ulos kaikilta laitteilta"
+    "sign-out-everywhere": "Kirjaudu ulos kaikilta laitteilta",
+    "try-again": "Yritä uudelleen",
+    "loading": "Ladataan"
   },
   "message": {
     "action-confirmation": "Kirjoita {confirmation} alla olevaan kenttään vahvistaaksesi.",

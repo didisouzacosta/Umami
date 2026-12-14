@@ -1,0 +1,43 @@
+.sort {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--zen-fg-muted);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.sort:hover {
+  color: var(--zen-fg);
+}
+
+.active {
+  color: var(--zen-fg);
+}
+
+.active:hover {
+  color: var(--ds-accent-text);
+}
+
+.sort:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+
+/* A seta sozinha tem 14 px, no mesmo espaço do par: o nome não anda ao ordenar. */
+.active .icon {
+  padding: 1px;
+}

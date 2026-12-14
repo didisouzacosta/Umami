@@ -144,11 +144,15 @@ export function WebsiteChart({
     [toUtc, onAnnotationMoreClick, unit],
   );
 
+  const isBusy = isLoading || isFetching;
+
+  // O cabeçalho fica enquanto carrega: trocar a unidade pelo teclado não perde o foco.
   return (
-    <LoadingPanel data={data} isFetching={isFetching} isLoading={isLoading} error={error}>
+    <LoadingPanel data={data} error={isBusy ? undefined : error}>
       <PageviewsChart
         key={value}
         data={chartData}
+        isLoading={isBusy}
         legendActions={legendActions}
         minDate={startDate}
         maxDate={endDate}

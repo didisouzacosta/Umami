@@ -1,3 +1,14 @@
+.bar {
+  container-type: inline-size;
+  /* Recorta os cantos, e por isso aceitaria encolher numa coluna e cortar os valores. */
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface);
+}
+
 /*
  * Joined cells: every cell draws its right and bottom border, and the grid is pushed
  * out right and down by 1px so the outer container clips the last column's right edge
@@ -11,4 +22,45 @@
 .joined > * {
   border-right: 1px solid var(--zen-border);
   border-bottom: 1px solid var(--zen-border);
+}
+
+/*
+ * A métrica que sobra sozinha na última linha ocupa a linha toda, sem célula vazia ao lado. As
+ * faixas são o número de colunas de 160 px que cabem na barra (a grade passa 1 px dela).
+ */
+@container (319px <= width < 479px) {
+  .fluid > :last-child:nth-child(2n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (479px <= width < 639px) {
+  .fluid > :last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (639px <= width < 799px) {
+  .fluid > :last-child:nth-child(4n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (799px <= width < 959px) {
+  .fluid > :last-child:nth-child(5n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (959px <= width < 1119px) {
+  .fluid > :last-child:nth-child(6n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Barras de 2 colunas fixas: a partir de 80rem (`xl`) todas as métricas ficam numa linha. */
+@media (width < 80rem) {
+  .pairs > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }

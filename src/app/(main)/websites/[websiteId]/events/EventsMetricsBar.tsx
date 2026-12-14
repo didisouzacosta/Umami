@@ -1,4 +1,5 @@
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { MetricsSkeleton } from '@/components/ds/Skeleton';
 import { useDateRange, useMessages, useTimezone } from '@/components/hooks';
 import { useEventStatsQuery } from '@/components/hooks/queries/useEventStatsQuery';
 import { MetricCard } from '@/components/metrics/MetricCard';
@@ -50,7 +51,7 @@ export function EventsMetricsBar({ websiteId }: { websiteId: string }) {
       isLoading={isLoading}
       isFetching={isFetching}
       error={getErrorMessage(error)}
-      minHeight="136px"
+      skeleton={<MetricsSkeleton count={4} change={!isAllTime && hasComparison} />}
     >
       <MetricsBar>
         {metrics?.map(({ label, value, change, formatValue }) => {

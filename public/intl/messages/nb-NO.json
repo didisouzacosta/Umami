@@ -89,6 +89,7 @@
     "delete-team": "Slett team",
     "delete-user": "Slett bruker",
     "delete-website": "Slett nettstedet",
+    "deleting": "Sletter",
     "description": "Beskrivelse",
     "desktop": "Stasjonær",
     "destination-url": "Mål-URL",
@@ -207,6 +208,7 @@
     "match-any": "Enhver",
     "maximize": "Utvid",
     "medium": "Medium",
+    "menu": "Meny",
     "member": "Bruker",
     "members": "Brukere",
     "min": "Min",
@@ -295,8 +297,11 @@
     "save-cohort": "Lagre kohort",
     "save-replay": "Lagre avspilling",
     "save-segment": "Lagre segment",
+    "saving": "Lagrer",
     "sample-rate": "Samplingsfrekvens",
     "sample-size": "Utvalgsstørrelse",
+    "scale-less": "Mindre",
+    "scale-more": "Mer",
     "screen": "Skjerm",
     "screens": "Skjermer",
     "scroll-down": "Rull ned",
@@ -449,7 +454,9 @@
     "copy": "Kopier",
     "authorize": "Autoriser",
     "deny": "Avslå",
-    "sign-out-everywhere": "Logg ut på alle enheter"
+    "sign-out-everywhere": "Logg ut på alle enheter",
+    "try-again": "Prøv igjen",
+    "loading": "Laster inn"
   },
   "message": {
     "action-confirmation": "Skriv {confirmation} i feltet nedenfor for å bekrefte.",

@@ -89,6 +89,7 @@
     "delete-team": "გუნდის წაშლა",
     "delete-user": "მომხმარებლის წაშლა",
     "delete-website": "ვებსაიტის წაშლა",
+    "deleting": "იშლება",
     "description": "აღწერა",
     "desktop": "დესკტოპი",
     "destination-url": "დანიშნულების URL",
@@ -207,6 +208,7 @@
     "match-any": "რომელიმეს დამთხვევა",
     "maximize": "მაქსიმიზაცია",
     "medium": "საშუალო",
+    "menu": "მენიუ",
     "member": "წევრი",
     "members": "წევრები",
     "min": "მინიმალური",
@@ -295,8 +297,11 @@
     "save-cohort": "კოჰორტის შენახვა",
     "save-replay": "სესიის ჩანაწერის შენახვა",
     "save-segment": "სეგმენტის შენახვა",
+    "saving": "ინახება",
     "sample-rate": "ნიმუშის სიხშირე",
     "sample-size": "ნიმუშის ზომა",
+    "scale-less": "ნაკლები",
+    "scale-more": "მეტი",
     "screen": "ეკრანი",
     "screens": "ეკრანები",
     "scroll-down": "ქვემოთ გადახვევა",
@@ -449,7 +454,9 @@
     "copy": "კოპირება",
     "authorize": "ავტორიზაცია",
     "deny": "უარყოფა",
-    "sign-out-everywhere": "ყველა მოწყობილობიდან გასვლა"
+    "sign-out-everywhere": "ყველა მოწყობილობიდან გასვლა",
+    "try-again": "სცადეთ თავიდან",
+    "loading": "იტვირთება"
   },
   "message": {
     "action-confirmation": "დასადასტურებლად ქვემოთ მოცემულ ველში ჩაწერეთ {confirmation}.",

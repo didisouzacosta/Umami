@@ -89,6 +89,7 @@
     "delete-team": "刪除團隊",
     "delete-user": "刪除使用者",
     "delete-website": "刪除網站",
+    "deleting": "正在刪除",
     "description": "描述",
     "desktop": "桌上型電腦",
     "destination-url": "目標網址",
@@ -207,6 +208,7 @@
     "match-any": "任意",
     "maximize": "Expand",
     "medium": "媒介",
+    "menu": "選單",
     "member": "成員",
     "members": "成員",
     "min": "最小值",
@@ -295,8 +297,11 @@
     "save-cohort": "儲存群組",
     "save-replay": "儲存重播",
     "save-segment": "儲存區段",
+    "saving": "正在儲存",
     "sample-rate": "取樣率",
     "sample-size": "樣本量",
+    "scale-less": "少",
+    "scale-more": "多",
     "screen": "螢幕",
     "screens": "螢幕",
     "scroll-down": "向下捲動",
@@ -449,7 +454,9 @@
     "copy": "複製",
     "authorize": "授權",
     "deny": "拒絕",
-    "sign-out-everywhere": "在所有裝置上登出"
+    "sign-out-everywhere": "在所有裝置上登出",
+    "try-again": "重試",
+    "loading": "載入中"
   },
   "message": {
     "action-confirmation": "請在下方欄位輸入 {confirmation} 以確認。",

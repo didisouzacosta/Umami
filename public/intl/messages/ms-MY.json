@@ -89,6 +89,7 @@
     "delete-team": "Padam pasukan",
     "delete-user": "Padam pengguna",
     "delete-website": "Padam laman web",
+    "deleting": "Memadam",
     "description": "Penerangan",
     "desktop": "Desktop",
     "destination-url": "URL destinasi",
@@ -207,6 +208,7 @@
     "match-any": "Mana-mana",
     "maximize": "Expand",
     "medium": "Medium",
+    "menu": "Menu",
     "member": "Ahli",
     "members": "Ahli",
     "min": "Min",
@@ -295,8 +297,11 @@
     "save-cohort": "Simpan kohort",
     "save-replay": "Simpan main semula",
     "save-segment": "Simpan segmen",
+    "saving": "Menyimpan",
     "sample-rate": "Kadar pensampelan",
     "sample-size": "Saiz sampel",
+    "scale-less": "Kurang",
+    "scale-more": "Lebih",
     "screen": "Skrin",
     "screens": "Skrin",
     "scroll-down": "Tatal ke bawah",
@@ -449,7 +454,9 @@
     "copy": "Salin",
     "authorize": "Benarkan",
     "deny": "Tolak",
-    "sign-out-everywhere": "Log keluar daripada semua peranti"
+    "sign-out-everywhere": "Log keluar daripada semua peranti",
+    "try-again": "Cuba lagi",
+    "loading": "Memuatkan"
   },
   "message": {
     "action-confirmation": "Taip {confirmation} dalam kotak di bawah untuk mengesahkan.",

@@ -89,6 +89,7 @@
     "delete-team": "Takım sil",
     "delete-user": "Kullanıcı sil",
     "delete-website": "Web sitesini sil",
+    "deleting": "Siliniyor",
     "description": "Açıklama",
     "desktop": "Masaüstü",
     "destination-url": "Hedef URL",
@@ -207,6 +208,7 @@
     "match-any": "Herhangi",
     "maximize": "Genişlet",
     "medium": "Orta",
+    "menu": "Menü",
     "member": "Üye",
     "members": "Üyeler",
     "min": "Min",
@@ -295,8 +297,11 @@
     "save-cohort": "Kohortu kaydet",
     "save-replay": "Tekrarı kaydet",
     "save-segment": "Segmenti kaydet",
+    "saving": "Kaydediliyor",
     "sample-rate": "Örnekleme hızı",
     "sample-size": "Örneklem boyutu",
+    "scale-less": "Az",
+    "scale-more": "Çok",
     "screen": "Ekran",
     "screens": "Ekranlar",
     "scroll-down": "Aşağı kaydır",
@@ -449,7 +454,9 @@
     "copy": "Kopyala",
     "authorize": "Yetkilendir",
     "deny": "Reddet",
-    "sign-out-everywhere": "Tüm cihazlardan çıkış yap"
+    "sign-out-everywhere": "Tüm cihazlardan çıkış yap",
+    "try-again": "Tekrar dene",
+    "loading": "Yükleniyor"
   },
   "message": {
     "action-confirmation": "Onaylamak için aşağıdaki kutuya {confirmation} yazın.",

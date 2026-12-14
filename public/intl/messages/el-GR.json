@@ -89,6 +89,7 @@
     "delete-team": "Διαγραφή ομάδας",
     "delete-user": "Διαγραφή χρήστη",
     "delete-website": "Διαγραφή ιστότοπου",
+    "deleting": "Διαγραφή",
     "description": "Περιγραφή",
     "desktop": "Σταθερός υπολογιστής",
     "destination-url": "URL προορισμού",
@@ -207,6 +208,7 @@
     "match-any": "Οποιοδήποτε",
     "maximize": "Expand",
     "medium": "Μέσο",
+    "menu": "Μενού",
     "member": "Μέλος",
     "members": "Μέλη",
     "min": "Ελάχ",
@@ -295,8 +297,11 @@
     "save-cohort": "Αποθήκευση κοόρτης",
     "save-replay": "Αποθήκευση επανάληψης",
     "save-segment": "Αποθήκευση τμήματος",
+    "saving": "Αποθήκευση",
     "sample-rate": "Ρυθμός δειγματοληψίας",
     "sample-size": "Μέγεθος δείγματος",
+    "scale-less": "Λιγότερο",
+    "scale-more": "Περισσότερο",
     "screen": "Οθόνη",
     "screens": "Οθόνες",
     "scroll-down": "Κύλιση προς τα κάτω",
@@ -449,7 +454,9 @@
     "copy": "Αντιγραφή",
     "authorize": "Εξουσιοδότηση",
     "deny": "Απόρριψη",
-    "sign-out-everywhere": "Αποσύνδεση από όλες τις συσκευές"
+    "sign-out-everywhere": "Αποσύνδεση από όλες τις συσκευές",
+    "try-again": "Δοκιμάστε ξανά",
+    "loading": "Φόρτωση"
   },
   "message": {
     "action-confirmation": "Πληκτρολογήστε {confirmation} στο παρακάτω πεδίο για επιβεβαίωση.",

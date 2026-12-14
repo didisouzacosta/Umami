@@ -89,6 +89,7 @@
     "delete-team": "ลบทีม",
     "delete-user": "ลบผู้ใช้",
     "delete-website": "ลบเว็บไซต์",
+    "deleting": "กำลังลบ",
     "description": "คำอธิบาย",
     "desktop": "เดสก์ท็อป",
     "destination-url": "URL ปลายทาง",
@@ -207,6 +208,7 @@
     "match-any": "ใดๆ",
     "maximize": "Expand",
     "medium": "สื่อ",
+    "menu": "เมนู",
     "member": "สมาชิก",
     "members": "สมาชิก",
     "min": "ต่ำสุด",
@@ -295,8 +297,11 @@
     "save-cohort": "บันทึกกลุ่มตัวอย่าง",
     "save-replay": "บันทึกการเล่นซ้ำ",
     "save-segment": "บันทึกเซ็กเมนต์",
+    "saving": "กำลังบันทึก",
     "sample-rate": "อัตราการสุ่มตัวอย่าง",
     "sample-size": "ขนาดตัวอย่าง",
+    "scale-less": "น้อย",
+    "scale-more": "มาก",
     "screen": "หน้าจอ",
     "screens": "ขนาดหน้าจอ",
     "scroll-down": "เลื่อนลง",
@@ -449,7 +454,9 @@
     "copy": "คัดลอก",
     "authorize": "อนุญาต",
     "deny": "ปฏิเสธ",
-    "sign-out-everywhere": "ออกจากระบบทุกอุปกรณ์"
+    "sign-out-everywhere": "ออกจากระบบทุกอุปกรณ์",
+    "try-again": "ลองอีกครั้ง",
+    "loading": "กำลังโหลด"
   },
   "message": {
     "action-confirmation": "พิมพ์ {confirmation} ในช่องด้านล่างเพื่อยืนยัน",

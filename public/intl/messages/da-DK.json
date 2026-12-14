@@ -89,6 +89,7 @@
     "delete-team": "Slet team",
     "delete-user": "Slet bruger",
     "delete-website": "Slet hjemmeside",
+    "deleting": "Sletter",
     "description": "Beskrivelse",
     "desktop": "Skrivebord",
     "destination-url": "Destinations-URL",
@@ -207,6 +208,7 @@
     "match-any": "Enhver",
     "maximize": "Udvid",
     "medium": "Medie",
+    "menu": "Menu",
     "member": "Medlem",
     "members": "Medlemmer",
     "min": "Min",
@@ -295,8 +297,11 @@
     "save-cohort": "Gem kohorte",
     "save-replay": "Gem gengivelse",
     "save-segment": "Gem segment",
+    "saving": "Gemmer",
     "sample-rate": "Samplingshastighed",
     "sample-size": "Stikprøvestørrelse",
+    "scale-less": "Mindre",
+    "scale-more": "Mere",
     "screen": "Skærm",
     "screens": "Skærme",
     "scroll-down": "Rul ned",
@@ -449,7 +454,9 @@
     "copy": "Kopiér",
     "authorize": "Godkend",
     "deny": "Afvis",
-    "sign-out-everywhere": "Log ud på alle enheder"
+    "sign-out-everywhere": "Log ud på alle enheder",
+    "try-again": "Prøv igen",
+    "loading": "Indlæser"
   },
   "message": {
     "action-confirmation": "Skriv {confirmation} i feltet herunder for at bekræfte.",

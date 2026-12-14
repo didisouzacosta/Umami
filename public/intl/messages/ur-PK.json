@@ -89,6 +89,7 @@
     "delete-team": "ٹیم حذف کریں",
     "delete-user": "صارف حذف کریں",
     "delete-website": "ویب سائٹ مٹایں",
+    "deleting": "حذف ہو رہا ہے",
     "description": "تفصیل",
     "desktop": "ڈیسک ٹاپ",
     "destination-url": "منزل URL",
@@ -207,6 +208,7 @@
     "match-any": "کوئی بھی",
     "maximize": "Expand",
     "medium": "میڈیم",
+    "menu": "مینو",
     "member": "رکن",
     "members": "اراکین",
     "min": "کم سے کم",
@@ -295,8 +297,11 @@
     "save-cohort": "کوہارٹ محفوظ کریں",
     "save-replay": "ری پلے کو محفوظ کریں۔",
     "save-segment": "سیگمنٹ محفوظ کریں",
+    "saving": "محفوظ ہو رہا ہے",
     "sample-rate": "نمونہ کی شرح",
     "sample-size": "نمونے کا حجم",
+    "scale-less": "کم",
+    "scale-more": "زیادہ",
     "screen": "اسکرین",
     "screens": "اسکرینز",
     "scroll-down": "نیچے اسکرول کریں",
@@ -449,7 +454,9 @@
     "copy": "کاپی کریں",
     "authorize": "اجازت دیں",
     "deny": "مسترد کریں",
-    "sign-out-everywhere": "تمام آلات سے سائن آؤٹ کریں"
+    "sign-out-everywhere": "تمام آلات سے سائن آؤٹ کریں",
+    "try-again": "دوبارہ کوشش کریں",
+    "loading": "لوڈ ہو رہا ہے"
   },
   "message": {
     "action-confirmation": "تصدیق کے لیے نیچے دیے گئے خانے میں {confirmation} ٹائپ کریں۔",

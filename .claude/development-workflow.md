@@ -80,10 +80,12 @@ Antes de qualquer código:
 ### 3. Layout (só quando a tarefa tem interface)
 
 - O layout é feito **na execução**, como uma subtarefa própria, e não no grooming.
-- **Todo layout é criado pelo MCP do FigCraft instalado localmente** (servidor `figcraft-app`), usando apenas componentes e tokens do design system (`.claude/redesign/design-system.md`). Se o FigCraft não estiver disponível na sessão, pare e avise o dono: o layout não é feito por outro caminho.
+- **No redesign, todo o layout vem antes de todo o código** (decisão de 2026-12-11): as tarefas `L*` desenham componentes, shell e todas as telas no FigCraft; as tarefas `E*` só implementam depois, contra os quadros aprovados. Ver `.claude/redesign/plan.md`, regra 2.
+- **Todo layout é criado pelo MCP do FigCraft instalado localmente** (servidor `figcraft-app`), usando apenas componentes e tokens do design system (`.claude/redesign/design-system.md`). **O próprio design system (variáveis, estilos e componentes) também é feito no FigCraft.** Nada é desenhado no Figma. Se o FigCraft não estiver disponível na sessão, pare e avise o dono: nem o layout nem o design system são feitos por outro caminho.
+- Para o MCP funcionar, o app precisa estar aberto com `figcraft --control 7979` e o servidor `figcraft-app` (`figcraft-cli mcp --attach 7979`) configurado para este projeto no Claude Code.
 - Cubra os estados: carregando, vazio, erro, com dados, e os modais e menus que a tela abre.
 - Cubra os tamanhos 375, 768 e 1440 px e os temas claro e escuro.
-- **O dono aprova o layout antes da implementação.** Sem aprovação, a tarefa não avança. Registre o link do quadro aprovado na tarefa.
+- **O dono aprova o layout antes da implementação.** Sem aprovação, a tarefa não avança. Registre na tarefa o arquivo e o nome do quadro aprovado.
 - O layout aprovado é a referência da comparação visual da etapa 5: a implementação precisa ser **igual ou superior a 95%** a ele.
 
 ### 4. Testes primeiro (TDD, vermelho)
@@ -131,6 +133,12 @@ Antes de qualquer código:
 - Move para `done`.
 - Se a mudança alterou uma regra, uma tela ou o fluxo, atualize o doc correspondente em `.claude/` no mesmo commit.
 - **Sessão limpa a cada subtarefa:** o estado fica todo no commit e no comentário do Kaneo. O agente abre a próxima subtarefa numa **sessão nova, com contexto limpo**, ligada à conversa atual, e passa como instrução a tarefa do Kaneo e este ciclo. O agente não consegue rodar o `/compact` sozinho.
+- **Até 3 sessões ao mesmo tempo** (decisão de 2026-12-14). A conversa principal coordena: escolhe as tarefas sem dependência entre si, abre uma sessão para cada uma e confere o resultado.
+  - O grooming de uma tarefa é uma sessão própria, só de leitura. As subtarefas aprovadas viram as sessões seguintes.
+  - Cada sessão que escreve código tem a sua worktree e a sua branch, com porta própria para o `next dev` (3078, 3079 ou 3080).
+  - Duas sessões nunca mudam o mesmo componente. Arquivos em que todas acrescentam (galeria, `visual-compare.mjs`, `messages.ts`, traduções) podem conflitar: quem mergeia depois traz a `develop` para a sua branch, resolve e repete o `pnpm verify`.
+  - As sessões laterais não gravam em `.claude/`: deixam o texto no relatório final, e a conversa principal grava.
+  - **No fim de cada tarefa, o contexto é limpo:** PR mergeado, Kaneo fechado, worktree e branch apagadas e a sessão limpa. O que precisa durar fica no commit, no Kaneo e nos docs.
 
 ## Definição de pronto
 

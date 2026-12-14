@@ -89,6 +89,7 @@
     "delete-team": "Team verwijderen",
     "delete-user": "Gebruiker verwijderen",
     "delete-website": "Website verwijderen",
+    "deleting": "Verwijderen",
     "description": "Beschrijving",
     "desktop": "Computer",
     "destination-url": "Bestemmings-URL",
@@ -207,6 +208,7 @@
     "match-any": "Elk",
     "maximize": "Uitvouwen",
     "medium": "Medium",
+    "menu": "Menu",
     "member": "Gebruiker",
     "members": "Gebruikers",
     "min": "Min",
@@ -295,8 +297,11 @@
     "save-cohort": "Cohort opslaan",
     "save-replay": "Herhaling opslaan",
     "save-segment": "Segment opslaan",
+    "saving": "Opslaan",
     "sample-rate": "Bemonsteringsfrequentie",
     "sample-size": "Steekproefgrootte",
+    "scale-less": "Minder",
+    "scale-more": "Meer",
     "screen": "Scherm",
     "screens": "Schermen",
     "scroll-down": "Omlaag scrollen",
@@ -449,7 +454,9 @@
     "copy": "Kopiëren",
     "authorize": "Autoriseren",
     "deny": "Weigeren",
-    "sign-out-everywhere": "Afmelden op alle apparaten"
+    "sign-out-everywhere": "Afmelden op alle apparaten",
+    "try-again": "Opnieuw proberen",
+    "loading": "Laden"
   },
   "message": {
     "action-confirmation": "Typ {confirmation} in het veld hieronder om te bevestigen.",

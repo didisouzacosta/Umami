@@ -89,6 +89,7 @@
     "delete-team": "Hapus tim",
     "delete-user": "Hapus pengguna",
     "delete-website": "Hapus situs web",
+    "deleting": "Menghapus",
     "description": "Deskripsi",
     "desktop": "Desktop",
     "destination-url": "URL tujuan",
@@ -207,6 +208,7 @@
     "match-any": "Salah satu",
     "maximize": "Perluas",
     "medium": "Sedang",
+    "menu": "Menu",
     "member": "Anggota",
     "members": "Anggota",
     "min": "Minimum",
@@ -295,8 +297,11 @@
     "save-cohort": "Simpan kohort",
     "save-replay": "Simpan putar ulang",
     "save-segment": "Simpan segmen",
+    "saving": "Menyimpan",
     "sample-rate": "Laju sampel",
     "sample-size": "Ukuran sampel",
+    "scale-less": "Lebih sedikit",
+    "scale-more": "Lebih banyak",
     "screen": "Layar",
     "screens": "Layar",
     "scroll-down": "Gulir ke bawah",
@@ -449,7 +454,9 @@
     "copy": "Salin",
     "authorize": "Izinkan",
     "deny": "Tolak",
-    "sign-out-everywhere": "Keluar dari semua perangkat"
+    "sign-out-everywhere": "Keluar dari semua perangkat",
+    "try-again": "Coba lagi",
+    "loading": "Memuat"
   },
   "message": {
     "action-confirmation": "Ketik {confirmation} pada kotak di bawah untuk mengonfirmasi.",

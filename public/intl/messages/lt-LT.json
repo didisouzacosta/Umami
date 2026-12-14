@@ -89,6 +89,7 @@
     "delete-team": "Ištrinti komandą",
     "delete-user": "Ištrinti vartotoją",
     "delete-website": "Ištrinti svetainę",
+    "deleting": "Ištrinama",
     "description": "Aprašymas",
     "desktop": "Stalinis kompiuteris",
     "destination-url": "Paskirties URL",
@@ -207,6 +208,7 @@
     "match-any": "Bet kuris",
     "maximize": "Išplėsti",
     "medium": "Vidutinis",
+    "menu": "Meniu",
     "member": "Narys",
     "members": "Nariai",
     "min": "Minimumas",
@@ -295,8 +297,11 @@
     "save-cohort": "Išsaugoti kohortą",
     "save-replay": "Išsaugoti pakartojimą",
     "save-segment": "Išsaugoti segmentą",
+    "saving": "Išsaugoma",
     "sample-rate": "Imties dažnis",
     "sample-size": "Imties dydis",
+    "scale-less": "Mažiau",
+    "scale-more": "Daugiau",
     "screen": "Ekranas",
     "screens": "Ekranai",
     "scroll-down": "Slinkti žemyn",
@@ -449,7 +454,9 @@
     "copy": "Kopijuoti",
     "authorize": "Suteikti prieigą",
     "deny": "Atmesti",
-    "sign-out-everywhere": "Atsijungti visuose įrenginiuose"
+    "sign-out-everywhere": "Atsijungti visuose įrenginiuose",
+    "try-again": "Bandyti dar kartą",
+    "loading": "Įkeliama"
   },
   "message": {
     "action-confirmation": "Įrašykite {confirmation} žemiau, kad patvirtintumėte.",

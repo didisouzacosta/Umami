@@ -1,90 +1,52 @@
-import {
-  Button,
-  type ButtonProps,
-  Dialog,
-  type DialogProps,
-  DialogTrigger,
-  Modal,
-} from '@umami/react-zen';
-import type { CSSProperties, ReactNode } from 'react';
-import { ControlledDialog } from '@/components/common/ControlledDialog';
+import { Button, type ButtonProps } from '@umami/react-zen';
+import type { ReactNode } from 'react';
 import { IconLabel } from '@/components/common/IconLabel';
-import { useMobile } from '@/components/hooks';
+import { Modal, type ModalProps } from '@/components/ds/Modal';
 
-export interface DialogButtonProps extends Omit<ButtonProps, 'children' | 'title'> {
+export interface DialogButtonProps
+  extends Omit<ButtonProps, 'children' | 'title' | 'size'>,
+    Pick<
+      ModalProps,
+      'size' | 'isOpen' | 'onOpenChange' | 'fillPhone' | 'headerAction' | 'children'
+    > {
   icon?: ReactNode;
   label?: ReactNode;
   title?: ReactNode;
-  width?: string;
-  height?: string;
-  minWidth?: string;
-  minHeight?: string;
   dialogClassName?: string;
-  isOpen?: boolean;
-  onOpenChange?: (isOpen: boolean) => void;
-  children?: DialogProps['children'];
 }
 
+/** Botão que abre um modal. Com `isOpen`, só o modal: quem usa controla. */
 export function DialogButton({
   icon,
   label,
   title,
-  width,
-  height,
-  minWidth,
-  minHeight,
+  size,
   dialogClassName,
   isOpen,
   onOpenChange,
+  fillPhone,
+  headerAction,
   children,
   ...props
 }: DialogButtonProps) {
-  const { isMobile } = useMobile();
-  const style: CSSProperties = {
-    width,
-    height,
-    minWidth,
-    minHeight,
-    maxHeight: 'min(80dvh, calc(100dvh - 40px))',
-    overflowY: 'auto',
-    padding: '32px',
-  };
-
-  if (isMobile) {
-    style.width = '100%';
-    style.height = '100%';
-    style.minWidth = undefined;
-    style.minHeight = undefined;
-    style.maxHeight = '100%';
-    style.overflowY = 'auto';
-  }
-
-  const dialog = (
-    <Dialog title={title === undefined ? label : title} className={dialogClassName} style={style}>
-      {children}
-    </Dialog>
-  );
-
-  if (isOpen !== undefined) {
-    return (
-      <ControlledDialog>
-        <Modal
-          isOpen={isOpen}
-          onOpenChange={onOpenChange}
-          placement={isMobile ? 'fullscreen' : 'center'}
-        >
-          {dialog}
-        </Modal>
-      </ControlledDialog>
-    );
-  }
-
   return (
-    <DialogTrigger>
-      <Button {...props}>
-        <IconLabel icon={icon} label={label} />
-      </Button>
-      <Modal placement={isMobile ? 'fullscreen' : 'center'}>{dialog}</Modal>
-    </DialogTrigger>
+    <Modal
+      title={title ?? label}
+      size={size}
+      isOpen={isOpen}
+      onOpenChange={onOpenChange}
+      fillPhone={fillPhone}
+      headerAction={headerAction}
+      bodyClassName={dialogClassName}
+      trigger={
+        isOpen === undefined ? (
+          <Button {...props}>
+            <IconLabel icon={icon} label={label} />
+          </Button>
+        ) : undefined
+      }
+    >
+      {children}
+    </Modal>
   );
 }

@@ -89,6 +89,7 @@
     "delete-team": "Usuń zespół",
     "delete-user": "Usuń użytkownika",
     "delete-website": "Usuń witrynę",
+    "deleting": "Usuwanie",
     "description": "Opis",
     "desktop": "Komputer",
     "destination-url": "Docelowy URL",
@@ -207,6 +208,7 @@
     "match-any": "Dowolny",
     "maximize": "Rozwiń",
     "medium": "Medium",
+    "menu": "Menu",
     "member": "Członek",
     "members": "Członkowie",
     "min": "Min",
@@ -295,8 +297,11 @@
     "save-cohort": "Zapisz kohortę",
     "save-replay": "Zapisz odtworzenie",
     "save-segment": "Zapisz segment",
+    "saving": "Zapisywanie",
     "sample-rate": "Częstotliwość próbkowania",
     "sample-size": "Rozmiar próbki",
+    "scale-less": "Mniej",
+    "scale-more": "Więcej",
     "screen": "Ekran",
     "screens": "Ekrany",
     "scroll-down": "Przewiń w dół",
@@ -449,7 +454,9 @@
     "copy": "Kopiuj",
     "authorize": "Autoryzuj",
     "deny": "Odmów",
-    "sign-out-everywhere": "Wyloguj ze wszystkich urządzeń"
+    "sign-out-everywhere": "Wyloguj ze wszystkich urządzeń",
+    "try-again": "Spróbuj ponownie",
+    "loading": "Ładowanie"
   },
   "message": {
     "action-confirmation": "Wpisz {confirmation}, aby potwierdzić.",

@@ -242,35 +242,55 @@ export const ROLE_PERMISSIONS = {
   [ROLES.teamViewOnly]: [],
 } as const;
 
+// Cores dos gráficos, iguais aos tokens do design system (design/tokens.json).
+// O teste em chart-colors.test.ts confere os valores contra os tokens.
 export const THEME_COLORS = {
   light: {
-    primary: '#2680eb',
-    text: '#838383',
-    line: '#d9d9d9',
-    fill: '#f9f9f9',
+    primary: '#5b4ce6', // accent
+    text: '#646c7e', // fg-subtle
+    line: '#e3e6ec', // border
+    other: '#cdd2db', // border-strong
   },
   dark: {
-    primary: '#2680eb',
-    text: '#7b7b7b',
-    line: '#3a3a3a',
-    fill: '#191919',
+    primary: '#6a59ee', // accent
+    text: '#868ea1', // fg-subtle
+    line: '#262b38', // border
+    other: '#343b4c', // border-strong
   },
 } as const;
 
-export const CHART_COLORS = [
-  '#2680eb',
-  '#9256d9',
-  '#44b556',
-  '#e68619',
-  '#e34850',
-  '#f7bd12',
-  '#01bad7',
-  '#6734bc',
-  '#89c541',
-  '#ffc301',
-  '#ec1562',
-  '#ffec16',
-];
+// chart-1 a chart-12 de cada tema, em ordem fixa. Quem desenha pega a cor com getChartColor
+// (lib/colors), pelo lugar da série na paleta.
+export const CHART_COLORS = {
+  light: [
+    '#5b4ce6', // violeta
+    '#f47230', // laranja
+    '#257de0', // azul
+    '#f2a600', // amarelo
+    '#00b894', // verde-água
+    '#b7791f', // âmbar
+    '#e24d8b', // magenta
+    '#008a17', // verde
+    '#0891b2', // ciano
+    '#ec4647', // vermelho
+    '#b03fc4', // roxo
+    '#65a30d', // lima
+  ],
+  dark: [
+    '#6a59ee', // violeta
+    '#e76624', // laranja
+    '#338ced', // azul
+    '#d28e05', // amarelo
+    '#00a888', // verde-água
+    '#c88a2e', // âmbar
+    '#e24d8b', // magenta
+    '#0aac23', // verde
+    '#22a6c9', // ciano
+    '#eb6263', // vermelho
+    '#c565d6', // roxo
+    '#5f9a12', // lima
+  ],
+} as const;
 
 export const DOMAIN_REGEX =
   /^(localhost(:[1-9]\d{0,4})?|[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?|((?=[a-z0-9-_]{1,63}\.)(xn--)?[a-z0-9-_]+(-[a-z0-9-_]+)*\.)+(xn--)?[a-z0-9-_]{2,63})$/;
@@ -443,8 +463,6 @@ export const GROUPED_DOMAINS = [
   { name: 'Yandex', domain: 'yandex.ru', match: 'yandex.' },
 ];
 
-export const MAP_FILE = '/datamaps.world.json';
-
 export const ISO_COUNTRIES = {
   ABW: 'AW',
   AFG: 'AF',
@@ -467,6 +485,7 @@ export const ISO_COUNTRIES = {
   BDI: 'BI',
   BEL: 'BE',
   BEN: 'BJ',
+  BES: 'BQ',
   BFA: 'BF',
   BGD: 'BD',
   BGR: 'BG',
@@ -500,6 +519,7 @@ export const ISO_COUNTRIES = {
   CPV: 'CV',
   CRI: 'CR',
   CUB: 'CU',
+  CUW: 'CW',
   CXR: 'CX',
   CYM: 'KY',
   CYP: 'CY',
@@ -580,6 +600,7 @@ export const ISO_COUNTRIES = {
   LTU: 'LT',
   LUX: 'LU',
   LVA: 'LV',
+  MAC: 'MO',
   MAF: 'MF',
   MAR: 'MA',
   MCO: 'MC',
@@ -656,6 +677,7 @@ export const ISO_COUNTRIES = {
   SVN: 'SI',
   SWE: 'SE',
   SWZ: 'SZ',
+  SXM: 'SX',
   SYC: 'SC',
   SYR: 'SY',
   TCA: 'TC',

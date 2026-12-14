@@ -89,6 +89,7 @@
     "delete-team": "குழுவை நீக்கு",
     "delete-user": "பயனரை நீக்கு",
     "delete-website": "வலைத்தளத்தை நீக்கு",
+    "deleting": "நீக்குகிறது",
     "description": "விளக்கம்",
     "desktop": "மேசை கணினி",
     "destination-url": "இலக்கு URL",
@@ -207,6 +208,7 @@
     "match-any": "எதுவும்",
     "maximize": "Expand",
     "medium": "ஊடகம்",
+    "menu": "பட்டி",
     "member": "உறுப்பினர்",
     "members": "உறுப்பினர்கள்",
     "min": "குறைந்தபட்சம்",
@@ -295,8 +297,11 @@
     "save-cohort": "குழுவைச் சேமி",
     "save-replay": "மறுபதிவைச் சேமிக்கவும்",
     "save-segment": "பிரிவைச் சேமி",
+    "saving": "சேமிக்கிறது",
     "sample-rate": "மாதிரி விகிதம்",
     "sample-size": "மாதிரி அளவு",
+    "scale-less": "குறைவு",
+    "scale-more": "அதிகம்",
     "screen": "திரை",
     "screens": "திரைகள்",
     "scroll-down": "கீழே உருட்டு",
@@ -449,7 +454,9 @@
     "copy": "நகலெடு",
     "authorize": "அங்கீகரி",
     "deny": "மறு",
-    "sign-out-everywhere": "எல்லா சாதனங்களிலிருந்தும் வெளியேறு"
+    "sign-out-everywhere": "எல்லா சாதனங்களிலிருந்தும் வெளியேறு",
+    "try-again": "மீண்டும் முயற்சிக்கவும்",
+    "loading": "ஏற்றுகிறது"
   },
   "message": {
     "action-confirmation": "உறுதிப்படுத்த கீழே உள்ள பெட்டியில் {confirmation} என்று தட்டச்சு செய்யவும்.",

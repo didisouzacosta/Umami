@@ -3,10 +3,12 @@ export const labels: Record<string, string> = {
   unknown: 'label.unknown',
   required: 'label.required',
   save: 'label.save',
+  saving: 'label.saving',
   cancel: 'label.cancel',
   close: 'label.close',
   continue: 'label.continue',
   delete: 'label.delete',
+  deleting: 'label.deleting',
   leave: 'label.leave',
   users: 'label.users',
   createUser: 'label.create-user',
@@ -79,6 +81,8 @@ export const labels: Record<string, string> = {
   dashboard: 'label.dashboard',
   open: 'label.open',
   more: 'label.more',
+  scaleLess: 'label.scale-less',
+  scaleMore: 'label.scale-more',
   realtime: 'label.realtime',
   queries: 'label.queries',
   teams: 'label.teams',
@@ -261,6 +265,7 @@ export const labels: Record<string, string> = {
   tag: 'label.tag',
   source: 'label.source',
   medium: 'label.medium',
+  menu: 'label.menu',
   campaign: 'label.campaign',
   content: 'label.content',
   term: 'label.term',
@@ -458,6 +463,8 @@ export const labels: Record<string, string> = {
   lastUsed: 'label.last-used',
   never: 'label.never',
   copy: 'label.copy',
+  tryAgain: 'label.try-again',
+  loading: 'label.loading',
 };
 
 export const messages: Record<string, string> = {

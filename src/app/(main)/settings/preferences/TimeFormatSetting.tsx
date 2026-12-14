@@ -20,7 +20,7 @@ export function TimeFormatSetting() {
       <Select
         value={timeFormat}
         onChange={val => saveTimeFormat(val as string)}
-        buttonProps={{ style: { minWidth: '250px' } }}
+        buttonProps={{ style: { minWidth: 'min(calc(var(--spacing) * 62.5), 50vw)' } }}
       >
         <ListItem id={TIME_FORMATS.auto}>{t(labels.languageDefault)}</ListItem>
         <ListItem id={TIME_FORMATS.h12}>{t(labels.format12Hour)}</ListItem>

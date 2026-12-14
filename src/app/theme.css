@@ -1,0 +1,264 @@
+/*
+ * Tema do redesign (linha do Sentinel) sobre o @umami/react-zen 0.255.
+ *
+ * Carregado em layout.tsx depois do zen e do global.css. O zen define os tokens em quatro
+ * seletores (`:root`, `[data-theme="light"]`, `[data-theme="dark"]` e `.dark`); este arquivo
+ * sobrescreve os quatro, com o tema escuro depois do claro para vencer o `:root`. O bloco
+ * `:root` das medidas, no fim, não tem cor: cor nova vai nos blocos de tema, nunca nele.
+ *
+ * Fonte da verdade: design/tokens.json (FigCraft, coleção "Umami · Cores"). Quem muda um token
+ * muda no FigCraft, exporta de novo e ajusta este arquivo até o src/app/theme.test.ts passar.
+ * Tokens que o zen não tem usam o prefixo `--ds-*`.
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Tokens próprios */
+  --ds-canvas: #f6f7f9;
+  --ds-sidebar: #fbfbfc;
+  --ds-fg-subtle: #646c7e;
+  --ds-accent-hover: #4c3ed6;
+  --ds-accent-subtle: #eceafd;
+  --ds-accent-text: #4c3ed6;
+  --ds-backdrop: #03050a73;
+  --ds-shadow-overlay: 0 16px 48px #0f121c2e;
+  --ds-shadow-control: 0 1px 2px #0f121c2e;
+
+  /* Sombra: o zen usa uma só (menus e popovers) */
+  --zen-shadow: var(--ds-shadow-overlay);
+
+  /* Superfícies; os controles do zen escurecem um passo no hover e outro ao pressionar */
+  --zen-surface: #ffffff;
+  --zen-surface-raised: #ffffff;
+  --zen-surface-sunken: var(--ds-canvas);
+  --zen-surface-overlay: var(--zen-surface-raised);
+  --zen-interactive-bg: #eef0f4;
+  --zen-interactive-bg-hover: var(--zen-border);
+  --zen-interactive-bg-pressed: var(--zen-border-strong);
+
+  /* Bordas */
+  --zen-border: #e3e6ec;
+  --zen-border-muted: var(--zen-border);
+  --zen-border-strong: #cdd2db;
+
+  /* Texto */
+  --zen-fg: #12151c;
+  --zen-fg-muted: #5b6375;
+
+  /* Destaque */
+  --zen-primary: #5b4ce6;
+  --zen-primary-fg: #ffffff;
+  --zen-focus-ring: var(--zen-primary);
+  --zen-focus-offset: var(--zen-surface);
+
+  /* Status: a cor do nível no status e no -fg, o fundo no -bg */
+  --zen-status-error: #b42318;
+  --zen-status-error-fg: var(--zen-status-error);
+  --zen-status-error-bg: #fde8e8;
+  --zen-status-warning: #8a5a00;
+  --zen-status-warning-fg: var(--zen-status-warning);
+  --zen-status-warning-bg: #fdf2dc;
+  --zen-status-info: #175cd3;
+  --zen-status-info-fg: var(--zen-status-info);
+  --zen-status-info-bg: #e5effd;
+  --zen-status-success: #0e7a43;
+  --zen-status-success-fg: var(--zen-status-success);
+  --zen-status-success-bg: #e2f6ec;
+
+  /* Gráficos e cor das sessões */
+  --ds-chart-1: #5b4ce6;
+  --ds-chart-2: #f47230;
+  --ds-chart-3: #257de0;
+  --ds-chart-4: #f2a600;
+  --ds-chart-5: #00b894;
+  --ds-chart-6: #b7791f;
+  --ds-chart-7: #e24d8b;
+  --ds-chart-8: #008a17;
+  --ds-chart-9: #0891b2;
+  --ds-chart-10: #ec4647;
+  --ds-chart-11: #b03fc4;
+  --ds-chart-12: #65a30d;
+}
+
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  /* Tokens próprios */
+  --ds-canvas: #0b0d12;
+  --ds-sidebar: #0e1016;
+  --ds-fg-subtle: #868ea1;
+  --ds-accent-hover: #5e4de6;
+  --ds-accent-subtle: #221f3d;
+  --ds-accent-text: #a99ffa;
+  --ds-backdrop: #03050aa6;
+  --ds-shadow-overlay: 0 16px 48px #00000080;
+  --ds-shadow-control: 0 1px 2px #00000080;
+
+  /* Sombra: o zen usa uma só (menus e popovers) */
+  --zen-shadow: var(--ds-shadow-overlay);
+
+  /* Superfícies; os controles do zen escurecem um passo no hover e outro ao pressionar */
+  --zen-surface: #12151c;
+  --zen-surface-raised: #181c25;
+  --zen-surface-sunken: var(--ds-canvas);
+  --zen-surface-overlay: var(--zen-surface-raised);
+  --zen-interactive-bg: #1e2330;
+  --zen-interactive-bg-hover: var(--zen-border);
+  --zen-interactive-bg-pressed: var(--zen-border-strong);
+
+  /* Bordas */
+  --zen-border: #262b38;
+  --zen-border-muted: var(--zen-border);
+  --zen-border-strong: #343b4c;
+
+  /* Texto */
+  --zen-fg: #e6e8ee;
+  --zen-fg-muted: #9aa1b2;
+
+  /* Destaque */
+  --zen-primary: #6a59ee;
+  --zen-primary-fg: #ffffff;
+  --zen-focus-ring: var(--zen-primary);
+  --zen-focus-offset: var(--zen-surface);
+
+  /* Status: a cor do nível no status e no -fg, o fundo no -bg */
+  --zen-status-error: #f2555a;
+  --zen-status-error-fg: var(--zen-status-error);
+  --zen-status-error-bg: #3a1618;
+  --zen-status-warning: #f5a524;
+  --zen-status-warning-fg: var(--zen-status-warning);
+  --zen-status-warning-bg: #3a2a0e;
+  --zen-status-info: #4c9aff;
+  --zen-status-info-fg: var(--zen-status-info);
+  --zen-status-info-bg: #10264a;
+  --zen-status-success: #34c77b;
+  --zen-status-success-fg: var(--zen-status-success);
+  --zen-status-success-bg: #10301f;
+
+  /* Gráficos e cor das sessões */
+  --ds-chart-1: #6a59ee;
+  --ds-chart-2: #e76624;
+  --ds-chart-3: #338ced;
+  --ds-chart-4: #d28e05;
+  --ds-chart-5: #00a888;
+  --ds-chart-6: #c88a2e;
+  --ds-chart-7: #e24d8b;
+  --ds-chart-8: #0aac23;
+  --ds-chart-9: #22a6c9;
+  --ds-chart-10: #eb6263;
+  --ds-chart-11: #c565d6;
+  --ds-chart-12: #5f9a12;
+}
+
+/*
+ * Medidas (UMR-76): tipografia, raios e movimento, iguais nos dois temas. Fonte: seções 1.2, 1.4
+ * e 1.8 de .claude/redesign/sentinel-reference.md e a Fundação do FigCraft.
+ *
+ * O zen compila o Tailwind 4 e define `--text-*`, `--radius-*` e `--default-transition-duration`
+ * em `@layer theme`; um `:root` fora de camada vence qualquer camada. Os `--zen-*` ficam num
+ * `:root` sem camada do zen, que este arquivo vence por vir depois.
+ */
+:root {
+  /* Texto padrão da interface (body-s): o zen usa text-sm nos controles */
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.125rem;
+
+  /* Escala do Sentinel: tamanho, entrelinha, peso e letter-spacing de cada estilo */
+  --ds-text-overline: 0.6875rem;
+  --ds-text-overline--line-height: 1rem;
+  --ds-text-overline--font-weight: 600;
+  --ds-text-overline--letter-spacing: 0.05em;
+  --ds-text-caption: 0.75rem;
+  --ds-text-caption--line-height: 1rem;
+  --ds-text-caption--font-weight: 400;
+  --ds-text-caption--letter-spacing: 0em;
+  --ds-text-body-s: 0.8125rem;
+  --ds-text-body-s--line-height: 1.125rem;
+  --ds-text-body-s--font-weight: 400;
+  --ds-text-body-s--letter-spacing: 0em;
+  --ds-text-body: 0.875rem;
+  --ds-text-body--line-height: 1.25rem;
+  --ds-text-body--font-weight: 400;
+  --ds-text-body--letter-spacing: 0em;
+  --ds-text-heading-s: 0.875rem;
+  --ds-text-heading-s--line-height: 1.25rem;
+  --ds-text-heading-s--font-weight: 600;
+  --ds-text-heading-s--letter-spacing: 0em;
+  --ds-text-heading-m: 1rem;
+  --ds-text-heading-m--line-height: 1.5rem;
+  --ds-text-heading-m--font-weight: 600;
+  --ds-text-heading-m--letter-spacing: 0em;
+  --ds-text-heading-l: 1.25rem;
+  --ds-text-heading-l--line-height: 1.75rem;
+  --ds-text-heading-l--font-weight: 600;
+  --ds-text-heading-l--letter-spacing: -0.01em;
+  --ds-text-display: 1.75rem;
+  --ds-text-display--line-height: 2.125rem;
+  --ds-text-display--font-weight: 600;
+  --ds-text-display--letter-spacing: -0.015em;
+  --ds-text-metric: 1.75rem;
+  --ds-text-metric--line-height: 2rem;
+  --ds-text-metric--font-weight: 600;
+  --ds-text-metric--letter-spacing: -0.02em;
+
+  /* Fonte mono: JetBrains Mono, carregada em layout.tsx na variável --font-mono */
+  --zen-font-family-mono:
+    var(--font-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Raios: controles do zen 8 px, cartões 10 px, modal 14 px, painel inferior e gaveta 18 px */
+  --zen-radius: 0.5rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --ds-radius-card: 0.625rem;
+  --ds-radius-modal: 0.875rem;
+  --ds-radius-sheet: 1.125rem;
+  /* Curva contínua: a mais próxima da suavização 0,6 do FigCraft. Sem suporte, fica o canto comum. */
+  --ds-corner-shape: superellipse(1.1);
+
+  /* Movimento: hovers e transições do Tailwind */
+  --default-transition-duration: 150ms;
+}
+
+/* Vence o `body { font-size: 0.875rem }` do global.css, que é do upstream */
+body {
+  font-size: var(--text-sm);
+}
+
+/* Na camada base do zen: vence o preflight dele, mas perde para as classes utilitárias */
+@layer base {
+  td,
+  th,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--zen-font-family-mono);
+  }
+}
+
+/*
+ * 0,01 ms em vez de 0: o navegador ainda dispara animationend e transitionend. Os indicadores de
+ * carregamento (spinner e pontos do zen, animate-spin) continuam animando: parados, parecem
+ * travados. A barra de progresso indeterminada pulsa em vez de correr. Os skeletons param.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.zen-spinner-svg):not(.zen-spinner-fill):not(.zen-dot):not(.animate-spin):not(
+    [data-progress]
+  ),
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

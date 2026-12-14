@@ -89,6 +89,7 @@
     "delete-team": "Eliminar equipa",
     "delete-user": "Eliminar utilizador",
     "delete-website": "Eliminar website",
+    "deleting": "A eliminar",
     "description": "Descrição",
     "desktop": "Computador",
     "destination-url": "URL de destino",
@@ -207,6 +208,7 @@
     "match-any": "Qualquer",
     "maximize": "Expandir",
     "medium": "Médio",
+    "menu": "Menu",
     "member": "Membro",
     "members": "Membros",
     "min": "Mínimo",
@@ -295,8 +297,11 @@
     "save-cohort": "Guardar coorte",
     "save-replay": "Guardar repetição",
     "save-segment": "Guardar segmento",
+    "saving": "A guardar",
     "sample-rate": "Taxa de amostragem",
     "sample-size": "Tamanho da amostra",
+    "scale-less": "Menos",
+    "scale-more": "Mais",
     "screen": "Ecrã",
     "screens": "Ecrãs",
     "scroll-down": "Deslocar para baixo",
@@ -449,7 +454,9 @@
     "copy": "Copiar",
     "authorize": "Autorizar",
     "deny": "Recusar",
-    "sign-out-everywhere": "Terminar sessão em todos os dispositivos"
+    "sign-out-everywhere": "Terminar sessão em todos os dispositivos",
+    "try-again": "Tentar novamente",
+    "loading": "A carregar"
   },
   "message": {
     "action-confirmation": "Escreva {confirmation} na caixa abaixo para confirmar.",

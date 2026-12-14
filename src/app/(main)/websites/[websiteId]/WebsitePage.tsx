@@ -1,8 +1,9 @@
 'use client';
-import { Column, Row } from '@umami/react-zen';
+import { Column } from '@umami/react-zen';
 import { useState } from 'react';
 import { ExpandedViewModal } from '@/app/(main)/websites/[websiteId]/ExpandedViewModal';
 import { Panel } from '@/components/common/Panel';
+import { useMessages } from '@/components/hooks';
 import { DialogButton } from '@/components/input/DialogButton';
 import { UnitFilter } from '@/components/input/UnitFilter';
 import type { AnnotationRange } from '@/lib/annotations';
@@ -14,6 +15,7 @@ import { WebsiteMetricsBar } from './WebsiteMetricsBar';
 import { WebsitePanels } from './WebsitePanels';
 
 export function WebsitePage({ websiteId }: { websiteId: string }) {
+  const { t, labels } = useMessages();
   const [annotationRange, setAnnotationRange] = useState<AnnotationRange | null>(null);
 
   return (
@@ -21,15 +23,17 @@ export function WebsitePage({ websiteId }: { websiteId: string }) {
       <WebsiteControls websiteId={websiteId} allowBounceFilter={true} />
       <WebsiteMetricsBar websiteId={websiteId} showChange={true} />
       <Panel minHeight="520px">
-        <Row justifyContent="end">
-          <UnitFilter />
-        </Row>
         <WebsiteChart
           websiteId={websiteId}
           showAnnotations
           allowBarDrill
           onAnnotationMoreClick={setAnnotationRange}
-          legendActions={<AnnotationsButton websiteId={websiteId} />}
+          legendActions={
+            <>
+              <UnitFilter />
+              <AnnotationsButton websiteId={websiteId} />
+            </>
+          }
         />
       </Panel>
       <WebsitePanels websiteId={websiteId} />
@@ -37,8 +41,8 @@ export function WebsitePage({ websiteId }: { websiteId: string }) {
       <DialogButton
         isOpen={!!annotationRange}
         onOpenChange={isOpen => !isOpen && setAnnotationRange(null)}
-        title={null}
-        width="800px"
+        title={t(labels.notes)}
+        size="G"
       >
         {({ close }) =>
           annotationRange && (

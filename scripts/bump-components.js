@@ -20,7 +20,6 @@ const defaultPackage = {
     colord: '^2.9.2',
     jsonwebtoken: '^9.0.2',
     'lucide-react': '^0.542.0',
-    'react-simple-maps': '^2.3.0',
     'react-window': '^1.8.6',
     'serialize-error': '^12.0.0',
     thenby: '^1.3.4',

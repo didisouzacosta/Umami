@@ -4,7 +4,7 @@ import { memo, useCallback, useMemo, useState } from 'react';
 import { Chart } from '@/components/charts/Chart';
 import { ChartTooltip } from '@/components/charts/ChartTooltip';
 import { renderNumberLabels } from '@/lib/charts';
-import { getThemeColors } from '@/lib/colors';
+import { getChartColor, getThemeColors } from '@/lib/colors';
 import { formatLongNumber } from '@/lib/format';
 
 interface DistributionDatum {
@@ -15,8 +15,6 @@ interface DistributionDatum {
 interface DistributionDataset {
   label: string;
   values: number[];
-  backgroundColor: string;
-  borderColor?: string;
 }
 
 interface TooltipState {
@@ -30,8 +28,6 @@ export interface DistributionBarChartProps {
   labels?: string[];
   datasets?: DistributionDataset[];
   height?: string;
-  backgroundColor?: string;
-  borderColor?: string;
   stacked?: boolean;
   horizontal?: boolean;
 }
@@ -41,8 +37,6 @@ function DistributionBarChartComponent({
   labels,
   datasets,
   height = '320px',
-  backgroundColor = 'rgba(59, 130, 246, 0.75)',
-  borderColor = 'rgba(59, 130, 246, 0.95)',
   stacked = false,
   horizontal = true,
 }: DistributionBarChartProps) {
@@ -54,12 +48,11 @@ function DistributionBarChartComponent({
     if (datasets?.length && labels?.length) {
       return {
         labels,
-        datasets: datasets.map(dataset => ({
+        datasets: datasets.map((dataset, index) => ({
           label: dataset.label,
           data: dataset.values,
-          backgroundColor: dataset.backgroundColor,
-          borderColor: dataset.borderColor || dataset.backgroundColor,
-          borderWidth: 1,
+          backgroundColor: getChartColor(theme, index),
+          borderWidth: 0,
         })),
       };
     }
@@ -70,13 +63,12 @@ function DistributionBarChartComponent({
         {
           label: '',
           data: (data || []).map(item => item.count),
-          backgroundColor,
-          borderColor,
-          borderWidth: 1,
+          backgroundColor: getChartColor(theme, 0),
+          borderWidth: 0,
         },
       ],
     };
-  }, [data, labels, datasets, backgroundColor, borderColor]);
+  }, [data, labels, datasets, theme]);
 
   const chartOptions = useMemo(
     () => ({

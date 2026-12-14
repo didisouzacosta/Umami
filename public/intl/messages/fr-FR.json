@@ -89,6 +89,7 @@
     "delete-team": "Supprimer l'équipe",
     "delete-user": "Supprimer l'utilisateur",
     "delete-website": "Supprimer le site",
+    "deleting": "Suppression",
     "description": "Description",
     "desktop": "Ordinateur",
     "destination-url": "URL de destination",
@@ -207,6 +208,7 @@
     "match-any": "N'importe lequel",
     "maximize": "Développer",
     "medium": "Moyen",
+    "menu": "Menu",
     "member": "Membre",
     "members": "Membres",
     "min": "Min",
@@ -295,8 +297,11 @@
     "save-cohort": "Enregistrer la cohorte",
     "save-replay": "Enregistrer la relecture",
     "save-segment": "Enregistrer le segment",
+    "saving": "Enregistrement",
     "sample-rate": "Taux d'échantillonnage",
     "sample-size": "Taille de l'échantillon",
+    "scale-less": "Moins",
+    "scale-more": "Plus",
     "screen": "Écran",
     "screens": "Écrans",
     "scroll-down": "Défiler vers le bas",
@@ -449,7 +454,9 @@
     "copy": "Copier",
     "authorize": "Autoriser",
     "deny": "Refuser",
-    "sign-out-everywhere": "Se déconnecter de tous les appareils"
+    "sign-out-everywhere": "Se déconnecter de tous les appareils",
+    "try-again": "Réessayer",
+    "loading": "Chargement"
   },
   "message": {
     "action-confirmation": "Taper {confirmation} ci-dessous pour confirmer.",

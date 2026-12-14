@@ -89,6 +89,7 @@
     "delete-team": "Jamoani oʻchirish",
     "delete-user": "Foydalanuvchini oʻchirish",
     "delete-website": "Veb-saytni oʻchirish",
+    "deleting": "Oʻchirilmoqda",
     "description": "Tavsif",
     "desktop": "Ish stoli",
     "destination-url": "Maqsad URL",
@@ -207,6 +208,7 @@
     "match-any": "Istalgan",
     "maximize": "Kattalashtirish",
     "medium": "Vosita",
+    "menu": "Menyu",
     "member": "A'zo",
     "members": "A'zolar",
     "min": "Minimal",
@@ -295,8 +297,11 @@
     "save-cohort": "Kogortani saqlash",
     "save-replay": "Takrorlashni saqlash",
     "save-segment": "Segmentni saqlash",
+    "saving": "Saqlanmoqda",
     "sample-rate": "Namuna olish tezligi",
     "sample-size": "Namuna hajmi",
+    "scale-less": "Kamroq",
+    "scale-more": "Koʻproq",
     "screen": "Ekran",
     "screens": "Ekranlar",
     "scroll-down": "Pastga aylantirish",
@@ -449,7 +454,9 @@
     "copy": "Nusxalash",
     "authorize": "Ruxsat berish",
     "deny": "Rad etish",
-    "sign-out-everywhere": "Barcha qurilmalardan chiqish"
+    "sign-out-everywhere": "Barcha qurilmalardan chiqish",
+    "try-again": "Qayta urinish",
+    "loading": "Yuklanmoqda"
   },
   "message": {
     "action-confirmation": "Tasdiqlash uchun pastdagi qutiga **{confirmation}** yozing.",

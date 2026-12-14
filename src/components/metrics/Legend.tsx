@@ -1,39 +1,39 @@
-import { Row, StatusLight, Text } from '@umami/react-zen';
-import type { LegendItem } from 'chart.js/auto';
-import { colord } from 'colord';
+import styles from './Legend.module.css';
+
+export interface LegendEntry {
+  label: string;
+  color: string;
+  /** Linha do período anterior: mostra o traço no lugar do ponto. */
+  dashed?: boolean;
+  hidden?: boolean;
+}
 
 export function Legend({
-  items = [],
+  items,
   onClick,
 }: {
-  items: any[];
-  onClick: (index: LegendItem) => void;
+  items: LegendEntry[];
+  onClick: (label: string) => void;
 }) {
-  if (!items.find(({ text }) => text)) {
+  if (!items.length) {
     return null;
   }
 
   return (
-    <Row gap wrap="wrap" justifyContent="center">
-      {items.map(item => {
-        const { text, fillStyle, hidden } = item;
-        const color = colord(fillStyle);
-
-        return (
-          <Row key={text} onClick={() => onClick(item)}>
-            <StatusLight color={color.alpha(color.alpha() + 0.2).toHex()}>
-              <Text
-                size="sm"
-                color={hidden ? 'disabled' : undefined}
-                truncate={true}
-                style={{ maxWidth: '300px' }}
-              >
-                {text}
-              </Text>
-            </StatusLight>
-          </Row>
-        );
-      })}
-    </Row>
+    <div className={styles.legend}>
+      {items.map(({ label, color, dashed, hidden }) => (
+        <button
+          key={label}
+          type="button"
+          className={styles.item}
+          aria-pressed={!hidden}
+          title={label}
+          onClick={() => onClick(label)}
+        >
+          <span className={styles.marker} data-dashed={dashed ? '' : undefined} style={{ color }} />
+          <span className={styles.label}>{label}</span>
+        </button>
+      ))}
+    </div>
   );
 }

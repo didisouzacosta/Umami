@@ -89,6 +89,7 @@
     "delete-team": "Zmazať tím",
     "delete-user": "Zmazať používateľa",
     "delete-website": "Zmazať web",
+    "deleting": "Odstraňuje sa",
     "description": "Popis",
     "desktop": "Stolný počítač",
     "destination-url": "Cieľová URL",
@@ -207,6 +208,7 @@
     "match-any": "Akýkoľvek",
     "maximize": "Rozbaliť",
     "medium": "Stredný",
+    "menu": "Ponuka",
     "member": "Člen",
     "members": "Členovia",
     "min": "Minimum",
@@ -295,8 +297,11 @@
     "save-cohort": "Uložiť kohortu",
     "save-replay": "Uložiť prehranie",
     "save-segment": "Uložiť segment",
+    "saving": "Ukladá sa",
     "sample-rate": "Frekvencia vzorkovania",
     "sample-size": "Veľkosť vzorky",
+    "scale-less": "Menej",
+    "scale-more": "Viac",
     "screen": "Obrazovka",
     "screens": "Obrazovky",
     "scroll-down": "Posunúť nadol",
@@ -449,7 +454,9 @@
     "copy": "Kopírovať",
     "authorize": "Autorizovať",
     "deny": "Zamietnuť",
-    "sign-out-everywhere": "Odhlásiť zo všetkých zariadení"
+    "sign-out-everywhere": "Odhlásiť zo všetkých zariadení",
+    "try-again": "Skúsiť znova",
+    "loading": "Načítava sa"
   },
   "message": {
     "action-confirmation": "Zadajte {confirmation} do poľa nižšie na potvrdenie.",

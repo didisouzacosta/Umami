@@ -89,6 +89,7 @@
     "delete-team": "Видалити команду",
     "delete-user": "Видалити користувача",
     "delete-website": "Видалити сайт",
+    "deleting": "Видалення",
     "description": "Опис",
     "desktop": "Настільний ПК",
     "destination-url": "URL призначення",
@@ -207,6 +208,7 @@
     "match-any": "Будь-який",
     "maximize": "Розгорнути",
     "medium": "Середній",
+    "menu": "Меню",
     "member": "Учасник",
     "members": "Учасники",
     "min": "Мін.",
@@ -295,8 +297,11 @@
     "save-cohort": "Зберегти когорту",
     "save-replay": "Зберегти повтор",
     "save-segment": "Зберегти сегмент",
+    "saving": "Збереження",
     "sample-rate": "Частота вибірки",
     "sample-size": "Розмір вибірки",
+    "scale-less": "Менше",
+    "scale-more": "Більше",
     "screen": "Екран",
     "screens": "Екрани",
     "scroll-down": "Прокрутити вниз",
@@ -449,7 +454,9 @@
     "copy": "Копіювати",
     "authorize": "Дозволити",
     "deny": "Відхилити",
-    "sign-out-everywhere": "Вийти на всіх пристроях"
+    "sign-out-everywhere": "Вийти на всіх пристроях",
+    "try-again": "Спробувати ще раз",
+    "loading": "Завантаження"
   },
   "message": {
     "action-confirmation": "Введіть {confirmation} у полі нижче, щоб підтвердити.",

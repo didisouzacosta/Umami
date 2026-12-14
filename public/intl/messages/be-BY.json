@@ -89,6 +89,7 @@
     "delete-team": "Выдаліць каманду",
     "delete-user": "Выдаліць карыстальніка",
     "delete-website": "Выдаліць сайт",
+    "deleting": "Выдаленне",
     "description": "Апісанне",
     "desktop": "Настольны ПК",
     "destination-url": "URL прызначэння",
@@ -207,6 +208,7 @@
     "match-any": "Любы",
     "maximize": "Разгарнуць",
     "medium": "Сярэдні",
+    "menu": "Меню",
     "member": "Удзельнік",
     "members": "Удзельнікі",
     "min": "Мінімум",
@@ -295,8 +297,11 @@
     "save-cohort": "Захаваць кагорту",
     "save-replay": "Захаваць паўтор",
     "save-segment": "Захаваць сегмент",
+    "saving": "Захаванне",
     "sample-rate": "Частата выбаркі",
     "sample-size": "Аб'ём выбаркі",
+    "scale-less": "Менш",
+    "scale-more": "Больш",
     "screen": "Экран",
     "screens": "Экраны",
     "scroll-down": "Пракруціць уніз",
@@ -449,7 +454,9 @@
     "copy": "Капіяваць",
     "authorize": "Дазволіць",
     "deny": "Адхіліць",
-    "sign-out-everywhere": "Выйсці на ўсіх прыладах"
+    "sign-out-everywhere": "Выйсці на ўсіх прыладах",
+    "try-again": "Паспрабаваць зноў",
+    "loading": "Загрузка"
   },
   "message": {
     "action-confirmation": "Увядзіце {confirmation} у поле ніжэй, каб пацвердзіць.",

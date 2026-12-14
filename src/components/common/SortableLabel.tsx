@@ -1,9 +1,9 @@
 'use client';
 
-import { Icon } from '@umami/react-zen';
 import type { ReactNode } from 'react';
 import { useNavigation } from '@/components/hooks';
-import { ChevronDown, ChevronUp } from '@/components/icons';
+import { ChevronDown, ChevronsUpDown, ChevronUp } from '@/components/icons';
+import styles from './SortableLabel.module.css';
 
 type SortDirection = 'asc' | 'desc';
 
@@ -31,7 +31,6 @@ export function SortableLabel({
   const isActive = onSort ? !!localDirection : query.orderBy === sortKey;
   const isDescending = onSort ? localDirection === 'desc' : query.sortDescending === 'true';
   const direction = isActive ? (isDescending ? 'desc' : 'asc') : undefined;
-  const activeColor = 'var(--zen-fg)';
 
   const getNextDirection = (): SortDirection => {
     if (!isActive) {
@@ -58,51 +57,17 @@ export function SortableLabel({
     );
   };
 
+  const SortIcon = !direction ? ChevronsUpDown : direction === 'desc' ? ChevronDown : ChevronUp;
+
   return (
     <button
       type="button"
       onClick={handleSort}
-      className="inline-flex appearance-none items-center gap-1 border-0 bg-transparent p-0 text-inherit"
+      className={isActive ? `${styles.sort} ${styles.active}` : styles.sort}
       aria-pressed={isActive}
     >
       <span>{label}</span>
-      <span
-        aria-hidden
-        style={{
-          display: 'inline-flex',
-          flexDirection: 'column',
-          gap: 0,
-          lineHeight: 0,
-          color: 'var(--zen-fg-muted)',
-          opacity: 0.8,
-        }}
-      >
-        <span
-          style={{
-            color: direction === 'asc' ? activeColor : undefined,
-            opacity: direction === 'asc' ? 1 : 0.55,
-            transform: 'scale(0.9)',
-            transformOrigin: 'center',
-          }}
-        >
-          <Icon size="sm" color={direction === 'asc' ? undefined : 'muted'}>
-            <ChevronUp />
-          </Icon>
-        </span>
-        <span
-          style={{
-            color: direction === 'desc' ? activeColor : undefined,
-            opacity: direction === 'desc' ? 1 : 0.55,
-            marginTop: '-6px',
-            transform: 'scale(0.9)',
-            transformOrigin: 'center',
-          }}
-        >
-          <Icon size="sm" color={direction === 'desc' ? undefined : 'muted'}>
-            <ChevronDown />
-          </Icon>
-        </span>
-      </span>
+      <SortIcon className={styles.icon} aria-hidden />
     </button>
   );
 }

@@ -1,0 +1,241 @@
+/*
+ * Menu, tooltip, popover e gaveta do zen com o visual da L3.3 (E0.5.2;
+ * design/l3-sobreposicoes/README.md).
+ *
+ * Como no controls.css, tudo fica dentro de `:where()`: vence os utilitários do zen e perde para os
+ * CSS Modules e para o `style` de quem usa. Por isso a ordem importa.
+ */
+
+/* ---- Menu ---- */
+
+:where([data-slot="menu-content"]) {
+  min-width: calc(var(--spacing) * 50);
+  max-width: min(calc(var(--spacing) * 80), var(--available-width, 100%));
+  /* Vence a altura que algumas telas põem no `style`; um menu mais baixo usa `--menu-max-height`. */
+  max-height: min(var(--menu-max-height, 100dvh), var(--available-height, 100dvh)) !important;
+  padding: calc(var(--spacing) * 1);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface-raised);
+  box-shadow: var(--ds-shadow-overlay);
+}
+
+:where([data-slot="menu-item"]) {
+  min-height: calc(var(--spacing) * 8);
+  padding: calc(var(--spacing) * 1.75) calc(var(--spacing) * 2);
+  border-radius: var(--radius-md);
+  corner-shape: var(--ds-corner-shape);
+  font-weight: var(--ds-text-body-s--font-weight);
+  overflow-wrap: anywhere;
+}
+
+/* A linha do ícone e do rótulo; às vezes quem usa põe outra linha dentro dela. */
+:where(
+  [data-slot="menu-item"] > :first-child,
+  [data-slot="menu-item"] > :first-child > div:only-child
+) {
+  gap: calc(var(--spacing) * 2);
+  min-width: 0;
+}
+
+/* 2,25 no desenho de 24 dá o traço de 1,5 px do layout nos ícones de 16 px. */
+:where([data-slot="menu-item"] svg) {
+  stroke-width: 2.25;
+}
+
+/* Com o submenu aberto, o item que o abre continua marcado. */
+:where([data-slot="menu-item"]:is([data-highlighted], [data-popup-open], :focus-visible)) {
+  background-color: var(--zen-interactive-bg);
+}
+
+:where([data-slot="menu-item"][data-variant="danger"]) {
+  color: var(--zen-status-error);
+}
+
+:where([data-slot="menu-item"][data-variant="danger"]:is([data-highlighted], :focus-visible)) {
+  background-color: var(--zen-status-error-bg);
+}
+
+:where([data-slot="menu-item"][data-disabled]) {
+  background-color: transparent;
+  color: var(--ds-fg-subtle);
+}
+
+/* A peça da direita: seta de submenu ou marca de selecionado. */
+:where([data-slot="menu-item"] > :last-child:not(:first-child)) {
+  flex-shrink: 0;
+  color: var(--ds-fg-subtle);
+}
+
+:where([data-slot="menu-item"][data-selected] > :last-child:not(:first-child)) {
+  color: var(--ds-accent-text);
+}
+
+:where([data-slot="menu-group"]) {
+  margin: 0;
+}
+
+/* O zen não marca o título da seção com `data-slot`: só as classes dele o distinguem. */
+:where([data-slot="menu-group"] > .font-bold:first-child) {
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2) calc(var(--spacing) * 1);
+  color: var(--ds-fg-subtle);
+  font-size: var(--ds-text-overline);
+  font-weight: var(--ds-text-overline--font-weight);
+  letter-spacing: var(--ds-text-overline--letter-spacing);
+  line-height: var(--ds-text-overline--line-height);
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+:where([data-slot="menu-separator"]) {
+  margin: calc(var(--spacing) * 1) 0;
+  background-color: var(--zen-border);
+}
+
+/*
+ * Submenu a 4 px do painel, com o primeiro item na altura do que o abre. O zen o prende a 4 px do
+ * item, ou seja, por cima da borda: faltam o recuo e a borda do painel.
+ */
+:where([data-slot="menu-content"][data-nested]:is([data-side="inline-end"], [data-side="right"])) {
+  margin-left: calc(var(--spacing) * 1 + 1px);
+}
+
+:where([data-slot="menu-content"][data-nested]:is([data-side="inline-start"], [data-side="left"])) {
+  margin-right: calc(var(--spacing) * 1 + 1px);
+}
+
+:where(
+  [data-slot="menu-content"][data-nested]:not(
+    [data-side="top"],
+    [data-side="bottom"]
+  )[data-align="start"]
+) {
+  margin-top: calc(-1 * (var(--spacing) * 1 + 1px));
+}
+
+:where(
+  [data-slot="menu-content"][data-nested]:not(
+    [data-side="top"],
+    [data-side="bottom"]
+  )[data-align="end"]
+) {
+  margin-bottom: calc(-1 * (var(--spacing) * 1 + 1px));
+}
+
+/* ---- Tooltip e popover ---- */
+
+/*
+ * Ficam de fora o `bg-transparent` (tráfego semanal, com fundo próprio) e o único com seta, o de
+ * Jornadas. O das anotações do gráfico zera fundo e recuo no CSS Module dele.
+ */
+:where([data-slot="tooltip"]:not(.bg-transparent, :has(> [data-slot="tooltip-arrow"]))) {
+  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2);
+  border-radius: var(--radius-md);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-fg);
+  color: var(--zen-surface);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+  overflow-wrap: anywhere;
+}
+
+:where([data-slot="popover"]) {
+  padding: calc(var(--spacing) * 4);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface-raised);
+  box-shadow: var(--ds-shadow-overlay);
+}
+
+:where([data-slot="popover"]:not(.w-auto)) {
+  width: calc(var(--spacing) * 80);
+}
+
+/* A largura é a do popover, que cabe na tela, e não a do conteúdo. */
+:where([data-slot="popover"] > [data-slot="dialog"]) {
+  max-width: 100%;
+}
+
+:where([data-slot="popover"] > [data-slot="dialog"] > div > h2:first-child:not(.sr-only)) {
+  font-size: var(--ds-text-heading-s);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  line-height: var(--ds-text-heading-s--line-height);
+}
+
+/*
+ * 8 px do gatilho: o zen já põe 4. A margem fica dentro da caixa que o Base UI posiciona, então
+ * ela conta quando ele procura espaço na tela.
+ */
+:where(
+  [data-slot="popover"][data-side="top"],
+  [data-slot="tooltip"]:not(.bg-transparent, :has(> [data-slot="tooltip-arrow"]))[data-side="top"]
+) {
+  margin-bottom: calc(var(--spacing) * 1);
+}
+
+:where(
+  [data-slot="popover"][data-side="bottom"],
+  [data-slot="tooltip"]:not(
+    .bg-transparent,
+    :has(> [data-slot="tooltip-arrow"])
+  )[data-side="bottom"]
+) {
+  margin-top: calc(var(--spacing) * 1);
+}
+
+:where(
+  [data-slot="popover"][data-side="left"],
+  [data-slot="tooltip"]:not(.bg-transparent, :has(> [data-slot="tooltip-arrow"]))[data-side="left"]
+) {
+  margin-right: calc(var(--spacing) * 1);
+}
+
+:where(
+  [data-slot="popover"][data-side="right"],
+  [data-slot="tooltip"]:not(.bg-transparent, :has(> [data-slot="tooltip-arrow"]))[data-side="right"]
+) {
+  margin-left: calc(var(--spacing) * 1);
+}
+
+/* ---- Gaveta ---- */
+
+:where([data-slot="sheet-backdrop"]) {
+  background-color: var(--ds-backdrop);
+}
+
+:where([data-slot="sheet"][data-side="left"]) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--zen-border);
+  border-radius: 0 var(--ds-radius-sheet) var(--ds-radius-sheet) 0;
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface-raised);
+  box-shadow: var(--ds-shadow-overlay);
+}
+
+:where([data-slot="sheet-header"]) {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 16);
+  padding: 0 calc(var(--spacing) * 4) 0 calc(var(--spacing) * 6);
+}
+
+:where([data-slot="sheet-title"]) {
+  font-size: var(--ds-text-heading-m);
+  font-weight: var(--ds-text-heading-m--font-weight);
+  line-height: var(--ds-text-heading-m--line-height);
+}
+
+:where([data-slot="sheet-body"]) {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 calc(var(--spacing) * 4) calc(var(--spacing) * 6);
+}

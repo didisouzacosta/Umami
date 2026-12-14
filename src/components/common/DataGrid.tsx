@@ -1,15 +1,5 @@
 import type { UseQueryResult } from '@tanstack/react-query';
-import {
-  Button,
-  Column,
-  Icon,
-  Row,
-  SearchField,
-  Text,
-  Tooltip,
-  TooltipTrigger,
-} from '@umami/react-zen';
-import { LayoutGrid, Table2 } from 'lucide-react';
+import { Column, SearchField } from '@umami/react-zen';
 import {
   cloneElement,
   isValidElement,
@@ -23,19 +13,20 @@ import {
 import { Empty } from '@/components/common/Empty';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { Pager } from '@/components/common/Pager';
+import { ViewToggle } from '@/components/common/ViewToggle';
+import { TableSkeleton } from '@/components/ds/Skeleton';
 import { useMessages, useMobile, useNavigation } from '@/components/hooks';
 import { getItem, setItem } from '@/lib/storage';
+import { type DisplayMode, getDisplayMode } from '@/lib/table-cards';
 import type { PageResult } from '@/lib/types';
+import styles from './DataGrid.module.css';
 
 const DEFAULT_SEARCH_DELAY = 600;
 const DISPLAY_MODE_STORAGE_KEY = 'umami.datagrid.displayMode';
 
-type DisplayMode = 'table' | 'cards';
-
 export interface DataGridProps {
   query: UseQueryResult<PageResult<any>, any>;
   searchDelay?: number;
-  searchWidth?: number;
   allowSearch?: boolean;
   allowPaging?: boolean;
   autoFocus?: boolean;
@@ -47,7 +38,6 @@ export interface DataGridProps {
 export function DataGrid({
   query,
   searchDelay = 600,
-  searchWidth,
   allowSearch,
   allowPaging = true,
   autoFocus,
@@ -56,21 +46,20 @@ export function DataGrid({
   children,
 }: DataGridProps) {
   const { t, labels } = useMessages();
-  const { data, error, isLoading, isFetching } = query;
+  const { data, error, isLoading, isFetching, refetch } = query;
   const { router, updateParams, query: queryParams } = useNavigation();
   const [search, setSearch] = useState(queryParams?.search || data?.search || '');
   const pushedSearch = useRef<string | null>(null);
   const showPager = allowPaging && data && data.count > 0;
-  const { isMobile } = useMobile();
+  const { isMobile, isPhone } = useMobile();
   const [userDisplayMode, setUserDisplayMode] = useState<DisplayMode | null>(() => {
     const stored = getItem(DISPLAY_MODE_STORAGE_KEY);
     return stored === 'table' || stored === 'cards' ? stored : null;
   });
 
-  const displayMode: DisplayMode | undefined = isMobile ? 'cards' : (userDisplayMode ?? undefined);
+  const displayMode = getDisplayMode({ isPhone, isMobile, chosen: userDisplayMode });
 
-  const handleToggleDisplayMode = () => {
-    const next: DisplayMode = displayMode === 'cards' ? 'table' : 'cards';
+  const handleDisplayModeChange = (next: DisplayMode) => {
     setItem(DISPLAY_MODE_STORAGE_KEY, next);
     setUserDisplayMode(next);
   };
@@ -120,79 +109,70 @@ export function DataGrid({
 
   const child = data ? (typeof children === 'function' ? children(data) : children) : null;
 
-  const viewToggleButton = (
-    <TooltipTrigger delay={0}>
-      <Button variant="zero" onPress={handleToggleDisplayMode}>
-        <Icon>{displayMode === 'cards' ? <Table2 /> : <LayoutGrid />}</Icon>
-      </Button>
-      <Tooltip>
-        <Text>
-          {displayMode === 'cards' ? t(labels.switchToTableView) : t(labels.switchToCardView)}
-        </Text>
-      </Tooltip>
-    </TooltipTrigger>
-  );
+  const isPending = isLoading || isFetching;
+  const hasRows = !isPending && !error && data?.data?.length > 0;
+  const showBar = allowSearch || renderActions || !isPhone;
 
   return (
     <Column gap="4" minHeight="300px">
-      <Row alignItems="center" wrap="wrap" gap>
-        {allowSearch && (
-          <div className="w-full max-w-md" style={{ maxWidth: searchWidth }}>
-            <SearchField
-              value={search}
-              onSearch={handleSearch}
-              delay={0}
-              autoFocus={autoFocus}
-              placeholder={t(labels.search)}
-              className="w-full"
-            />
-          </div>
-        )}
-        <Row
-          alignItems="center"
-          gap
-          style={
-            isMobile ? { width: '100%', justifyContent: 'flex-start' } : { marginLeft: 'auto' }
-          }
-        >
-          {renderActions?.()}
-          {!isMobile && viewToggleButton}
-        </Row>
-      </Row>
-      <LoadingPanel
-        data={data?.data}
-        isLoading={isLoading}
-        isFetching={isFetching}
-        error={error}
-        renderEmpty={renderEmpty}
+      {showBar && (
+        <div className={styles.bar}>
+          {allowSearch && (
+            <div className={styles.search}>
+              <SearchField
+                value={search}
+                onSearch={handleSearch}
+                delay={0}
+                autoFocus={autoFocus}
+                placeholder={t(labels.search)}
+                className="w-full"
+              />
+            </div>
+          )}
+          {(renderActions || !isPhone) && (
+            <div className={styles.actions}>
+              {renderActions?.()}
+              {!isPhone && <ViewToggle value={displayMode} onChange={handleDisplayModeChange} />}
+            </div>
+          )}
+        </div>
+      )}
+      <div
+        className={
+          displayMode === 'table' && (isPending || hasRows)
+            ? `${styles.content} ${styles.box}`
+            : styles.content
+        }
       >
-        {data && (
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'minmax(0, 1fr)',
-              overflowX: 'auto',
-            }}
-          >
+        <LoadingPanel
+          data={data?.data}
+          isLoading={isLoading}
+          isFetching={isFetching}
+          error={error}
+          skeleton={<TableSkeleton displayMode={displayMode} />}
+          onRetry={refetch && (() => refetch())}
+          renderEmpty={renderEmpty}
+        >
+          {data && (
             <Column>
               {isValidElement(child)
                 ? cloneElement(child as ReactElement<any>, { displayMode })
                 : child}
             </Column>
+          )}
+        </LoadingPanel>
+        {showPager && (
+          <div className={styles.pager}>
+            <Pager
+              page={data.page}
+              pageSize={data.pageSize}
+              count={data.count}
+              isCapped={data.isCapped}
+              onPageChange={handlePageChange}
+            />
           </div>
         )}
-      </LoadingPanel>
-      {showPager && (
-        <Row marginTop="4">
-          <Pager
-            page={data.page}
-            pageSize={data.pageSize}
-            count={data.count}
-            isCapped={data.isCapped}
-            onPageChange={handlePageChange}
-          />
-        </Row>
-      )}
+      </div>
     </Column>
   );
 }

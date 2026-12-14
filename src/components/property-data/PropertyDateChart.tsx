@@ -16,6 +16,7 @@ import { type ReactNode, useCallback, useMemo } from 'react';
 import { BarChart } from '@/components/charts/BarChart';
 import { PieChart } from '@/components/charts/PieChart';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { ChartSkeleton, ListSkeleton, MetricsSkeleton } from '@/components/ds/Skeleton';
 import {
   useLocale,
   useMessages,
@@ -26,8 +27,7 @@ import type { PropertyDataSource } from '@/components/hooks/queries/usePropertyF
 import { ListTable } from '@/components/metrics/ListTable';
 import { MetricsBar, useMetricsBarJoined } from '@/components/metrics/MetricsBar';
 import { renderDateLabels } from '@/lib/charts';
-import { getThemeColors } from '@/lib/colors';
-import { CHART_COLORS } from '@/lib/constants';
+import { getChartColor, getThemeColors } from '@/lib/colors';
 import { formatDate, generateTimeSeries } from '@/lib/date';
 import type { EventDataDateSeriesPoint, PropertyFilter } from '@/lib/types';
 
@@ -255,17 +255,6 @@ export function PropertyDateChart({
     () => weekdayTableData.map(({ label }) => label),
     [weekdayTableData],
   );
-  const weekdayColorMap = useMemo(
-    () =>
-      weekdayLabels.reduce(
-        (obj, label, index) => {
-          obj[label] = CHART_COLORS[index % CHART_COLORS.length];
-          return obj;
-        },
-        {} as Record<string, string>,
-      ),
-    [weekdayLabels],
-  );
 
   const weekdayPieChartData = useMemo(() => {
     if (!weekdayTableData.length) return null;
@@ -274,12 +263,12 @@ export function PropertyDateChart({
       datasets: [
         {
           data: weekdayTableData.map(({ count }) => count),
-          backgroundColor: weekdayLabels.map(label => weekdayColorMap[label]),
+          backgroundColor: weekdayLabels.map((_, index) => getChartColor(theme, index)),
           borderWidth: 0,
         },
       ],
     };
-  }, [weekdayColorMap, weekdayLabels, weekdayTableData]);
+  }, [theme, weekdayLabels, weekdayTableData]);
 
   return (
     <Column gap="4">
@@ -287,7 +276,7 @@ export function PropertyDateChart({
         isLoading={query.isLoading}
         isFetching={query.isFetching}
         error={query.error}
-        minHeight="100px"
+        skeleton={<MetricsSkeleton count={4} change />}
       >
         <MetricsBar>
           <InsightCard
@@ -328,7 +317,7 @@ export function PropertyDateChart({
           />
         </MetricsBar>
       </LoadingPanel>
-      <LoadingPanel isLoading={query.isLoading} error={query.error} minHeight="400px">
+      <LoadingPanel isLoading={query.isLoading} error={query.error} skeleton={<ChartSkeleton />}>
         {chartData && (
           <BarChart
             chartData={chartData}
@@ -346,7 +335,7 @@ export function PropertyDateChart({
         isLoading={query.isLoading}
         isFetching={query.isFetching}
         error={query.error}
-        minHeight="300px"
+        skeleton={<ListSkeleton />}
       >
         <Grid columns={{ base: '1fr', md: '1fr 1fr' }} gap padding="2" alignItems="start">
           <ListTable title={propertyName} metric={t(labels.count)} data={weekdayTableData} />

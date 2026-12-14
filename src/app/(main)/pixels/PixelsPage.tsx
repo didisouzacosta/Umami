@@ -23,7 +23,7 @@ export function PixelsPage() {
   return (
     <PageBody>
       <Column gap="6" margin="2">
-        <PageHeader title={t(labels.pixels)}>
+        <PageHeader title={t(labels.pixels)} inlineActions>
           {showActions && user.role !== ROLES.viewOnly && <PixelAddButton teamId={teamId} />}
         </PageHeader>
         <Panel>

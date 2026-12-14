@@ -89,6 +89,7 @@
     "delete-team": "حذف الفريق",
     "delete-user": "جذف مستخدم",
     "delete-website": "حذف الموقع",
+    "deleting": "جارٍ الحذف",
     "description": "الوصف",
     "desktop": "كمبيوتر",
     "destination-url": "رابط الوجهة",
@@ -207,6 +208,7 @@
     "match-any": "أي",
     "maximize": "توسيع",
     "medium": "وسيط",
+    "menu": "القائمة",
     "member": "عضو",
     "members": "الأعضاء",
     "min": "الحد الأدنى",
@@ -295,8 +297,11 @@
     "save-cohort": "حفظ المجموعة",
     "save-replay": "حفظ الإعادة",
     "save-segment": "حفظ الشريحة",
+    "saving": "جارٍ الحفظ",
     "sample-rate": "معدل أخذ العينات",
     "sample-size": "حجم العينة",
+    "scale-less": "أقل",
+    "scale-more": "أكثر",
     "screen": "شاشة",
     "screens": "الشاشات",
     "scroll-down": "التمرير لأسفل",
@@ -449,7 +454,9 @@
     "copy": "نسخ",
     "authorize": "تفويض",
     "deny": "رفض",
-    "sign-out-everywhere": "تسجيل الخروج من جميع الأجهزة"
+    "sign-out-everywhere": "تسجيل الخروج من جميع الأجهزة",
+    "try-again": "حاول مرة أخرى",
+    "loading": "جارٍ التحميل"
   },
   "message": {
     "action-confirmation": "اكتب {confirmation} في المربع أدناه للتأكيد.",

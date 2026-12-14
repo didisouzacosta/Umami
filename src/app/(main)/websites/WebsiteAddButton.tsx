@@ -42,13 +42,16 @@ export function WebsiteAddButton({ teamId, onSave }: { teamId: string; onSave?: 
       </Button>
       <DialogButton
         title={createdWebsite ? t(labels.trackingCode) : t(labels.addWebsite)}
-        width={createdWebsite ? '720px' : '400px'}
+        size={createdWebsite ? 'G' : 'P'}
         isOpen={isOpen}
         onOpenChange={handleOpenChange}
       >
         {({ close }) =>
           createdWebsite ? (
-            <TrackingCodeStep websiteId={createdWebsite.id} onClose={() => handleOpenChange(false)} />
+            <TrackingCodeStep
+              websiteId={createdWebsite.id}
+              onClose={() => handleOpenChange(false)}
+            />
           ) : (
             <WebsiteAddForm
               teamId={teamId}

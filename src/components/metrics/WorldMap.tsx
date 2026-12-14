@@ -1,118 +1,82 @@
-import { Box, Column, type ColumnProps, FloatingTooltip, Text, useTheme } from '@umami/react-zen';
-import { colord } from 'colord';
-import { type CSSProperties, useMemo, useState } from 'react';
-import { ComposableMap, Geographies, Geography, ZoomableGroup } from 'react-simple-maps';
+import { Column, type ColumnProps } from '@umami/react-zen';
+import { useEffect, useMemo, useState } from 'react';
+import { ChartTooltip } from '@/components/charts/ChartTooltip';
+import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { MapSkeleton } from '@/components/ds/Skeleton';
 import {
   useCountryNames,
   useLocale,
   useMessages,
   useWebsiteMetricsQuery,
 } from '@/components/hooks';
-import { getThemeColors } from '@/lib/colors';
-import { ISO_COUNTRIES, MAP_FILE } from '@/lib/constants';
-import { percentFilter } from '@/lib/filters';
-import { formatLongNumber } from '@/lib/format';
-import styles from './WorldMap.module.css';
+import { getMapSummary } from '@/lib/world-map';
+import { DotMap } from './DotMap';
+import styles from './DotMap.module.css';
 
 export interface WorldMapProps extends ColumnProps {
   websiteId?: string;
   data?: any[];
 }
 
-export function WorldMap({ websiteId, data, ...props }: WorldMapProps) {
-  const [tooltip, setTooltipPopup] = useState();
-  const { theme } = useTheme();
-  const { colors } = getThemeColors(theme);
+export function WorldMap({ websiteId, data, className, ...props }: WorldMapProps) {
+  const [active, setActive] = useState<string>();
   const { locale } = useLocale();
   const { t, labels } = useMessages();
   const { countryNames } = useCountryNames(locale);
   const visitorsLabel = t(labels.visitors).toLocaleLowerCase(locale);
-  const unknownLabel = t(labels.unknown);
 
-  const { data: mapData } = useWebsiteMetricsQuery(websiteId, {
-    type: 'country',
-  });
+  const query = useWebsiteMetricsQuery(websiteId, { type: 'country' });
+  const rows = data ?? query.data;
 
-  const metrics = useMemo(
-    () => (data || mapData ? percentFilter((data || mapData) as any[]) : []),
-    [data, mapData],
+  const values = useMemo(
+    () => Object.fromEntries((rows ?? []).map(({ x, y }) => [x, Number(y)])),
+    [rows],
   );
 
-  const getFillColor = (code: string) => {
-    if (code === 'AQ') return;
-    const country = metrics?.find(({ x }) => x === code);
+  const getName = (code: string) => countryNames[code] || t(labels.unknown);
+  const getVisitors = (value = 0) => `${value.toLocaleString(locale)} ${visitorsLabel}`;
+  const summary = getMapSummary(
+    (rows ?? []).map(({ x, y }) => ({ x, y: Number(y) })),
+    ({ x, y }) => `${getName(x)}: ${getVisitors(y)}`,
+  );
 
-    if (!country) {
-      return colors.map.fillColor;
-    }
+  // No celular não há "sair de cima": tocar fora do mapa fecha o tooltip.
+  useEffect(() => {
+    if (!active) return;
 
-    return colord(colors.map.baseColor)
-      [theme === 'light' ? 'lighten' : 'darken'](0.4 * (1.0 - country.z / 100))
-      .toHex();
-  };
-
-  const getOpacity = (code: string) => {
-    return code === 'AQ' ? 0 : 1;
-  };
-
-  const handleHover = (code: string) => {
-    if (code === 'AQ') return;
-    const country = metrics?.find(({ x }) => x === code);
-    setTooltipPopup(
-      `${countryNames[code] || unknownLabel}: ${formatLongNumber(
-        country?.y || 0,
-      )} ${visitorsLabel}` as any,
-    );
-  };
+    const close = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') setActive(undefined);
+    };
+    document.addEventListener('pointerdown', close, { capture: true });
+    return () => document.removeEventListener('pointerdown', close, { capture: true });
+  }, [active]);
 
   return (
     <Column
       {...props}
-      data-tip=""
-      data-for="world-map-tooltip"
-      style={
-        {
-          margin: 'auto 0',
-          overflow: 'hidden',
-          '--map-hover-color': colors.map.hoverColor,
-        } as CSSProperties
-      }
+      className={className ? `${styles.root} ${className}` : styles.root}
+      style={{ margin: 'auto 0', ...props.style }}
     >
-      <ComposableMap projection="geoMercator">
-        <ZoomableGroup zoom={0.8} minZoom={0.7} center={[0, 40]}>
-          <Geographies geography={`${process.env.basePath || ''}${MAP_FILE}`}>
-            {({ geographies }) => {
-              return geographies.map(geo => {
-                const code = ISO_COUNTRIES[geo.id];
-
-                return (
-                  <Geography
-                    key={geo.rsmKey}
-                    geography={geo}
-                    fill={getFillColor(code)}
-                    stroke={colors.map.strokeColor}
-                    opacity={getOpacity(code)}
-                    className={styles.geography}
-                    onMouseOver={() => handleHover(code)}
-                    onMouseOut={() => setTooltipPopup(null)}
-                  />
-                );
-              });
-            }}
-          </Geographies>
-        </ZoomableGroup>
-      </ComposableMap>
-      {tooltip && (
-        <FloatingTooltip style={{ backgroundColor: 'transparent', padding: 0 }}>
-          <Box
-            style={{ backgroundColor: 'rgba(0,0,0,0.8)', color: 'white' }}
-            padding
-            borderRadius="md"
-          >
-            {tooltip}
-          </Box>
-        </FloatingTooltip>
-      )}
+      <LoadingPanel
+        data={rows}
+        isLoading={!data && query.isLoading}
+        error={!data && query.error}
+        skeleton={<MapSkeleton />}
+      >
+        <DotMap
+          values={values}
+          label={`${t(labels.countries)}. ${summary}`}
+          active={active}
+          onActiveChange={setActive}
+        />
+        {active && (
+          <ChartTooltip
+            title={getName(active)}
+            value={getVisitors(values[active])}
+            color="var(--zen-primary)"
+          />
+        )}
+      </LoadingPanel>
     </Column>
   );
 }

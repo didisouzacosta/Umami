@@ -1,7 +1,8 @@
-import { DataColumn, DataTable, type DataTableProps, Row } from '@umami/react-zen';
+import { DataColumn, type DataTableProps, Row } from '@umami/react-zen';
 import { DateDistance } from '@/components/common/DateDistance';
 import Link from '@/components/common/Link';
 import { SortableLabel } from '@/components/common/SortableLabel';
+import { DataTable } from '@/components/ds/DataTable';
 import { useMessages, useNavigation } from '@/components/hooks';
 import { BoardDeleteButton } from './BoardDeleteButton';
 import { BoardDesignButton } from './BoardDesignButton';
@@ -34,7 +35,7 @@ export function BoardsTable(props: DataTableProps) {
       >
         {(row: any) => <DateDistance date={new Date(row.createdAt)} />}
       </DataColumn>
-      <DataColumn id="action" align="end" width="100px">
+      <DataColumn id="action" align="end" width="112px">
         {({ id, name }: any) => {
           return (
             <Row>

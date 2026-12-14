@@ -1,7 +1,6 @@
 import {
   Button,
   DataColumn,
-  DataTable,
   type DataTableProps,
   Dialog,
   DialogTrigger,
@@ -15,6 +14,7 @@ import { DateDistance } from '@/components/common/DateDistance';
 import { IconLabel } from '@/components/common/IconLabel';
 import Link from '@/components/common/Link';
 import { TypeIcon } from '@/components/common/TypeIcon';
+import { DataTable } from '@/components/ds/DataTable';
 import { useFormat, useMessages, useNavigation } from '@/components/hooks';
 import { Eye, FileText } from '@/components/icons';
 import { EventData } from '@/components/metrics/EventData';
@@ -113,7 +113,7 @@ const PropertiesButton = props => {
           </Icon>
         </Row>
       </Button>
-      <Popover side="right" sideOffset={8}>
+      <Popover side="right">
         <Dialog>
           <EventData {...props} />
         </Dialog>

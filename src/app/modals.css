@@ -1,0 +1,61 @@
+/*
+ * Moldura e fundo dos modais montados à mão com o `Modal` e o `Dialog` do zen, enquanto não passam
+ * para o `components/ds/Modal` (E0.5.4 a E0.5.6 e E0.6).
+ *
+ * Como no controls.css, tudo fica dentro de `:where()`: vence os utilitários do zen e perde para os
+ * CSS Modules e para o `style` de quem usa.
+ */
+
+:where([data-slot="modal-backdrop"]) {
+  background-color: var(--ds-backdrop);
+}
+
+:where([data-slot="modal"] [data-slot="dialog"]) {
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-modal);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface-raised);
+  box-shadow: var(--ds-shadow-overlay);
+}
+
+:where([data-slot="modal"][data-placement="fullscreen"] [data-slot="dialog"]) {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* O mesmo raio da moldura, que o escurecimento herda. */
+:where([data-slot="modal"][data-placement="center"]) {
+  border-radius: var(--ds-radius-modal);
+}
+
+/* Aberto pela URL, quem recebe o foco é o modal: o contorno do navegador cercaria a tela toda. */
+:where([data-slot="modal"]) {
+  outline: none;
+}
+
+/* O título, que o zen põe direto na coluna do diálogo. */
+:where([data-slot="modal"] [data-slot="dialog"] > div > h2:first-child:not(.sr-only)) {
+  font-size: var(--ds-text-heading-m);
+  font-weight: var(--ds-text-heading-m--font-weight);
+  line-height: var(--ds-text-heading-m--line-height);
+}
+
+/* Modal sobre modal: o de baixo escurece, porque o fundo é um só. */
+:where([data-slot="modal"][data-nested-dialog-open])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background-color: var(--ds-backdrop);
+}
+
+/*
+ * "Excluir rejeição", que o filtro posiciona no canto, cairia sobre as abas: fica na linha dela, à
+ * direita. Sai na UMR-160, quando passar para o cabeçalho do modal.
+ */
+:where([data-slot="modal-body"] > .absolute:has([data-slot="checkbox-field"])) {
+  position: static;
+  align-self: flex-end;
+}

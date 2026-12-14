@@ -23,7 +23,9 @@ export function BoardsPage() {
   return (
     <PageBody>
       <Column margin="2">
-        <PageHeader title={t(labels.boards)}>{canCreate && <BoardAddButton />}</PageHeader>
+        <PageHeader title={t(labels.boards)} inlineActions>
+          {canCreate && <BoardAddButton />}
+        </PageHeader>
         <Panel>
           <BoardsDataTable />
         </Panel>

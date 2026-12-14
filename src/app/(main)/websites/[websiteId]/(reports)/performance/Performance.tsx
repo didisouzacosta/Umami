@@ -11,6 +11,7 @@ import {
   TabPanel,
   Tabs,
   Text,
+  useTheme,
 } from '@umami/react-zen';
 import { colord } from 'colord';
 import { useCallback, useMemo, useState } from 'react';
@@ -19,6 +20,7 @@ import { Badge } from '@/components/common/Badge';
 import { GridRow } from '@/components/common/GridRow';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { Panel } from '@/components/common/Panel';
+import { ListSkeleton, MetricsSkeleton } from '@/components/ds/Skeleton';
 import {
   useBarDrillDown,
   useLocale,
@@ -32,7 +34,8 @@ import { MetricCard } from '@/components/metrics/MetricCard';
 import { MetricLabel } from '@/components/metrics/MetricLabel';
 import { MetricsBar } from '@/components/metrics/MetricsBar';
 import { renderDateLabels } from '@/lib/charts';
-import { CHART_COLORS, WEB_VITALS_THRESHOLDS } from '@/lib/constants';
+import { getChartColor } from '@/lib/colors';
+import { WEB_VITALS_THRESHOLDS } from '@/lib/constants';
 import { generateTimeSeries } from '@/lib/date';
 import { formatLongNumber } from '@/lib/format';
 import styles from './Performance.module.css';
@@ -97,6 +100,7 @@ const PERCENTILES = [
 export function Performance({ websiteId, startDate, endDate, unit }: PerformanceProps) {
   const [selectedMetric, setSelectedMetric] = useState<string>('lcp');
   const [selectedPercentile, setSelectedPercentile] = useState<'p50' | 'p75' | 'p95'>('p75');
+  const { theme } = useTheme();
   const { t, labels } = useMessages();
   const { locale, dateLocale } = useLocale();
   const handleBarClick = useBarDrillDown(unit, true);
@@ -110,9 +114,9 @@ export function Performance({ websiteId, startDate, endDate, unit }: Performance
   const chartData: any = useMemo(() => {
     if (!data?.chart) return { datasets: [] };
 
-    const p50Color = colord(CHART_COLORS[0]);
-    const p75Color = colord(CHART_COLORS[1]);
-    const p95Color = colord(CHART_COLORS[2]);
+    const p50Color = colord(getChartColor(theme, 0));
+    const p75Color = colord(getChartColor(theme, 1));
+    const p95Color = colord(getChartColor(theme, 2));
 
     return {
       datasets: [
@@ -169,7 +173,7 @@ export function Performance({ websiteId, startDate, endDate, unit }: Performance
         },
       ],
     };
-  }, [data, startDate, endDate, unit]);
+  }, [data, startDate, endDate, unit, theme]);
 
   const renderXLabel = useCallback(renderDateLabels(unit, locale), [unit, locale]);
 
@@ -189,7 +193,12 @@ export function Performance({ websiteId, startDate, endDate, unit }: Performance
         </Select>
       </Grid>
       <Column gap>
-        <LoadingPanel data={stats.data} isLoading={stats.isLoading} error={stats.error}>
+        <LoadingPanel
+          data={stats.data}
+          isLoading={stats.isLoading}
+          error={stats.error}
+          skeleton={<MetricsSkeleton count={METRICS.length} change />}
+        >
           <MetricsBar>
             {METRICS.map(metric => {
               const value = Number(stats.data?.[metric]?.[selectedPercentile] || 0);
@@ -308,7 +317,7 @@ function PerformanceMetricsTable({
   const { data, isLoading, isPlaceholderData, error } = usePerformanceMetricsQuery(params);
   const metric = useShownMetric(params.metric, isPlaceholderData);
   return (
-    <LoadingPanel data={data} isLoading={isLoading} error={error}>
+    <LoadingPanel data={data} isLoading={isLoading} error={error} skeleton={<ListSkeleton />}>
       <ListTable
         metric={t(labels[metric]) || metric.toUpperCase()}
         showPercentage={false}

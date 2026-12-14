@@ -8,7 +8,7 @@ Fork do **Umami** (analytics sem cookie, Next.js 16 + React 19 + `@umami/react-z
 2. [`.claude/project-context.md`](.claude/project-context.md): stack, arquitetura, Cloudflare, auth, permissões, variáveis, testes e comandos.
 3. [`.claude/development-workflow.md`](.claude/development-workflow.md): **a rotina obrigatória de toda tarefa** (análise → tarefa → layout → TDD → implementação → code review → segurança → aprovação → fechamento).
 4. [`.claude/docs/`](.claude/docs/): regras de negócio por área (auth, navegação, sites, painel do site, relatórios, links/pixels/boards, configurações/times/admin, compartilhamento, coleta).
-5. Redesign: [`.claude/redesign/plan.md`](.claude/redesign/plan.md) e [`.claude/redesign/screen-map.md`](.claude/redesign/screen-map.md), com a referência visual do Sentinel em [`.claude/redesign/sentinel-reference.md`](.claude/redesign/sentinel-reference.md).
+5. Redesign: [`.claude/redesign/plan.md`](.claude/redesign/plan.md) e [`.claude/redesign/screen-map.md`](.claude/redesign/screen-map.md), com a referência visual do Himetrica em [`.claude/redesign/himetrica-reference.md`](.claude/redesign/himetrica-reference.md) (forma) e os tokens vindos do Sentinel em [`.claude/redesign/sentinel-reference.md`](.claude/redesign/sentinel-reference.md) (cores).
 6. Infra da Cloudflare: [`CLOUDFLARE.md`](CLOUDFLARE.md) e [`README.md`](README.md).
 7. Tarefas: Kaneo, workspace *Personal*: **Umami · Redesign do painel** (`UMR`) e **Umami · Analytics** (`UMI`).
 
@@ -23,6 +23,9 @@ Fork do **Umami** (analytics sem cookie, Next.js 16 + React 19 + `@umami/react-z
   - O push na `main` publica sozinho (GitHub Actions).
   - A `develop` só é promovida quando está 100% funcional no local e o dono pede.
 - **Tarefas pequenas, com grooming:** toda demanda vira tarefa no Kaneo e passa pela skill `grooming` (conceito revisado, decisões com o dono, subtarefas pequenas, layout à parte quando houver tela) antes de qualquer execução. Depois segue o ciclo de `.claude/development-workflow.md`.
+- **No redesign, todo o layout antes do código:** componentes, shell e todas as telas são desenhados e aprovados no FigCraft (tarefas `L*`) antes de qualquer implementação (tarefas `E*`).
+- **No redesign, a diagramação vem antes do estilo:** relevância, posicionamento, espaçamento e alinhamento em grid são o primor; cor e enfeite vêm depois. Regras em [`.claude/redesign/design-system.md`](.claude/redesign/design-system.md#princípio-número-1-diagramação).
+- **Design system e layout só no FigCraft.** Tokens, componentes e todo quadro de tela são criados no FigCraft (app de design local, arquivos `.figcraft`), pelo MCP `figcraft-app`. Nada é desenhado no Figma nem por outro caminho; sem o FigCraft na sessão, pare e avise o dono.
 - **Tokens, não valores soltos.** Cores, espaçamentos, raios e tipografia vêm do design system (`--zen-*` e os tokens do redesign). Nada de hex ou medida solta nas telas.
 - **Todo texto visível passa pelo i18n** (`useMessages`, `components/messages.ts`; 54 idiomas em `public/intl/messages`).
 - **Segurança acima de conveniência:** nenhum segredo no repositório, nenhum dado pessoal em log, nada que abra caminho no Access. A coleta (`script.js`, `/api/send`, `/api/batch`) nunca pode quebrar.

@@ -89,6 +89,7 @@
     "delete-team": "Komandanı sil",
     "delete-user": "İstifadəçini sil",
     "delete-website": "Veb saytı sil",
+    "deleting": "Silinir",
     "description": "Təsvir",
     "desktop": "Masaüstü",
     "destination-url": "Təyinat URL-i",
@@ -207,6 +208,7 @@
     "match-any": "İstənilən",
     "maximize": "Böyüt",
     "medium": "Vasitə",
+    "menu": "Menyu",
     "member": "Üzv",
     "members": "Üzvlər",
     "min": "Min",
@@ -295,8 +297,11 @@
     "save-cohort": "Koqortanı yadda saxla",
     "save-replay": "Təkrar baxışı yadda saxla",
     "save-segment": "Seqmenti yadda saxla",
+    "saving": "Yadda saxlanılır",
     "sample-rate": "Nümunə tezliyi",
     "sample-size": "Nümunə ölçüsü",
+    "scale-less": "Az",
+    "scale-more": "Çox",
     "screen": "Ekran",
     "screens": "Ekranlar",
     "scroll-down": "Aşağı sürüşdür",
@@ -449,7 +454,9 @@
     "copy": "Kopyala",
     "authorize": "İcazə ver",
     "deny": "Rədd et",
-    "sign-out-everywhere": "Bütün cihazlardan çıxış"
+    "sign-out-everywhere": "Bütün cihazlardan çıxış",
+    "try-again": "Yenidən cəhd et",
+    "loading": "Yüklənir"
   },
   "message": {
     "action-confirmation": "Təsdiqləmək üçün aşağıdakı xanaya {confirmation} yazın.",

@@ -89,6 +89,7 @@
     "delete-team": "Radera team",
     "delete-user": "Radera användare",
     "delete-website": "Radera webbplats",
+    "deleting": "Raderar",
     "description": "Beskrivning",
     "desktop": "Stationär",
     "destination-url": "Mål-URL",
@@ -207,6 +208,7 @@
     "match-any": "Vilken som helst",
     "maximize": "Expandera",
     "medium": "Medium",
+    "menu": "Meny",
     "member": "Medlem",
     "members": "Medlemmar",
     "min": "Min",
@@ -295,8 +297,11 @@
     "save-cohort": "Spara kohort",
     "save-replay": "Spara uppspelning",
     "save-segment": "Spara segment",
+    "saving": "Sparar",
     "sample-rate": "Samplingshastighet",
     "sample-size": "Urvalsstorlek",
+    "scale-less": "Mindre",
+    "scale-more": "Mer",
     "screen": "Skärm",
     "screens": "Upplösning",
     "scroll-down": "Rulla ned",
@@ -449,7 +454,9 @@
     "copy": "Kopiera",
     "authorize": "Auktorisera",
     "deny": "Neka",
-    "sign-out-everywhere": "Logga ut från alla enheter"
+    "sign-out-everywhere": "Logga ut från alla enheter",
+    "try-again": "Försök igen",
+    "loading": "Läser in"
   },
   "message": {
     "action-confirmation": "Skriv {confirmation} i rutan nedan för att bekräfta.",

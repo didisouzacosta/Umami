@@ -1,0 +1,285 @@
+'use client';
+// Galeria de desenvolvimento: os componentes da E0 nos estados da L1, na mesma grade dos quadros
+// de design/l1-componentes/. `scripts/visual-compare.mjs --suite componentes` a compara com eles.
+// Fora do app: sem i18n, e só o `next dev` a serve (page.dev.tsx).
+import { ThemeButton } from '@umami/react-zen';
+import type { ReactNode } from 'react';
+import {
+  AlertaSection,
+  AvisoDeAtualizacaoSection,
+  ToastNaTelaSection,
+  ToastSection,
+} from './avisos';
+import { BotaoDeIconeSection, BotaoSection } from './botoes';
+import { CampoDeFormularioSection, CampoSection, MultiSelectSection } from './campos';
+import { BarraDeMetricasSection, CartaoSection, MetricaSection, VariacaoSection } from './cartoes';
+import { ErroSection, EstadosVaziosSection, SkeletonSection } from './estados';
+import styles from './galeria.module.css';
+import {
+  ComparacaoSection,
+  EstadosDoGraficoSection,
+  GraficoPrincipalSection,
+  PaletaSection,
+  SeriesSection,
+  TooltipSection,
+} from './graficos';
+import {
+  AvatarDeSessaoSection,
+  AvatarSection,
+  LuzDeStatusSection,
+  SeloSection,
+  TagSection,
+} from './indicadores';
+import { AbasSection, LinhaDeListaSection, ListaSection, RotuloEValorSection } from './listas';
+import { MapaAoVivoSection, MapaCarregandoSection, MapaCompactoSection, MapaSection } from './mapa';
+import {
+  DicasEPopoverSection,
+  GavetaSection,
+  IconesDeMenuSection,
+  ItensDeMenuSection,
+  MenusNaTelaSection,
+  MenusSection,
+} from './menus';
+import {
+  BarraDeProgressoSection,
+  ModalAbertoSection,
+  ModalCabecalhoSection,
+  ModalComProgressoSection,
+  ModalCompactoCabecalhoSection,
+  ModalCompactoRodapeInteiroSection,
+  ModalCompactoRodapeSection,
+  ModalEnviandoSection,
+  ModalNoFundoSection,
+  ModalRodapeSection,
+  ModalSection,
+  ModalTelaCheiaSection,
+  PainelInferiorNaTelaSection,
+  PainelInferiorSection,
+} from './modais';
+import { CheckboxSection, SegmentadoSection, SegmentoSection, SwitchSection } from './selecao';
+import {
+  CartaoDeLinhaSection,
+  OrdenacaoSection,
+  TabelaSection,
+  TrocaDeVisaoSection,
+} from './tabelas';
+
+export function Section({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className={styles.section}>
+      <h2 className={styles.title}>{title}</h2>
+      <div data-gallery={id}>{children}</div>
+    </section>
+  );
+}
+
+export function Galeria() {
+  return (
+    <main className={styles.page}>
+      <header className={styles.header}>
+        <h1 className={styles.heading}>Galeria de componentes</h1>
+        <ThemeButton aria-label="Trocar tema" />
+      </header>
+      <Section id="botao" title="Botão">
+        <BotaoSection />
+      </Section>
+      <Section id="botao-de-icone" title="Botão de ícone">
+        <BotaoDeIconeSection />
+      </Section>
+      <Section id="campo" title="Campo">
+        <CampoSection />
+      </Section>
+      <Section id="campo-de-formulario" title="Campo de formulário">
+        <CampoDeFormularioSection />
+      </Section>
+      <Section id="selecao-multipla" title="Seleção múltipla, ao lado do select">
+        <MultiSelectSection />
+      </Section>
+      <Section id="checkbox" title="Checkbox">
+        <CheckboxSection />
+      </Section>
+      <Section id="switch" title="Switch">
+        <SwitchSection />
+      </Section>
+      <Section id="segmento" title="Segmento">
+        <SegmentoSection />
+      </Section>
+      <Section id="segmentado" title="Segmentado">
+        <SegmentadoSection />
+      </Section>
+      <Section id="selo" title="Selo">
+        <SeloSection />
+      </Section>
+      <Section id="tag" title="Tag">
+        <TagSection />
+      </Section>
+      <Section id="luz-de-status" title="Luz de status">
+        <LuzDeStatusSection />
+      </Section>
+      <Section id="avatar" title="Avatar">
+        <AvatarSection />
+      </Section>
+      <Section id="avatar-de-sessao" title="Avatar de sessão">
+        <AvatarDeSessaoSection />
+      </Section>
+      <Section id="variacao" title="Variação">
+        <VariacaoSection />
+      </Section>
+      <Section id="cartao" title="Cartão">
+        <CartaoSection />
+      </Section>
+      <Section id="cartao-de-metrica" title="Cartão de métrica">
+        <MetricaSection />
+      </Section>
+      <Section id="barra-de-metricas" title="Barra de métricas">
+        <BarraDeMetricasSection />
+      </Section>
+      <Section id="ordenacao" title="Ordenação">
+        <OrdenacaoSection />
+      </Section>
+      <Section id="troca-de-visao" title="Troca de visão">
+        <TrocaDeVisaoSection />
+      </Section>
+      <Section id="tabela" title="Tabela e paginação">
+        <TabelaSection />
+      </Section>
+      <Section id="cartao-de-linha" title="Cartão de linha">
+        <CartaoDeLinhaSection />
+      </Section>
+      <Section id="linha-de-lista" title="Linha de lista">
+        <LinhaDeListaSection />
+      </Section>
+      <Section id="lista" title="Lista do painel">
+        <ListaSection />
+      </Section>
+      <Section id="abas" title="Abas">
+        <AbasSection />
+      </Section>
+      <Section id="rotulo-e-valor" title="Rótulo e valor">
+        <RotuloEValorSection />
+      </Section>
+      <Section id="estados-vazios" title="Estados vazios">
+        <EstadosVaziosSection />
+      </Section>
+      <Section id="skeleton" title="Skeleton">
+        <SkeletonSection />
+      </Section>
+      <Section id="erro" title="Erro ao carregar e skeleton em cartões">
+        <ErroSection />
+      </Section>
+      <Section id="modal" title="Modal">
+        <ModalSection />
+      </Section>
+      <Section id="modal-no-fundo" title="Modal sobre o fundo">
+        <ModalNoFundoSection />
+      </Section>
+      <Section id="barra-de-progresso" title="Barra de progresso">
+        <BarraDeProgressoSection />
+      </Section>
+      <Section id="modal-enviando" title="Modal enviando">
+        <ModalEnviandoSection />
+      </Section>
+      <Section id="modal-com-progresso" title="Modal com progresso">
+        <ModalComProgressoSection />
+      </Section>
+      <Section id="painel-inferior" title="Painel inferior">
+        <PainelInferiorSection />
+      </Section>
+      <Section id="painel-inferior-na-tela" title="Painel inferior na tela">
+        <PainelInferiorNaTelaSection />
+      </Section>
+      <Section id="modal-tela-cheia" title="Modal em tela cheia no celular">
+        <ModalTelaCheiaSection />
+      </Section>
+      <Section id="modal-cabecalho" title="Modal com controle no cabeçalho">
+        <ModalCabecalhoSection />
+      </Section>
+      <Section id="modal-rodape" title="Modal com botão à esquerda">
+        <ModalRodapeSection />
+      </Section>
+      <Section id="modal-compacto-cabecalho" title="Tela cheia por opção: cabeçalho">
+        <ModalCompactoCabecalhoSection />
+      </Section>
+      <Section id="modal-compacto-rodape" title="Tela cheia por opção: rodapé">
+        <ModalCompactoRodapeSection />
+      </Section>
+      <Section
+        id="modal-compacto-rodape-inteiro"
+        title="Tela cheia por opção: rodapé na largura toda"
+      >
+        <ModalCompactoRodapeInteiroSection />
+      </Section>
+      <Section id="modal-aberto" title="Modal aberto">
+        <ModalAbertoSection />
+      </Section>
+      <Section id="alerta" title="Alerta">
+        <AlertaSection />
+      </Section>
+      <Section id="aviso-de-atualizacao" title="Aviso de atualização">
+        <AvisoDeAtualizacaoSection />
+      </Section>
+      <Section id="toast" title="Toast">
+        <ToastSection />
+      </Section>
+      <Section id="toast-na-tela" title="Toast na tela">
+        <ToastNaTelaSection />
+      </Section>
+      <Section id="itens-de-menu" title="Itens de menu">
+        <ItensDeMenuSection />
+      </Section>
+      <Section id="menus" title="Menus">
+        <MenusSection />
+      </Section>
+      <Section id="tooltip-e-popover" title="Tooltip e popover">
+        <DicasEPopoverSection />
+      </Section>
+      <Section id="gaveta" title="Gaveta">
+        <GavetaSection />
+      </Section>
+      <Section id="icones-de-menu" title="Ícones de menu">
+        <IconesDeMenuSection />
+      </Section>
+      <Section id="menus-na-tela" title="Menus, tooltip, popover e gaveta na tela">
+        <MenusNaTelaSection />
+      </Section>
+      <Section id="paleta-dos-graficos" title="Paleta dos gráficos">
+        <PaletaSection />
+      </Section>
+      <Section id="tooltip-dos-graficos" title="Tooltip dos gráficos">
+        <TooltipSection />
+      </Section>
+      <Section id="grafico-principal" title="Gráfico principal">
+        <GraficoPrincipalSection />
+      </Section>
+      <Section id="comparacao" title="Comparação">
+        <ComparacaoSection />
+      </Section>
+      <Section id="estados-do-grafico" title="Gráfico carregando e vazio">
+        <EstadosDoGraficoSection />
+      </Section>
+      <Section id="series" title="Treze séries, texto longo e tema ao vivo">
+        <SeriesSection />
+      </Section>
+      <Section id="mapa" title="Mapa de pontos">
+        <MapaSection />
+      </Section>
+      <Section id="mapa-compacto" title="Mapa de pontos no celular">
+        <MapaCompactoSection />
+      </Section>
+      <Section id="mapa-carregando" title="Mapa carregando">
+        <MapaCarregandoSection />
+      </Section>
+      <Section id="mapa-ao-vivo" title="Mapa com ponteiro, toque e sem dados">
+        <MapaAoVivoSection />
+      </Section>
+    </main>
+  );
+}

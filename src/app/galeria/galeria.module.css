@@ -1,0 +1,698 @@
+.page {
+  display: grid;
+  gap: calc(var(--spacing) * 6);
+  padding: calc(var(--spacing) * 6);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.heading {
+  font-size: var(--ds-text-heading-l);
+  font-weight: var(--ds-text-heading-l--font-weight);
+}
+
+.section {
+  overflow-x: auto;
+  padding: calc(var(--spacing) * 6);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  background: var(--zen-surface);
+}
+
+.title {
+  margin-bottom: calc(var(--spacing) * 4);
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-caption);
+  font-weight: 600;
+}
+
+/* Mesma grade dos quadros da L1: colunas e linhas na posição do FigCraft. */
+.buttons,
+.iconButtons {
+  display: grid;
+  width: max-content;
+  grid-auto-rows: calc(var(--spacing) * 14);
+  justify-items: start;
+  align-items: start;
+  padding: calc(var(--spacing) * 6);
+}
+
+.buttons {
+  grid-template-columns: repeat(6, calc(var(--spacing) * 42));
+}
+
+/* O link começa 8 px mais abaixo no quadro. */
+.buttons > [data-variant="link"] {
+  margin-top: calc(var(--spacing) * 2);
+}
+
+.iconButtons {
+  grid-template-columns: repeat(4, calc(var(--spacing) * 18));
+}
+
+.fields {
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(5, calc(var(--spacing) * 58));
+  gap: calc(var(--spacing) * 5) calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 6);
+}
+
+.field {
+  min-width: 0;
+}
+
+.formFields {
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(2, calc(var(--spacing) * 70));
+  gap: calc(var(--spacing) * 8);
+  align-items: start;
+  padding: calc(var(--spacing) * 6);
+}
+
+.checkboxes,
+.switches {
+  display: grid;
+  width: max-content;
+  justify-items: start;
+  row-gap: calc(var(--spacing) * 5.5);
+  padding: calc(var(--spacing) * 6);
+}
+
+.checkboxes {
+  grid-template-columns: repeat(4, calc(var(--spacing) * 45));
+}
+
+.switches {
+  grid-template-columns: repeat(4, calc(var(--spacing) * 50));
+}
+
+/* O quadro mostra os segmentos soltos, sem o fundo do grupo; só o focado tem o dele. */
+.segments {
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(5, calc(var(--spacing) * 26));
+  justify-items: start;
+  gap: 0;
+  padding: calc(var(--spacing) * 6);
+  background: none;
+}
+
+.segments > [data-state="focus-visible"] {
+  background-color: var(--zen-interactive-bg);
+}
+
+.badges,
+.tags,
+.lights,
+.avatars {
+  display: grid;
+  width: max-content;
+  justify-items: start;
+  padding: calc(var(--spacing) * 6);
+}
+
+.badges {
+  grid-template-columns: repeat(6, calc(var(--spacing) * 24));
+}
+
+.tags {
+  grid-template-columns: repeat(2, calc(var(--spacing) * 30));
+}
+
+.lights {
+  grid-template-columns: repeat(5, calc(var(--spacing) * 40));
+}
+
+.avatars {
+  grid-template-columns: calc(var(--spacing) * 14) calc(var(--spacing) * 12) auto;
+  row-gap: calc(var(--spacing) * 4);
+  align-items: center;
+}
+
+.sessions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing) * 3);
+}
+
+/* Quadro da L2.1: três cartões de 400 px sobre o fundo do app. */
+.panels {
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(3, calc(var(--spacing) * 100));
+  grid-auto-rows: calc(var(--spacing) * 67);
+  gap: calc(var(--spacing) * 6);
+  padding: calc(var(--spacing) * 6);
+  border-radius: var(--radius-lg);
+  background: var(--ds-canvas);
+}
+
+.content {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--zen-interactive-bg);
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-caption);
+}
+
+.metrics {
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(4, calc(var(--spacing) * 76.5));
+  gap: calc(var(--spacing) * 6);
+  padding: calc(var(--spacing) * 1);
+}
+
+.bars {
+  display: grid;
+  gap: calc(var(--spacing) * 6);
+}
+
+/* Quadros da L2.2: as ordens a cada 62 px, na altura do cabeçalho, a tabela de 849 px e o cartão de 416 px. */
+.sorts {
+  display: grid;
+  width: max-content;
+  height: calc(var(--spacing) * 9);
+  grid-template-columns: repeat(6, calc(var(--spacing) * 15.5));
+  align-items: center;
+  font-size: var(--ds-text-caption);
+  font-weight: 600;
+  line-height: var(--ds-text-caption--line-height);
+}
+
+.views {
+  display: flex;
+  gap: calc(var(--spacing) * 6);
+}
+
+.table {
+  width: calc(var(--spacing) * 212.25);
+}
+
+.rowCard {
+  width: calc(var(--spacing) * 104);
+}
+
+/* Quadros da L2.2 (linha de lista e lista de 636 px) e da L2.3 (abas a cada 119 px e as duas grades). */
+.listRows {
+  display: grid;
+  width: calc(var(--spacing) * 159);
+  gap: calc(var(--spacing) * 2);
+}
+
+/* O quadro mostra só a linha. */
+.listRows > * > * > :first-child {
+  display: none;
+}
+
+.list {
+  width: calc(var(--spacing) * 159);
+}
+
+.tabs {
+  display: grid;
+  width: calc(var(--spacing) * 324);
+  gap: calc(var(--spacing) * 6);
+}
+
+.tabStates {
+  display: grid;
+  grid-template-columns: repeat(4, calc(var(--spacing) * 23.75));
+  gap: calc(var(--spacing) * 6);
+}
+
+/* Os estados soltos não têm a divisória da barra. */
+.tabStates [data-slot="tabs-list"] {
+  box-shadow: none;
+}
+
+.details {
+  display: grid;
+  width: max-content;
+  grid-template-columns: calc(var(--spacing) * 214) calc(var(--spacing) * 104);
+  gap: calc(var(--spacing) * 6);
+}
+
+.details > * {
+  padding: calc(var(--spacing) * 6);
+  border-radius: var(--radius-lg);
+  background: var(--ds-canvas);
+}
+
+.empties {
+  display: grid;
+  width: calc(var(--spacing) * 324);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: calc(var(--spacing) * 78);
+  gap: calc(var(--spacing) * 6);
+  padding: calc(var(--spacing) * 6);
+  border-radius: var(--radius-lg);
+  background: var(--ds-canvas);
+}
+
+.skeletons {
+  display: grid;
+  width: calc(var(--spacing) * 324);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  gap: calc(var(--spacing) * 6);
+}
+
+.skeletons > .wide {
+  grid-column: 1 / -1;
+}
+
+.skeletons [data-slot="panel"] {
+  gap: 0;
+  height: calc(var(--spacing) * 81);
+}
+
+.skeletonMetrics > div > div {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: calc(var(--spacing) * 6);
+}
+
+/* O título do quadro, que no app é texto. */
+.skeletonTitle {
+  display: block;
+  width: calc(var(--spacing) * 30);
+  height: calc(var(--spacing) * 3);
+  margin-bottom: auto;
+  border-radius: var(--radius-sm);
+  background: var(--zen-interactive-bg);
+}
+
+.skeletonList {
+  margin-top: calc(var(--spacing) * 6);
+  margin-bottom: auto;
+}
+
+.skeletonCard {
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background: var(--zen-surface);
+}
+
+.skeletonTable {
+  padding: var(--spacing);
+}
+
+/* Quadros da L3.2: os modais de 400, 600, 800 e 1296 px, e os de 375 na tela de 640. */
+.modals {
+  display: flex;
+  width: calc(var(--spacing) * 324);
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 6);
+}
+
+/* A moldura enche o contêiner, como no popup do modal. */
+.modalP,
+.modalM,
+.modalG,
+.modalFull,
+.modalPhone {
+  display: flex;
+}
+
+.modalP {
+  width: calc(var(--spacing) * 100);
+}
+
+.modalM {
+  width: calc(var(--spacing) * 150);
+}
+
+.modalG {
+  width: calc(var(--spacing) * 200);
+}
+
+.modalFull {
+  width: 100%;
+}
+
+.modalPhone {
+  width: calc(var(--spacing) * 93.75);
+}
+
+.modalContent {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: var(--zen-radius);
+  background: var(--zen-interactive-bg);
+  color: var(--ds-fg-subtle);
+  font-size: var(--ds-text-caption);
+}
+
+.modalBackdrop {
+  display: grid;
+  width: calc(var(--spacing) * 324);
+  height: calc(var(--spacing) * 120);
+  place-items: center;
+  border-radius: var(--zen-radius);
+  background: var(--ds-backdrop);
+}
+
+.modalScreen {
+  overflow: hidden;
+  height: calc(var(--spacing) * 160);
+  border-radius: var(--ds-radius-sheet);
+  box-shadow: inset 0 0 0 1px var(--zen-border);
+}
+
+.modalOver {
+  align-items: flex-end;
+  background: var(--ds-backdrop);
+}
+
+/* Só o cabeçalho ou só o rodapé, para as opções da L4.2. */
+.modalTop,
+.modalBottom {
+  overflow: hidden;
+}
+
+.modalTop {
+  height: calc(var(--spacing) * 16);
+  align-items: flex-start;
+}
+
+.modalTop.modalPhone {
+  height: calc(var(--spacing) * 26);
+}
+
+.modalBottom.modalPhone {
+  height: calc(var(--spacing) * 19.25);
+}
+
+.modalTop > * {
+  height: calc(var(--spacing) * 60);
+  flex-shrink: 0;
+}
+
+.modalBottom {
+  height: calc(var(--spacing) * 19);
+  align-items: flex-end;
+}
+
+.modalBottom > * {
+  height: calc(var(--spacing) * 60);
+  flex-shrink: 0;
+}
+
+.progressBars {
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(2, calc(var(--spacing) * 60));
+  gap: calc(var(--spacing) * 6);
+  padding-block: var(--spacing);
+}
+
+.progressBody {
+  display: grid;
+  gap: calc(var(--spacing) * 3);
+  color: var(--zen-fg-muted);
+}
+
+.progressBody > div:last-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--ds-text-caption);
+}
+
+.progressBody [data-numeric] {
+  color: var(--zen-fg);
+}
+
+/* Na largura e na posição da L3.1. */
+.alerts {
+  display: grid;
+  width: calc(var(--spacing) * 323.5);
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--spacing) * 6);
+}
+
+.notice {
+  width: calc(var(--spacing) * 150);
+}
+
+.toasts {
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(2, calc(var(--spacing) * 95));
+  gap: calc(var(--spacing) * 6);
+}
+
+/* Quadro da L4.1: as 12 cores em 1294 px e os três tooltips, com a sombra entre eles. */
+.palette {
+  display: grid;
+  width: calc(var(--spacing) * 323.5);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 3);
+}
+
+.swatch {
+  height: calc(var(--spacing) * 10);
+  margin-bottom: calc(var(--spacing) * 2);
+  border-radius: var(--radius-lg);
+  corner-shape: var(--ds-corner-shape);
+}
+
+.swatchToken {
+  margin-bottom: calc(var(--spacing) * 1);
+  font-size: var(--ds-text-heading-s);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  line-height: var(--ds-text-heading-s--line-height);
+}
+
+.swatchName,
+.swatchHex {
+  color: var(--zen-fg-muted);
+}
+
+.swatchName {
+  margin-bottom: calc(var(--spacing) * 1);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+.swatchHex {
+  display: block;
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+  text-transform: uppercase;
+}
+
+.tooltips {
+  display: flex;
+  gap: calc(var(--spacing) * 6);
+}
+
+.series {
+  display: grid;
+  max-width: calc(var(--spacing) * 160);
+  gap: calc(var(--spacing) * 4);
+}
+
+/* Quadro da L3.3: três colunas de itens, sem o painel em volta. */
+.menuItems {
+  display: grid;
+  width: max-content;
+  max-width: none;
+  grid-template-columns: repeat(2, calc(var(--spacing) * 58)) calc(var(--spacing) * 56);
+  grid-auto-rows: calc(var(--spacing) * 8);
+  row-gap: calc(var(--spacing) * 2);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.menuItems > * {
+  max-width: calc(var(--spacing) * 54);
+}
+
+.menuItems > :nth-child(3n) {
+  margin-left: calc(var(--spacing) * 2);
+}
+
+.menuItems > [role="separator"] {
+  margin-top: calc(var(--spacing) * 2);
+}
+
+.menus {
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+}
+
+.menus > * {
+  width: calc(var(--spacing) * 56);
+}
+
+/* 4 px do painel, com o primeiro item na altura do que o abre. */
+.menus > .submenu {
+  width: calc(var(--spacing) * 50);
+  margin: calc(var(--spacing) * 16) calc(var(--spacing) * 12) 0 calc(var(--spacing) * 1);
+}
+
+.menus > .submenu + * {
+  margin-right: calc(var(--spacing) * 12);
+}
+
+.hints {
+  position: relative;
+  width: calc(var(--spacing) * 222);
+  height: calc(var(--spacing) * 47);
+}
+
+.hints > * {
+  position: absolute;
+}
+
+.rail {
+  display: grid;
+  gap: calc(var(--spacing) * 1);
+  padding: calc(var(--spacing) * 1);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--radius-xl);
+  background: var(--ds-sidebar);
+}
+
+.rail > * {
+  width: calc(var(--spacing) * 9);
+  height: calc(var(--spacing) * 9);
+  padding: calc(var(--spacing) * 2.5);
+  border-radius: var(--radius-lg);
+}
+
+.rail > :nth-child(2) {
+  background: var(--zen-interactive-bg);
+}
+
+.hintRight {
+  top: calc(var(--spacing) * 12.5);
+  left: calc(var(--spacing) * 13.5);
+}
+
+.hintTop {
+  top: calc(var(--spacing) * 4);
+  left: calc(var(--spacing) * 78);
+}
+
+.hintButton {
+  top: calc(var(--spacing) * 12);
+  left: calc(var(--spacing) * 79.75);
+}
+
+.popoverButton,
+.popover {
+  left: calc(var(--spacing) * 141.75);
+}
+
+.popover {
+  top: calc(var(--spacing) * 11);
+  width: calc(var(--spacing) * 80);
+}
+
+.popover p {
+  margin: calc(var(--spacing) * 1) 0 calc(var(--spacing) * 4);
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+.drawer {
+  width: calc(var(--spacing) * 93.75);
+  height: calc(var(--spacing) * 140);
+  border-radius: 0 var(--ds-radius-sheet) var(--ds-radius-sheet) 0;
+  background: var(--ds-backdrop);
+}
+
+.drawer > * {
+  width: calc(var(--spacing) * 72);
+  height: 100%;
+}
+
+.drawerContent {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  background: var(--zen-interactive-bg);
+  color: var(--ds-fg-subtle);
+  font-size: var(--ds-text-caption);
+}
+
+.menuIcons {
+  display: flex;
+  gap: calc(var(--spacing) * 4);
+}
+
+/* Quadros da L4.3: o mapa de 728 px com o tooltip no Brasil, o de 311 px e o skeleton de 408 px. */
+.dotMap {
+  position: relative;
+  width: calc(var(--spacing) * 182);
+}
+
+.dotMapTooltip {
+  position: absolute;
+  top: calc(var(--spacing) * 58);
+  left: calc(var(--spacing) * 54.5);
+}
+
+.dotMapPhone {
+  width: calc(var(--spacing) * 77.75);
+}
+
+.dotMapSkeleton {
+  width: calc(var(--spacing) * 102);
+}
+
+/* Quadros da L4.1: o gráfico em 1294 px, a comparação em 610 e os estados de 300 de altura. */
+.chartCard {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--spacing) * 6);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background: var(--zen-surface);
+}
+
+.chartCard:has(.chartTooltip) {
+  width: calc(var(--spacing) * 323.5);
+}
+
+/* No quadro, sobre a barra das 18h. */
+.chartTooltip {
+  position: absolute;
+  top: calc(var(--spacing) * 31);
+  left: calc(var(--spacing) * 243);
+}
+
+.comparison {
+  width: calc(var(--spacing) * 152.5);
+}
+
+/* O quadro encosta a primeira e a última barra na borda; o Chart.js deixa meio vão de cada lado. */
+.comparison > div > :last-child {
+  margin-inline: calc(var(--spacing) * -3);
+}
+
+.chartStates {
+  display: grid;
+  width: calc(var(--spacing) * 213.5);
+  height: calc(var(--spacing) * 75);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 6);
+}

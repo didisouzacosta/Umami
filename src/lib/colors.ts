@@ -1,5 +1,5 @@
 import { colord } from 'colord';
-import { THEME_COLORS } from '@/lib/constants';
+import { CHART_COLORS, THEME_COLORS } from '@/lib/constants';
 
 export function hex6(str: string) {
   let h = 0x811c9dc5; // FNV-1a 32-bit offset
@@ -58,8 +58,19 @@ export function getColor(seed: string, min: number = 0, max: number = 255) {
 }
 
 export function getThemeColors(theme: string) {
-  const { primary, text, line, fill } = THEME_COLORS[theme];
+  const { text, line } = THEME_COLORS[theme];
   const primaryColor = colord(THEME_COLORS[theme].primary);
+  const getBarColors = (alpha: number, hoverAlpha: number) => {
+    const color = primaryColor.alpha(alpha).toRgbString();
+    const hoverColor = primaryColor.alpha(hoverAlpha).toRgbString();
+
+    return {
+      backgroundColor: color,
+      borderColor: color,
+      hoverBackgroundColor: hoverColor,
+      hoverBorderColor: hoverColor,
+    };
+  };
 
   return {
     colors: {
@@ -69,25 +80,63 @@ export function getThemeColors(theme: string) {
       chart: {
         text,
         line,
-        views: {
-          hoverBackgroundColor: primaryColor.alpha(0.7).toRgbString(),
-          backgroundColor: primaryColor.alpha(0.4).toRgbString(),
-          borderColor: primaryColor.alpha(0.7).toRgbString(),
-          hoverBorderColor: primaryColor.toRgbString(),
+        // Visitantes na frente, em accent cheio; visualizações atrás, a 40%.
+        visitors: getBarColors(1, 0.85),
+        views: getBarColors(0.4, 0.55),
+        // O período anterior, em linha, na cor da série que ele compara.
+        compare: {
+          visitors: primaryColor.toRgbString(),
+          views: primaryColor.alpha(0.5).toRgbString(),
         },
-        visitors: {
-          hoverBackgroundColor: primaryColor.alpha(0.9).toRgbString(),
-          backgroundColor: primaryColor.alpha(0.6).toRgbString(),
-          borderColor: primaryColor.alpha(0.9).toRgbString(),
-          hoverBorderColor: primaryColor.toRgbString(),
-        },
-      },
-      map: {
-        baseColor: primary,
-        fillColor: fill,
-        strokeColor: primary,
-        hoverColor: primary,
       },
     },
   };
+}
+
+// A cor da série pelo lugar dela na paleta do tema. Depois da última cor vem o cinza: a paleta
+// nunca se repete.
+export function getChartColor(theme: string, index: number): string {
+  return CHART_COLORS[theme][index] ?? THEME_COLORS[theme].other;
+}
+
+// As cores da barra empilhada. O cinza fica opaco, porque a 60% ele some no fundo.
+export function getChartBarColors(theme: string, index: number) {
+  const color = getChartColor(theme, index);
+  const alpha = (value: number) =>
+    index < CHART_COLORS[theme].length ? colord(color).alpha(value).toRgbString() : color;
+
+  return { backgroundColor: alpha(0.6), borderColor: alpha(0.7) };
+}
+
+// O lugar de cada série na paleta, escolhido pelo nome: a cor segue a série quando a ordem muda.
+// Quem fica sem lugar livre recebe um índice fora da paleta (cinza).
+export function getChartColorIndexes(names: string[]): Record<string, number> {
+  const size = CHART_COLORS.light.length;
+  const used = new Set<number>();
+  const hashes = names.map(name => ({ name, hash: parseInt(hex6(name), 16) }));
+
+  return Object.fromEntries(
+    hashes
+      .sort((a, b) => a.hash - b.hash)
+      .map(({ name, hash }) => {
+        const start = (hash >>> 4) % size;
+        const free = Array.from({ length: size }, (_, i) => (start + i) % size).find(
+          index => !used.has(index),
+        );
+        const index = free ?? size;
+        used.add(index);
+        return [name, index];
+      }),
+  );
+}
+
+// O país com menos visitantes ainda se distingue de um sem dados.
+const MAP_MIN_OPACITY = 0.15;
+
+// Quanto de accent o país tem no mapa: de 15% a 100%, pela raiz da fatia do país com mais
+// visitantes. A raiz separa os países pequenos, que em linha reta ficariam todos iguais.
+export function getMapOpacity(value: number, max: number) {
+  if (!(value > 0) || !(max > 0)) return 0;
+
+  return MAP_MIN_OPACITY + (1 - MAP_MIN_OPACITY) * Math.sqrt(clamp(value / max, 0, 1));
 }

@@ -89,6 +89,7 @@
     "delete-team": "Удалить команду",
     "delete-user": "Удалить пользователя",
     "delete-website": "Удалить сайт",
+    "deleting": "Удаление",
     "description": "Описание",
     "desktop": "Настольный компьютер",
     "destination-url": "URL назначения",
@@ -207,6 +208,7 @@
     "match-any": "Любой",
     "maximize": "Развернуть",
     "medium": "Средний",
+    "menu": "Меню",
     "member": "Участник",
     "members": "Участники",
     "min": "Минимум",
@@ -295,8 +297,11 @@
     "save-cohort": "Сохранить когорту",
     "save-replay": "Сохранить запись",
     "save-segment": "Сохранить сегмент",
+    "saving": "Сохранение",
     "sample-rate": "Частота выборки",
     "sample-size": "Размер выборки",
+    "scale-less": "Меньше",
+    "scale-more": "Больше",
     "screen": "Экран",
     "screens": "Экраны",
     "scroll-down": "Прокрутить вниз",
@@ -449,7 +454,9 @@
     "copy": "Копировать",
     "authorize": "Разрешить",
     "deny": "Отклонить",
-    "sign-out-everywhere": "Выйти на всех устройствах"
+    "sign-out-everywhere": "Выйти на всех устройствах",
+    "try-again": "Повторить попытку",
+    "loading": "Загрузка"
   },
   "message": {
     "action-confirmation": "Введите {confirmation} в поле ниже, чтобы подтвердить.",

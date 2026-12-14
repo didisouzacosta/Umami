@@ -88,16 +88,6 @@ export function FilterEditForm({ websiteId, onChange, onClose }: FilterEditFormP
   };
 
   const panelStyle = { overflowY: 'auto' as const, minHeight: 0 };
-  const mobileTabListStyle = isMobile
-    ? ({
-        overflowX: 'auto',
-        overflowY: 'hidden',
-        flexWrap: 'nowrap',
-        scrollbarWidth: 'none',
-        WebkitOverflowScrolling: 'touch',
-      } as const)
-    : undefined;
-  const mobileTabStyle = isMobile ? ({ flex: '0 0 auto', whiteSpace: 'nowrap' } as const) : undefined;
 
   return (
     <Column width={isMobile ? 'auto' : '800px'} gap="6" style={{ flex: 1, minHeight: 0 }}>
@@ -109,28 +99,16 @@ export function FilterEditForm({ websiteId, onChange, onClose }: FilterEditFormP
           overflow: 'hidden',
         }}
       >
-        <TabList style={mobileTabListStyle}>
-          <Tab id="fields" style={mobileTabStyle}>
-            {t(labels.fields)}
-          </Tab>
+        <TabList>
+          <Tab id="fields">{t(labels.fields)}</Tab>
           {!isPixelLink && (
             <>
-              <Tab id="segments" style={mobileTabStyle}>
-                {t(labels.segments)}
-              </Tab>
-              <Tab id="cohorts" style={mobileTabStyle}>
-                {t(labels.cohorts)}
-              </Tab>
+              <Tab id="segments">{t(labels.segments)}</Tab>
+              <Tab id="cohorts">{t(labels.cohorts)}</Tab>
               {websiteId && isEventsPath && (
-                <Tab id="event-properties" style={mobileTabStyle}>
-                  {t(labels.eventProperties)}
-                </Tab>
+                <Tab id="event-properties">{t(labels.eventProperties)}</Tab>
               )}
-              {websiteId && (
-                <Tab id="session-data" style={mobileTabStyle}>
-                  {t(labels.sessionData)}
-                </Tab>
-              )}
+              {websiteId && <Tab id="session-data">{t(labels.sessionData)}</Tab>}
             </>
           )}
         </TabList>

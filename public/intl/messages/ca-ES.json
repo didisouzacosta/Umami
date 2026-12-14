@@ -89,6 +89,7 @@
     "delete-team": "Eliminar equip",
     "delete-user": "Eliminar usuari",
     "delete-website": "Esborra el lloc web",
+    "deleting": "Eliminant",
     "description": "Descripció",
     "desktop": "Escriptori",
     "destination-url": "URL de destinació",
@@ -207,6 +208,7 @@
     "match-any": "Qualsevol",
     "maximize": "Expandeix",
     "medium": "Mitjà",
+    "menu": "Menú",
     "member": "Membre",
     "members": "Membres",
     "min": "Mín",
@@ -295,8 +297,11 @@
     "save-cohort": "Desar cohort",
     "save-replay": "Desa la repetició",
     "save-segment": "Desar segment",
+    "saving": "Desant",
     "sample-rate": "Taxa de mostreig",
     "sample-size": "Mida de la mostra",
+    "scale-less": "Menys",
+    "scale-more": "Més",
     "screen": "Pantalla",
     "screens": "Pantalles",
     "scroll-down": "Desplaça cap avall",
@@ -449,7 +454,9 @@
     "copy": "Copia",
     "authorize": "Autoritza",
     "deny": "Denega",
-    "sign-out-everywhere": "Tanca la sessió a tots els dispositius"
+    "sign-out-everywhere": "Tanca la sessió a tots els dispositius",
+    "try-again": "Torna-ho a provar",
+    "loading": "S'està carregant"
   },
   "message": {
     "action-confirmation": "Escrigui {confirmation} al cuadre inferior per confirmar.",

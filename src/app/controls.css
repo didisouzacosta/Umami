@@ -1,0 +1,638 @@
+/*
+ * Controles do zen com o visual da L1 (E0.3; design/l1-componentes/README.md).
+ *
+ * O zen 0.255 marca os controles com `data-variant` e `data-size`. O `data-slot` não serve de
+ * seletor para o botão: ele vira `dialog-trigger`, `menu-trigger` etc. quando o botão abre algo.
+ *
+ * Toda regra fica dentro de `:where()`, com especificidade zero: vence os utilitários do zen, que
+ * estão em camadas, e perde para os CSS Modules e para o `style` de quem usa o controle. Por isso
+ * a ordem importa: base, hover, pressionado, foco, desabilitado e carregando.
+ *
+ * Só tokens: nenhuma cor solta aqui (src/app/controls.test.ts).
+ */
+
+/* ---- Botão ---- */
+
+:where(
+  :is(button, a)[data-variant][data-size]:not([data-slot="toggle-group-item"]):not(
+    [data-variant="zero"]
+  )
+) {
+  border-radius: var(--zen-radius);
+  corner-shape: var(--ds-corner-shape);
+}
+
+:where(
+  :is(button, a)[data-variant][data-size]:not([data-slot="toggle-group-item"]):not(
+    [data-variant="zero"]
+  )
+) {
+  font-weight: 600;
+}
+
+/* A borda de 1 px do zen conta na largura: só o outline a mostra. */
+:where(
+  :is(button, a)[data-variant][data-size="md"]:not([data-slot="toggle-group-item"]):not(
+    [data-variant="zero"]
+  )
+) {
+  gap: calc(var(--spacing) * 2);
+  padding: 0 calc(var(--spacing) * 4 - 1px);
+}
+
+:where(
+  :is(button, a)[data-variant][data-size="sm"]:not([data-slot="toggle-group-item"]):not(
+    [data-variant="zero"]
+  )
+) {
+  gap: calc(var(--spacing) * 2);
+  padding: 0 calc(var(--spacing) * 3 - 1px);
+}
+
+:where(
+  :is(button, a)[data-variant="outline"][data-size="md"]:not([data-slot="toggle-group-item"]),
+  :is(button, a)[data-variant="default"][data-size="md"]:not([data-slot="toggle-group-item"])
+) {
+  padding: 0 calc(var(--spacing) * 4);
+}
+
+:where(
+  :is(button, a)[data-variant="outline"][data-size="sm"]:not([data-slot="toggle-group-item"]),
+  :is(button, a)[data-variant="default"][data-size="sm"]:not([data-slot="toggle-group-item"])
+) {
+  padding: 0 calc(var(--spacing) * 3);
+}
+
+/* Sem variante, o zen usa `default`: aqui ele é igual ao outline. */
+:where(
+  :is(button, a)[data-variant="outline"][data-size]:not([data-slot="toggle-group-item"]),
+  :is(button, a)[data-variant="default"][data-size]:not([data-slot="toggle-group-item"])
+) {
+  background-color: var(--zen-surface);
+  border-color: var(--zen-border-strong);
+  box-shadow: none;
+}
+
+:where(:is(button, a)[data-variant="danger"][data-size]:not([data-slot="toggle-group-item"])) {
+  color: var(--ds-canvas);
+}
+
+/* O "zero" da L1. O `zero` do zen continua neutro: o app o usa para embrulhar ícones e menus. */
+:where(:is(button, a)[data-variant="link"][data-size]:not([data-slot="toggle-group-item"])) {
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--ds-accent-text);
+  text-underline-offset: auto;
+}
+
+:where(
+  :is(button, a)[data-variant="outline"][data-size]:not([data-slot="toggle-group-item"]):hover,
+  :is(button, a)[data-variant="default"][data-size]:not([data-slot="toggle-group-item"]):hover
+) {
+  background-color: var(--zen-interactive-bg);
+  border-color: var(--zen-border-strong);
+}
+
+:where(
+  :is(button, a)[data-variant="primary"][data-size]:not([data-slot="toggle-group-item"]):hover
+) {
+  background-color: var(--ds-accent-hover);
+  opacity: 1;
+}
+
+:where(
+  :is(button, a)[data-variant="danger"][data-size]:not([data-slot="toggle-group-item"]):hover
+) {
+  opacity: 0.92;
+}
+
+:where(
+  :is(button, a)[data-variant="outline"][data-size]:not([data-slot="toggle-group-item"]):active,
+  :is(button, a)[data-variant="default"][data-size]:not([data-slot="toggle-group-item"]):active
+) {
+  background-color: var(--zen-interactive-bg);
+  border-color: var(--ds-fg-subtle);
+}
+
+:where(
+  :is(button, a)[data-variant="primary"][data-size]:not([data-slot="toggle-group-item"]):active
+) {
+  background-color: var(--ds-accent-hover);
+  opacity: 0.85;
+}
+
+:where(
+  :is(button, a)[data-variant="danger"][data-size]:not([data-slot="toggle-group-item"]):active
+) {
+  opacity: 0.85;
+}
+
+:where(:is(button, a)[data-variant][data-size]:not([data-slot="toggle-group-item"]):focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}
+
+/* O zen pinta a borda no foco: só o anel fica. No outline, a borda dele continua (base e pressionado). */
+:where(
+  :is(button, a)[data-variant][data-size]:not([data-slot="toggle-group-item"]):not(
+    [data-variant="outline"]
+  ):not([data-variant="default"]):focus-visible
+) {
+  border-color: transparent;
+}
+
+:where(
+  :is(button, a)[data-variant="quiet"][data-size]:not([data-slot="toggle-group-item"]):focus-visible
+) {
+  background-color: var(--zen-interactive-bg);
+}
+
+:where(:is(button, a)[data-variant][data-size]:not([data-slot="toggle-group-item"]):disabled) {
+  opacity: 0.5;
+}
+
+/* O LoadingButton fica desabilitado enquanto espera, mas não apagado. */
+:where(:is(button, a)[data-variant][data-size]:not([data-slot="toggle-group-item"])[data-loading]) {
+  opacity: 1;
+}
+
+:where(
+  :is(button, a)[data-variant][data-size]:not([data-slot="toggle-group-item"]) .zen-spinner-track
+) {
+  stroke: transparent;
+}
+
+:where(
+  :is(button, a)[data-variant][data-size]:not([data-slot="toggle-group-item"]) .zen-spinner-fill
+) {
+  stroke: currentColor;
+  stroke-width: 5;
+}
+
+/* ---- Campo ----
+ *
+ * A caixa do campo é o grupo (texto, senha, busca, combobox, textarea), o botão do select e o da
+ * data, ou um botão nosso marcado com `data-field` (MultiSelect). Ficam de fora os que pedem para
+ * não ter borda (`border-transparent`): os selects da barra do topo e o campo `quiet`.
+ * O tamanho do texto vem do zen: 16 px no celular, para o iPhone não dar zoom, e 13 px a partir de 768.
+ */
+
+:where([data-field]) {
+  justify-content: space-between;
+  width: 100%;
+  font-weight: 400;
+}
+
+:where(
+  :is(
+    [data-slot="input-group"],
+    [data-slot="select-trigger"],
+    [data-slot="date-picker-trigger"],
+    [data-field]
+  ):not(.border-transparent)
+) {
+  padding-inline: calc(var(--spacing) * 3);
+  border: 1px solid;
+  border-color: var(--zen-border-strong);
+  border-radius: var(--zen-radius);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface);
+  box-shadow: none;
+}
+
+/*
+ * Só a caixa desenha o foco. O zen põe um anel também no controle de dentro, reto, que aparece por
+ * cima quando o navegador não marca `:focus-visible`.
+ */
+:where([data-slot="input-group-control"]) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* No grupo, quem tem recuo é o controle de dentro. */
+:where([data-slot="input-group"]:not(.border-transparent)) {
+  padding-inline: 0;
+}
+
+:where([data-slot="input-group-control"])::placeholder {
+  color: var(--ds-fg-subtle);
+}
+
+:where([data-slot="select-trigger"][data-placeholder]) {
+  color: var(--ds-fg-subtle);
+}
+
+:where(
+  [data-slot="input-group"]:not(.border-transparent):has(> [data-align="inline-start"])
+    > [data-slot="input-group-control"]
+) {
+  padding-inline-start: calc(var(--spacing) * 2);
+}
+
+/* 88 px com a borda do grupo. */
+:where(textarea[data-slot="input-group-control"]) {
+  min-height: calc(var(--spacing) * 22 - 2px);
+  padding-block: calc(var(--spacing) * 2);
+}
+
+/* Botão dentro do campo: canto menor que o do campo. */
+:where(
+  :is(
+    [data-slot="input-group-button"],
+    [data-slot="combobox-trigger"],
+    [data-slot="combobox-clear"]
+  )
+) {
+  border-radius: var(--radius-sm);
+}
+
+:where(
+  :is(
+    [data-slot="input-group"],
+    [data-slot="select-trigger"],
+    [data-slot="date-picker-trigger"],
+    [data-field]
+  ):not(.border-transparent):has([data-slot="input-group-control"]:read-only)
+) {
+  background-color: var(--zen-surface-raised);
+}
+
+:where(
+  :is(
+    [data-slot="input-group"],
+    [data-slot="select-trigger"],
+    [data-slot="date-picker-trigger"],
+    [data-field]
+  ):not(.border-transparent):hover
+) {
+  border-color: var(--ds-fg-subtle);
+}
+
+:where(
+  :is(
+    [data-slot="input-group"],
+    [data-slot="select-trigger"],
+    [data-slot="date-picker-trigger"],
+    [data-field]
+  ):not(.border-transparent):is(:focus-visible, :focus-within)
+) {
+  border-color: var(--zen-focus-ring);
+  box-shadow: 0 0 0 3px var(--ds-accent-subtle);
+}
+
+/* Com foco, o inválido mantém a borda: o halo mostra o foco. */
+:where(
+  :is(
+    [data-slot="input-group"],
+    [data-slot="select-trigger"],
+    [data-slot="date-picker-trigger"],
+    [data-field]
+  ):not(.border-transparent):is([aria-invalid="true"], :has([aria-invalid="true"]))
+) {
+  border-color: var(--zen-status-error);
+}
+
+/* O Select do zen não repassa o aria-invalid do FormField ao botão: a mensagem de erro ao lado avisa. */
+:where(:has(> [role="alert"]) > [data-slot="select"] > [data-slot="select-trigger"]) {
+  border-color: var(--zen-status-error);
+}
+
+:where(
+  :is(
+    [data-slot="input-group"],
+    [data-slot="select-trigger"],
+    [data-slot="date-picker-trigger"],
+    [data-field]
+  ):not(.border-transparent):is(:disabled, :has([data-slot="input-group-control"]:disabled))
+) {
+  border-color: var(--zen-border);
+  background-color: var(--zen-interactive-bg);
+  color: var(--ds-fg-subtle);
+  opacity: 1;
+}
+
+/* O campo já mostra que está desabilitado: o que fica dentro dele não é apagado de novo. */
+:where([data-slot="input-group-control"]:disabled) {
+  background-color: transparent;
+  color: inherit;
+  opacity: 1;
+}
+
+:where([data-slot="input-group-addon"] button:disabled) {
+  opacity: 1;
+}
+
+/* ---- FormField ---- */
+
+:where([data-slot="label"]) {
+  line-height: var(--text-sm--line-height);
+}
+
+:where(
+  [data-slot="label"] ~ :is([id$="-description"], [id$="-error"]),
+  [data-slot="field-description"],
+  [data-slot="field-error"]
+) {
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+}
+
+/* ---- Checkbox e switch ----
+ *
+ * O controle do zen é um `span`, com `data-checked`, `data-indeterminate` e `data-disabled`. O
+ * rótulo ao lado também marca: passar o mouse nele mostra o hover no controle.
+ */
+
+:where(:has(> :is([data-slot="checkbox"], [data-slot="switch"]) ~ label)) {
+  gap: calc(var(--spacing) * 2);
+}
+
+:where([data-slot="checkbox"]) {
+  border: 1px solid;
+  border-color: var(--zen-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--zen-surface);
+  box-shadow: none;
+  transition-property: background-color, border-color, box-shadow;
+}
+
+:where([data-slot="checkbox"]:not([data-disabled]):is(:hover, :has(~ label:hover))) {
+  border-color: var(--ds-fg-subtle);
+}
+
+:where([data-slot="checkbox"]:is([data-checked], [data-indeterminate])) {
+  border-color: var(--zen-primary);
+  background-color: var(--zen-primary);
+}
+
+:where(
+  [data-slot="checkbox"]:is([data-checked], [data-indeterminate]):not([data-disabled]):is(
+    :hover,
+    :has(~ label:hover)
+  )
+) {
+  border-color: var(--ds-accent-hover);
+  background-color: var(--ds-accent-hover);
+}
+
+:where([data-slot="checkbox-indicator"] svg) {
+  width: calc(var(--spacing) * 3);
+  height: calc(var(--spacing) * 3);
+  stroke-width: 3;
+}
+
+:where([data-slot="checkbox"]:focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}
+
+:where([data-slot="checkbox"][aria-invalid="true"]) {
+  border-color: var(--zen-status-error);
+}
+
+:where([data-slot="switch"]) {
+  background-color: var(--ds-fg-subtle);
+  box-shadow: none;
+}
+
+/* O trilho tem 32 × 18: 2 px em volta da bolinha de 14. */
+:where([data-slot="switch"][data-size="md"]) {
+  height: calc(var(--spacing) * 4.5);
+  padding: 2px;
+  border: 0;
+}
+
+:where([data-slot="switch-thumb"]) {
+  background-color: var(--zen-primary-fg);
+}
+
+:where([data-slot="switch"][data-size="md"] > [data-slot="switch-thumb"]) {
+  width: calc(var(--spacing) * 3.5);
+  height: calc(var(--spacing) * 3.5);
+}
+
+:where([data-slot="switch"][data-size="md"] > [data-slot="switch-thumb"][data-checked]) {
+  translate: 100%;
+}
+
+:where([data-slot="switch"]:not([data-disabled]):is(:hover, :has(~ label:hover))) {
+  background-color: var(--zen-fg-muted);
+}
+
+:where([data-slot="switch"][data-checked]) {
+  background-color: var(--zen-primary);
+}
+
+:where([data-slot="switch"][data-checked]:not([data-disabled]):is(:hover, :has(~ label:hover))) {
+  background-color: var(--ds-accent-hover);
+}
+
+:where([data-slot="switch"]:focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}
+
+:where(:is([data-slot="checkbox"], [data-slot="switch"])[data-disabled] ~ label) {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---- Segmentado ---- */
+
+/* Sem espaço na tela, rola por dentro; o padding guarda o lugar do anel de foco. */
+:where([data-slot="toggle-group"]) {
+  gap: var(--spacing);
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--spacing);
+  border: 0;
+  border-radius: var(--zen-radius);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-interactive-bg);
+  box-shadow: none;
+}
+
+/*
+ * No quadro só o selecionado tem borda, e ele cresce 2 px. Aqui todos têm, e a diferença é dividida:
+ * o grupo fica com a mesma largura e nada anda ao selecionar.
+ */
+:where([data-slot="toggle-group-item"]) {
+  min-width: 0;
+  height: calc(var(--spacing) * 7);
+  padding: 0 calc(var(--spacing) * 3 - 0.5px);
+  border: 1px solid;
+  border-color: transparent;
+  border-radius: var(--radius-md);
+  corner-shape: var(--ds-corner-shape);
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--zen-fg-muted);
+  font-weight: 600;
+}
+
+:where([data-slot="toggle-group-item"]:hover) {
+  color: var(--zen-fg);
+}
+
+:where([data-slot="toggle-group-item"][data-pressed]) {
+  border-color: var(--zen-border);
+  background-color: var(--zen-surface);
+  box-shadow: var(--ds-shadow-control);
+  color: var(--zen-fg);
+}
+
+:where([data-slot="toggle-group-item"]:focus-visible) {
+  box-shadow: 0 0 0 2px var(--zen-focus-ring);
+}
+
+/* ---- Selo ---- */
+
+/* A borda de 1 px do zen conta na largura. */
+:where([data-slot="badge"]) {
+  height: calc(var(--spacing) * 5);
+  padding: 0 calc(var(--spacing) * 2 - 1px);
+  font-size: var(--ds-text-caption);
+  font-weight: 600;
+  line-height: var(--ds-text-caption--line-height);
+}
+
+:where([data-slot="badge"]:is([data-variant="default"], [data-variant="outline"])) {
+  border-color: transparent;
+  background-color: var(--zen-interactive-bg);
+  color: var(--zen-fg-muted);
+}
+
+:where([data-slot="badge"][data-variant="primary"]) {
+  background-color: var(--ds-accent-subtle);
+  color: var(--ds-accent-text);
+}
+
+/* ---- Tag ---- */
+
+:where([data-slot="tag"]) {
+  height: calc(var(--spacing) * 6);
+  padding: 0 calc(var(--spacing) * 2);
+  border: 1px solid;
+  border-color: transparent;
+  border-radius: var(--radius-md);
+  corner-shape: var(--ds-corner-shape);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+}
+
+/* A `primary` do zen, usada na numeração dos passos do 2FA, mantém o fundo em accent. */
+:where([data-slot="tag"]:not(.bg-primary)) {
+  border-color: var(--zen-border);
+  background-color: var(--zen-surface);
+}
+
+:where([data-slot="tag"]:not(.bg-primary):has(> [data-slot="tag-remove"]):hover) {
+  border-color: var(--zen-border-strong);
+}
+
+:where([data-slot="tag-remove"]) {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  padding: 0;
+  border-radius: var(--radius-sm);
+  color: var(--zen-fg-muted);
+}
+
+:where([data-slot="tag-remove"] svg) {
+  width: calc(var(--spacing) * 3.5);
+  height: calc(var(--spacing) * 3.5);
+  stroke-width: 2.5;
+}
+
+:where([data-slot="tag"]:hover > [data-slot="tag-remove"]) {
+  background-color: var(--zen-interactive-bg);
+  color: var(--zen-fg);
+}
+
+:where([data-slot="tag"]:focus-visible, [data-slot="tag-remove"]:focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}
+
+/* ---- Luz de status ----
+ *
+ * O zen não marca o StatusLight com `data-slot`: o ponto é reconhecido pelas classes de tamanho e
+ * de tom. Cor livre (legenda de gráfico, visita) não tem halo.
+ */
+
+:where(.w-3.h-3 > .w-2.h-2.bg-status-success) {
+  box-shadow: 0 0 0 2px var(--zen-status-success-bg);
+}
+
+:where(.w-3.h-3 > .w-2.h-2.bg-status-warning) {
+  box-shadow: 0 0 0 2px var(--zen-status-warning-bg);
+}
+
+:where(.w-3.h-3 > .w-2.h-2.bg-status-error) {
+  box-shadow: 0 0 0 2px var(--zen-status-error-bg);
+}
+
+:where(.w-3.h-3 > .w-2.h-2.bg-status-info) {
+  box-shadow: 0 0 0 2px var(--zen-status-info-bg);
+}
+
+:where(.w-3.h-3 > .w-2.h-2.bg-neutral-400) {
+  background-color: var(--ds-fg-subtle);
+}
+
+/* Abas (E0.4.3): o espaço entre elas é o recuo de cada uma. Sem largura para todas, quebram linha. */
+:where([data-slot="tabs-list"][data-variant="line"][data-orientation="horizontal"]) {
+  flex-wrap: wrap;
+  gap: 0;
+  border: none;
+  box-shadow: inset 0 -1px var(--zen-border);
+}
+
+:where([data-slot="tabs-list"][data-variant="line"][data-orientation="horizontal"] .tab) {
+  height: calc(var(--spacing) * 10);
+  padding-block: 0;
+  padding-inline: calc(var(--spacing) * 3);
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  font-weight: 600;
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+:where(
+  [data-slot="tabs-list"][data-variant="line"][data-orientation="horizontal"]
+    .tab:is(:hover, [data-active])
+) {
+  color: var(--zen-fg);
+}
+
+:where(
+  [data-slot="tabs-list"][data-variant="line"][data-orientation="horizontal"]
+    .tab:is(:disabled, [data-disabled])
+) {
+  color: var(--zen-fg-disabled);
+}
+
+:where(
+  [data-slot="tabs-list"][data-variant="line"][data-orientation="horizontal"] .tab:focus-visible
+) {
+  border-radius: var(--radius-lg);
+  corner-shape: var(--ds-corner-shape);
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}
+
+/* O traço segue a aba, inclusive na segunda linha. */
+:where(
+  [data-slot="tabs-list"][data-variant="line"][data-orientation="horizontal"]
+    [data-slot="tabs-indicator"]
+) {
+  top: calc(var(--active-tab-top) + var(--active-tab-height) - 2px);
+  bottom: auto;
+}

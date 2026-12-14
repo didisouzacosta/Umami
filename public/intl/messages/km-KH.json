@@ -89,6 +89,7 @@
     "delete-team": "លុបក្រុម",
     "delete-user": "លុបអ្នកប្រើប្រាស់",
     "delete-website": "លុបគេហទំព័រ",
+    "deleting": "កំពុងលុប",
     "description": "ការពិពណ៌នា",
     "desktop": "កុំព្យូទ័រលើតុ",
     "destination-url": "URL គោលដៅ",
@@ -207,6 +208,7 @@
     "match-any": "ណាមួយ",
     "maximize": "ពង្រីក",
     "medium": "មធ្យម",
+    "menu": "ម៉ឺនុយ",
     "member": "សមាជិក",
     "members": "សមាជិក",
     "min": "អប្បបរមា",
@@ -295,8 +297,11 @@
     "save-cohort": "រក្សាទុកក្រុមកូហ៊ត",
     "save-replay": "រក្សាទុកការចាក់ឡើងវិញ",
     "save-segment": "រក្សាទុកផ្នែក",
+    "saving": "កំពុងរក្សាទុក",
     "sample-rate": "អត្រាគំរូ",
     "sample-size": "ទំហំគំរូ",
+    "scale-less": "តិច",
+    "scale-more": "ច្រើន",
     "screen": "អេក្រង់",
     "screens": "ប្រភេទឧបករណ៍",
     "scroll-down": "រំកិលចុះ",
@@ -449,7 +454,9 @@
     "copy": "ចម្លង",
     "authorize": "អនុញ្ញាត",
     "deny": "បដិសេធ",
-    "sign-out-everywhere": "ចាកចេញពីឧបករណ៍ទាំងអស់"
+    "sign-out-everywhere": "ចាកចេញពីឧបករណ៍ទាំងអស់",
+    "try-again": "ព្យាយាមម្តងទៀត",
+    "loading": "កំពុងផ្ទុក"
   },
   "message": {
     "action-confirmation": "សសេរ {confirmation} នៅក្នុងប្រអប់ខាងក្រោមដើម្បីបញ្ជាក់។",

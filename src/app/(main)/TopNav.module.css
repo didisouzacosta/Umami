@@ -1,0 +1,17 @@
+/* A conta e o seletor encolhem juntos: no celular, um nome comprido termina em reticências. */
+.items {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.items > button {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.items > [data-slot="select"] {
+  flex: 0 1 calc(var(--spacing) * 50);
+  min-width: 0;
+}

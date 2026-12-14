@@ -1,0 +1,128 @@
+/* Carregamento com a forma do conteúdo que vai entrar (E0.4.4), conforme a L2.3. */
+.skeleton {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton .block {
+    animation: pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.block {
+  display: block;
+  flex-shrink: 0;
+  height: calc(var(--spacing) * 3);
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  background-color: var(--zen-interactive-bg);
+}
+
+.metric {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--spacing) * 3);
+  padding: calc(var(--spacing) * 6);
+}
+
+.value {
+  width: calc(var(--spacing) * 30);
+  height: calc(var(--spacing) * 7);
+}
+
+.change {
+  width: calc(var(--spacing) * 14);
+  height: calc(var(--spacing) * 5);
+  border-radius: 999px;
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--spacing) * 3);
+}
+
+.column {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.map {
+  width: 100%;
+  height: auto;
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  aspect-ratio: 728 / 369;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  min-height: calc(var(--spacing) * 8);
+  padding-inline: calc(var(--spacing) * 2);
+}
+
+/* O rótulo encolhe; os números nunca. */
+.label {
+  flex: 1;
+  min-width: 0;
+}
+
+.table {
+  display: grid;
+}
+
+.tableHeader,
+.tableRow {
+  display: grid;
+  grid-template-columns: 35fr 11fr 8fr calc(var(--spacing) * 11);
+  align-items: center;
+}
+
+.tableHeader {
+  min-height: calc(var(--spacing) * 9);
+  border-bottom: 1px solid var(--zen-border);
+}
+
+.tableRow {
+  min-height: calc(var(--spacing) * 11);
+}
+
+.cell {
+  min-width: 0;
+  padding-inline: calc(var(--spacing) * 3);
+}
+
+.action {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--spacing) * 75)), 1fr));
+  gap: calc(var(--spacing) * 3);
+}
+
+.card {
+  display: grid;
+  gap: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 4);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface);
+}

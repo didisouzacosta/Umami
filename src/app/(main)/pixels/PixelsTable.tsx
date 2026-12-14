@@ -1,10 +1,11 @@
-import { DataColumn, DataTable, type DataTableProps, Row } from '@umami/react-zen';
+import { DataColumn, type DataTableProps, Row } from '@umami/react-zen';
 import { useMemo } from 'react';
 import { WebsiteSparkline } from '@/app/(main)/websites/WebsiteSparkline';
 import { DateDistance } from '@/components/common/DateDistance';
 import { ExternalLink } from '@/components/common/ExternalLink';
 import Link from '@/components/common/Link';
 import { SortableLabel } from '@/components/common/SortableLabel';
+import { DataTable } from '@/components/ds/DataTable';
 import { useMessages, useNavigation, usePixelListChartsQuery, useSlug } from '@/components/hooks';
 import { PixelDeleteButton } from './PixelDeleteButton';
 import { PixelEditButton } from './PixelEditButton';
@@ -33,7 +34,11 @@ export function PixelsTable({
           return <Link href={renderUrl(`/pixels/${id}`)}>{name}</Link>;
         }}
       </DataColumn>
-      <DataColumn id="url" label={<SortableLabel label="URL" sortKey="slug" />} style={{ minWidth: 0 }}>
+      <DataColumn
+        id="url"
+        label={<SortableLabel label="URL" sortKey="slug" />}
+        style={{ minWidth: 0 }}
+      >
         {({ slug }: any) => {
           const url = getSlugUrl(slug);
           return (
@@ -70,7 +75,7 @@ export function PixelsTable({
         {(row: any) => <DateDistance date={new Date(row.createdAt)} />}
       </DataColumn>
       {showActions && (
-        <DataColumn id="action" align="end" width="72px">
+        <DataColumn id="action" align="end" width="88px">
           {(row: any) => {
             const { id, name } = row;
 

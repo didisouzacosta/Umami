@@ -89,6 +89,7 @@
     "delete-team": "Team löschen",
     "delete-user": "Benutzer löschen",
     "delete-website": "Website löschen",
+    "deleting": "Wird gelöscht",
     "description": "Beschreibung",
     "desktop": "Desktop",
     "destination-url": "Ziel-URL",
@@ -207,6 +208,7 @@
     "match-any": "Beliebige",
     "maximize": "Erweitern",
     "medium": "Medium",
+    "menu": "Menü",
     "member": "Mitglied",
     "members": "Mitglieder",
     "min": "Min",
@@ -295,8 +297,11 @@
     "save-cohort": "Nutzergruppe speichern",
     "save-replay": "Replay speichern",
     "save-segment": "Segment speichern",
+    "saving": "Wird gespeichert",
     "sample-rate": "Abtastrate",
     "sample-size": "Stichprobengröße",
+    "scale-less": "Weniger",
+    "scale-more": "Mehr",
     "screen": "Bildschirm",
     "screens": "Bildschirmauflösungen",
     "scroll-down": "Nach unten scrollen",
@@ -449,7 +454,9 @@
     "copy": "Kopieren",
     "authorize": "Autorisieren",
     "deny": "Ablehnen",
-    "sign-out-everywhere": "Auf allen Geräten abmelden"
+    "sign-out-everywhere": "Auf allen Geräten abmelden",
+    "try-again": "Erneut versuchen",
+    "loading": "Wird geladen"
   },
   "message": {
     "action-confirmation": "Schreibe {confirmation} in die Box zur bestätigung.",
