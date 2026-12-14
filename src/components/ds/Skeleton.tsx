@@ -80,6 +80,15 @@ export function ChartSkeleton({ height = '400px' }: { height?: CSSProperties['he
   );
 }
 
+/** Mapa de pontos, na proporção dele. */
+export function MapSkeleton() {
+  return (
+    <Skeleton>
+      <Block className={styles.map} />
+    </Skeleton>
+  );
+}
+
 export function ListSkeleton({ rows = 10 }: { rows?: number }) {
   return (
     <Skeleton>

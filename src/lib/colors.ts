@@ -58,7 +58,7 @@ export function getColor(seed: string, min: number = 0, max: number = 255) {
 }
 
 export function getThemeColors(theme: string) {
-  const { primary, text, line, fill } = THEME_COLORS[theme];
+  const { text, line } = THEME_COLORS[theme];
   const primaryColor = colord(THEME_COLORS[theme].primary);
   const getBarColors = (alpha: number, hoverAlpha: number) => {
     const color = primaryColor.alpha(alpha).toRgbString();
@@ -88,12 +88,6 @@ export function getThemeColors(theme: string) {
           visitors: primaryColor.toRgbString(),
           views: primaryColor.alpha(0.5).toRgbString(),
         },
-      },
-      map: {
-        baseColor: primary,
-        fillColor: fill,
-        strokeColor: primary,
-        hoverColor: primary,
       },
     },
   };
@@ -136,17 +130,13 @@ export function getChartColorIndexes(names: string[]): Record<string, number> {
   );
 }
 
-// Intensidade do país com menos tráfego: a fração do caminho entre o fundo "sem dados" e o accent.
-const MAP_MIN_INTENSITY = 0.3;
+// O país com menos visitantes ainda se distingue de um sem dados.
+const MAP_MIN_OPACITY = 0.15;
 
-// Cor do país no mapa-múndi: interpola do fundo "sem dados" (fillColor) até a cor de base,
-// para que qualquer tráfego se distinga do fundo e mais tráfego dê cor mais intensa nos dois temas.
-export function getMapFillColor(fillColor: string, baseColor: string, percent: number) {
-  const share = Number.isFinite(percent) ? clamp(percent, 0, 100) / 100 : 0;
-  const t = MAP_MIN_INTENSITY + (1 - MAP_MIN_INTENSITY) * share;
-  const from = hex2RGB(fillColor);
-  const to = hex2RGB(baseColor);
-  const mix = (a: number, b: number) => Math.round(a + (b - a) * t);
+// Quanto de accent o país tem no mapa: de 15% a 100%, pela raiz da fatia do país com mais
+// visitantes. A raiz separa os países pequenos, que em linha reta ficariam todos iguais.
+export function getMapOpacity(value: number, max: number) {
+  if (!(value > 0) || !(max > 0)) return 0;
 
-  return rgb2Hex(mix(from.r, to.r), mix(from.g, to.g), mix(from.b, to.b), '#');
+  return MAP_MIN_OPACITY + (1 - MAP_MIN_OPACITY) * Math.sqrt(clamp(value / max, 0, 1));
 }

@@ -31,6 +31,7 @@ import {
   TagSection,
 } from './indicadores';
 import { AbasSection, LinhaDeListaSection, ListaSection, RotuloEValorSection } from './listas';
+import { MapaAoVivoSection, MapaCarregandoSection, MapaCompactoSection, MapaSection } from './mapa';
 import {
   DicasEPopoverSection,
   GavetaSection,
@@ -266,6 +267,18 @@ export function Galeria() {
       </Section>
       <Section id="series" title="Treze séries, texto longo e tema ao vivo">
         <SeriesSection />
+      </Section>
+      <Section id="mapa" title="Mapa de pontos">
+        <MapaSection />
+      </Section>
+      <Section id="mapa-compacto" title="Mapa de pontos no celular">
+        <MapaCompactoSection />
+      </Section>
+      <Section id="mapa-carregando" title="Mapa carregando">
+        <MapaCarregandoSection />
+      </Section>
+      <Section id="mapa-ao-vivo" title="Mapa com ponteiro, toque e sem dados">
+        <MapaAoVivoSection />
       </Section>
     </main>
   );

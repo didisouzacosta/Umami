@@ -191,13 +191,22 @@ describe('tooltip e popover', () => {
     }
   });
 
-  it('as telas com tooltip próprio continuam marcadas com a classe que as deixa de fora', () => {
-    for (const file of [
-      'src/components/metrics/WeeklyTraffic.tsx',
-      'src/components/charts/ChartAnnotationMarkers.tsx',
-    ]) {
-      expect(readSource(file)).toMatch(/<Tooltip[^>]*className="bg-transparent p-0"/);
-    }
+  it('os tooltips próprios do tráfego semanal e das anotações não ganham fundo duplo', () => {
+    expect(readSource('src/components/metrics/WeeklyTraffic.tsx')).toMatch(
+      /<Tooltip[^>]*className="bg-transparent p-0"/,
+    );
+
+    // O das anotações zera fundo e recuo no CSS Module, que vence o `:where()` daqui.
+    expect(readSource('src/components/charts/ChartAnnotationMarkers.tsx')).toMatch(
+      /<Tooltip[^>]*className=\{styles\.tooltip\}/,
+    );
+    const module = parseCssRules(
+      stripCssComments(readSource('src/components/charts/ChartAnnotationMarkers.module.css')),
+    );
+    expect(module.find(rule => rule.selector === '.tooltip')?.declarations).toMatchObject({
+      padding: '0',
+      'background-color': 'transparent',
+    });
   });
 
   it('popover: raised com borda, raio 10 e recuo 16', () => {
