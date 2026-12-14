@@ -1,7 +1,6 @@
 import {
   Column,
   DataColumn,
-  DataTable,
   ListItem,
   ProgressBar,
   ProgressIndicator,
@@ -13,6 +12,7 @@ import {
 import { useState } from 'react';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { TypeIcon } from '@/components/common/TypeIcon';
+import { DataTable } from '@/components/ds/DataTable';
 import { useFormat, useFunnelBreakdownQuery, useMessages } from '@/components/hooks';
 import { BREAKDOWN_FIELDS } from '@/lib/constants';
 import { formatLongNumber } from '@/lib/format';

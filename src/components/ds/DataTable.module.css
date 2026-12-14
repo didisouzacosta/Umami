@@ -1,0 +1,73 @@
+/* Se ainda faltar espaço, a tabela rola por dentro. */
+.scroll {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-x: auto;
+}
+
+.table > thead {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+/* A linha do zen traz as colunas no `style`, por isso o !important. */
+.table > thead > tr,
+.table > tbody > tr {
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid !important;
+}
+
+/* O nome da coluna sempre conta, mesmo quando a tela pede `minWidth: 0` para cortar o conteúdo. */
+.table th {
+  align-items: center;
+  min-width: auto !important;
+  white-space: nowrap;
+}
+
+/* Só o nome da coluna define a largura; o conteúdo quebra a linha nela, sem invadir a vizinha. */
+td.fixed {
+  contain: inline-size;
+  overflow-wrap: anywhere;
+}
+
+/* Texto com reticências ocupa o espaço da coluna, sem pedir mais. */
+.table td > :global(.truncate) {
+  flex: 1 1 0;
+  min-width: 0;
+  contain: inline-size;
+}
+
+/* Cartão do zen: uma grade de duas colunas (no `style`), com o rótulo e o valor. */
+.cards > * > * {
+  grid-template-columns: fit-content(50%) minmax(0, 1fr) !important;
+  padding: calc(var(--spacing) * 4);
+}
+
+.cards > * > * > * {
+  align-items: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cards button {
+  text-align: start;
+}
+
+.cards > * > * > * > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* No cartão há altura de sobra: o valor comprido quebra a linha. */
+.cards :global(.truncate) {
+  white-space: normal;
+}
+
+.cards [data-slot="badge"] {
+  height: auto;
+  min-height: calc(var(--spacing) * 5);
+  max-width: 100%;
+  flex-shrink: 1;
+  white-space: normal;
+}

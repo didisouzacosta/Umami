@@ -11,7 +11,7 @@ export function WebsitesHeader({ allowCreate = true }: WebsitesHeaderProps) {
   const { teamId } = useNavigation();
 
   return (
-    <PageHeader title={t(labels.websites)}>
+    <PageHeader title={t(labels.websites)} inlineActions>
       {allowCreate && <WebsiteAddButton teamId={teamId} />}
     </PageHeader>
   );

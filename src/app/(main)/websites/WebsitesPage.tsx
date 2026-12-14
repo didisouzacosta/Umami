@@ -23,7 +23,7 @@ export function WebsitesPage() {
   return (
     <PageBody>
       <Column gap="6" margin="2">
-        <PageHeader title={t(labels.websites)}>
+        <PageHeader title={t(labels.websites)} inlineActions>
           {showActions && user.role !== ROLES.viewOnly && <WebsiteAddButton teamId={teamId} />}
         </PageHeader>
         <Panel>

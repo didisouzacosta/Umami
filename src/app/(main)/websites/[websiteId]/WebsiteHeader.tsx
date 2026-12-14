@@ -1,4 +1,3 @@
-import { Icon, Row, Text } from '@umami/react-zen';
 import { Favicon } from '@/components/common/Favicon';
 import { IconLabel } from '@/components/common/IconLabel';
 import { LinkButton } from '@/components/common/LinkButton';
@@ -29,16 +28,14 @@ export function WebsiteHeader({
       title={website.name}
       icon={<Favicon domain={website.domain} />}
       titleHref={allowLink ? renderUrl(`/websites/${website.id}`, false) : undefined}
+      label={<ActiveUsers websiteId={website.id} allowLink={allowLink} />}
+      inlineActions
     >
-      <Row alignItems="center" gap="6" wrap="wrap">
-        <ActiveUsers websiteId={website.id} allowLink={allowLink} />
-
-        {showActions && (
-          <LinkButton href={renderUrl(`/websites/${website.id}/settings`, false)}>
-            <IconLabel icon={<Edit />}>{t(labels.edit)}</IconLabel>
-          </LinkButton>
-        )}
-      </Row>
+      {showActions && (
+        <LinkButton href={renderUrl(`/websites/${website.id}/settings`, false)}>
+          <IconLabel icon={<Edit />}>{t(labels.edit)}</IconLabel>
+        </LinkButton>
+      )}
     </PageHeader>
   );
 }

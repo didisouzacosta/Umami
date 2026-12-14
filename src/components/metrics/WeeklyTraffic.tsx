@@ -6,6 +6,7 @@ import { useLocale, useMessages, useWeeklyTrafficQuery } from '@/components/hook
 import { TIME_FORMATS } from '@/lib/constants';
 import { getDayOfWeekAsDate } from '@/lib/date';
 import { formatLongNumber } from '@/lib/format';
+import { formatWeekday } from '@/lib/weekday';
 
 export function WeeklyTraffic({ websiteId }: { websiteId: string }) {
   const { data, isLoading, error } = useWeeklyTrafficQuery(websiteId);
@@ -39,14 +40,14 @@ export function WeeklyTraffic({ websiteId }: { websiteId: string }) {
 
   return (
     <LoadingPanel data={data} isLoading={isLoading} error={error}>
-      <Grid columns="repeat(8, 1fr)" gap>
+      <Grid columns="repeat(8, minmax(0, 1fr))" gap={{ base: '1', md: '4' }}>
         {data && (
           <>
             <Row>&nbsp;</Row>
             {daysOfWeek.map((index: number) => (
               <Row key={index} alignItems="center" justifyContent="center">
                 <Text weight="bold" align="center">
-                  {format(getDayOfWeekAsDate(index), 'EEE', { locale: dateLocale })}
+                  {formatWeekday(getDayOfWeekAsDate(index), dateLocale)}
                 </Text>
               </Row>
             ))}

@@ -1,7 +1,8 @@
-import { Column, DataColumn, DataTable, Text } from '@umami/react-zen';
+import { Column, DataColumn, Text } from '@umami/react-zen';
 import { useTranslations } from 'next-intl';
 import { Empty } from '@/components/common/Empty';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { DataTable } from '@/components/ds/DataTable';
 import { type GoogleAdsRow, useGoogleAdsQuery, useLocale, useMobile } from '@/components/hooks';
 import { formatConversions, formatEnum, formatMoney } from './format';
 
@@ -36,8 +37,7 @@ export function GoogleAdsConversionsTable({
       {data?.rows?.length === 0 && <Empty />}
       {data?.rows?.length > 0 && (
         <DataTable data={data.rows} displayMode={isPhone ? 'cards' : 'table'}>
-          {/* The header and each row are separate grids, so every column needs a size that does not
-              depend on its contents, or the columns drift out of line. */}
+          {/* Fixed widths, so long values never push the other columns. */}
           <DataColumn id="name" label={t('conversionAction')} width="minmax(160px, 1fr)">
             {(row: GoogleAdsRow) => <ActionName row={row} />}
           </DataColumn>

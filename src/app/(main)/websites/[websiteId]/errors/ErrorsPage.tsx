@@ -1,5 +1,5 @@
 'use client';
-import { Column, DataColumn, DataTable, Text } from '@umami/react-zen';
+import { Column, DataColumn, Text } from '@umami/react-zen';
 import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/common/Badge';
 import { DataGrid } from '@/components/common/DataGrid';
@@ -7,6 +7,7 @@ import { DateDistance } from '@/components/common/DateDistance';
 import Link from '@/components/common/Link';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { Panel } from '@/components/common/Panel';
+import { DataTable } from '@/components/ds/DataTable';
 import { useNavigation } from '@/components/hooks/useNavigation';
 import { WebsiteControls } from '../WebsiteControls';
 import { ErrorFilters, ErrorStats, useErrorFilters, useErrorQuery } from './ErrorShared';

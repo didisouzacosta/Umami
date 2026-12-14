@@ -1,8 +1,9 @@
-import { DataColumn, DataTable, type DataTableProps, Icon, Text } from '@umami/react-zen';
+import { DataColumn, type DataTableProps, Icon, Text } from '@umami/react-zen';
 import { type ReactNode, useMemo } from 'react';
 import { DateDistance } from '@/components/common/DateDistance';
 import { LinkButton } from '@/components/common/LinkButton';
 import { SortableLabel } from '@/components/common/SortableLabel';
+import { DataTable } from '@/components/ds/DataTable';
 import { useMessages, useNavigation, useWebsiteListChartsQuery } from '@/components/hooks';
 import { SquarePen } from '@/components/icons';
 import { decodePunycodeDomain } from '@/lib/format';

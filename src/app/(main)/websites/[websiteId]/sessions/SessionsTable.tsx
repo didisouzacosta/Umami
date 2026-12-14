@@ -1,8 +1,9 @@
-import { DataColumn, DataTable, type DataTableProps } from '@umami/react-zen';
+import { DataColumn, type DataTableProps } from '@umami/react-zen';
 import { Avatar } from '@/components/common/Avatar';
 import { DateDistance } from '@/components/common/DateDistance';
 import Link from '@/components/common/Link';
 import { TypeIcon } from '@/components/common/TypeIcon';
+import { DataTable } from '@/components/ds/DataTable';
 import { useFormat, useMessages } from '@/components/hooks';
 
 export function SessionsTable({
@@ -15,7 +16,7 @@ export function SessionsTable({
 
   return (
     <DataTable {...props}>
-      <DataColumn id="id" label={t(labels.session)} width="100px">
+      <DataColumn id="id" label={t(labels.session)} width="64px">
         {(row: any) => (
           <Link
             href={
@@ -27,10 +28,10 @@ export function SessionsTable({
           </Link>
         )}
       </DataColumn>
-      <DataColumn id="visits" label={t(labels.visits)} width="80px" />
+      <DataColumn id="visits" label={t(labels.visits)} width="64px" />
       <DataColumn id="views" label={t(labels.views)} width="80px" />
       <DataColumn id="events" label={t(labels.events)} width="80px" />
-      <DataColumn id="location" label={t(labels.location)} width="200px">
+      <DataColumn id="location" label={t(labels.location)} width="minmax(150px, 1fr)">
         {(row: any) => (
           <TypeIcon type="country" value={row.country}>
             {row.city ? `${row.city}, ` : ''}
@@ -38,7 +39,7 @@ export function SessionsTable({
           </TypeIcon>
         )}
       </DataColumn>
-      <DataColumn id="browser" label={t(labels.browser)} width="140px">
+      <DataColumn id="browser" label={t(labels.browser)} width="116px">
         {(row: any) => (
           <TypeIcon type="browser" value={row.browser}>
             {formatValue(row.browser, 'browser')}
@@ -52,7 +53,7 @@ export function SessionsTable({
           </TypeIcon>
         )}
       </DataColumn>
-      <DataColumn id="device" label={t(labels.device)} width="140px">
+      <DataColumn id="device" label={t(labels.device)} width="128px">
         {(row: any) => (
           <TypeIcon type="device" value={row.device}>
             {formatValue(row.device, 'device')}
