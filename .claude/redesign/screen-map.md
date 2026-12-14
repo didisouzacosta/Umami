@@ -106,6 +106,8 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 | E5.15 · UMR-42 | Segmentos | `/segments` | `reports.md` |
 | E5.16 · UMR-43 | Coortes | `/cohorts` | `reports.md` |
 
+**Layout (L9, UMR-89):** quadros, textos e as três mudanças de função aprovadas em [`design/l9-analises-do-site/`](../../design/l9-analises-do-site/README.md). A L9.1 vale para a E5.2 e a E5.3, a L9.2 para a E5.1, a E5.4 e a E5.5, a L9.3 para a E5.6 à E5.8, a L9.4 para a E5.9 à E5.11, a L9.5 para a E5.12 à E5.14 e a L9.6 para a E5.15 e a E5.16.
+
 ## E6 · Links, pixels, boards e painel pessoal
 
 | Código | Tarefa | URL | Doc |
