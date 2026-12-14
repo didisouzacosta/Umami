@@ -6,7 +6,7 @@ x 80000 (escuro):
 - **L7 · Componentes de sites** e **L7 · Componentes de configurações**;
 - **L7.1 · Lista de sites e "Adicionar site"** (UMR-116): tabela, cartões, carregando, vazio, vazio sem permissão,
   busca sem resultado e o modal (preencher, domínio inválido, salvando e código);
-- **L7.2 · Configurações do site** (UMR-117): tudo desligado, só mapas de calor e tudo ligado;
+- **L7.2 · Configurações do site** (UMR-117): mapas de calor desligados e ligados;
 - **L7.3 · Compartilhamento e zona de perigo** (UMR-118): novo link, editar link, excluir link, transferir, redefinir e
   excluir o site.
 

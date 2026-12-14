@@ -124,6 +124,8 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 | E6.10 · UMR-53 | Boards: edição de dados e compartilhamento | `/boards/{id}/edit` | idem |
 | E6.11 · UMR-54 | Painel pessoal: visualização e edição | `/dashboard`, `/dashboard/edit` | idem |
 
+**Layout (L10, UMR-90):** quadros, textos e as mudanças de função aprovadas em [`design/l10-links-pixels-quadros/`](../../design/l10-links-pixels-quadros/README.md). A L10.1 vale para a E6.1 à E6.6, a L10.2 para a E6.7 e a E6.10, a L10.3 para a E6.8 e a visualização da E6.11, e a L10.4 para a E6.9 e a edição da E6.11. Na interface, *board* é "quadro" e "painel" é só o pessoal.
+
 ## E7 · Configurações, times e admin
 
 | Código | Tarefa | URL | Doc |
