@@ -15,17 +15,6 @@
   min-height: 0;
 }
 
-/* O painel do site abre o cartão sem recuo, e a legenda encostaria na borda. Sai com a tela nova. */
-:global([data-slot="panel"].px-0) > .root {
-  padding: calc(var(--spacing) * 4);
-}
-
-@media (min-width: 768px) {
-  :global([data-slot="panel"].px-0) > .root {
-    padding: calc(var(--spacing) * 6);
-  }
-}
-
 /* No mapa pequeno os pontos têm pouco mais de 1 px e somem em `border`. */
 @container (max-width: 480px) {
   .svg {

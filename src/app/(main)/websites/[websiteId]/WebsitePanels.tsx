@@ -104,7 +104,7 @@ export function WebsitePanels({ websiteId }: { websiteId: string }) {
       </GridRow>
 
       <GridRow layout="two-one" {...rowProps}>
-        <Panel paddingX="0" paddingY="0" style={{ gridColumn: isMobile ? 'span 1' : 'span 2' }}>
+        <Panel style={{ gridColumn: isMobile ? 'span 1' : 'span 2' }}>
           <WorldMap websiteId={websiteId} />
         </Panel>
 
