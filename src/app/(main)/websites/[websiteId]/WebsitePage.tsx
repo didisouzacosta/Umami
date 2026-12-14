@@ -1,5 +1,5 @@
 'use client';
-import { Column, Row } from '@umami/react-zen';
+import { Column } from '@umami/react-zen';
 import { useState } from 'react';
 import { ExpandedViewModal } from '@/app/(main)/websites/[websiteId]/ExpandedViewModal';
 import { Panel } from '@/components/common/Panel';
@@ -23,15 +23,17 @@ export function WebsitePage({ websiteId }: { websiteId: string }) {
       <WebsiteControls websiteId={websiteId} allowBounceFilter={true} />
       <WebsiteMetricsBar websiteId={websiteId} showChange={true} />
       <Panel minHeight="520px">
-        <Row justifyContent="end">
-          <UnitFilter />
-        </Row>
         <WebsiteChart
           websiteId={websiteId}
           showAnnotations
           allowBarDrill
           onAnnotationMoreClick={setAnnotationRange}
-          legendActions={<AnnotationsButton websiteId={websiteId} />}
+          legendActions={
+            <>
+              <UnitFilter />
+              <AnnotationsButton websiteId={websiteId} />
+            </>
+          }
         />
       </Panel>
       <WebsitePanels websiteId={websiteId} />

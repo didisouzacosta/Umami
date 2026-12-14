@@ -1,0 +1,68 @@
+/* Legenda dos gráficos (E0.6.2), conforme a L4.1. */
+
+/* Com muitas séries, mostra três linhas e meia e rola: o gráfico não some lá embaixo. */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--spacing);
+  min-width: 0;
+  max-height: calc(var(--spacing) * 24.5);
+  overflow-y: auto;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  max-width: 100%;
+  height: calc(var(--spacing) * 7);
+  padding-inline: calc(var(--spacing) * 2);
+  border-radius: var(--radius-md);
+  corner-shape: var(--ds-corner-shape);
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+  cursor: pointer;
+}
+
+.item:hover {
+  background-color: var(--zen-interactive-bg);
+}
+
+/* Para dentro: a lista corta o que passa dela. */
+.item:focus-visible {
+  outline: 2px solid var(--zen-focus-ring);
+  outline-offset: -2px;
+}
+
+.item[aria-pressed="false"] {
+  color: var(--ds-fg-subtle);
+  text-decoration: line-through;
+}
+
+.item[aria-pressed="false"] .marker {
+  opacity: 0.4;
+}
+
+.marker {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 2);
+  border-radius: 50%;
+  background-color: currentcolor;
+}
+
+/* O traço do período anterior: 6 de linha, 4 de vão. */
+.marker[data-dashed] {
+  width: calc(var(--spacing) * 4);
+  height: 2px;
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, currentcolor 0 6px, transparent 6px 10px);
+}
+
+.label {
+  overflow: hidden;
+  max-width: calc(var(--spacing) * 75);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
