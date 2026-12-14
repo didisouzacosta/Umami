@@ -2,6 +2,8 @@ import { Grid, type GridProps } from '@umami/react-zen';
 import { createContext, type ReactNode, useContext } from 'react';
 import styles from './MetricsBar.module.css';
 
+const FLUID_COLUMNS = 'repeat(auto-fit, minmax(160px, 1fr))';
+
 const MetricsBarJoinedContext = createContext(false);
 
 /** True inside a joined `MetricsBar`, where the bar draws the border and background, not each card. */
@@ -15,11 +17,18 @@ export interface MetricsBarProps extends GridProps {
   children?: ReactNode;
 }
 
-export function MetricsBar({ joined = true, children, ...props }: MetricsBarProps) {
+export function MetricsBar({
+  joined = true,
+  columns = FLUID_COLUMNS,
+  children,
+  ...props
+}: MetricsBarProps) {
   if (joined) {
+    const fill = columns === FLUID_COLUMNS ? styles.fluid : styles.pairs;
+
     return (
       <div className={styles.bar}>
-        <Grid columns="repeat(auto-fit, minmax(160px, 1fr))" className={styles.joined} {...props}>
+        <Grid columns={columns} className={`${styles.joined} ${fill}`} {...props}>
           <MetricsBarJoinedContext.Provider value={true}>
             {children}
           </MetricsBarJoinedContext.Provider>
@@ -29,7 +38,7 @@ export function MetricsBar({ joined = true, children, ...props }: MetricsBarProp
   }
 
   return (
-    <Grid columns="repeat(auto-fit, minmax(160px, 1fr))" gap {...props}>
+    <Grid columns={columns} gap {...props}>
       {children}
     </Grid>
   );
