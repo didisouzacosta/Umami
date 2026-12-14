@@ -3,7 +3,7 @@
 // largura × tema precisa de 95% ou mais de pixels iguais. Suítes:
 //   - magic-link: login e Magic Link (UMI-4.5), em design/umi-4-magic-link/;
 //   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/;
-//   - componentes: a galeria (/galeria) contra os quadros da L1 e da L2, em design/. Mostra
+//   - componentes: a galeria (/galeria) contra os quadros da L1 à L3, em design/. Mostra
 //     também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
 //   pnpm dev                                    # em outro terminal
@@ -313,6 +313,30 @@ const COMPONENTS = {
     y: 1120,
     width: 1296,
     height: 726,
+  },
+  alerta: {
+    dir: 'l3-sobreposicoes',
+    image: 'l3-1-alerta-toast',
+    x: 73,
+    y: 153,
+    width: 1294,
+    height: 156,
+  },
+  'aviso-de-atualizacao': {
+    dir: 'l3-sobreposicoes',
+    image: 'l3-1-alerta-toast',
+    x: 420,
+    y: 389,
+    width: 600,
+    height: 110,
+  },
+  toast: {
+    dir: 'l3-sobreposicoes',
+    image: 'l3-1-alerta-toast',
+    x: 73,
+    y: 677,
+    width: 784,
+    height: 58,
   },
 };
 // Cada componente do bloco, para achar o pior.

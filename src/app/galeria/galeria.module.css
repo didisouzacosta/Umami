@@ -305,3 +305,22 @@
 .skeletonTable {
   padding: var(--spacing);
 }
+
+/* Na largura e na posição da L3.1. */
+.alerts {
+  display: grid;
+  width: calc(var(--spacing) * 323.5);
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--spacing) * 6);
+}
+
+.notice {
+  width: calc(var(--spacing) * 150);
+}
+
+.toasts {
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(2, calc(var(--spacing) * 95));
+  gap: calc(var(--spacing) * 6);
+}
