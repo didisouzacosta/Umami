@@ -13,6 +13,7 @@ import './global.css';
 import './theme.css';
 import './controls.css';
 import './modals.css';
+import './feedback.css';
 
 const inter = Inter({
   subsets: ['latin'],

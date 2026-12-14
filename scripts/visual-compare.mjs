@@ -339,6 +339,30 @@ const COMPONENTS = {
     width: 375,
     height: 77,
   },
+  alerta: {
+    dir: 'l3-sobreposicoes',
+    image: 'l3-1-alerta-toast',
+    x: 73,
+    y: 153,
+    width: 1294,
+    height: 156,
+  },
+  'aviso-de-atualizacao': {
+    dir: 'l3-sobreposicoes',
+    image: 'l3-1-alerta-toast',
+    x: 420,
+    y: 389,
+    width: 600,
+    height: 110,
+  },
+  toast: {
+    dir: 'l3-sobreposicoes',
+    image: 'l3-1-alerta-toast',
+    x: 73,
+    y: 677,
+    width: 784,
+    height: 58,
+  },
 };
 // Cada componente do bloco, para achar o pior.
 const CELLS = ':scope > * > :not(form), :scope form > *';
