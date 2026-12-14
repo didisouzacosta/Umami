@@ -74,3 +74,35 @@
   align-items: start;
   padding: calc(var(--spacing) * 6);
 }
+
+.checkboxes,
+.switches {
+  display: grid;
+  width: max-content;
+  justify-items: start;
+  row-gap: calc(var(--spacing) * 5.5);
+  padding: calc(var(--spacing) * 6);
+}
+
+.checkboxes {
+  grid-template-columns: repeat(4, calc(var(--spacing) * 45));
+}
+
+.switches {
+  grid-template-columns: repeat(4, calc(var(--spacing) * 50));
+}
+
+/* O quadro mostra os segmentos soltos, sem o fundo do grupo; só o focado tem o dele. */
+.segments {
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(5, calc(var(--spacing) * 26));
+  justify-items: start;
+  gap: 0;
+  padding: calc(var(--spacing) * 6);
+  background: none;
+}
+
+.segments > [data-state="focus-visible"] {
+  background-color: var(--zen-interactive-bg);
+}

@@ -52,6 +52,8 @@ Quadros exportados da página **Componentes** do `design/umami-redesign.figcraft
 - **Anel de foco (vale para todos):** no FigCraft o primeiro efeito da lista fica por baixo. O anel é
   `accent` com spread 4 primeiro e `surface` com spread 2 por cima, o que deixa a folga de 2 px visível também nos
   componentes cheios. Os botões e botões de ícone foram corrigidos e os PNGs da L1.1 reexportados.
+- **No código (E0.3.3):** `src/app/controls.css`. No segmentado, a borda do selecionado não aumenta o segmento: a
+  largura é dividida entre todos, e o grupo fica com os mesmos 248 px. O slider ficou de fora (sai com o replay, UMI-43).
 
 ## L1.4 · Indicadores (aprovado em 2026-12-11)
 

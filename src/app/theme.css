@@ -24,6 +24,7 @@
   --ds-accent-text: #4c3ed6;
   --ds-backdrop: #03050a73;
   --ds-shadow-overlay: 0 16px 48px #0f121c2e;
+  --ds-shadow-control: 0 1px 2px #0f121c2e;
 
   /* Sombra: o zen usa uma só (menus e popovers) */
   --zen-shadow: var(--ds-shadow-overlay);
@@ -80,6 +81,7 @@
   --ds-accent-text: #a99ffa;
   --ds-backdrop: #03050aa6;
   --ds-shadow-overlay: 0 16px 48px #00000080;
+  --ds-shadow-control: 0 1px 2px #00000080;
 
   /* Sombra: o zen usa uma só (menus e popovers) */
   --zen-shadow: var(--ds-shadow-overlay);
