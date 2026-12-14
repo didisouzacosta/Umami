@@ -140,3 +140,38 @@
   flex-wrap: wrap;
   gap: calc(var(--spacing) * 3);
 }
+
+/* Quadro da L2.1: três cartões de 400 px sobre o fundo do app. */
+.panels {
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(3, calc(var(--spacing) * 100));
+  grid-auto-rows: calc(var(--spacing) * 67);
+  gap: calc(var(--spacing) * 6);
+  padding: calc(var(--spacing) * 6);
+  border-radius: var(--radius-lg);
+  background: var(--ds-canvas);
+}
+
+.content {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--zen-interactive-bg);
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-caption);
+}
+
+.metrics {
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(4, calc(var(--spacing) * 76.5));
+  gap: calc(var(--spacing) * 6);
+  padding: calc(var(--spacing) * 1);
+}
+
+.bars {
+  display: grid;
+  gap: calc(var(--spacing) * 6);
+}

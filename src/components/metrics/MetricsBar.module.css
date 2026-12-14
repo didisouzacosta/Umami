@@ -1,3 +1,13 @@
+.bar {
+  /* Recorta os cantos, e por isso aceitaria encolher numa coluna e cortar os valores. */
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface);
+}
+
 /*
  * Joined cells: every cell draws its right and bottom border, and the grid is pushed
  * out right and down by 1px so the outer container clips the last column's right edge

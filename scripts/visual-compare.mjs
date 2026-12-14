@@ -3,7 +3,7 @@
 // largura × tema precisa de 95% ou mais de pixels iguais. Suítes:
 //   - magic-link: login e Magic Link (UMI-4.5), em design/umi-4-magic-link/;
 //   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/;
-//   - componentes: a galeria (/galeria) contra os quadros da L1, em design/l1-componentes/. Mostra
+//   - componentes: a galeria (/galeria) contra os quadros da L1 e da L2, em design/. Mostra
 //     também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
 //   pnpm dev                                    # em outro terminal
@@ -230,7 +230,7 @@ const SUITES = {
   },
 };
 
-// Cada bloco da galeria (`data-gallery`) e onde ele fica no quadro da L1, sem a borda tracejada que
+// Cada bloco da galeria (`data-gallery`) e onde ele fica no quadro do layout, sem a borda tracejada que
 // o FigCraft desenha em volta do conjunto.
 const COMPONENTS = {
   botao: { image: 'l1-1-botao', x: 25, y: 79, width: 1056, height: 536 },
@@ -245,6 +245,16 @@ const COMPONENTS = {
   tag: { image: 'l1-4-indicadores', x: 25, y: 395, width: 264, height: 72 },
   'luz-de-status': { image: 'l1-4-indicadores', x: 25, y: 687, width: 800, height: 64 },
   avatar: { image: 'l1-4-indicadores', x: 25, y: 897, width: 172, height: 128 },
+  variacao: { image: 'l1-4-indicadores', x: 25, y: 181, width: 496, height: 68 },
+  cartao: { dir: 'l2-superficies', image: 'l2-1-cartoes', x: 24, y: 96, width: 1296, height: 316 },
+  'cartao-de-metrica': {
+    dir: 'l2-superficies',
+    image: 'l2-1-cartoes',
+    x: 20,
+    y: 552,
+    width: 1304,
+    height: 142,
+  },
 };
 // Cada componente do bloco, para achar o pior.
 const CELLS = ':scope > * > :not(form), :scope form > *';
@@ -280,6 +290,8 @@ const FORCED_FIELD_STATES = [
   ['[data-state="hover"] :is([data-slot="checkbox"], [data-slot="switch"])', 'hover'],
   ['[data-state="focus"] :is([data-slot="checkbox"], [data-slot="switch"])', 'focus-visible'],
   ['[data-state="hover"] [data-slot="tag"]', 'hover'],
+  ['[data-state="hover"] > [role="button"]', 'hover'],
+  ['[data-state="focus"] > [role="button"]', 'focus-visible'],
 ];
 
 // Força os estados pelo protocolo do navegador, todos ao mesmo tempo.
@@ -343,7 +355,7 @@ async function compareComponents(browser, theme) {
 
   const rows = [];
 
-  for (const [name, { image, ...frame }] of components) {
+  for (const [name, { dir = 'l1-componentes', image, ...frame }] of components) {
     const key = `${name}-${theme}`;
     const block = page.locator(`[data-gallery="${name}"]`);
     const origin = await block.boundingBox();
@@ -374,9 +386,7 @@ async function compareComponents(browser, theme) {
     });
     const actual = PNG.sync.read(shot);
     const expected = cropPng(
-      PNG.sync.read(
-        readFileSync(join(root, 'design/l1-componentes', `${image}-${THEME_SUFFIX[theme]}.png`)),
-      ),
+      PNG.sync.read(readFileSync(join(root, 'design', dir, `${image}-${THEME_SUFFIX[theme]}.png`))),
       frame,
     );
     writeFileSync(file, PNG.sync.write(actual));

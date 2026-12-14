@@ -1,33 +1,88 @@
+.bordered {
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+  min-width: 0;
+}
+
+.label {
+  min-width: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-caption);
+  font-weight: var(--ds-text-caption--font-weight);
+  line-height: var(--ds-text-caption--line-height);
+  overflow-wrap: anywhere;
+}
+
+.value {
+  min-width: 0;
+  font-size: var(--ds-text-metric);
+  font-weight: 600;
+  letter-spacing: var(--ds-text-metric--letter-spacing);
+  line-height: var(--ds-text-metric--line-height);
+  overflow-wrap: anywhere;
+}
+
+/* O botão da dica não deixa a linha do rótulo mais alta que a dos cartões sem dica. */
+.tooltip {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 0;
+  /* Desconta a folga do botão: o ícone fica a 4 px do rótulo. */
+  margin-inline: calc(var(--spacing) * -2);
+  color: var(--zen-fg-muted);
+}
+
 .clickable {
   cursor: pointer;
   transition:
-    box-shadow 0.2s ease,
-    background-color 0.2s ease;
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
-.clickable:focus-visible {
-  outline: 2px solid var(--zen-fg);
-  outline-offset: -2px;
-}
-
-/* Standalone card: outline ring on hover and selection. */
-.bordered:hover,
-.bordered.selected {
-  box-shadow: 0 0 0 1px var(--zen-fg);
-}
-
-/* Inside a joined MetricsBar the bar clips outer rings, so highlight the cell instead. */
-.clickable:not(.bordered):hover {
+.clickable:hover {
   background-color: var(--zen-interactive-bg);
 }
 
-.clickable:not(.bordered).selected {
-  box-shadow: inset 0 -2px 0 var(--zen-primary);
+.clickable.selected {
+  background-color: var(--ds-accent-subtle);
 }
 
-/* Keep the info button from making the label row taller than cards without one. */
-.tooltip {
-  display: flex;
-  align-items: center;
-  height: 0;
+.selected .label,
+.selected .tooltip {
+  color: var(--ds-accent-text);
+}
+
+/* Na barra a borda é a divisória, que não muda: só o cartão solto muda a dele. */
+.bordered.clickable:hover {
+  border-color: var(--zen-border-strong);
+}
+
+.bordered.clickable.selected {
+  border-color: var(--zen-primary);
+}
+
+/* A barra recorta o que passa dela: o anel fica por dentro. */
+.clickable:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--zen-focus-ring);
+}
+
+.bordered.clickable:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clickable {
+    transition: none;
+  }
 }
