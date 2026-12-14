@@ -64,6 +64,7 @@ import {
   PainelInferiorNaTelaSection,
   PainelInferiorSection,
 } from './modais';
+import { PeriodoCompactoSection, PeriodoNaTelaSection, PeriodoSection } from './periodo';
 import { CheckboxSection, SegmentadoSection, SegmentoSection, SwitchSection } from './selecao';
 import {
   CartaoDeLinhaSection,
@@ -305,6 +306,15 @@ export function Galeria() {
       </Section>
       <Section id="mapa-ao-vivo" title="Mapa com ponteiro, toque e sem dados">
         <MapaAoVivoSection />
+      </Section>
+      <Section id="periodo" title="Seletor de período">
+        <PeriodoSection />
+      </Section>
+      <Section id="periodo-compacto" title="Seletor de período no celular">
+        <PeriodoCompactoSection />
+      </Section>
+      <Section id="periodo-na-tela" title="Seletor de período na tela">
+        <PeriodoNaTelaSection />
       </Section>
     </main>
   );

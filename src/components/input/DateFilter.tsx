@@ -1,10 +1,22 @@
-import { Dialog, ListItem, ListSeparator, Modal, Select, type SelectProps } from '@umami/react-zen';
+import {
+  Dialog,
+  Icon,
+  ListItem,
+  ListSeparator,
+  Modal,
+  Select,
+  type SelectProps,
+} from '@umami/react-zen';
 import { Fragment, type Key, useState } from 'react';
 import { ControlledDialog } from '@/components/common/ControlledDialog';
-import { DateDisplay } from '@/components/common/DateDisplay';
-import { useMessages, useMobile } from '@/components/hooks';
+import { useLocale, useMessages, useMobile } from '@/components/hooks';
+import { Calendar } from '@/components/icons';
 import { DatePickerForm } from '@/components/metrics/DatePickerForm';
 import { getMaxSelectableDate, parseDateRange } from '@/lib/date';
+import { getPeriodLabel } from '@/lib/period';
+import styles from './DateFilter.module.css';
+
+const classNames = (...names: unknown[]) => names.filter(Boolean).join(' ');
 
 export interface DateFilterProps extends Omit<SelectProps, 'value' | 'onChange'> {
   value?: string;
@@ -12,6 +24,10 @@ export interface DateFilterProps extends Omit<SelectProps, 'value' | 'onChange'>
   showAllTime?: boolean;
   renderDate?: boolean;
   placement?: any;
+  /** O fuso do período. Só o grupo unido do painel o mostra, com o calendário. */
+  timezone?: string;
+  /** Faz parte do grupo unido do painel, e não de um formulário. */
+  isGrouped?: boolean;
 }
 
 export function DateFilter({
@@ -20,9 +36,15 @@ export function DateFilter({
   showAllTime,
   renderDate,
   placement = 'bottom',
+  timezone,
+  isGrouped,
+  className,
+  buttonProps,
+  popoverProps,
   ...props
 }: DateFilterProps) {
   const { t, labels } = useMessages();
+  const { locale } = useLocale();
   const [showPicker, setShowPicker] = useState(false);
   const { startDate, endDate } = parseDateRange(value) || {};
   const { isMobile } = useMobile();
@@ -93,10 +115,28 @@ export function DateFilter({
   };
 
   const renderValue = ({ defaultChildren }) => {
-    return (value?.startsWith('range') || renderDate) && startDate && endDate ? (
-      <DateDisplay startDate={startDate} endDate={endDate} />
-    ) : (
-      defaultChildren
+    const label =
+      ((value?.startsWith('range') || renderDate) && getPeriodLabel(startDate, endDate, locale)) ||
+      defaultChildren;
+
+    if (!isGrouped) {
+      return label;
+    }
+
+    return (
+      <>
+        <Icon className={styles.icon}>
+          <Calendar />
+        </Icon>
+        <span className={styles.value}>
+          <span className={styles.label}>{label}</span>
+          {timezone && (
+            <span className={styles.timezone} dir="ltr">
+              {timezone}
+            </span>
+          )}
+        </span>
+      </>
     );
   };
 
@@ -108,11 +148,19 @@ export function DateFilter({
     <>
       <Select
         {...props}
+        className={classNames(isGrouped && styles.period, className)}
+        buttonProps={{
+          ...buttonProps,
+          className: classNames(isGrouped && styles.trigger, buttonProps?.className),
+        }}
         value={selectedValue}
         placeholder={t(labels.selectDate)}
         onChange={handleChange}
         renderValue={renderValue}
         popoverProps={{
+          sideOffset: isGrouped ? 8 : 4,
+          ...popoverProps,
+          className: classNames(styles.list, isGrouped && styles.periods),
           side: side as any,
           align: (align === 'top' ? 'start' : align === 'bottom' ? 'end' : align) as any,
           style: isMobile

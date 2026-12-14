@@ -86,6 +86,16 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
   - no rodapé, Redefinir, Cancelar e Aplicar;
   - componente novo "Linha de filtro";
   - no celular, tela cheia com o botão + e o operador e o valor empilhados; as abas viram um Select de largura toda.
+- **No código (E0.6.5, UMR-157):**
+  - o grupo unido é o `PeriodGroup` e a comparação é o `PeriodCompare`, em `src/components/input/WebsiteDateFilter.tsx`;
+    o visual está em `src/components/input/DateFilter.module.css`;
+  - o grupo só existe no painel do site, do link e do pixel. Em Preferências e na coorte, o `DateFilter` é um campo
+    comum, sem calendário e sem fuso; na retenção, o `MonthSelect` são dois campos, mês e ano;
+  - o fuso ("GMT−3"), as datas, as setas e o que muda na URL são funções de `src/lib/period.ts`;
+  - no celular, o grupo ocupa a linha toda. O fuso some quando não cabe, e o rótulo nunca é cortado: ele quebra
+    entre as datas;
+  - a lista abre a 8 px do grupo, com 240 px. Abaixo de 1024 px, ela ocupa a tela toda;
+  - o modal de período personalizado fica para a E0.6.6 (UMR-158), e os chips para a E0.6.7 em diante.
 
 ## L4.3 · Mapa, métricas e online
 
