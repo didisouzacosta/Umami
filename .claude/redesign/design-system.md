@@ -437,6 +437,16 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
 - **Tooltip dos gráficos (E0.6.1):** `ChartTooltip` é o único. Cartão `raised`, borda, raio 10, recuo 8/12 e sombra de
   sobreposição. Título em caption `fg-muted` e uma linha com o ponto de 8 px e o valor em 13 px. Fica a 12 px do cursor,
   e nome longo quebra linha. `ChartTooltipCard` é o cartão sem posição, usado na galeria.
+- **Modal (E0.5.3):** `components/ds/Modal`, usado por todo `DialogButton`. `size`: P 400, M 600, G 800 (o padrão) e `full`
+  até 1320; nunca largura ou altura soltas. No celular (menos de 768 px), P e M viram painel inferior e G e `full` ocupam
+  a tela; `fillPhone` força a tela cheia da L4.2, com 16 de margem. `headerAction` põe um controle antes do × e
+  `ModalFooter` prende os botões embaixo, com `start` para o da esquerda. `isRequired` tira o × e qualquer saída.
+- **Modal enviando (E0.5.3):** `isSending` ou, dentro do formulário, `useModalSending(isPending)`. Corre a barra de 2 px e
+  Esc, × e clique fora param de fechar; o `close` do conteúdo continua fechando. Regras em `src/lib/modal.ts`.
+- **Barra de progresso (E0.5.3):** `components/ds/ProgressBar`. Com `value` (0 a 100) mostra o andamento; sem ele, corre.
+  `thin` é a de 2 px. Com `prefers-reduced-motion`, pulsa em vez de correr.
+- **Modais montados à mão (E0.5.3):** os que ainda usam o `Modal` e o `Dialog` do zen ganham só a moldura e o fundo, em
+  `src/app/modals.css`, até passarem para o `components/ds/Modal`.
 - **Cabeçalho de página (E0.3.5):** com `inlineActions`, o `PageHeader` põe a ação na linha do título em qualquer
   largura, com o `label` (o "online" do site) acima dele. Vale para o site e para as listas com um botão só. Sem a
   prop, as ações descem para a linha de baixo no celular (Link, Pixel, Quadro e Equipes, que têm mais de uma).
