@@ -32,6 +32,7 @@ import {
   ConfirmacaoSection,
 } from './confirmacoes';
 import { ErroSection, EstadosVaziosSection, SkeletonSection } from './estados';
+import { ChipsLongosSection, ChipsNoCelularSection, ChipsSection } from './filtros';
 import styles from './galeria.module.css';
 import {
   ComparacaoSection,
@@ -330,6 +331,15 @@ export function Galeria() {
       </Section>
       <Section id="estados-do-grafico" title="Gráfico carregando e vazio">
         <EstadosDoGraficoSection />
+      </Section>
+      <Section id="chips-de-filtro" title="Chips de filtro">
+        <ChipsSection />
+      </Section>
+      <Section id="chips-de-filtro-no-celular" title="Chips de filtro no celular">
+        <ChipsNoCelularSection />
+      </Section>
+      <Section id="chips-de-filtro-longos" title="Chips com texto longo e Excluir rejeição">
+        <ChipsLongosSection />
       </Section>
       <Section id="series" title="Treze séries, texto longo e tema ao vivo">
         <SeriesSection />

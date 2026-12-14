@@ -40,6 +40,7 @@ export const labels: Record<string, string> = {
   teamName: 'label.team-name',
   regenerate: 'label.regenerate',
   remove: 'label.remove',
+  removeFilter: 'label.remove-filter',
   join: 'label.join',
   createTeam: 'label.create-team',
   joinTeam: 'label.join-team',

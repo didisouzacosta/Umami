@@ -1,7 +1,8 @@
-import { Button, Dialog, Icon, Modal, Row, Text, Tooltip, TooltipTrigger } from '@umami/react-zen';
+import { Dialog, Modal } from '@umami/react-zen';
 import { useState } from 'react';
 import { SegmentEditForm } from '@/app/(main)/websites/[websiteId]/segments/SegmentEditForm';
 import { ControlledDialog } from '@/components/common/ControlledDialog';
+import { FilterChip, FilterChipAction, FilterChipBar } from '@/components/ds/FilterChip';
 import {
   useFilters,
   useFormat,
@@ -12,17 +13,18 @@ import {
 } from '@/components/hooks';
 import { Bookmark, X } from '@/components/icons';
 import {
+  clearFilterParams,
+  hasActiveFilters,
   isSearchOperator,
-  serializeSessionPropertyFilters,
-  serializeUniversalEventPropertyFilters,
+  removePropertyFilterParams,
 } from '@/lib/params';
 
 export function FilterBar({ websiteId }: { websiteId?: string }) {
   const { t, labels } = useMessages();
   const { isMobile } = useMobile();
   const { formatValue } = useFormat();
-  const { router, pathname, updateParams, replaceParams, query } = useNavigation();
-  const { segment, cohort } = query;
+  const { router, pathname, updateParams, query } = useNavigation();
+  const { segment, cohort, excludeBounce } = query;
   const { filters, eventPropertyFilters, sessionPropertyFilters, operatorLabels } = useFilters();
   const { data, isLoading } = useWebsiteSegmentQuery(websiteId, segment || cohort);
   const [showSaveSegment, setShowSaveSegment] = useState(false);
@@ -34,226 +36,126 @@ export function FilterBar({ websiteId }: { websiteId?: string }) {
     !cohort &&
     !pathname.includes('/share');
 
-  const handleCloseFilter = (param: string) => {
+  const handleRemove = (param: string) => {
     router.push(updateParams({ [param]: undefined }));
   };
 
-  const handleResetFilter = () => {
-    router.push(replaceParams());
+  const handlePropertyFilterRemove = (prefix: 'epf' | 'spf', index: number) => {
+    router.push(updateParams(removePropertyFilterParams(query, prefix, index)));
   };
 
-  const handleSessionPropertyFilterRemove = (index: number) => {
-    const clearedSessionPropertyFilters = Object.fromEntries(
-      Object.keys(query)
-        .filter(key => /^spf\d+$/.test(key))
-        .map(key => [key, undefined]),
-    );
-    const nextSessionPropertyFilters = sessionPropertyFilters.filter((_, i) => i !== index);
-
-    router.push(
-      updateParams({
-        ...clearedSessionPropertyFilters,
-        ...serializeSessionPropertyFilters(nextSessionPropertyFilters),
-      }),
-    );
+  const handleClearAll = () => {
+    router.push(updateParams(clearFilterParams(query)));
   };
 
-  const handleEventPropertyFilterRemove = (index: number) => {
-    const clearedEventPropertyFilters = Object.fromEntries(
-      Object.keys(query)
-        .filter(key => /^epf\d+$/.test(key))
-        .map(key => [key, undefined]),
-    );
-    const nextEventPropertyFilters = eventPropertyFilters.filter((_, i) => i !== index);
-
-    router.push(
-      updateParams({
-        ...clearedEventPropertyFilters,
-        ...serializeUniversalEventPropertyFilters(nextEventPropertyFilters),
-      }),
-    );
-  };
-
-  const handleSegmentRemove = (type: string) => {
-    router.push(updateParams({ [type]: undefined }));
-  };
-
-  if (
-    !filters.length &&
-    !eventPropertyFilters.length &&
-    !sessionPropertyFilters.length &&
-    !segment &&
-    !cohort
-  ) {
+  if (!hasActiveFilters(query, filters, eventPropertyFilters, sessionPropertyFilters)) {
     return null;
   }
 
   return (
-    <Row
-      gap
-      alignItems="center"
-      justifyContent="space-between"
-      padding="2"
-      backgroundColor="surface-sunken"
-      wrap="wrap"
-    >
-      <Row alignItems="center" gap="2" wrap="wrap" width={{ base: '100%', md: 'auto' }}>
+    <>
+      <FilterChipBar
+        actions={
+          <>
+            {canSaveSegment && (
+              <FilterChipAction
+                label={t(labels.saveSegment)}
+                icon={<Bookmark />}
+                onPress={() => setShowSaveSegment(true)}
+              />
+            )}
+            <FilterChipAction label={t(labels.clearAll)} icon={<X />} onPress={handleClearAll} />
+          </>
+        }
+      >
         {segment && !isLoading && (
-          <FilterItem
-            name="segment"
+          <FilterChip
             label={t(labels.segment)}
+            operator="·"
             value={data?.name || segment}
-            operator={operatorLabels.eq}
-            onRemove={() => handleSegmentRemove('segment')}
+            onRemove={() => handleRemove('segment')}
           />
         )}
         {cohort && !isLoading && (
-          <FilterItem
-            name="cohort"
+          <FilterChip
             label={t(labels.cohort)}
+            operator="·"
             value={data?.name || cohort}
-            operator={operatorLabels.eq}
-            onRemove={() => handleSegmentRemove('cohort')}
+            onRemove={() => handleRemove('cohort')}
           />
         )}
-        {filters.map(filter => {
-          const { name, type, label, operator, value } = filter;
-          const paramValue = isSearchOperator(operator)
-            ? value
-            : String(value)
-                .split(',')
-                .map(v => formatValue(v, type || name))
-                .join(', ');
-
-          return (
-            <FilterItem
-              key={name}
-              name={name}
-              label={label}
-              operator={operatorLabels[operator]}
-              value={paramValue}
-              onRemove={(name: string) => handleCloseFilter(name)}
-            />
-          );
-        })}
+        {filters.map(({ name, type, label, operator, value }) => (
+          <FilterChip
+            key={name}
+            label={label}
+            operator={operatorLabels[operator]}
+            value={
+              isSearchOperator(operator)
+                ? value
+                : String(value)
+                    .split(',')
+                    .map(v => formatValue(v, type || name))
+                    .join(', ')
+            }
+            onRemove={() => handleRemove(name)}
+          />
+        ))}
         {eventPropertyFilters.map((filter, index) => (
-          <FilterItem
+          <FilterChip
             key={`epf${index}`}
-            name={`epf${index}`}
             label={`${t(labels.eventProperties)}: ${filter.propertyName}`}
             operator={operatorLabels[filter.operator]}
             value={filter.value}
-            onRemove={() => handleEventPropertyFilterRemove(index)}
+            onRemove={() => handlePropertyFilterRemove('epf', index)}
           />
         ))}
         {sessionPropertyFilters.map((filter, index) => (
-          <FilterItem
+          <FilterChip
             key={`spf${index}`}
-            name={`spf${index}`}
             label={`${t(labels.sessionData)}: ${filter.propertyName}`}
             operator={operatorLabels[filter.operator]}
             value={filter.value}
-            onRemove={() => handleSessionPropertyFilterRemove(index)}
+            onRemove={() => handlePropertyFilterRemove('spf', index)}
           />
         ))}
-      </Row>
-      <Row alignItems="center">
-        {canSaveSegment && (
-          <TooltipTrigger delay={0}>
-            <Button
-              variant="zero"
-              aria-label={t(labels.saveSegment)}
-              onPress={() => setShowSaveSegment(true)}
-            >
-              <Icon>
-                <Bookmark />
-              </Icon>
-            </Button>
-            <Tooltip>
-              <Text>{t(labels.saveSegment)}</Text>
-            </Tooltip>
-          </TooltipTrigger>
+        {excludeBounce && (
+          <FilterChip
+            label={t(labels.excludeBounce)}
+            onRemove={() => handleRemove('excludeBounce')}
+          />
         )}
-        {/* Controlled rather than a DialogTrigger: TooltipTrigger does not forward the trigger's click handler. */}
-        <ControlledDialog>
-          <Modal
-            placement={isMobile ? 'fullscreen' : 'center'}
-            isOpen={showSaveSegment}
-            onOpenChange={setShowSaveSegment}
+      </FilterChipBar>
+      {/* Controlled rather than a DialogTrigger: TooltipTrigger does not forward the trigger's click handler. */}
+      <ControlledDialog>
+        <Modal
+          placement={isMobile ? 'fullscreen' : 'center'}
+          isOpen={showSaveSegment}
+          onOpenChange={setShowSaveSegment}
+        >
+          <Dialog
+            title={t(labels.segment)}
+            style={{
+              width: isMobile ? '100%' : '800px',
+              height: isMobile ? '100%' : undefined,
+              minHeight: 300,
+              maxHeight: isMobile ? '100%' : 'calc(100dvh - 40px)',
+              overflowY: 'auto',
+              padding: '32px',
+            }}
           >
-            <Dialog
-              title={t(labels.segment)}
-              style={{
-                width: isMobile ? '100%' : '800px',
-                height: isMobile ? '100%' : undefined,
-                minHeight: 300,
-                maxHeight: isMobile ? '100%' : 'calc(100dvh - 40px)',
-                overflowY: 'auto',
-                padding: '32px',
-              }}
-            >
-              {({ close }) => {
-                return (
-                  <SegmentEditForm
-                    websiteId={websiteId}
-                    onClose={close}
-                    filters={filters}
-                    sessionPropertyFilters={sessionPropertyFilters}
-                  />
-                );
-              }}
-            </Dialog>
-          </Modal>
-        </ControlledDialog>
-        <TooltipTrigger delay={0}>
-          <Button variant="zero" onPress={handleResetFilter}>
-            <Icon>
-              <X />
-            </Icon>
-          </Button>
-          <Tooltip>
-            <Text>{t(labels.clearAll)}</Text>
-          </Tooltip>
-        </TooltipTrigger>
-      </Row>
-    </Row>
+            {({ close }) => {
+              return (
+                <SegmentEditForm
+                  websiteId={websiteId}
+                  onClose={close}
+                  filters={filters}
+                  sessionPropertyFilters={sessionPropertyFilters}
+                />
+              );
+            }}
+          </Dialog>
+        </Modal>
+      </ControlledDialog>
+    </>
   );
 }
-
-const FilterItem = ({ name, label, operator, value, onRemove }) => {
-  return (
-    <Row
-      border
-      padding="2"
-      color
-      backgroundColor
-      borderRadius
-      alignItems="center"
-      justifyContent="space-between"
-      theme="dark"
-    >
-      <Row alignItems="center" gap="4">
-        <Row
-          alignItems="center"
-          gap="2"
-          style={{ maxWidth: 'min(500px, calc(100vw - 10rem))', minWidth: 0, overflow: 'hidden' }}
-        >
-          <Text color="primary" weight="bold">
-            {label}
-          </Text>
-          <Text color="muted">{operator}</Text>
-          <Text
-            color="primary"
-            weight="bold"
-            style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
-          >
-            {value}
-          </Text>
-        </Row>
-        <Icon onClick={() => onRemove(name)} size="xs" style={{ cursor: 'pointer' }}>
-          <X />
-        </Icon>
-      </Row>
-    </Row>
-  );
-};

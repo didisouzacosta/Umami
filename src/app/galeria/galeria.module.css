@@ -710,3 +710,37 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: calc(var(--spacing) * 6);
 }
+
+/* Chips de filtro (L4.2): as ações terminam 4 px antes da dica, que fica parada como no quadro. */
+.filterChips {
+  position: relative;
+  width: calc(var(--spacing) * 323.5);
+  height: calc(var(--spacing) * 16);
+}
+
+.filterChips > [data-slot="tooltip"] {
+  position: absolute;
+  inset-block-start: calc(var(--spacing) * 10);
+  inset-inline-end: calc(var(--spacing) * -1);
+  width: max-content;
+}
+
+/* Em 375, a lista ocupa a largura do conteúdo, e a barra continua na coluna do celular. */
+.filterChipsPhone {
+  width: calc(var(--spacing) * 85.25);
+  background-color: var(--ds-canvas);
+}
+
+.filterChipsPhone > div {
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+}
+
+.filterChipsPhone > div > ul {
+  flex: none;
+  padding-block: 0;
+}
+
+.filterChipsPhone > div > :last-child {
+  align-self: flex-end;
+}
