@@ -1,10 +1,7 @@
 import {
   Button,
   Column,
-  Dialog,
-  Heading,
   Icon,
-  Modal,
   Row,
   Tab,
   TabList,
@@ -15,9 +12,9 @@ import {
   TooltipTrigger,
 } from '@umami/react-zen';
 import { useState } from 'react';
-import { ControlledDialog } from '@/components/common/ControlledDialog';
+import { Modal } from '@/components/ds/Modal';
 import { useGoalChartQuery, useGoalSummaryQuery, useMessages } from '@/components/hooks';
-import { File, Maximize, X } from '@/components/icons';
+import { File, Maximize } from '@/components/icons';
 import { MetricCard } from '@/components/metrics/MetricCard';
 import { MetricsBar } from '@/components/metrics/MetricsBar';
 import { Lightning } from '@/components/svg';
@@ -50,29 +47,14 @@ export function GoalMaximizeButton(props: GoalViewProps) {
         </Button>
         <Tooltip>{t(labels.maximize)}</Tooltip>
       </TooltipTrigger>
-      <ControlledDialog>
-        <Modal isOpen={isOpen} onOpenChange={setIsOpen} placement="fullscreen">
-          <Dialog
-            aria-label={props.name}
-            style={{ width: '100%', height: '100%', padding: '32px', overflowY: 'auto' }}
-          >
-            <GoalExpandedView {...props} onClose={() => setIsOpen(false)} />
-          </Dialog>
-        </Modal>
-      </ControlledDialog>
+      <Modal title={props.name} size="full" isOpen={isOpen} onOpenChange={setIsOpen}>
+        <GoalExpandedView {...props} />
+      </Modal>
     </>
   );
 }
 
-function GoalExpandedView({
-  websiteId,
-  id,
-  name,
-  type,
-  value,
-  data,
-  onClose,
-}: GoalViewProps & { onClose: () => void }) {
+function GoalExpandedView({ websiteId, id, type, value, data }: GoalViewProps) {
   const { t, labels } = useMessages();
   const { data: summary } = useGoalSummaryQuery({ websiteId, id });
   const num = Number(data.num) || 0;
@@ -81,23 +63,13 @@ function GoalExpandedView({
 
   return (
     <Column gap="6">
-      <Row justifyContent="space-between" alignItems="center" gap>
-        <Column gap="2" minWidth="0">
-          <Heading size="2xl">{name}</Heading>
-          <Row alignItems="center" gap="2" minWidth="0">
-            <Icon size="sm" color="muted">
-              {type === 'path' ? <File /> : <Lightning />}
-            </Icon>
-            <Text color="muted" truncate title={value}>
-              {value}
-            </Text>
-          </Row>
-        </Column>
-        <Button size="sm" variant="quiet" onPress={onClose} aria-label={t(labels.close)}>
-          <Icon>
-            <X />
-          </Icon>
-        </Button>
+      <Row alignItems="center" gap="2" minWidth="0">
+        <Icon size="sm" color="muted">
+          {type === 'path' ? <File /> : <Lightning />}
+        </Icon>
+        <Text color="muted" truncate title={value}>
+          {value}
+        </Text>
       </Row>
       {/* Two per row until there is room for every card's large value on one row. */}
       <MetricsBar columns={{ base: 'repeat(2, 1fr)', xl: `repeat(${cardCount}, 1fr)` }}>

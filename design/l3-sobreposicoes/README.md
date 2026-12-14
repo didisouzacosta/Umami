@@ -95,6 +95,14 @@ Todas são `raised`, com a sombra `shadow-overlay`.
 - **No código (E0.5.4):** `components/ds/Confirmation.tsx`: `Confirmation` é a moldura (P, sem ×, `isDanger` para a
   destrutiva) e `ConfirmationForm`, o conteúdo, com `confirmationValue` para digitar. As regras do botão estão em
   `lib/confirmation.ts`. Os textos continuam os de antes; os do quadro entram com cada tela (L7 a L11).
+- **No código (E0.5.6, UMR-152):**
+  - **Tela cheia** (`size="full"`): sessão, perfil da sessão, replay, visão expandida, funil e meta expandidos, páginas
+    do mapa de calor e o seletor de componente do quadro. O × é só o do cabeçalho.
+  - O seletor de componente é o único com botões: eles ficam no rodapé preso. No celular, as três colunas dele ficam uma
+    embaixo da outra.
+  - O replay de celular também abre em 1320, com o player no centro (antes, o modal encolhia para 900).
+  - **2FA:** configurar G, códigos de backup M e desativar P. O exigido e os códigos são obrigatórios: sem × e sem saída.
+    No opcional, Esc, × e clique fora fazem o mesmo que Cancelar.
 
 ## L3.3 · Menu, tooltip, popover e gaveta (aprovada)
 

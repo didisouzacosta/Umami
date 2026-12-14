@@ -1,16 +1,12 @@
 'use client';
 import { useQueryClient } from '@tanstack/react-query';
 import {
-  Alert,
-  AlertTitle,
-  Box,
   Button,
   Code,
   Column,
-  Dialog,
   Icon,
   Image,
-  Modal,
+  LoadingButton,
   Row,
   Tag,
   TagGroup,
@@ -18,8 +14,9 @@ import {
 } from '@umami/react-zen';
 import { LucideCopy } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
-import { ControlledDialog } from '@/components/common/ControlledDialog';
 import { OtpInput } from '@/components/common/OtpInput';
+import { Alert } from '@/components/ds/Alert';
+import { Modal, ModalFooter } from '@/components/ds/Modal';
 import { useMessages, useUpdateQuery } from '@/components/hooks';
 import styles from './TwoFactorSetupModal.module.css';
 import { TwoFactorSuccessModal } from './TwoFactorSuccessModal';
@@ -53,10 +50,12 @@ function Step({
 
 interface TwoFactorSetupModalProps {
   required: boolean;
+  /** Do envio do código até os códigos de backup serem fechados, o modal não pode sair da tela. */
+  onHoldChange?: (isHeld: boolean) => void;
   onClose?: () => void;
 }
 
-export function TwoFactorSetupModal({ required, onClose }: TwoFactorSetupModalProps) {
+export function TwoFactorSetupModal({ required, onHoldChange, onClose }: TwoFactorSetupModalProps) {
   const { t, labels, messages, getErrorMessage } = useMessages();
   const [qrCodeDataUrl, setQrCodeDataUrl] = useState<string | null>(null);
   const [manualKey, setManualKey] = useState<string | null>(null);
@@ -87,10 +86,12 @@ export function TwoFactorSetupModal({ required, onClose }: TwoFactorSetupModalPr
     const token = value ?? otpValue;
     if (token.length !== 6) return;
     setError(null);
+    onHoldChange?.(true);
     try {
       const data: any = await confirm({ token });
       setBackupCodes(data.backupCodes);
     } catch (err: any) {
+      onHoldChange?.(false);
       setOtpValue('');
       setError(getErrorMessage(err) || t(messages.error));
     }
@@ -121,100 +122,91 @@ export function TwoFactorSetupModal({ required, onClose }: TwoFactorSetupModalPr
     );
   }
 
-  const preventDismiss = required ? () => {} : undefined;
-
   return (
-    <ControlledDialog>
-      <Modal isOpen={true} onOpenChange={preventDismiss}>
-        <Dialog title={t(labels.twoFactorSetupTitle)} className={styles.twoFactorSetupModal}>
-          {() => (
-            <Column gap="9">
-              <Text>
-                {required && `${t(messages.twoFactorSetupRequiredDescription)} `}
-                {t(messages.twoFactorSetupDescription)}
-              </Text>
+    <Modal
+      title={t(labels.twoFactorSetupTitle)}
+      size="G"
+      isOpen
+      onOpenChange={isOpen => !isOpen && handleCancel()}
+      isRequired={required}
+      isSending={isConfirming}
+      bodyClassName={styles.body}
+    >
+      <Text>
+        {required && `${t(messages.twoFactorSetupRequiredDescription)} `}
+        {t(messages.twoFactorSetupDescription)}
+      </Text>
 
-              {/* Step 1 - Scan QR Code */}
-              <Step
-                tag={t(labels.twoFactorStep1)}
-                title={t(labels.twoFactorScanQr)}
-                details={t(messages.twoFactorStep1Description)}
-              >
-                <Box padding="2" shadow="lg" borderRadius="lg" border width="fit">
-                  <Row alignItems="center" gap="2">
-                    {qrCodeDataUrl && (
-                      <Image
-                        src={qrCodeDataUrl}
-                        alt="QR code"
-                        className={styles.qrCodeImage}
-                        borderRadius="lg"
-                      />
-                    )}
-                    <Column>
-                      <Text weight="bold">{t(labels.twoFactorCantScan)}</Text>
-                      <Column gap="2">
-                        <Text size="sm">{t(labels.twoFactorManualEntry)}</Text>
-                        <Code>{manualKey}</Code>
-                        <div>
-                          <Button variant="outline" onPress={handleCopy}>
-                            <Icon size="sm">
-                              <LucideCopy />
-                            </Icon>
-                            {copied ? t(labels.twoFactorCodeCopied) : t(labels.twoFactorCopyCode)}
-                          </Button>
-                        </div>
-                      </Column>
-                    </Column>
-                  </Row>
-                </Box>
-              </Step>
-
-              {/* Step 2 - Enter Verification Code */}
-              <Step
-                tag={t(labels.twoFactorStep2)}
-                title={t(labels.twoFactorGetCode)}
-                details={t(messages.twoFactorStep2Description)}
-              >
-                <Column gap="3.5">
-                  <Text size="sm" weight="bold">
-                    {t(labels.twoFactorEnterCode)}
-                  </Text>
-                  <OtpInput
-                    value={otpValue}
-                    onChange={val => {
-                      setOtpValue(val);
-                      if (error) setError(null);
-                    }}
-                    onComplete={handleConfirm}
-                    readOnly={isConfirming}
-                  />
-                </Column>
-              </Step>
-
-              {error && (
-                <Alert variant="danger">
-                  <AlertTitle>{error}</AlertTitle>
-                </Alert>
-              )}
-
-              <Row gap="2" justifyContent="flex-end">
-                {!required && (
-                  <Button variant="outline" onPress={handleCancel} isDisabled={isConfirming}>
-                    {t(labels.cancel)}
-                  </Button>
-                )}
-                <Button
-                  variant="primary"
-                  onPress={() => handleConfirm()}
-                  isDisabled={otpValue.length !== 6 || isConfirming || !!error}
-                >
-                  {t(labels.confirm)}
-                </Button>
-              </Row>
-            </Column>
+      {/* Step 1 - Scan QR Code */}
+      <Step
+        tag={t(labels.twoFactorStep1)}
+        title={t(labels.twoFactorScanQr)}
+        details={t(messages.twoFactorStep1Description)}
+      >
+        <div className={styles.keyCard}>
+          {qrCodeDataUrl && (
+            <Image
+              src={qrCodeDataUrl}
+              alt="QR code"
+              className={styles.qrCodeImage}
+              borderRadius="lg"
+            />
           )}
-        </Dialog>
-      </Modal>
-    </ControlledDialog>
+          <Column gap="2" minWidth="0">
+            <Text weight="bold">{t(labels.twoFactorCantScan)}</Text>
+            <Text size="sm">{t(labels.twoFactorManualEntry)}</Text>
+            <Code className={styles.manualKey}>{manualKey}</Code>
+            <div>
+              <Button variant="outline" onPress={handleCopy}>
+                <Icon size="sm">
+                  <LucideCopy />
+                </Icon>
+                {copied ? t(labels.twoFactorCodeCopied) : t(labels.twoFactorCopyCode)}
+              </Button>
+            </div>
+          </Column>
+        </div>
+      </Step>
+
+      {/* Step 2 - Enter Verification Code */}
+      <Step
+        tag={t(labels.twoFactorStep2)}
+        title={t(labels.twoFactorGetCode)}
+        details={t(messages.twoFactorStep2Description)}
+      >
+        <Column gap="3.5">
+          <Text size="sm" weight="bold">
+            {t(labels.twoFactorEnterCode)}
+          </Text>
+          <OtpInput
+            value={otpValue}
+            onChange={val => {
+              setOtpValue(val);
+              if (error) setError(null);
+            }}
+            onComplete={handleConfirm}
+            readOnly={isConfirming}
+          />
+        </Column>
+      </Step>
+
+      {error && <Alert variant="error" title={error} />}
+
+      <ModalFooter>
+        {!required && (
+          <Button variant="outline" onPress={handleCancel} isDisabled={isConfirming}>
+            {t(labels.cancel)}
+          </Button>
+        )}
+        <LoadingButton
+          variant="primary"
+          onPress={() => handleConfirm()}
+          isLoading={isConfirming}
+          isDisabled={otpValue.length !== 6 || isConfirming || !!error}
+        >
+          {t(labels.confirm)}
+        </LoadingButton>
+      </ModalFooter>
+    </Modal>
   );
 }
