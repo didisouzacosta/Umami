@@ -18,11 +18,43 @@
   grid-template-columns: subgrid !important;
 }
 
+.table > tbody > tr {
+  min-height: calc(var(--spacing) * 11);
+  border: none;
+  border-radius: var(--radius-md);
+  corner-shape: var(--ds-corner-shape);
+  transition: background-color 0.15s ease;
+}
+
+.table > tbody > tr:hover {
+  background-color: var(--zen-interactive-bg);
+}
+
 /* O nome da coluna sempre conta, mesmo quando a tela pede `minWidth: 0` para cortar o conteúdo. */
 .table th {
   align-items: center;
   min-width: auto !important;
+  height: calc(var(--spacing) * 9 - 1px);
+  padding-block: 0;
+  padding-inline: calc(var(--spacing) * 3);
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-caption);
+  font-weight: 600;
+  line-height: var(--ds-text-caption--line-height);
   white-space: nowrap;
+}
+
+.table td {
+  padding-block: var(--spacing);
+  padding-inline: calc(var(--spacing) * 3);
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+.table td:first-child,
+.table td.end {
+  color: var(--zen-fg);
 }
 
 /* Só o nome da coluna define a largura; o conteúdo quebra a linha nela, sem invadir a vizinha. */
@@ -38,33 +70,135 @@ td.fixed {
   contain: inline-size;
 }
 
-/* Cartão do zen: uma grade de duas colunas (no `style`), com o rótulo e o valor. */
-.cards > * > * {
-  grid-template-columns: fit-content(50%) minmax(0, 1fr) !important;
-  padding: calc(var(--spacing) * 4);
+/* Só o botão de 32 px: cabe numa coluna de 48. */
+.table td.action,
+.table th.action {
+  padding-inline: calc(var(--spacing) * 2);
 }
 
-.cards > * > * > * {
+.table td.action [data-variant],
+.actions [data-variant] {
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  padding: 0;
+}
+
+/* Os links só ganham sublinhado no hover; o da primeira coluna é o texto forte da linha. */
+.table td a:not([data-variant]),
+.card a:not([data-variant]) {
+  color: inherit;
+  font-weight: 400;
+  text-decoration-color: transparent;
+}
+
+.table td:first-child a:not([data-variant]),
+.card .title a:not([data-variant]) {
+  color: var(--zen-fg);
+  font-weight: 600;
+}
+
+.table td a:not([data-variant]):hover,
+.card a:not([data-variant]):hover {
+  color: var(--zen-fg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--spacing) * 3);
+}
+
+.sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  font-size: var(--ds-text-caption);
+  font-weight: 600;
+  line-height: var(--ds-text-caption--line-height);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--spacing) * 75)), 1fr));
+  gap: calc(var(--spacing) * 3);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: calc(var(--spacing) * 3);
+  padding: calc(var(--spacing) * 4);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+.header {
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 2);
+  min-height: calc(var(--spacing) * 8);
+}
+
+.title {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--spacing) * 30), 1fr));
+  gap: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  margin: 0;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing);
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.cards button {
-  text-align: start;
+.field > dt {
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
 }
 
-.cards > * > * > * > * {
+.field > dd {
   min-width: 0;
+  margin: 0;
+  font-size: var(--ds-text-body-s);
+}
+
+.field > dd > * {
   max-width: 100%;
 }
 
+.card button {
+  text-align: start;
+}
+
 /* No cartão há altura de sobra: o valor comprido quebra a linha. */
-.cards :global(.truncate) {
+.card :global(.truncate) {
   white-space: normal;
 }
 
-.cards [data-slot="badge"] {
+.card [data-slot="badge"] {
   height: auto;
   min-height: calc(var(--spacing) * 5);
   max-width: 100%;

@@ -1,0 +1,19 @@
+.pager {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 3);
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  margin-inline-start: auto;
+  white-space: nowrap;
+}

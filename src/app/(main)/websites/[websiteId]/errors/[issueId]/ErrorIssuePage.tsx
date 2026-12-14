@@ -100,7 +100,7 @@ export function ErrorIssuePage({ websiteId, issueId }: { websiteId: string; issu
       </LoadingPanel>
       <Panel title={t('occurrences')}>
         <ErrorFilters websiteId={websiteId} issueId={issueId} />
-        <DataGrid query={events} allowSearch searchWidth={280} autoFocus={false}>
+        <DataGrid query={events} allowSearch autoFocus={false}>
           {({ data }) => (
             <DataTable data={data}>
               <DataColumn id="createdAt" label={t('time')}>

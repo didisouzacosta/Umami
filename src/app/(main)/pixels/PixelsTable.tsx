@@ -75,7 +75,7 @@ export function PixelsTable({
         {(row: any) => <DateDistance date={new Date(row.createdAt)} />}
       </DataColumn>
       {showActions && (
-        <DataColumn id="action" align="end" width="72px">
+        <DataColumn id="action" align="end" width="88px">
           {(row: any) => {
             const { id, name } = row;
 

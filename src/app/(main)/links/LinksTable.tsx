@@ -80,7 +80,7 @@ export function LinksTable({
         {(row: any) => <DateDistance date={new Date(row.createdAt)} />}
       </DataColumn>
       {showActions && (
-        <DataColumn id="action" align="end" width="72px">
+        <DataColumn id="action" align="end" width="88px">
           {({ id, name }: any) => {
             return (
               <Row gap="2">

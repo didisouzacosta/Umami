@@ -4,7 +4,7 @@ import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { OverlayScrollArea } from '@/components/common/OverlayScrollArea';
 import { Pager } from '@/components/common/Pager';
 import { DataTable } from '@/components/ds/DataTable';
-import { useMessages, useWebsiteExpandedMetricsQuery } from '@/components/hooks';
+import { useMessages, useMobile, useWebsiteExpandedMetricsQuery } from '@/components/hooks';
 import { X } from '@/components/icons';
 import { DownloadButton } from '@/components/input/DownloadButton';
 import { MetricLabel } from '@/components/metrics/MetricLabel';
@@ -38,6 +38,7 @@ export function MetricsExpandedTable({
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const { t, labels } = useMessages();
+  const { isMobile } = useMobile();
   const isType = ['browser', 'country', 'device', 'os'].includes(type);
   const showBounceDuration = SESSION_COLUMNS.includes(type);
 
@@ -90,13 +91,14 @@ export function MetricsExpandedTable({
           style={{
             height: '100%',
             minHeight: 0,
-            ['--overlay-scrollbar-viewport-padding-right' as string]: '14px',
+            // Em cartões, a margem direita é igual à esquerda.
+            ['--overlay-scrollbar-viewport-padding-right' as string]: isMobile ? '0px' : '14px',
             ['--overlay-scrollbar-vertical-margin-right' as string]: '6px',
           }}
         >
-          <Column paddingRight="3">
+          <Column paddingRight={isMobile ? undefined : '3'}>
             {pageItems && (
-              <DataTable data={pageItems}>
+              <DataTable data={pageItems} displayMode={isMobile ? 'cards' : 'table'}>
                 <DataColumn id="label" label={title} width="minmax(150px, 2fr)" align="start">
                   {row => (
                     <Row overflow="hidden">

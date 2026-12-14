@@ -16,6 +16,12 @@ import {
   TagSection,
 } from './indicadores';
 import { CheckboxSection, SegmentadoSection, SegmentoSection, SwitchSection } from './selecao';
+import {
+  CartaoDeLinhaSection,
+  OrdenacaoSection,
+  TabelaSection,
+  TrocaDeVisaoSection,
+} from './tabelas';
 
 export function Section({
   id,
@@ -94,6 +100,18 @@ export function Galeria() {
       </Section>
       <Section id="barra-de-metricas" title="Barra de métricas">
         <BarraDeMetricasSection />
+      </Section>
+      <Section id="ordenacao" title="Ordenação">
+        <OrdenacaoSection />
+      </Section>
+      <Section id="troca-de-visao" title="Troca de visão">
+        <TrocaDeVisaoSection />
+      </Section>
+      <Section id="tabela" title="Tabela e paginação">
+        <TabelaSection />
+      </Section>
+      <Section id="cartao-de-linha" title="Cartão de linha">
+        <CartaoDeLinhaSection />
       </Section>
     </main>
   );

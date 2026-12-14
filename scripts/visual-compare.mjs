@@ -255,6 +255,31 @@ const COMPONENTS = {
     width: 1304,
     height: 142,
   },
+  ordenacao: {
+    dir: 'l2-superficies',
+    image: 'l2-2-tabelas',
+    x: 24,
+    y: 492,
+    width: 372,
+    height: 36,
+  },
+  'troca-de-visao': {
+    dir: 'l2-superficies',
+    image: 'l2-2-tabelas',
+    x: 464,
+    y: 502,
+    width: 344,
+    height: 36,
+  },
+  tabela: { dir: 'l2-superficies', image: 'l2-2-tabelas', x: 48, y: 946, width: 849, height: 278 },
+  'cartao-de-linha': {
+    dir: 'l2-superficies',
+    image: 'l2-2-tabelas',
+    x: 904,
+    y: 502,
+    width: 416,
+    height: 116,
+  },
 };
 // Cada componente do bloco, para achar o pior.
 const CELLS = ':scope > * > :not(form), :scope form > *';
@@ -292,6 +317,8 @@ const FORCED_FIELD_STATES = [
   ['[data-state="hover"] [data-slot="tag"]', 'hover'],
   ['[data-state="hover"] > [role="button"]', 'hover'],
   ['[data-state="focus"] > [role="button"]', 'focus-visible'],
+  ['[data-state="hover"] > button[aria-pressed]', 'hover'],
+  ['[data-state="hover"] [data-slot="toggle-group-item"]:not([data-pressed])', 'hover'],
 ];
 
 // Força os estados pelo protocolo do navegador, todos ao mesmo tempo.

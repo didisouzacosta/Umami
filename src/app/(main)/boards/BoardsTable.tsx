@@ -35,7 +35,7 @@ export function BoardsTable(props: DataTableProps) {
       >
         {(row: any) => <DateDistance date={new Date(row.createdAt)} />}
       </DataColumn>
-      <DataColumn id="action" align="end" width="100px">
+      <DataColumn id="action" align="end" width="112px">
         {({ id, name }: any) => {
           return (
             <Row>
