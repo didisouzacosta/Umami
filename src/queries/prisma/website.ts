@@ -327,7 +327,7 @@ export async function deleteWebsite(websiteId: string) {
       return website;
     },
     {
-      timeout: 30000,
+      timeout: 120000,
     },
   ).then(async data => {
     if (redis.enabled) {
