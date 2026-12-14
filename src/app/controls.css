@@ -171,3 +171,171 @@
   stroke: currentColor;
   stroke-width: 5;
 }
+
+/* ---- Campo ----
+ *
+ * A caixa do campo é o grupo (texto, senha, busca, combobox, textarea), o botão do select e o da
+ * data, ou um botão nosso marcado com `data-field` (MultiSelect). Ficam de fora os que pedem para
+ * não ter borda (`border-transparent`): os selects da barra do topo e o campo `quiet`.
+ * O tamanho do texto vem do zen: 16 px no celular, para o iPhone não dar zoom, e 13 px a partir de 768.
+ */
+
+:where([data-field]) {
+  justify-content: space-between;
+  width: 100%;
+  font-weight: 400;
+}
+
+:where(
+  :is(
+    [data-slot="input-group"],
+    [data-slot="select-trigger"],
+    [data-slot="date-picker-trigger"],
+    [data-field]
+  ):not(.border-transparent)
+) {
+  padding-inline: calc(var(--spacing) * 3);
+  border: 1px solid;
+  border-color: var(--zen-border-strong);
+  border-radius: var(--zen-radius);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface);
+  box-shadow: none;
+}
+
+/*
+ * Só a caixa desenha o foco. O zen põe um anel também no controle de dentro, reto, que aparece por
+ * cima quando o navegador não marca `:focus-visible`.
+ */
+:where([data-slot="input-group-control"]) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* No grupo, quem tem recuo é o controle de dentro. */
+:where([data-slot="input-group"]:not(.border-transparent)) {
+  padding-inline: 0;
+}
+
+:where([data-slot="input-group-control"])::placeholder {
+  color: var(--ds-fg-subtle);
+}
+
+:where([data-slot="select-trigger"][data-placeholder]) {
+  color: var(--ds-fg-subtle);
+}
+
+:where(
+  [data-slot="input-group"]:not(.border-transparent):has(> [data-align="inline-start"])
+    > [data-slot="input-group-control"]
+) {
+  padding-inline-start: calc(var(--spacing) * 2);
+}
+
+/* 88 px com a borda do grupo. */
+:where(textarea[data-slot="input-group-control"]) {
+  min-height: calc(var(--spacing) * 22 - 2px);
+  padding-block: calc(var(--spacing) * 2);
+}
+
+/* Botão dentro do campo: canto menor que o do campo. */
+:where(
+  :is(
+    [data-slot="input-group-button"],
+    [data-slot="combobox-trigger"],
+    [data-slot="combobox-clear"]
+  )
+) {
+  border-radius: var(--radius-sm);
+}
+
+:where(
+  :is(
+    [data-slot="input-group"],
+    [data-slot="select-trigger"],
+    [data-slot="date-picker-trigger"],
+    [data-field]
+  ):not(.border-transparent):has([data-slot="input-group-control"]:read-only)
+) {
+  background-color: var(--zen-surface-raised);
+}
+
+:where(
+  :is(
+    [data-slot="input-group"],
+    [data-slot="select-trigger"],
+    [data-slot="date-picker-trigger"],
+    [data-field]
+  ):not(.border-transparent):hover
+) {
+  border-color: var(--ds-fg-subtle);
+}
+
+:where(
+  :is(
+    [data-slot="input-group"],
+    [data-slot="select-trigger"],
+    [data-slot="date-picker-trigger"],
+    [data-field]
+  ):not(.border-transparent):is(:focus-visible, :focus-within)
+) {
+  border-color: var(--zen-focus-ring);
+  box-shadow: 0 0 0 3px var(--ds-accent-subtle);
+}
+
+/* Com foco, o inválido mantém a borda: o halo mostra o foco. */
+:where(
+  :is(
+    [data-slot="input-group"],
+    [data-slot="select-trigger"],
+    [data-slot="date-picker-trigger"],
+    [data-field]
+  ):not(.border-transparent):is([aria-invalid="true"], :has([aria-invalid="true"]))
+) {
+  border-color: var(--zen-status-error);
+}
+
+/* O Select do zen não repassa o aria-invalid do FormField ao botão: a mensagem de erro ao lado avisa. */
+:where(:has(> [role="alert"]) > [data-slot="select"] > [data-slot="select-trigger"]) {
+  border-color: var(--zen-status-error);
+}
+
+:where(
+  :is(
+    [data-slot="input-group"],
+    [data-slot="select-trigger"],
+    [data-slot="date-picker-trigger"],
+    [data-field]
+  ):not(.border-transparent):is(:disabled, :has([data-slot="input-group-control"]:disabled))
+) {
+  border-color: var(--zen-border);
+  background-color: var(--zen-interactive-bg);
+  color: var(--ds-fg-subtle);
+  opacity: 1;
+}
+
+/* O campo já mostra que está desabilitado: o que fica dentro dele não é apagado de novo. */
+:where([data-slot="input-group-control"]:disabled) {
+  background-color: transparent;
+  color: inherit;
+  opacity: 1;
+}
+
+:where([data-slot="input-group-addon"] button:disabled) {
+  opacity: 1;
+}
+
+/* ---- FormField ---- */
+
+:where([data-slot="label"]) {
+  line-height: var(--text-sm--line-height);
+}
+
+:where(
+  [data-slot="label"] ~ :is([id$="-description"], [id$="-error"]),
+  [data-slot="field-description"],
+  [data-slot="field-error"]
+) {
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+}

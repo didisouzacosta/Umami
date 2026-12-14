@@ -59,7 +59,11 @@ describe('controls.css', () => {
 
   it('tem regras, e todas com especificidade zero, para os CSS Modules vencerem', () => {
     expect(rules.length).toBeGreaterThan(0);
-    for (const { selector } of rules) expect(selector).toMatch(/^:where\(.+\)$/);
+    for (const { selector } of rules) {
+      expect(selector).toMatch(/^:where\(.+\)(?:::placeholder)?$/);
+      // Pseudo-elemento dentro de :where() é inválido: o navegador ignora a regra.
+      expect(selector.replace(/::placeholder$/, '')).not.toContain('::');
+    }
   });
 
   it('não tem cor solta: só tokens', () => {
@@ -94,7 +98,8 @@ describe('botão', () => {
   // A regra de foco vem depois da de pressionado: se mexesse na borda, apagaria o pressionado.
   it('o foco não troca a borda do outline', () => {
     for (const { selector, declarations } of rules) {
-      if (!selector.includes(':focus-visible') || !declarations['border-color']) continue;
+      if (!selector.includes(':is(button, a)') || !selector.includes(':focus-visible')) continue;
+      if (!declarations['border-color']) continue;
       expect(selector).toContain(':not([data-variant="outline"])');
       expect(selector).toContain(':not([data-variant="default"])');
     }
@@ -143,7 +148,7 @@ describe('botão', () => {
   });
 
   it('foco: anel de 2 px em accent com folga de 2 px em surface', () => {
-    expect(styleWith(':focus-visible')['box-shadow']).toBe(
+    expect(styleWith(':is(button, a)', ':focus-visible')['box-shadow']).toBe(
       '0 0 0 2px var(--zen-focus-offset), 0 0 0 4px var(--zen-focus-ring)',
     );
   });
@@ -165,5 +170,127 @@ describe('botão', () => {
     for (const { selector } of rules.filter(rule => rule.selector.includes('[data-variant'))) {
       expect(selector).toContain(':not([data-slot="toggle-group-item"])');
     }
+  });
+});
+
+describe('campo', () => {
+  const FIELD =
+    ':is([data-slot="input-group"], [data-slot="select-trigger"], [data-slot="date-picker-trigger"], [data-field]):not(.border-transparent)';
+  const fieldRules = rules.filter(({ selector }) => selector.includes('[data-slot="input-group"]'));
+  const field = (suffix: string) =>
+    Object.assign(
+      {},
+      ...fieldRules
+        .filter(({ selector }) => selector === `:where(${FIELD}${suffix})`)
+        .map(({ declarations }) => declarations),
+    );
+  const order = (suffix: string) =>
+    rules.findIndex(({ selector }) => selector === `:where(${FIELD}${suffix})`);
+
+  const FOCUS = ':is(:focus-visible, :focus-within)';
+  const INVALID = ':is([aria-invalid="true"], :has([aria-invalid="true"]))';
+  const DISABLED = ':is(:disabled, :has([data-slot="input-group-control"]:disabled))';
+  const READ_ONLY = ':has([data-slot="input-group-control"]:read-only)';
+
+  it('base: surface, borda forte, raio dos controles e sem sombra', () => {
+    expect(field('')).toMatchObject({
+      'background-color': 'var(--zen-surface)',
+      'border-color': 'var(--zen-border-strong)',
+      'border-radius': 'var(--zen-radius)',
+      'corner-shape': 'var(--ds-corner-shape)',
+      'box-shadow': 'none',
+    });
+  });
+
+  it('hover: borda fg-subtle; foco: borda accent com halo de 3 px', () => {
+    expect(field(':hover')['border-color']).toBe('var(--ds-fg-subtle)');
+    expect(field(FOCUS)).toMatchObject({
+      'border-color': 'var(--zen-focus-ring)',
+      'box-shadow': '0 0 0 3px var(--ds-accent-subtle)',
+    });
+  });
+
+  it('inválido: borda error, inclusive com foco', () => {
+    expect(field(INVALID)['border-color']).toBe('var(--zen-status-error)');
+    expect(order(INVALID)).toBeGreaterThan(order(FOCUS));
+  });
+
+  // O zen põe um anel também no controle de dentro, reto, e ele aparecia por cima do foco do campo.
+  it('foco: só a caixa do campo desenha o anel', () => {
+    const control = rules.find(
+      ({ selector }) => selector === ':where([data-slot="input-group-control"])',
+    );
+
+    expect(control?.declarations).toMatchObject({ 'box-shadow': 'none', outline: 'none' });
+  });
+
+  // O Select do zen não leva o aria-invalid do FormField até o botão.
+  it('select inválido num FormField também fica com borda error', () => {
+    const rule = rules.find(({ selector }) =>
+      selector.includes('[role="alert"]) > [data-slot="select"] > [data-slot="select-trigger"]'),
+    );
+
+    expect(rule?.declarations['border-color']).toBe('var(--zen-status-error)');
+  });
+
+  it('desabilitado: fundo subtle e texto legível, sem opacidade, por cima dos outros estados', () => {
+    expect(field(DISABLED)).toMatchObject({
+      'background-color': 'var(--zen-interactive-bg)',
+      'border-color': 'var(--zen-border)',
+      color: 'var(--ds-fg-subtle)',
+      opacity: '1',
+    });
+    for (const state of ['', ':hover', FOCUS, READ_ONLY, INVALID]) {
+      expect(order(state)).toBeGreaterThan(-1);
+      expect(order(DISABLED)).toBeGreaterThan(order(state));
+    }
+  });
+
+  // O ComboBox desabilitado apaga de novo o controle de dentro, e o botão do olho também.
+  it('desabilitado: o que está dentro do campo não fica apagado duas vezes', () => {
+    const inside = (start: string) =>
+      rules.find(({ selector }) => selector.startsWith(start) && selector.includes(':disabled'))
+        ?.declarations;
+
+    expect(inside(':where([data-slot="input-group-control"]')).toMatchObject({
+      'background-color': 'transparent',
+      color: 'inherit',
+      opacity: '1',
+    });
+    expect(inside(':where([data-slot="input-group-addon"]')?.opacity).toBe('1');
+  });
+
+  it('textarea: não mexe no recuo lateral, que abre espaço para o botão de copiar', () => {
+    const textarea = styleWith('textarea[data-slot="input-group-control"]');
+
+    expect(textarea).toMatchObject({ 'padding-block': 'calc(var(--spacing) * 2)' });
+    expect(textarea.padding).toBeUndefined();
+  });
+
+  it('busca: 8 px entre a lupa e o texto', () => {
+    expect(
+      styleWith('[data-align="inline-start"]', '[data-slot="input-group-control"]'),
+    ).toMatchObject({ 'padding-inline-start': 'calc(var(--spacing) * 2)' });
+  });
+
+  // As barras do topo usam selects sem borda, com utilitários do Tailwind.
+  it('não pega os campos sem borda', () => {
+    expect(fieldRules.length).toBeGreaterThan(0);
+    for (const { selector } of fieldRules) expect(selector).toContain(':not(.border-transparent)');
+  });
+
+  it('vem depois do botão, para o MultiSelect parecer campo', () => {
+    const lastButton = rules.findLastIndex(({ selector }) => selector.includes(':is(button, a)'));
+
+    expect(order('')).toBeGreaterThan(lastButton);
+    expect(
+      Object.assign(
+        {},
+        ...rules.filter(r => r.selector === ':where([data-field])').map(r => r.declarations),
+      ),
+    ).toMatchObject({ 'font-weight': '400' });
+    expect(
+      readFileSync(join(process.cwd(), 'src/components/common/MultiSelect.tsx'), 'utf8'),
+    ).toContain('data-field=');
   });
 });

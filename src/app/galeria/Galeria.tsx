@@ -5,6 +5,7 @@
 import { ThemeButton } from '@umami/react-zen';
 import type { ReactNode } from 'react';
 import { BotaoDeIconeSection, BotaoSection } from './botoes';
+import { CampoDeFormularioSection, CampoSection, MultiSelectSection } from './campos';
 import styles from './galeria.module.css';
 
 export function Section({
@@ -36,6 +37,15 @@ export function Galeria() {
       </Section>
       <Section id="botao-de-icone" title="Botão de ícone">
         <BotaoDeIconeSection />
+      </Section>
+      <Section id="campo" title="Campo">
+        <CampoSection />
+      </Section>
+      <Section id="campo-de-formulario" title="Campo de formulário">
+        <CampoDeFormularioSection />
+      </Section>
+      <Section id="selecao-multipla" title="Seleção múltipla, ao lado do select">
+        <MultiSelectSection />
       </Section>
     </main>
   );

@@ -53,3 +53,24 @@
 .iconButtons {
   grid-template-columns: repeat(4, calc(var(--spacing) * 18));
 }
+
+.fields {
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(5, calc(var(--spacing) * 58));
+  gap: calc(var(--spacing) * 5) calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 6);
+}
+
+.field {
+  min-width: 0;
+}
+
+.formFields {
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(2, calc(var(--spacing) * 70));
+  gap: calc(var(--spacing) * 8);
+  align-items: start;
+  padding: calc(var(--spacing) * 6);
+}
