@@ -11,6 +11,7 @@ import { Providers } from './Providers';
 import '@umami/react-zen/styles.full.css';
 import './global.css';
 import './theme.css';
+import './controls.css';
 
 const inter = Inter({
   subsets: ['latin'],

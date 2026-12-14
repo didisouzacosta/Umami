@@ -2,7 +2,9 @@
 // Comparação visual local (fora do CI) das telas com o layout aprovado em design/. Cada tela ×
 // largura × tema precisa de 95% ou mais de pixels iguais. Suítes:
 //   - magic-link: login e Magic Link (UMI-4.5), em design/umi-4-magic-link/;
-//   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/.
+//   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/;
+//   - componentes: a galeria (/galeria) contra os quadros da L1, em design/l1-componentes/. Mostra
+//     também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
 //   pnpm dev                                    # em outro terminal
 //   node scripts/visual-compare.mjs [--url http://localhost:3000] [--suite usuarios] [--only users]
@@ -228,6 +230,146 @@ const SUITES = {
   },
 };
 
+// Cada bloco da galeria (`data-gallery`) e onde ele fica no quadro da L1, sem a borda tracejada que
+// o FigCraft desenha em volta do conjunto.
+const COMPONENTS = {
+  botao: { image: 'l1-1-botao', x: 25, y: 79, width: 1056, height: 536 },
+  'botao-de-icone': { image: 'l1-1-botao', x: 25, y: 743, width: 300, height: 352 },
+};
+const FRAME_BORDER = 2;
+// O anel de foco passa 4 px do componente.
+const CELL_MARGIN = 5;
+const THEME_SUFFIX = { light: 'claro', dark: 'escuro' };
+
+function cropPng(source, { x, y, width, height }) {
+  const target = new PNG({ width, height });
+  PNG.bitblt(source, target, x, y, width, height, 0, 0);
+  return target;
+}
+
+function similarity(actual, expected, diff) {
+  const { width, height } = expected;
+  const different = pixelmatch(actual.data, expected.data, diff?.data, width, height, {
+    threshold: 0.1,
+  });
+  return 100 * (1 - different / (width * height));
+}
+
+// Força :hover, :active e :focus-visible pelo protocolo do navegador, todos ao mesmo tempo.
+async function forceStates(page) {
+  const session = await page.context().newCDPSession(page);
+  await session.send('DOM.enable');
+  await session.send('CSS.enable');
+  const { root: documentNode } = await session.send('DOM.getDocument');
+
+  for (const state of ['hover', 'active', 'focus-visible']) {
+    const { nodeIds } = await session.send('DOM.querySelectorAll', {
+      nodeId: documentNode.nodeId,
+      selector: `[data-state="${state}"]`,
+    });
+    const forcedPseudoClasses = state === 'active' ? ['hover', 'active'] : [state];
+    for (const nodeId of nodeIds) {
+      await session.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses });
+    }
+  }
+}
+
+async function compareComponents(browser, theme) {
+  const components = Object.entries(COMPONENTS).filter(([name]) => !only || only.includes(name));
+  if (!components.length) return [];
+
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 2000 },
+    deviceScaleFactor: 1,
+    colorScheme: theme,
+    reducedMotion: 'reduce',
+  });
+  await context.addInitScript(value => {
+    localStorage.setItem('umami.theme', JSON.stringify(value));
+  }, theme);
+
+  const page = await context.newPage();
+  const response = await page.goto(`${baseUrl}/galeria`, { waitUntil: 'networkidle' });
+  if (!response?.ok()) {
+    const message = `componentes: ${baseUrl}/galeria não abriu (ela só existe no pnpm dev)`;
+    if (onlySuite === 'componentes') throw new Error(message);
+    console.log(`PULO ${message}`);
+    await context.close();
+    return [];
+  }
+  // O spinner fica parado em três quartos de volta, como no layout (a volta tem 40π).
+  await page.addStyleTag({
+    content: `nextjs-portal { display: none !important; }
+      .zen-spinner-svg { animation: none !important; transform: rotate(-90deg); }
+      .zen-spinner-fill { animation: none !important; stroke-dasharray: 94 126 !important; }`,
+  });
+  await page.evaluate(() => document.fonts.ready);
+  await forceStates(page);
+  await page.waitForTimeout(400);
+
+  const rows = [];
+
+  for (const [name, { image, ...frame }] of components) {
+    const key = `${name}-${theme}`;
+    const block = page.locator(`[data-gallery="${name}"]`);
+    const origin = await block.boundingBox();
+    const cells = await block.locator(':scope > * > *').evaluateAll((elements, margin) => {
+      const parent = elements[0].closest('[data-gallery]').getBoundingClientRect();
+      return elements.map(element => {
+        const box = element.getBoundingClientRect();
+        return {
+          x: Math.max(0, Math.round(box.x - parent.x) - margin),
+          y: Math.max(0, Math.round(box.y - parent.y) - margin),
+          width: Math.round(box.width) + 2 * margin,
+          height: Math.round(box.height) + 2 * margin,
+        };
+      });
+    }, CELL_MARGIN);
+
+    const file = join(outDir, `${key}.png`);
+    const inner = {
+      x: FRAME_BORDER,
+      y: FRAME_BORDER,
+      width: frame.width - 2 * FRAME_BORDER,
+      height: frame.height - 2 * FRAME_BORDER,
+    };
+    const shot = await page.screenshot({
+      clip: { x: origin.x, y: origin.y, width: frame.width, height: frame.height },
+      animations: 'disabled',
+      caret: 'hide',
+    });
+    const actual = PNG.sync.read(shot);
+    const expected = cropPng(
+      PNG.sync.read(
+        readFileSync(join(root, 'design/l1-componentes', `${image}-${THEME_SUFFIX[theme]}.png`)),
+      ),
+      frame,
+    );
+    writeFileSync(file, PNG.sync.write(actual));
+    writeFileSync(join(outDir, `${key}-layout.png`), PNG.sync.write(expected));
+
+    const diff = new PNG({ width: inner.width, height: inner.height });
+    const score = similarity(cropPng(actual, inner), cropPng(expected, inner), diff);
+    writeFileSync(join(outDir, `${key}-diff.png`), PNG.sync.write(diff));
+
+    const scores = cells.map((cell, index) => ({
+      index,
+      score: similarity(cropPng(actual, cell), cropPng(expected, cell)),
+    }));
+    const worst = scores.reduce((a, b) => (b.score < a.score ? b : a));
+
+    rows.push({ key: `componentes/${key}`, score, worst, cells: scores });
+    console.log(
+      `${score >= THRESHOLD ? 'ok  ' : 'FAIL'} componentes/${key} ${score.toFixed(2)}% ` +
+        `(pior: item ${worst.index + 1}, ${worst.score.toFixed(2)}%)`,
+    );
+  }
+
+  await context.close();
+
+  return rows;
+}
+
 function compare(actualPath, expectedPath, diffPath) {
   const actual = PNG.sync.read(readFileSync(actualPath));
   const expected = PNG.sync.read(readFileSync(expectedPath));
@@ -308,6 +450,10 @@ async function main() {
   const rows = [];
 
   try {
+    if (!onlySuite || onlySuite === 'componentes') {
+      for (const theme of THEMES) rows.push(...(await compareComponents(browser, theme)));
+    }
+
     for (const [suiteName, suite] of Object.entries(SUITES)) {
       if (onlySuite && onlySuite !== suiteName) continue;
 

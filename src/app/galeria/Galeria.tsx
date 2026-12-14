@@ -1,0 +1,42 @@
+'use client';
+// Galeria de desenvolvimento: os componentes da E0 nos estados da L1, na mesma grade dos quadros
+// de design/l1-componentes/. `scripts/visual-compare.mjs --suite componentes` a compara com eles.
+// Fora do app: sem i18n, e só o `next dev` a serve (page.dev.tsx).
+import { ThemeButton } from '@umami/react-zen';
+import type { ReactNode } from 'react';
+import { BotaoDeIconeSection, BotaoSection } from './botoes';
+import styles from './galeria.module.css';
+
+export function Section({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className={styles.section}>
+      <h2 className={styles.title}>{title}</h2>
+      <div data-gallery={id}>{children}</div>
+    </section>
+  );
+}
+
+export function Galeria() {
+  return (
+    <main className={styles.page}>
+      <header className={styles.header}>
+        <h1 className={styles.heading}>Galeria de componentes</h1>
+        <ThemeButton aria-label="Trocar tema" />
+      </header>
+      <Section id="botao" title="Botão">
+        <BotaoSection />
+      </Section>
+      <Section id="botao-de-icone" title="Botão de ícone">
+        <BotaoDeIconeSection />
+      </Section>
+    </main>
+  );
+}

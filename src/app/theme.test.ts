@@ -59,6 +59,8 @@ const CONTRAST_PAIRS: [string, string][] = [
   ['--zen-primary-fg', '--ds-accent-hover'],
   ['--ds-accent-text', '--ds-accent-subtle'],
   ['--ds-accent-text', '--zen-surface'],
+  // Rótulo do botão danger (E0.3).
+  ['--ds-canvas', '--zen-status-error'],
   ['--zen-status-error-fg', '--zen-status-error-bg'],
   ['--zen-status-warning-fg', '--zen-status-warning-bg'],
   ['--zen-status-info-fg', '--zen-status-info-bg'],

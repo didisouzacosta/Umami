@@ -16,8 +16,9 @@ Quadros exportados da página **Componentes** do `design/umami-redesign.figcraft
   hover `subtle`, pressionado `border`; danger `error` com texto em `canvas` (contraste ≥ 4,5:1 nos dois temas);
   zero em `accent-text`, sublinhado no hover.
 - **Foco:** anel de 2 px em `accent` com folga de 2 px em `surface`. **Desabilitado:** opacidade 50%.
-- **Fonte:** o rótulo está em SemiBold porque a Inter Medium não está instalada no Mac do FigCraft; o código usa
-  500 (Medium). Trocar no arquivo quando a fonte estiver instalada.
+- **Fonte:** rótulo em SemiBold (600), decidido na E0.3: o código usa o peso dos quadros aprovados.
+- **No código (E0.3.1):** `src/app/controls.css`. O `zero` daqui (link de texto) é a variante `link` do zen.
+- **O "+" dos quadros** foi desenhado sem a margem do ícone do lucide; o código usa o ícone real, um pouco menor.
 
 ## L1.2 · Campos (aprovado em 2026-12-11)
 
