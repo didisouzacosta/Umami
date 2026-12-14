@@ -249,14 +249,12 @@ export const THEME_COLORS = {
     primary: '#5b4ce6', // accent
     text: '#646c7e', // fg-subtle
     line: '#e3e6ec', // border
-    fill: '#f6f7f9', // canvas
     other: '#cdd2db', // border-strong
   },
   dark: {
     primary: '#6a59ee', // accent
     text: '#868ea1', // fg-subtle
     line: '#262b38', // border
-    fill: '#0b0d12', // canvas
     other: '#343b4c', // border-strong
   },
 } as const;
@@ -465,8 +463,6 @@ export const GROUPED_DOMAINS = [
   { name: 'Yandex', domain: 'yandex.ru', match: 'yandex.' },
 ];
 
-export const MAP_FILE = '/datamaps.world.json';
-
 export const ISO_COUNTRIES = {
   ABW: 'AW',
   AFG: 'AF',
@@ -489,6 +485,7 @@ export const ISO_COUNTRIES = {
   BDI: 'BI',
   BEL: 'BE',
   BEN: 'BJ',
+  BES: 'BQ',
   BFA: 'BF',
   BGD: 'BD',
   BGR: 'BG',
@@ -522,6 +519,7 @@ export const ISO_COUNTRIES = {
   CPV: 'CV',
   CRI: 'CR',
   CUB: 'CU',
+  CUW: 'CW',
   CXR: 'CX',
   CYM: 'KY',
   CYP: 'CY',
@@ -602,6 +600,7 @@ export const ISO_COUNTRIES = {
   LTU: 'LT',
   LUX: 'LU',
   LVA: 'LV',
+  MAC: 'MO',
   MAF: 'MF',
   MAR: 'MA',
   MCO: 'MC',
@@ -678,6 +677,7 @@ export const ISO_COUNTRIES = {
   SVN: 'SI',
   SWE: 'SE',
   SWZ: 'SZ',
+  SXM: 'SX',
   SYC: 'SC',
   SYR: 'SY',
   TCA: 'TC',

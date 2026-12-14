@@ -503,6 +503,26 @@
   gap: calc(var(--spacing) * 4);
 }
 
+/* Quadros da L4.3: o mapa de 728 px com o tooltip no Brasil, o de 311 px e o skeleton de 408 px. */
+.dotMap {
+  position: relative;
+  width: calc(var(--spacing) * 182);
+}
+
+.dotMapTooltip {
+  position: absolute;
+  top: calc(var(--spacing) * 58);
+  left: calc(var(--spacing) * 54.5);
+}
+
+.dotMapPhone {
+  width: calc(var(--spacing) * 77.75);
+}
+
+.dotMapSkeleton {
+  width: calc(var(--spacing) * 102);
+}
+
 /* Quadros da L4.1: o gráfico em 1294 px, a comparação em 610 e os estados de 300 de altura. */
 .chartCard {
   position: relative;

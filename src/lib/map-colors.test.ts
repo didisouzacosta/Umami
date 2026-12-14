@@ -1,60 +1,41 @@
+// A intensidade do país no mapa de pontos (E0.6.9), conforme a L4.3.
 import { describe, expect, test } from 'vitest';
-import {
-  contrastRatio,
-  loadColorTokens,
-  relativeLuminance as luminance,
-  type ThemeMode,
-} from '@/test/design-tokens';
-import { getMapFillColor, getThemeColors } from './colors';
+import { getMapOpacity } from './colors';
 
-const tokens = loadColorTokens();
-const MODES: ThemeMode[] = ['light', 'dark'];
-
-describe.each(MODES)('getMapFillColor no tema %s', mode => {
-  const { map } = getThemeColors(mode).colors;
-  const color = (percent: number) => getMapFillColor(map.fillColor, map.baseColor, percent);
-  const noData = tokens[mode].canvas;
-  const accent = tokens[mode].accent;
-
-  test('o mapa usa o canvas para "sem dados" e o accent como cor de base', () => {
-    expect(map.fillColor).toBe(noData);
-    expect(map.baseColor).toBe(accent);
+describe('getMapOpacity', () => {
+  test('sem visitantes não tem accent', () => {
+    expect(getMapOpacity(0, 100)).toBe(0);
+    expect(getMapOpacity(undefined, 100)).toBe(0);
   });
 
-  test('a menor intensidade com tráfego é visivelmente diferente de "sem dados"', () => {
-    expect(contrastRatio(color(0), noData)).toBeGreaterThanOrEqual(1.25);
+  test('o país com mais visitantes fica em 100%', () => {
+    expect(getMapOpacity(4812, 4812)).toBe(1);
   });
 
-  test('a menor intensidade fica do lado do accent', () => {
-    if (mode === 'light') {
-      expect(luminance(color(0))).toBeLessThan(luminance(noData));
-    } else {
-      expect(luminance(color(0))).toBeGreaterThan(luminance(noData));
+  test('qualquer visitante fica em 15% ou mais', () => {
+    expect(getMapOpacity(1, 1_000_000)).toBeCloseTo(0.15, 2);
+    expect(getMapOpacity(1, 1_000_000)).toBeGreaterThanOrEqual(0.15);
+  });
+
+  test('a escala segue a raiz da fatia', () => {
+    expect(getMapOpacity(25, 100)).toBeCloseTo(0.15 + 0.85 * 0.5);
+  });
+
+  test('mais visitantes dão cor mais intensa', () => {
+    const steps = Array.from({ length: 20 }, (_, i) => getMapOpacity(i * 5 + 5, 100));
+
+    expect(steps).toEqual([...steps].sort((a, b) => a - b));
+    expect(new Set(steps).size).toBe(steps.length);
+  });
+
+  test('valor inválido não quebra o mapa', () => {
+    for (const [value, max] of [
+      [Number.NaN, 100],
+      [-5, 100],
+      [5, 0],
+    ]) {
+      expect(getMapOpacity(value, max)).toBe(0);
     }
-  });
-
-  test('100% do tráfego dá o accent', () => {
-    expect(color(100)).toBe(accent);
-  });
-
-  test('a escala é monotônica: mais tráfego dá cor mais intensa', () => {
-    const steps = Array.from({ length: 21 }, (_, i) => luminance(color(i * 5)));
-
-    for (let i = 1; i < steps.length; i++) {
-      if (mode === 'light') {
-        expect(steps[i]).toBeLessThan(steps[i - 1]);
-      } else {
-        expect(steps[i]).toBeGreaterThan(steps[i - 1]);
-      }
-    }
-  });
-
-  test('porcentagens fora de 0 a 100 ficam nas pontas da escala', () => {
-    expect(color(-5)).toBe(color(0));
-    expect(color(150)).toBe(color(100));
-  });
-
-  test('porcentagem inválida fica na ponta de baixo da escala', () => {
-    expect(color(Number.NaN)).toBe(color(0));
+    expect(getMapOpacity(150, 100)).toBe(1);
   });
 });

@@ -44,7 +44,6 @@ describe('THEME_COLORS', () => {
       primary: tokens[mode].accent,
       text: tokens[mode]['fg-subtle'],
       line: tokens[mode].border,
-      fill: tokens[mode].canvas,
       other: tokens[mode]['border-strong'],
     });
   });
