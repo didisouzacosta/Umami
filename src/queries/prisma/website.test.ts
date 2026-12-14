@@ -280,6 +280,15 @@ describe('website delete dependencies', () => {
   });
 });
 
+// UMI-44: deleteUser e deleteTeam apagam site por site; um site grande precisa de folga.
+test('deleteWebsite tem até 2 minutos para apagar o site', async () => {
+  transactionMock.mockReset().mockResolvedValue({ id: 'website-1' });
+
+  await deleteWebsite('website-1');
+
+  expect(transactionMock).toHaveBeenCalledWith(expect.any(Function), { timeout: 120000 });
+});
+
 // /api/send reads the website from Redis for 24h, so self-hosted installs with Redis
 // must invalidate it too, not only cloud.
 describe('website cache invalidation', () => {
