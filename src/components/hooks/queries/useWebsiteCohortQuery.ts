@@ -1,4 +1,4 @@
-import { keepPreviousData } from '@tanstack/react-query';
+import { keepPreviousOf } from '@/lib/keep-previous';
 import type { ReactQueryOptions } from '@/lib/types';
 import { useApi } from '../useApi';
 import { useModified } from '../useModified';
@@ -15,7 +15,7 @@ export function useWebsiteCohortQuery(
     queryKey: ['website:cohorts', { websiteId, cohortId, modified }],
     queryFn: () => get(`/websites/${websiteId}/segments/${cohortId}`),
     enabled: !!(websiteId && cohortId),
-    placeholderData: keepPreviousData,
+    placeholderData: keepPreviousOf({ websiteId, cohortId }),
     ...options,
   });
 }

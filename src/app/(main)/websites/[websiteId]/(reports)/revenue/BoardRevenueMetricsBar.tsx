@@ -14,7 +14,7 @@ export function BoardRevenueMetricsBar({
 }) {
   const currency = useBoardRevenueCurrency(selectedCurrency);
   const { compare } = useDateRange();
-  const { data, isLoading, isFetching, error } = useRevenueStatsQuery({
+  const { data, isLoading, isFetching, isPlaceholderData, error } = useRevenueStatsQuery({
     websiteId,
     currency,
     compare,
@@ -28,7 +28,9 @@ export function BoardRevenueMetricsBar({
       error={error}
       skeleton={<MetricsSkeleton count={5} change />}
     >
-      {data && <RevenueMetricsBar data={data} currency={currency} />}
+      {data && (
+        <RevenueMetricsBar data={data} currency={currency} isPlaceholderData={isPlaceholderData} />
+      )}
     </LoadingPanel>
   );
 }

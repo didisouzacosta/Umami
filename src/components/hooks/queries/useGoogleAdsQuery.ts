@@ -1,6 +1,7 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { httpGet } from '@/lib/fetch';
+import { keepPreviousOf } from '@/lib/keep-previous';
 import { useNavigation } from '../useNavigation';
 
 export type GoogleAdsDimension =
@@ -117,7 +118,7 @@ export function useGoogleAdsQuery(
       return res.data;
     },
     enabled: !!websiteId && (options?.enabled ?? true),
-    placeholderData: keepPreviousData,
+    placeholderData: keepPreviousOf({ websiteId, connectionId, dimension }),
     // Errors such as a missing connection are not transient; do not hammer Google on retry.
     retry: false,
     staleTime: 5 * 60 * 1000,

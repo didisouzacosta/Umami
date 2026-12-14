@@ -1,5 +1,6 @@
 import type { UseQueryOptions } from '@tanstack/react-query';
 import { useDateParameters } from '@/components/hooks/useDateParameters';
+import { keepPreviousOf } from '@/lib/keep-previous';
 import { useApi } from '../useApi';
 import { useFilterParameters } from '../useFilterParameters';
 
@@ -38,6 +39,7 @@ export function useEventStatsQuery(
       }),
     select: response => response.data,
     enabled: !!websiteId,
+    placeholderData: keepPreviousOf({ websiteId }),
     ...options,
   });
 }

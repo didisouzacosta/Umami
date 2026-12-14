@@ -29,6 +29,7 @@
 }
 
 .content {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--spacing) * 4);
@@ -44,7 +45,11 @@
   background-color: var(--zen-surface);
 }
 
-/* Dentro de um cartão, a caixa é o próprio cartão. */
+/* Dentro de um cartão, a caixa é o próprio cartão, e a barra de "atualizando" fica no topo dele. */
+:global([data-slot="panel"]) .content {
+  position: static;
+}
+
 :global([data-slot="panel"]) .box {
   padding: 0;
   border: none;

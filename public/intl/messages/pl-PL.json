@@ -387,6 +387,7 @@
     "untitled": "Bez tytułu",
     "upgrade": "Ulepsz",
     "update": "Aktualizuj",
+    "updating": "Aktualizowanie",
     "url": "URL",
     "user": "Użytkownik",
     "username": "Nazwa użytkownika",
@@ -456,7 +457,9 @@
     "deny": "Odmów",
     "sign-out-everywhere": "Wyloguj ze wszystkich urządzeń",
     "try-again": "Spróbuj ponownie",
-    "loading": "Ładowanie"
+    "loading": "Ładowanie",
+    "vs-previous-period": "wzgl. poprzedniego okresu",
+    "vs-previous-year": "wzgl. poprzedniego roku"
   },
   "message": {
     "action-confirmation": "Wpisz {confirmation}, aby potwierdzić.",

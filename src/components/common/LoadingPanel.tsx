@@ -2,13 +2,16 @@ import { Column, type ColumnProps, Loading } from '@umami/react-zen';
 import type { ReactNode } from 'react';
 import { Empty } from '@/components/common/Empty';
 import { ErrorMessage } from '@/components/common/ErrorMessage';
+import { RefreshContent } from '@/components/common/RefreshCard';
 import { useMessages } from '@/components/hooks';
+import { getLoadingState } from '@/lib/loading-state';
 
 export interface LoadingPanelProps extends ColumnProps {
   data?: any;
   error?: unknown;
   isEmpty?: boolean;
   isLoading?: boolean;
+  /** Com dados na tela, mantém o conteúdo e mostra a barra de "atualizando" no cartão. */
   isFetching?: boolean;
   loadingIcon?: 'dots' | 'spinner';
   loadingPlacement?: 'center' | 'absolute' | 'inline';
@@ -35,10 +38,9 @@ export function LoadingPanel({
   ...props
 }: LoadingPanelProps): ReactNode {
   const { t, labels } = useMessages();
-  const empty = isEmpty ?? checkEmpty(data);
+  const state = getLoadingState({ data, error, isEmpty, isLoading, isFetching });
 
-  // Show loading spinner only if no data exists
-  if (isLoading || isFetching) {
+  if (state === 'loading') {
     return (
       <Column position="relative" height="100%" width="100%" {...props}>
         {skeleton ? (
@@ -52,34 +54,13 @@ export function LoadingPanel({
     );
   }
 
-  // Show error
-  if (error) {
+  if (state === 'error') {
     return <ErrorMessage onRetry={onRetry} />;
   }
 
-  // Show empty state (once loaded)
-  if (!error && !isLoading && !isFetching && empty) {
+  if (state === 'empty') {
     return renderEmpty();
   }
 
-  // Show main content when data exists
-  if (!isLoading && !isFetching && !error && !empty) {
-    return children;
-  }
-
-  return null;
-}
-
-function checkEmpty(data: any) {
-  if (!data) return false;
-
-  if (Array.isArray(data)) {
-    return data.length <= 0;
-  }
-
-  if (typeof data === 'object') {
-    return Object.keys(data).length <= 0;
-  }
-
-  return !!data;
+  return <RefreshContent isRefreshing={state === 'refreshing'}>{children}</RefreshContent>;
 }

@@ -387,6 +387,7 @@
     "untitled": "Không có tiêu đề",
     "upgrade": "Nâng cấp",
     "update": "Cập nhật",
+    "updating": "Đang cập nhật",
     "url": "URL",
     "user": "Người dùng",
     "username": "Tên đăng nhập",
@@ -456,7 +457,9 @@
     "deny": "Từ chối",
     "sign-out-everywhere": "Đăng xuất khỏi mọi thiết bị",
     "try-again": "Thử lại",
-    "loading": "Đang tải"
+    "loading": "Đang tải",
+    "vs-previous-period": "so với kỳ trước",
+    "vs-previous-year": "so với năm trước"
   },
   "message": {
     "action-confirmation": "Nhập {confirmation} vào ô bên dưới để xác nhận.",

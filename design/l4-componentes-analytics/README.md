@@ -59,7 +59,7 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
   - a linha do período anterior vem de `getCompareStyle` (`src/lib/charts.ts`), e o movimento de `getAnimationOptions`;
   - a unidade é o `src/components/input/UnitFilter.tsx`, com as opções de `getUnitConfig`;
   - carregando e vazio mantêm o cabeçalho e entram no lugar das barras (`placeholder`);
-  - o estado "recarregando" fica para a E0.6.4 (UMR-156).
+  - nova busca (período, filtro ou moeda) mostra o skeleton, e não o gráfico anterior (E0.6.4, UMR-156).
 
 ## L4.2 · Período e filtros
 
@@ -99,6 +99,17 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
   - uma cápsula com borda, ponto `success` e "N online";
   - o anel pulsa devagar e fica parado com redução de movimento;
   - componente novo "Indicador online", com Padrão e Hover.
+- **No código (E0.6.4, UMR-156), métricas, "atualizando" e indicador online:**
+  - a variação com a legenda é o `MetricChange` (`src/components/metrics/MetricCard.tsx`). O texto vem de
+    `getComparisonLabel` (`src/lib/change.ts`): "vs. período anterior" ou "vs. ano anterior";
+  - a legenda some pela largura da barra (menos de 479 px, ou seja, até 2 colunas), e não pela da janela;
+  - a barra de "atualizando" é a `ProgressBar` de 2 px. O `LoadingPanel` com `isFetching` a mostra no topo do cartão em
+    volta (`Panel`, `DataGrid`) ou, fora de um cartão, no da `MetricsBar` de dentro (`RefreshCard`);
+  - o dado anterior só fica na tela se for do mesmo site, link ou pixel, da mesma lista e da mesma moeda
+    (`keepPreviousOf`, `src/lib/keep-previous.ts`). Busca que falha mostra o erro;
+  - exceção: ao trocar a métrica de Performance, o gráfico e as listas mantêm o anterior, como já era;
+  - a legenda acompanha os números na tela: com os antigos, vale a comparação antiga (`useMetricsComparison`);
+  - o indicador é o `OnlineIndicator` (`src/components/metrics/ActiveUsers.tsx`). O lugar dele no cabeçalho é da E4.1.
 - **Mapa:** troca o `react-simple-maps` por um mapa de pontos.
   - Projeção Equal Earth, sem a Antártida, com grade de 5 px.
   - País sem dados fica em `border`; com dados, em accent de 15% a 100% de opacidade.

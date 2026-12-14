@@ -387,6 +387,7 @@
     "untitled": "Nimetön",
     "upgrade": "Päivitä",
     "update": "Päivitä",
+    "updating": "Päivitetään",
     "url": "URL",
     "user": "Käyttäjä",
     "username": "Käyttäjänimi",
@@ -456,7 +457,9 @@
     "deny": "Hylkää",
     "sign-out-everywhere": "Kirjaudu ulos kaikilta laitteilta",
     "try-again": "Yritä uudelleen",
-    "loading": "Ladataan"
+    "loading": "Ladataan",
+    "vs-previous-period": "vs. edellinen ajanjakso",
+    "vs-previous-year": "vs. edellinen vuosi"
   },
   "message": {
     "action-confirmation": "Kirjoita {confirmation} alla olevaan kenttään vahvistaaksesi.",

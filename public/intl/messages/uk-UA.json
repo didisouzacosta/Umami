@@ -387,6 +387,7 @@
     "untitled": "Без заголовку",
     "upgrade": "Оновлення",
     "update": "Оновлення",
+    "updating": "Оновлюється",
     "url": "URL",
     "user": "Користувач",
     "username": "Ім'я користувача",
@@ -456,7 +457,9 @@
     "deny": "Відхилити",
     "sign-out-everywhere": "Вийти на всіх пристроях",
     "try-again": "Спробувати ще раз",
-    "loading": "Завантаження"
+    "loading": "Завантаження",
+    "vs-previous-period": "до попереднього періоду",
+    "vs-previous-year": "до попереднього року"
   },
   "message": {
     "action-confirmation": "Введіть {confirmation} у полі нижче, щоб підтвердити.",

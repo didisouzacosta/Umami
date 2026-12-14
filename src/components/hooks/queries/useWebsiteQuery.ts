@@ -1,4 +1,4 @@
-import { keepPreviousData } from '@tanstack/react-query';
+import { keepPreviousOf } from '@/lib/keep-previous';
 import type { ReactQueryOptions } from '@/lib/types';
 import { useApi } from '../useApi';
 import { useModified } from '../useModified';
@@ -11,7 +11,7 @@ export function useWebsiteQuery(websiteId?: string, options?: ReactQueryOptions)
     queryKey: ['website', { websiteId, modified }],
     queryFn: () => get(`/websites/${websiteId}`),
     enabled: !!websiteId,
-    placeholderData: keepPreviousData,
+    placeholderData: keepPreviousOf({ websiteId }),
     ...options,
   });
 }

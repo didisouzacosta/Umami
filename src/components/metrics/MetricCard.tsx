@@ -19,6 +19,8 @@ export interface MetricCardProps {
   formatValue?: (n: any) => string;
   showLabel?: boolean;
   showChange?: boolean;
+  /** Com o que a variação é comparada, ao lado do selo. Some nas barras estreitas. */
+  changeLabel?: string;
   /** Draw the card's own border and background. Defaults to off inside a joined `MetricsBar`, which provides them. */
   bordered?: boolean;
   /** Content shown under the value, such as a rating badge. */
@@ -26,6 +28,15 @@ export interface MetricCardProps {
   /** Makes the card selectable, e.g. to choose which metric a chart shows. */
   onClick?: () => void;
   selected?: boolean;
+}
+
+export function MetricChange({ label, children }: { label?: string; children: ReactNode }) {
+  return (
+    <div className={styles.change}>
+      {children}
+      {label && <span className={styles.legend}>{label}</span>}
+    </div>
+  );
 }
 
 export const MetricCard = ({
@@ -37,6 +48,7 @@ export const MetricCard = ({
   formatValue = formatNumber,
   showLabel = true,
   showChange = false,
+  changeLabel,
   bordered: borderedProp,
   footer,
   onClick,
@@ -111,9 +123,11 @@ export const MetricCard = ({
         {reducedMotion ? formatValue(x) : valueText}
       </AnimatedDiv>
       {showChange && (
-        <ChangeLabel value={change} title={formatValue(change)} reverseColors={reverseColors}>
-          <AnimatedDiv>{reducedMotion ? `${Math.abs(~~p)}%` : pctText}</AnimatedDiv>
-        </ChangeLabel>
+        <MetricChange label={changeLabel}>
+          <ChangeLabel value={change} title={formatValue(change)} reverseColors={reverseColors}>
+            <AnimatedDiv>{reducedMotion ? `${Math.abs(~~p)}%` : pctText}</AnimatedDiv>
+          </ChangeLabel>
+        </MetricChange>
       )}
       {footer}
     </Column>

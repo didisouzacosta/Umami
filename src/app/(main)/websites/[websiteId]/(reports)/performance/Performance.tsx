@@ -20,7 +20,7 @@ import { Badge } from '@/components/common/Badge';
 import { GridRow } from '@/components/common/GridRow';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { Panel } from '@/components/common/Panel';
-import { ListSkeleton, MetricsSkeleton } from '@/components/ds/Skeleton';
+import { ChartSkeleton, ListSkeleton, MetricsSkeleton } from '@/components/ds/Skeleton';
 import {
   useBarDrillDown,
   useLocale,
@@ -28,6 +28,7 @@ import {
   usePerformanceChartQuery,
   usePerformanceMetricsQuery,
   usePerformanceStatsQuery,
+  useShownValue,
 } from '@/components/hooks';
 import { ListTable } from '@/components/metrics/ListTable';
 import { MetricCard } from '@/components/metrics/MetricCard';
@@ -81,16 +82,6 @@ function formatListCount(metric: string, value: number): string {
   return metric === 'cls' ? value.toFixed(3) : `${(value / 1000).toFixed(2)} s`;
 }
 
-/**
- * The metric whose data is on screen. While a newly selected metric loads, the previous
- * metric's data stays visible, so labels and formatting must follow it until the new data arrives.
- */
-function useShownMetric(metric: string, isPlaceholderData: boolean) {
-  const [shown, setShown] = useState(metric);
-  if (!isPlaceholderData && shown !== metric) setShown(metric);
-  return isPlaceholderData ? shown : metric;
-}
-
 const PERCENTILES = [
   { id: 'p50', label: 'p50 — Median' },
   { id: 'p75', label: 'p75 — 75th Percentile' },
@@ -109,7 +100,8 @@ export function Performance({ websiteId, startDate, endDate, unit }: Performance
   const stats = usePerformanceStatsQuery(queryParams);
   const chart = usePerformanceChartQuery({ ...queryParams, metric: selectedMetric });
   const data = chart.data;
-  const chartMetric = useShownMetric(selectedMetric, chart.isPlaceholderData);
+  // While a newly selected metric loads, the previous metric's data stays on screen.
+  const chartMetric = useShownValue(selectedMetric, chart.isPlaceholderData);
 
   const chartData: any = useMemo(() => {
     if (!data?.chart) return { datasets: [] };
@@ -196,6 +188,7 @@ export function Performance({ websiteId, startDate, endDate, unit }: Performance
         <LoadingPanel
           data={stats.data}
           isLoading={stats.isLoading}
+          isFetching={stats.isFetching}
           error={stats.error}
           skeleton={<MetricsSkeleton count={METRICS.length} change />}
         >
@@ -222,7 +215,17 @@ export function Performance({ websiteId, startDate, endDate, unit }: Performance
             })}
           </MetricsBar>
         </LoadingPanel>
-        <LoadingPanel data={chart.data} isLoading={chart.isLoading} error={chart.error}>
+        <LoadingPanel
+          data={chart.data}
+          isLoading={chart.isLoading}
+          isFetching={chart.isFetching}
+          error={chart.error}
+          skeleton={
+            <Panel>
+              <ChartSkeleton />
+            </Panel>
+          }
+        >
           <Panel>
             <Column gap="4" padding="4">
               <Row justifyContent="space-between" alignItems="center">
@@ -314,10 +317,17 @@ function PerformanceMetricsTable({
   renderLabel: (row: any) => React.ReactNode;
 }) {
   const { t, labels } = useMessages();
-  const { data, isLoading, isPlaceholderData, error } = usePerformanceMetricsQuery(params);
-  const metric = useShownMetric(params.metric, isPlaceholderData);
+  const { data, isLoading, isFetching, isPlaceholderData, error } =
+    usePerformanceMetricsQuery(params);
+  const metric = useShownValue(params.metric, isPlaceholderData);
   return (
-    <LoadingPanel data={data} isLoading={isLoading} error={error} skeleton={<ListSkeleton />}>
+    <LoadingPanel
+      data={data}
+      isLoading={isLoading}
+      isFetching={isFetching}
+      error={error}
+      skeleton={<ListSkeleton />}
+    >
       <ListTable
         metric={t(labels[metric]) || metric.toUpperCase()}
         showPercentage={false}

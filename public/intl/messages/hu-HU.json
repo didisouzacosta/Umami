@@ -387,6 +387,7 @@
     "untitled": "Névtelen",
     "upgrade": "Frissítés",
     "update": "Frissítés",
+    "updating": "Frissítés folyamatban",
     "url": "URL",
     "user": "Felhasználó",
     "username": "Felhasználónév",
@@ -456,7 +457,9 @@
     "deny": "Elutasítás",
     "sign-out-everywhere": "Kijelentkezés minden eszközről",
     "try-again": "Próbálja újra",
-    "loading": "Betöltés"
+    "loading": "Betöltés",
+    "vs-previous-period": "az előző időszakhoz képest",
+    "vs-previous-year": "az előző évhez képest"
   },
   "message": {
     "action-confirmation": "Írja be a(z) {confirmation} szót az alábbi mezőbe a megerősítéshez.",

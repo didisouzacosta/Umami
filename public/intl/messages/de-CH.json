@@ -387,6 +387,7 @@
     "untitled": "Unbennant",
     "upgrade": "Upgrade",
     "update": "Aktualisieren",
+    "updating": "Wird aktualisiert",
     "url": "URL",
     "user": "Benutzer",
     "username": "Benutzername",
@@ -456,7 +457,9 @@
     "deny": "Ablehnen",
     "sign-out-everywhere": "Auf allen Geräten abmelden",
     "try-again": "Nomal probiere",
-    "loading": "Wird glade"
+    "loading": "Wird glade",
+    "vs-previous-period": "vs. vorherigi Periode",
+    "vs-previous-year": "vs. vorherigs Jahr"
   },
   "message": {
     "action-confirmation": "Typed Sie {confirmation} is Feld underhalb um z bestätige.",

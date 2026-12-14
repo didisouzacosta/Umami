@@ -387,6 +387,7 @@
     "untitled": "Einki heiti",
     "upgrade": "Dagfør",
     "update": "Dagfør",
+    "updating": "Dagførir",
     "url": "URL",
     "user": "Brúkari",
     "username": "Brúkaranavn",
@@ -456,7 +457,9 @@
     "deny": "Nokta",
     "sign-out-everywhere": "Rita út á øllum tólum",
     "try-again": "Royn aftur",
-    "loading": "Lesur inn"
+    "loading": "Lesur inn",
+    "vs-previous-period": "mótvegis fyrra tíðarskeiði",
+    "vs-previous-year": "mótvegis fyrra ári"
   },
   "message": {
     "action-confirmation": "Skriva {confirmation} í teigin niðanfyri at vátta.",

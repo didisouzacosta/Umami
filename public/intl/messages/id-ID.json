@@ -387,6 +387,7 @@
     "untitled": "Tanpa judul",
     "upgrade": "Tingkatkan",
     "update": "Perbarui",
+    "updating": "Memperbarui",
     "url": "URL",
     "user": "Pengguna",
     "username": "Nama pengguna",
@@ -456,7 +457,9 @@
     "deny": "Tolak",
     "sign-out-everywhere": "Keluar dari semua perangkat",
     "try-again": "Coba lagi",
-    "loading": "Memuat"
+    "loading": "Memuat",
+    "vs-previous-period": "vs. periode sebelumnya",
+    "vs-previous-year": "vs. tahun lalu"
   },
   "message": {
     "action-confirmation": "Ketik {confirmation} pada kotak di bawah untuk mengonfirmasi.",

@@ -387,6 +387,7 @@
     "untitled": "ללא כותרת",
     "upgrade": "שדרוג",
     "update": "עדכון",
+    "updating": "מתעדכן",
     "url": "URL",
     "user": "משתמש",
     "username": "שם משתמש",
@@ -456,7 +457,9 @@
     "deny": "דחייה",
     "sign-out-everywhere": "התנתקות מכל המכשירים",
     "try-again": "נסו שוב",
-    "loading": "טוען"
+    "loading": "טוען",
+    "vs-previous-period": "לעומת התקופה הקודמת",
+    "vs-previous-year": "לעומת השנה הקודמת"
   },
   "message": {
     "action-confirmation": "הקלידו {confirmation} בתיבה למטה לאישור.",

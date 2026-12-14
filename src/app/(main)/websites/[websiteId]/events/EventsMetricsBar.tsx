@@ -1,18 +1,18 @@
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { MetricsSkeleton } from '@/components/ds/Skeleton';
-import { useDateRange, useMessages, useTimezone } from '@/components/hooks';
+import { useMessages } from '@/components/hooks';
 import { useEventStatsQuery } from '@/components/hooks/queries/useEventStatsQuery';
 import { MetricCard } from '@/components/metrics/MetricCard';
 import { MetricsBar } from '@/components/metrics/MetricsBar';
+import { useMetricsComparison } from '@/components/metrics/useMetricsComparison';
 import { formatLongNumber } from '@/lib/format';
 
 export function EventsMetricsBar({ websiteId }: { websiteId: string }) {
-  const { timezone } = useTimezone();
-  const { isAllTime, hasComparison } = useDateRange({ timezone });
   const { t, labels, getErrorMessage } = useMessages();
-  const { data, isLoading, isFetching, error } = useEventStatsQuery({
+  const { data, isLoading, isFetching, isPlaceholderData, error } = useEventStatsQuery({
     websiteId,
   });
+  const { showChange, changeLabel } = useMetricsComparison({ isPlaceholderData });
 
   const { events, visitors, visits, uniqueEvents, comparison } = data || {};
 
@@ -51,7 +51,7 @@ export function EventsMetricsBar({ websiteId }: { websiteId: string }) {
       isLoading={isLoading}
       isFetching={isFetching}
       error={getErrorMessage(error)}
-      skeleton={<MetricsSkeleton count={4} change={!isAllTime && hasComparison} />}
+      skeleton={<MetricsSkeleton count={4} change={showChange} />}
     >
       <MetricsBar>
         {metrics?.map(({ label, value, change, formatValue }) => {
@@ -62,7 +62,8 @@ export function EventsMetricsBar({ websiteId }: { websiteId: string }) {
               label={label}
               change={change}
               formatValue={formatValue}
-              showChange={!isAllTime && hasComparison}
+              showChange={showChange}
+              changeLabel={changeLabel}
             />
           );
         })}

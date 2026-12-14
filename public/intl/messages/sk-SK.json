@@ -387,6 +387,7 @@
     "untitled": "Bez názvu",
     "upgrade": "Inovovať",
     "update": "Aktualizovať",
+    "updating": "Aktualizuje sa",
     "url": "URL",
     "user": "Používateľ",
     "username": "Užívateľské meno",
@@ -456,7 +457,9 @@
     "deny": "Zamietnuť",
     "sign-out-everywhere": "Odhlásiť zo všetkých zariadení",
     "try-again": "Skúsiť znova",
-    "loading": "Načítava sa"
+    "loading": "Načítava sa",
+    "vs-previous-period": "oproti predchádzajúcemu obdobiu",
+    "vs-previous-year": "oproti predchádzajúcemu roku"
   },
   "message": {
     "action-confirmation": "Zadajte {confirmation} do poľa nižšie na potvrdenie.",

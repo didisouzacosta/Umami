@@ -387,6 +387,7 @@
     "untitled": "未命名",
     "upgrade": "升级",
     "update": "更新",
+    "updating": "正在更新",
     "url": "URL",
     "user": "用户",
     "username": "用户名",
@@ -456,7 +457,9 @@
     "deny": "拒绝",
     "sign-out-everywhere": "在所有设备上退出",
     "try-again": "重试",
-    "loading": "加载中"
+    "loading": "加载中",
+    "vs-previous-period": "较上一时期",
+    "vs-previous-year": "较上一年"
   },
   "message": {
     "action-confirmation": "请在下方输入框中输入 {confirmation} 以确认操作。",

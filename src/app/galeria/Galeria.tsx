@@ -12,7 +12,18 @@ import {
 } from './avisos';
 import { BotaoDeIconeSection, BotaoSection } from './botoes';
 import { CampoDeFormularioSection, CampoSection, MultiSelectSection } from './campos';
-import { BarraDeMetricasSection, CartaoSection, MetricaSection, VariacaoSection } from './cartoes';
+import {
+  AtualizandoSection,
+  BarraAtualizandoSection,
+  BarraCarregandoSection,
+  BarraComSelecaoSection,
+  BarraDeMetricasSection,
+  BarraNoCelularSection,
+  BarraSemComparacaoSection,
+  CartaoSection,
+  MetricaSection,
+  VariacaoSection,
+} from './cartoes';
 import {
   ConfirmacaoAbertaSection,
   ConfirmacaoEnviandoSection,
@@ -33,6 +44,8 @@ import {
 import {
   AvatarDeSessaoSection,
   AvatarSection,
+  IndicadorOnlineNoCelularSection,
+  IndicadorOnlineSection,
   LuzDeStatusSection,
   SeloSection,
   TagSection,
@@ -149,6 +162,33 @@ export function Galeria() {
       </Section>
       <Section id="barra-de-metricas" title="Barra de métricas">
         <BarraDeMetricasSection />
+      </Section>
+      <Section id="barra-sem-comparacao" title="Barra de métricas sem comparação">
+        <BarraSemComparacaoSection />
+      </Section>
+      <Section id="barra-com-selecao" title="Barra de métricas com seleção">
+        <BarraComSelecaoSection />
+      </Section>
+      <Section id="barra-carregando" title="Barra de métricas carregando">
+        <BarraCarregandoSection />
+      </Section>
+      <Section id="barra-atualizando" title="Barra de métricas atualizando">
+        <BarraAtualizandoSection />
+      </Section>
+      <Section id="barra-no-celular" title="Barra de métricas no celular">
+        <BarraNoCelularSection />
+      </Section>
+      <Section id="atualizando" title="Lista atualizando, primeira carga e erro">
+        <AtualizandoSection />
+      </Section>
+      <Section id="indicador-online" title="Indicador online">
+        <IndicadorOnlineSection />
+      </Section>
+      <Section id="indicador-online-hover" title="Indicador online em hover">
+        <IndicadorOnlineSection state="hover" />
+      </Section>
+      <Section id="indicador-online-no-celular" title="Indicador online no celular">
+        <IndicadorOnlineNoCelularSection />
       </Section>
       <Section id="ordenacao" title="Ordenação">
         <OrdenacaoSection />

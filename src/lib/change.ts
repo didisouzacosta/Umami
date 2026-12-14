@@ -14,3 +14,10 @@ export function getChange(value?: number, lowerIsBetter = false): Change {
     tone: up === lowerIsBetter ? 'negative' : 'positive',
   };
 }
+
+/** A chave do texto que diz com o que o número é comparado. Sem comparação, não há legenda. */
+export function getComparisonLabel(compare?: string) {
+  if (!compare) return undefined;
+
+  return compare === 'yoy' ? 'vsPreviousYear' : 'vsPreviousPeriod';
+}

@@ -385,6 +385,7 @@
     "untitled": "بدون عنوان",
     "upgrade": "ارتقاء",
     "update": "به‌روزرسانی",
+    "updating": "در حال به‌روزرسانی",
     "url": "URL",
     "user": "کاربر",
     "username": "نام کاربری",
@@ -456,7 +457,9 @@
     "replay-enabled": "بازپخش فعال است",
     "sign-out-everywhere": "خروج از همه دستگاه‌ها",
     "try-again": "دوباره تلاش کنید",
-    "loading": "در حال بارگذاری"
+    "loading": "در حال بارگذاری",
+    "vs-previous-period": "نسبت به دوره‌ی قبل",
+    "vs-previous-year": "نسبت به سال قبل"
   },
   "message": {
     "action-confirmation": "برای تأیید این عملیات، لطفاً {confirmation} را تایپ کنید.",

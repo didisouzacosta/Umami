@@ -387,6 +387,7 @@
     "untitled": "Ongetiteld",
     "upgrade": "Upgraden",
     "update": "Bijwerken",
+    "updating": "Bijwerken",
     "url": "URL",
     "user": "Gebruiker",
     "username": "Gebruikersnaam",
@@ -456,7 +457,9 @@
     "deny": "Weigeren",
     "sign-out-everywhere": "Afmelden op alle apparaten",
     "try-again": "Opnieuw proberen",
-    "loading": "Laden"
+    "loading": "Laden",
+    "vs-previous-period": "t.o.v. vorige periode",
+    "vs-previous-year": "t.o.v. vorig jaar"
   },
   "message": {
     "action-confirmation": "Typ {confirmation} in het veld hieronder om te bevestigen.",

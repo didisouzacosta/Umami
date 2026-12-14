@@ -1,0 +1,10 @@
+/* A barra de "atualizando" (E0.6.4) no topo do cartão, recortada pelos cantos dele. */
+.refresh {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(var(--ds-radius-card) - 1px);
+  corner-shape: var(--ds-corner-shape);
+  pointer-events: none;
+}

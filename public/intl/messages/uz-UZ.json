@@ -387,6 +387,7 @@
     "untitled": "Sarlavhasiz",
     "upgrade": "Yangilash",
     "update": "Yangilash",
+    "updating": "Yangilanmoqda",
     "url": "URL",
     "user": "Foydalanuvchi",
     "username": "Foydalanuvchi nomi",
@@ -456,7 +457,9 @@
     "deny": "Rad etish",
     "sign-out-everywhere": "Barcha qurilmalardan chiqish",
     "try-again": "Qayta urinish",
-    "loading": "Yuklanmoqda"
+    "loading": "Yuklanmoqda",
+    "vs-previous-period": "oldingi davrga nisbatan",
+    "vs-previous-year": "oldingi yilga nisbatan"
   },
   "message": {
     "action-confirmation": "Tasdiqlash uchun pastdagi qutiga **{confirmation}** yozing.",

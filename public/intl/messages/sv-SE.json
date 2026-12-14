@@ -387,6 +387,7 @@
     "untitled": "Namnlös",
     "upgrade": "Uppgradera",
     "update": "Uppdatera",
+    "updating": "Uppdaterar",
     "url": "URL",
     "user": "Användare",
     "username": "Användarnamn",
@@ -456,7 +457,9 @@
     "deny": "Neka",
     "sign-out-everywhere": "Logga ut från alla enheter",
     "try-again": "Försök igen",
-    "loading": "Läser in"
+    "loading": "Läser in",
+    "vs-previous-period": "jämfört med föregående period",
+    "vs-previous-year": "jämfört med föregående år"
   },
   "message": {
     "action-confirmation": "Skriv {confirmation} i rutan nedan för att bekräfta.",

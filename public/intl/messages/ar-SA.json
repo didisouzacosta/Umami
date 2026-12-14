@@ -387,6 +387,7 @@
     "untitled": "بدون عنوان",
     "upgrade": "ترقية",
     "update": "تحديث",
+    "updating": "جارٍ التحديث",
     "url": "URL",
     "user": "المستخدم",
     "username": "اسم المستخدم",
@@ -456,7 +457,9 @@
     "deny": "رفض",
     "sign-out-everywhere": "تسجيل الخروج من جميع الأجهزة",
     "try-again": "حاول مرة أخرى",
-    "loading": "جارٍ التحميل"
+    "loading": "جارٍ التحميل",
+    "vs-previous-period": "مقارنة بالفترة السابقة",
+    "vs-previous-year": "مقارنة بالعام السابق"
   },
   "message": {
     "action-confirmation": "اكتب {confirmation} في المربع أدناه للتأكيد.",
