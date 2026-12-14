@@ -15,6 +15,10 @@
 - Listar e criar shares exige acesso próprio do usuário logado.
 - **No fork, `/share/*` está atrás do Cloudflare Access**: só funciona para quem passa no Access, a menos que um caminho seja liberado (ver `CLOUDFLARE.md`).
 
+## Mudança aprovada no redesign (L11.4, ainda não implementada)
+
+Hoje um slug que não existe deixa a tela em branco (`ShareProvider` devolve `null`). A E8 troca isso pela página "Este link não existe mais". Layout em [`design/l11-configuracoes-admin-compartilhamento/`](../../design/l11-configuracoes-admin-compartilhamento/README.md#páginas-compartilhadas-l114).
+
 ## Testes existentes
 
 `SharePage.test.tsx`, `SharesTable.test.tsx` e o teste de API `shares`.

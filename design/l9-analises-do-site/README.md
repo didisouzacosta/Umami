@@ -32,6 +32,7 @@ caminhos, erros e IDs de exemplo, e a página dentro do mapa de calor é um dese
 
 - **Nada cortado em 375** e nenhuma rolagem para o lado. Detalhamento vira cartões, retenção vira um bloco por dia e
   jornadas mostra uma etapa por vez.
+- **Cabeçalho em 768** (refeito na L11): o período fica na linha do filtro, à direita, e nunca ao lado do nome do site.
 - **Altura:** detalhamento e retenção seguem o conteúdo. Jornadas e mapas de calor usam a altura da janela e rolam por
   dentro. O botão de tela cheia continua.
 - **Dica do gráfico** só no hover, por isso só aparece nos quadros de 1440.

@@ -25,6 +25,7 @@ Rotas, API, queries e estado na URL ficam iguais. Os quadros usam só sites, cam
 ## Regras de todas as telas
 
 - Conteúdo de até 1152 px em 12 colunas; 24 px entre os cartões (16 em 375).
+- **Cabeçalho em 768** (refeito na L11): o período fica na linha do filtro, à direita, e nunca ao lado do nome do site.
 - **Nada cortado em 375:** controles na largura toda, textos que quebram, listas em cartões. Quando as abas não cabem
   com o nome inteiro, usam um nome curto ("Atividades", "Entrada", "Saída", "Sistemas") e o nome completo fica no
   cabeçalho da coluna. Quando nem assim cabem, viram um Select.

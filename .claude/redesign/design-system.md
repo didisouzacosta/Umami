@@ -57,8 +57,8 @@ posicionamento, o espaçamento e o alinhamento. Um quadro bonito fora do grid n�
   - Antes do PNG, conferir os limites de cada camada contra a largura do quadro.
 - **O título tem a linha dele** (pedido de 2026-12-14): nenhum controle largo espreme o título. No tablet, o seletor de
   período desce para a linha do filtro, à direita; o cabeçalho fica só com título e botões de ícone. No celular, o período
-  tem uma linha própria. Vale para a implementação de todos os cabeçalhos; os quadros de 768 da L8 e da L9 ainda mostram o
-  período ao lado do nome do site.
+  tem uma linha própria. Vale para todos os cabeçalhos; os quadros de 768 da L5, da L8 e da L9 foram refeitos assim na
+  L11.
 - **Hover em todo elemento interativo:** tudo o que pode ser tocado, selecionado ou movido tem estado de hover no
   FigCraft e no código (botões, campos, abas, linhas de lista e de tabela, cabeçalhos ordenáveis, chips, tags,
   segmentos, cartões de métrica clicáveis, itens de menu, controles de arrastar). Cada componente interativo é
