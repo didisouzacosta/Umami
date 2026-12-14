@@ -1,0 +1,80 @@
+/* Lista do painel (E0.4.3), conforme a L2.2. */
+.list,
+.rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 3);
+  min-height: calc(var(--spacing) * 7);
+  padding-inline: calc(var(--spacing) * 2);
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-caption);
+  font-weight: 600;
+  line-height: var(--ds-text-caption--line-height);
+}
+
+.row {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  min-height: calc(var(--spacing) * 8);
+  padding-inline: calc(var(--spacing) * 2);
+  border-radius: var(--radius-md);
+  corner-shape: var(--ds-corner-shape);
+  color: var(--zen-fg);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+  transition: background-color 0.15s ease;
+}
+
+.row:hover {
+  background-color: var(--zen-interactive-bg);
+}
+
+/* Atrás do texto e acima do fundo do hover. */
+.bar {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: var(--radius-md);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--ds-accent-subtle);
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Um rótulo comprido não espreme o ícone. */
+.label :is(img, svg) {
+  flex-shrink: 0;
+  max-width: none;
+}
+
+.value {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  font-weight: 600;
+}
+
+.percent {
+  flex-shrink: 0;
+  min-width: calc(var(--spacing) * 9);
+  color: var(--zen-fg-muted);
+  text-align: end;
+}

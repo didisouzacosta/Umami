@@ -280,6 +280,24 @@ const COMPONENTS = {
     width: 416,
     height: 116,
   },
+  'linha-de-lista': {
+    dir: 'l2-superficies',
+    image: 'l2-2-tabelas',
+    x: 24,
+    y: 96,
+    width: 636,
+    height: 72,
+  },
+  lista: { dir: 'l2-superficies', image: 'l2-2-tabelas', x: 684, y: 96, width: 636, height: 208 },
+  abas: { dir: 'l2-superficies', image: 'l2-3-estados', x: 24, y: 104, width: 1296, height: 104 },
+  'rotulo-e-valor': {
+    dir: 'l2-superficies',
+    image: 'l2-3-estados',
+    x: 24,
+    y: 334,
+    width: 1296,
+    height: 148,
+  },
 };
 // Cada componente do bloco, para achar o pior.
 const CELLS = ':scope > * > :not(form), :scope form > *';
@@ -318,6 +336,10 @@ const FORCED_FIELD_STATES = [
   ['[data-state="hover"] > [role="button"]', 'hover'],
   ['[data-state="focus"] > [role="button"]', 'focus-visible'],
   ['[data-state="hover"] > button[aria-pressed]', 'hover'],
+  ['[data-state="hover"][data-list-row] > * > :last-child > *', 'hover'],
+  ['[data-list] > * > :last-child > :nth-child(2)', 'hover'],
+  ['[data-state="hover"] [data-slot="tabs-trigger"]', 'hover'],
+  ['[data-state="focus"] [data-slot="tabs-trigger"]', 'focus-visible'],
   ['[data-state="hover"] [data-slot="toggle-group-item"]:not([data-pressed])', 'hover'],
 ];
 
@@ -352,7 +374,7 @@ async function compareComponents(browser, theme) {
   if (!components.length) return [];
 
   const context = await browser.newContext({
-    viewport: { width: 1440, height: 6000 },
+    viewport: { width: 1440, height: 9000 },
     deviceScaleFactor: 1,
     colorScheme: theme,
     reducedMotion: 'reduce',

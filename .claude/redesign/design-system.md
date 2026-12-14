@@ -405,6 +405,13 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   (`ViewToggle`) à direita. Abre em tabela no computador, em cartões no tablet e só em cartões no celular
   (`getDisplayMode`); a escolha da pessoa vale nos dois primeiros. A tabela e a paginação ficam numa caixa com borda,
   que some dentro de um `Panel`, para não haver caixa dentro de caixa.
+- **Lista do painel (E0.4.3):** `ListTable`. Linha de 32 px com a barra `accent-subtle` atrás, na largura da porcentagem
+  (`getBarWidth`, em `src/lib/list-bar.ts`). O rótulo encolhe com reticências e os números nunca. "Mais" à esquerda.
+- **Abas (E0.4.3):** as do zen, com o visual em `controls.css`. O espaço entre elas é o recuo de 12 px de cada uma.
+  Quando não cabem, **quebram linha** e o traço acompanha a aba: não use rolagem lateral nem `style` para isso. O nome
+  curto e o Select da L8 entram com cada tela, porque dependem de textos novos.
+- **Rótulo e valor (E0.4.3):** `Details` e `Detail`, em `components/ds/Details`. Três colunas no computador e duas no
+  celular; `compact` fica em duas (popover). Sem valor aparece "—"; zero é valor.
 - **Cabeçalho de página (E0.3.5):** com `inlineActions`, o `PageHeader` põe a ação na linha do título em qualquer
   largura, com o `label` (o "online" do site) acima dele. Vale para o site e para as listas com um botão só. Sem a
   prop, as ações descem para a linha de baixo no celular (Link, Pixel, Quadro e Equipes, que têm mais de uma).

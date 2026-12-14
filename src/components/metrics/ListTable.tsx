@@ -1,14 +1,16 @@
-import { Column, Grid, Row, Text } from '@umami/react-zen';
 import { useSpring, useTransform } from 'motion/react';
 import { type ReactNode, useEffect } from 'react';
 import { List, type RowComponentProps } from 'react-window';
 import { AnimatedDiv } from '@/components/common/AnimatedDiv';
 import { Empty } from '@/components/common/Empty';
-import { useMessages, useMobile } from '@/components/hooks';
+import { useMessages } from '@/components/hooks';
 import { useReducedMotion } from '@/components/hooks/useReducedMotion';
 import { formatLongNumber } from '@/lib/format';
+import { getBarWidth } from '@/lib/list-bar';
+import styles from './ListTable.module.css';
 
-const ITEM_SIZE = 30;
+// A linha de 32 px mais o espaço de 4.
+const ITEM_SIZE = 36;
 
 interface ListData {
   label: string;
@@ -43,7 +45,6 @@ export function ListTable({
   formatCount,
 }: ListTableProps) {
   const { t, labels } = useMessages();
-  const { isPhone } = useMobile();
   const reducedMotion = useReducedMotion();
 
   const getRow = (row: ListData, index: number) => {
@@ -59,29 +60,17 @@ export function ListTable({
         showPercentage={showPercentage}
         change={renderChange ? renderChange(row, index) : null}
         formatCount={formatCount}
-        isPhone={isPhone}
       />
     );
   };
 
-  const ListTableRow = ({ index, style }: RowComponentProps) => {
-    return <div style={style}>{getRow(data[index], index)}</div>;
-  };
-
   return (
-    <Column gap>
-      <Grid
-        alignItems="center"
-        justifyContent="space-between"
-        paddingLeft="2"
-        columns={'1fr 100px'}
-      >
-        <Text weight="bold">{title}</Text>
-        <Text weight="bold" align="center">
-          {metric}
-        </Text>
-      </Grid>
-      <Column gap="1">
+    <div className={styles.list}>
+      <div className={styles.header}>
+        <span>{title}</span>
+        <span>{metric}</span>
+      </div>
+      <div className={styles.rows}>
         {data?.length === 0 && <Empty />}
         {virtualize && data.length > 0 ? (
           <List
@@ -90,14 +79,22 @@ export function ListTable({
             rowCount={data.length}
             rowHeight={ITEM_SIZE}
             rowComponent={ListTableRow}
-            rowProps={{}}
+            rowProps={{ renderRow: index => getRow(data[index], index) }}
           />
         ) : (
           data.map(getRow)
         )}
-      </Column>
-    </Column>
+      </div>
+    </div>
   );
+}
+
+function ListTableRow({
+  index,
+  style,
+  renderRow,
+}: RowComponentProps<{ renderRow: (index: number) => ReactNode }>) {
+  return <div style={style}>{renderRow(index)}</div>;
 }
 
 const AnimatedRow = ({
@@ -108,13 +105,13 @@ const AnimatedRow = ({
   animate,
   showPercentage = true,
   formatCount,
-  isPhone,
 }) => {
   const y = !Number.isNaN(value) ? value : 0;
   const ySpring = useSpring(0, { stiffness: 170, damping: 26 });
   const widthSpring = useSpring(0, { stiffness: 170, damping: 26 });
   const yText = useTransform(ySpring, n => (formatCount ? formatCount(n) : formatLongNumber(n)));
   const widthText = useTransform(widthSpring, n => `${n?.toFixed?.(0)}%`);
+  const barWidth = useTransform(widthSpring, getBarWidth);
 
   useEffect(() => {
     if (animate) {
@@ -127,44 +124,26 @@ const AnimatedRow = ({
   }, [y, percent, animate, ySpring, widthSpring]);
 
   return (
-    <Grid
-      columns={showPercentage ? '1fr 50px 50px' : '1fr 100px'}
-      paddingLeft="2"
-      alignItems="center"
-      borderRadius
-      gap
-      hover={{ backgroundColor: 'surface-sunken' }}
-    >
-      <Row alignItems="center">
-        <Text truncate={true} style={{ maxWidth: isPhone ? '200px' : '400px' }}>
-          {label}
-        </Text>
-      </Row>
-      <Row
-        alignItems="center"
-        height="30px"
-        justifyContent={showPercentage ? 'flex-end' : 'center'}
-      >
-        {change}
-        <Text weight="bold">
-          <AnimatedDiv title={String(value)}>
-            {animate ? yText : formatCount ? formatCount(y) : formatLongNumber(y)}
-          </AnimatedDiv>
-        </Text>
-      </Row>
+    <div className={styles.row}>
       {showPercentage && (
-        <Row
-          alignItems="center"
-          justifyContent="flex-start"
-          position="relative"
-          border="left"
-          borderColor="strong"
-          color="muted"
-          paddingLeft="3"
-        >
-          <AnimatedDiv>{animate ? widthText : `${percent?.toFixed?.(0)}%`}</AnimatedDiv>
-        </Row>
+        <AnimatedDiv
+          aria-hidden
+          className={styles.bar}
+          style={{ width: animate ? barWidth : getBarWidth(percent) }}
+        />
       )}
-    </Grid>
+      <div className={styles.label}>{label}</div>
+      <div className={styles.value}>
+        {change}
+        <AnimatedDiv title={String(value)}>
+          {animate ? yText : formatCount ? formatCount(y) : formatLongNumber(y)}
+        </AnimatedDiv>
+      </div>
+      {showPercentage && (
+        <AnimatedDiv className={styles.percent}>
+          {animate ? widthText : `${percent?.toFixed?.(0)}%`}
+        </AnimatedDiv>
+      )}
+    </div>
   );
 };

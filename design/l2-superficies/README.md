@@ -64,6 +64,8 @@ cartão de métrica e abas têm variante de hover nos dois quadros.
   Padrão · Hover · Selecionado · Foco.
 - **Rótulo e valor:** rótulo 12 px `fg-muted` sobre o valor 13 px `fg`, 4 px entre eles. Em grade: 3 colunas no
   desktop e 2 no celular, com 24 px entre colunas e entre linhas.
+- **No código (E0.4.3):** a lista em `components/metrics/ListTable.tsx`, as abas em `src/app/controls.css` e o rótulo e
+  valor em `components/ds/Details.tsx`. No celular, as abas que não cabem quebram linha.
 - **Estados vazios:** compacto, dentro de um cartão com dados (só a mensagem, centrada na área do conteúdo); completo,
   quando a tela inteira está vazia (ícone num quadrado de 40 px `accent-subtle` com raio 10, título 14 px SemiBold,
   descrição 13 px `fg-muted` e a ação; 16 px entre os grupos).
