@@ -1,14 +1,18 @@
 import { describe, expect, test } from 'vitest';
 import { DATA_TYPE, OPERATORS } from './constants';
 import {
+  clearFilterParams,
   filtersObjectToArray,
+  hasActiveFilters,
   parsePropertyFilters,
   parseSessionPropertyFilters,
   parseUniversalEventPropertyFilters,
+  removePropertyFilterParams,
   serializePropertyFilters,
   serializeSessionPropertyFilters,
   serializeUniversalEventPropertyFilters,
 } from './params';
+import { buildPath } from './url';
 
 describe('session property filter params', () => {
   test('serializes and parses session property filters', () => {
@@ -168,5 +172,77 @@ describe('property filter params', () => {
     const params = serializePropertyFilters([filter('plan'), filter('plan'), filter('plan')]);
 
     expect(Object.keys(params)).toEqual(['pf_plan', 'pf_plan1', 'pf_plan2']);
+  });
+});
+
+// Barra de filtros (E0.6.7): o que fica na URL depois de limpar ou remover.
+describe('filter bar params', () => {
+  const KEPT = {
+    date: '7day',
+    offset: '-1',
+    unit: 'day',
+    compare: 'prev',
+    view: 'browser',
+    search: 'blog',
+    tab: 'activity',
+  };
+  const urlAfter = (query: Record<string, any>, params: Record<string, any>) =>
+    Object.fromEntries(new URLSearchParams(buildPath('', { ...query, ...params }).slice(1)));
+
+  test('clears every kind of filter and goes back to the first page', () => {
+    const query = {
+      ...KEPT,
+      page: '3',
+      country: 'eq.BR',
+      path: 'c./blog',
+      path1: 'c./docs',
+      utmSource: 'eq.news',
+      epf0: '1.eq.plan.pro',
+      epf12: '1.eq.plan.free',
+      spf0: '1.eq.plan.pro',
+      segment: 'segment-id',
+      cohort: 'cohort-id',
+      match: 'any',
+      excludeBounce: 'true',
+    };
+
+    expect(urlAfter(query, clearFilterParams(query))).toEqual(KEPT);
+  });
+
+  test('keeps the page size and params that only look like a filter', () => {
+    const query = { pageSize: '50', session: 'id', epf: 'x', spfoo: 'y', matches: 'z' };
+
+    expect(urlAfter(query, clearFilterParams(query))).toEqual(query);
+  });
+
+  test.each(['epf', 'spf'] as const)('removes one %s filter and renumbers the rest', prefix => {
+    const other = prefix === 'epf' ? 'spf0' : 'epf0';
+    const query = {
+      ...KEPT,
+      page: '3',
+      country: 'eq.BR',
+      excludeBounce: 'true',
+      [other]: '1.eq.tier.gold',
+      [`${prefix}0`]: '1.eq.plan.pro',
+      [`${prefix}1`]: '1.c.user%2Eid.abc.123',
+      [`${prefix}2`]: '2.gt.total.10',
+    };
+    const { [`${prefix}0`]: _, [`${prefix}2`]: last, ...rest } = query as Record<string, string>;
+
+    expect(urlAfter(query, removePropertyFilterParams(query, prefix, 0))).toEqual({
+      ...rest,
+      [`${prefix}0`]: '1.c.user%2Eid.abc.123',
+      [`${prefix}1`]: last,
+    });
+  });
+
+  test('shows the bar for any filter, including exclude bounce alone', () => {
+    expect(hasActiveFilters({})).toBe(false);
+    expect(hasActiveFilters({ ...KEPT, page: '2', match: 'any' })).toBe(false);
+    expect(hasActiveFilters({ excludeBounce: 'true' })).toBe(true);
+    expect(hasActiveFilters({ segment: 'id' })).toBe(true);
+    expect(hasActiveFilters({ cohort: 'id' })).toBe(true);
+    expect(hasActiveFilters({}, [], [], [])).toBe(false);
+    expect(hasActiveFilters({}, [], [{ name: 'path' }])).toBe(true);
   });
 });

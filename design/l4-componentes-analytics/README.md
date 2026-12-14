@@ -80,6 +80,8 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
   - o × vira um botão de 20 px com hover (variante "Hover no remover");
   - a barra fica sem o fundo afundado;
   - "Salvar segmento" e "Limpar tudo" viram botões de ícone quiet, com tooltip.
+  - **No código (E0.6.7, UMR-159):** `components/ds/FilterChip.tsx` (`FilterChipBar`, `FilterChip` e
+    `FilterChipAction`), usado pela `FilterBar` e pela `PropertyFilterBar`. "Excluir rejeição" é um chip só com o nome.
 - **Modal de filtros:**
   - modal G com as abas, a coluna de campos de 180 px e "Corresponder";
   - "Excluir rejeições" fica no cabeçalho;

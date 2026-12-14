@@ -1,4 +1,5 @@
 import { DATA_TYPE, FILTER_COLUMNS, OPERATORS } from '@/lib/constants';
+import { excludeShareFilterParam } from '@/lib/share';
 import type {
   Filter,
   Operator,
@@ -291,5 +292,55 @@ export function serializeSessionPropertyFilters(filters: SessionPropertyFilter[]
       `spf${index}`,
       `${filter.dataType}.${filter.operator}.${encodePropertyName(filter.propertyName)}.${filter.value}`,
     ]),
+  );
+}
+
+const clearParams = (query: Record<string, any>, isCleared: (key: string) => boolean) =>
+  Object.fromEntries(
+    Object.keys(query)
+      .filter(isCleared)
+      .map(key => [key, undefined]),
+  );
+
+/** "Limpar tudo": tira só os filtros da URL e volta à primeira página. Use com `updateParams`. */
+export function clearFilterParams(query: Record<string, any>): Record<string, undefined> {
+  return {
+    ...clearParams(
+      query,
+      key =>
+        excludeShareFilterParam(key) ||
+        EVENT_PROPERTY_FILTER_PARAM.test(key) ||
+        SESSION_PROPERTY_FILTER_PARAM.test(key),
+    ),
+    page: undefined,
+  };
+}
+
+/** Tira um filtro de propriedade (de evento ou de sessão) e renumera os outros. */
+export function removePropertyFilterParams(
+  query: Record<string, any>,
+  prefix: 'epf' | 'spf',
+  index: number,
+): Record<string, string | undefined> {
+  const without = <T>(filters: T[]) => filters.filter((_, i) => i !== index);
+
+  return prefix === 'epf'
+    ? {
+        ...clearParams(query, key => EVENT_PROPERTY_FILTER_PARAM.test(key)),
+        ...serializeUniversalEventPropertyFilters(
+          without(parseUniversalEventPropertyFilters(query)),
+        ),
+      }
+    : {
+        ...clearParams(query, key => SESSION_PROPERTY_FILTER_PARAM.test(key)),
+        ...serializeSessionPropertyFilters(without(parseSessionPropertyFilters(query))),
+      };
+}
+
+/** A barra de filtros aparece com qualquer um deles, mesmo só com "Excluir rejeição". */
+export function hasActiveFilters(query: Record<string, any>, ...filters: unknown[][]) {
+  return (
+    !!(query.segment || query.cohort || query.excludeBounce) ||
+    filters.some(list => list.length > 0)
   );
 }
