@@ -18,7 +18,14 @@ import {
 import { useMessages } from '@/components/hooks/useMessages';
 import { useMobile } from '@/components/hooks/useMobile';
 import { X } from '@/components/icons';
-import { canCloseModal, getModalShape, type ModalShape, type ModalSize } from '@/lib/modal';
+import {
+  canCloseModal,
+  getModalShape,
+  getReturnTarget,
+  type ModalShape,
+  type ModalSize,
+  shouldReturnFocus,
+} from '@/lib/modal';
 import styles from './Modal.module.css';
 import { ProgressBar } from './ProgressBar';
 
@@ -38,6 +45,33 @@ export function useModalSending(isSending: boolean) {
     setSending?.(true);
     return () => setSending?.(false);
   }, [isSending, setSending]);
+}
+
+/** Guarda quem tinha o foco antes do modal e o devolve quando ele sai da tela. */
+function ReturnFocus({ children }: { children: ReactNode }) {
+  const previous = useRef<HTMLElement | null>(null);
+
+  useEffect(
+    () => () => {
+      if (shouldReturnFocus(previous.current, document.activeElement)) {
+        previous.current?.focus({ preventScroll: true });
+      }
+    },
+    [],
+  );
+
+  return (
+    <div
+      style={{ display: 'contents' }}
+      onFocus={({ relatedTarget, currentTarget }) => {
+        if (!currentTarget.contains(relatedTarget)) {
+          previous.current ??= getReturnTarget(relatedTarget as HTMLElement | null);
+        }
+      }}
+    >
+      {children}
+    </div>
+  );
 }
 
 export interface ModalPanelProps {
@@ -217,7 +251,7 @@ export function Modal({
         className={classNames(styles.popup, styles[shape], shape === 'center' && styles[size])}
       >
         <SendingContext.Provider value={setSendingInside}>
-          {open ? content : lastContent.current}
+          <ReturnFocus>{open ? content : lastContent.current}</ReturnFocus>
         </SendingContext.Provider>
       </ZenModal>
     </DialogTrigger>

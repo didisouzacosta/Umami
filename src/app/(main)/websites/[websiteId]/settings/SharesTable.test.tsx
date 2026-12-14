@@ -28,10 +28,6 @@ vi.mock('@/components/hooks', () => ({
   }),
 }));
 
-vi.mock('@/components/common/ConfirmationForm', () => ({
-  ConfirmationForm: () => <div>confirmation</div>,
-}));
-
 vi.mock('./ShareEditForm', () => ({
   ShareEditForm: () => <div>share edit form</div>,
 }));
