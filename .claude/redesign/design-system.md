@@ -449,6 +449,38 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   `thin` é a de 2 px. Com `prefers-reduced-motion`, pulsa em vez de correr.
 - **Modais montados à mão (E0.5.3):** os que ainda usam o `Modal` e o `Dialog` do zen ganham só a moldura e o fundo, em
   `src/app/modals.css`, até passarem para o `components/ds/Modal`.
+- **Confirmação (E0.5.4):** `components/ds/Confirmation`, nunca o `AlertDialog` do zen. `Confirmation` é a moldura (P, sem
+  ×) e `ConfirmationForm`, o conteúdo. `isDanger` para o que apaga ou encerra: ícone em `error-bg` e botão de perigo. Esc,
+  Cancelar e clique fora fecham, menos enquanto envia.
+- **Digite para confirmar (E0.5.4):** `confirmationValue` no `ConfirmationForm`. O botão só habilita com o texto igual, sem
+  aparar nem ignorar maiúsculas. As regras do botão estão em `src/lib/confirmation.ts`.
+- **Confirmação enviando (E0.5.4):** passe `isLoading` e `error` da mutação. A barra corre na divisa do rodapé, que cresce
+  8 px, e Cancelar desabilita. `loadingLabel` troca o rótulo ("Excluindo"); sem ele, o rótulo fica. Na falha, o alerta
+  aparece em cima e o botão vira "Tentar de novo". Ao reabrir, o erro antigo não aparece.
+- **Foco ao fechar (E0.5.4):** o modal sem `trigger`, aberto por menu ou por dado, devolve o foco a quem o tinha; do item de
+  menu, vai ao botão do menu. A tela não precisa fazer nada.
+- **Formulário em modal (E0.5.5):** `components/ds/ModalForm`, para todo formulário que abre em modal. Recebe `onSubmit`,
+  `error`, `onClose`, `submitLabel`, `isSubmitDisabled` e as props do `Form` do zen. Cancelar e o principal ficam no
+  `ModalFooter`, na largura toda no celular: não monte botões no formulário. 16 px entre os campos. Os rótulos e os
+  bloqueios de cada estado estão em `src/lib/modal-form.ts`.
+- **Formulário enviando (E0.5.5):** dura até o `onSubmit` terminar. A barra corre na divisa do cabeçalho, o `fieldset` trava
+  os campos, Cancelar e × desabilitam e o modal não fecha. Salvar vira "Salvando"; rótulo próprio (Participar, Transferir)
+  fica, com o indicador. No erro, alerta no topo com a mensagem da API, e o botão vira "Tentar de novo" e recebe o foco. No
+  sucesso, quem fecha o modal e mostra o toast é o `onSubmit`.
+- **`ModalForm` fora do modal (E0.5.5):** em página ou no segmento salvo pelo filtro, os botões vão para o fim, sem rodapé.
+  `ModalFormFields` e `ModalFormButtons` são os pedaços usados na galeria.
+- **Segredo mostrado uma vez (E0.5.5):** chave de API: `Alert` de aviso, campo com copiar e "Fechar" no rodapé.
+- **Modal de tela cheia (E0.5.6):** `size='full'` em sessão, perfil da sessão, replay, visão expandida, funil e meta
+  expandidos, páginas do mapa de calor e seletor de componente do quadro. O × é só o do cabeçalho: o conteúdo não tem o
+  dele. Exceção: o player dentro da lista de replays da sessão, em que o × fecha só o player.
+- **Modal pela URL (E0.5.6):** `isOpen` vem do parâmetro (`?session=`, `?view=`, `?replay=`) e fechar o tira, sempre com
+  `{ scroll: false }`. A sessão no compartilhamento passa por `canViewSharedSession` (`src/lib/share.ts`).
+- **Conteúdo que rola por dentro (E0.5.6):** quando só a lista ou a tabela rola, o `bodyClassName` põe `overflow: hidden` no
+  corpo e `flex: 1; min-height: 0` no filho. No seletor de componente, as três colunas rolam cada uma por dentro a partir de
+  768 px e ficam uma embaixo da outra no celular; é o único de tela cheia com `ModalFooter`.
+- **2FA (E0.5.6):** configurar G, códigos de backup M e desativar P, com o erro no `Alert` do `ds`. O exigido e os códigos
+  usam `isRequired`: sem ×, e nem Esc nem clique fora fecham. No opcional, Esc, × e clique fora fazem o mesmo que Cancelar.
+  No exigido, `onHoldChange` segura o modal até os códigos serem fechados, porque o status recarrega ao voltar à aba.
 - **Menu (E0.5.2):** `MenuTrigger` + `Menu` do zen, sem `Popover` em volta (o zen o ignora), com `icon` e `label` no
   `MenuItem`. Painel de 200 a 320 px, raio 10, recuo 4; item de 32 px, raio 6; nome longo quebra linha. Item destrutivo:
   `data-variant='danger'`. O submenu abre a 4 px do painel, com o primeiro item na altura do que o abre.
