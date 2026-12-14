@@ -1,12 +1,10 @@
 import {
   Button,
-  Column,
   Icon,
   Menu,
   MenuItem,
   MenuSeparator,
   MenuTrigger,
-  Popover,
   Row,
   SubmenuTrigger,
   Text,
@@ -15,7 +13,7 @@ import {
   useTheme,
 } from '@umami/react-zen';
 import { useRouter } from 'next/navigation';
-import { useConfig, useLoginQuery, useMessages, useMobile } from '@/components/hooks';
+import { useConfig, useLoginQuery, useMessages } from '@/components/hooks';
 import {
   BookText,
   ExternalLink,
@@ -42,7 +40,6 @@ export function UserButton({ showText = true, onClose }: UserButtonProps) {
   const { cloudMode } = useConfig();
   const { t, labels } = useMessages();
   const { theme, setTheme } = useTheme();
-  const { isMobile } = useMobile();
   const router = useRouter();
 
   const getUrl = (url: string) => {
@@ -97,6 +94,7 @@ export function UserButton({ showText = true, onClose }: UserButtonProps) {
       label: t(labels.logout),
       path: getUrl('/logout'),
       icon: <LogOut />,
+      variant: 'danger',
     },
   ].filter(Boolean);
 
@@ -135,86 +133,57 @@ export function UserButton({ showText = true, onClose }: UserButtonProps) {
   const menu = (
     <MenuTrigger>
       {trigger}
-      <Popover side="top" align="start">
-        <Column minWidth="200px">
-          <Menu>
-            <MenuItem id="settings" onAction={() => handleNavigate(getUrl('/settings'))}>
-              <Row alignItems="center" gap>
-                <Icon>
-                  <Settings />
-                </Icon>
-                <Text>{t(labels.settings)}</Text>
-              </Row>
-            </MenuItem>
-            <SubmenuTrigger>
-              <MenuItem id="language" showSubMenuIcon>
-                <Row alignItems="center" gap>
-                  <Icon>
-                    <Globe />
-                  </Icon>
-                  <Text>{t(labels.language)}</Text>
-                </Row>
-              </MenuItem>
-              <Popover
-                side={isMobile ? 'bottom' : 'right'}
-                align={isMobile ? 'start' : 'end'}
-                isNonModal
-              >
-                <LanguageMenu onSelect={() => onClose?.()} />
-              </Popover>
-            </SubmenuTrigger>
-            <SubmenuTrigger>
-              <MenuItem id="theme" showSubMenuIcon>
-                <Row alignItems="center" gap>
-                  <Icon>
-                    <SunMoon />
-                  </Icon>
-                  <Text>{t(labels.theme)}</Text>
-                </Row>
-              </MenuItem>
-              <Popover
-                side={isMobile ? 'bottom' : 'right'}
-                align={isMobile ? 'start' : 'end'}
-                isNonModal
-              >
-                <Menu selectionMode="single" selectedKeys={new Set([theme])}>
-                  <MenuItem id="light" onAction={() => handleSelectTheme('light')}>
-                    <Icon>
-                      <Sun />
-                    </Icon>
-                    <Text weight={theme === 'light' ? 'bold' : undefined}>Light</Text>
-                  </MenuItem>
-                  <MenuItem id="dark" onAction={() => handleSelectTheme('dark')}>
-                    <Icon>
-                      <Moon />
-                    </Icon>
-                    <Text weight={theme === 'dark' ? 'bold' : undefined}>Dark</Text>
-                  </MenuItem>
-                </Menu>
-              </Popover>
-            </SubmenuTrigger>
-            {items.map(({ id, path, label, icon, separator, target, external }: any) => {
-              if (separator) {
-                return <MenuSeparator key={id} />;
-              }
-
-              return (
-                <MenuItem key={id} id={id} onAction={() => handleNavigate(path, target)}>
-                  <Row alignItems="center" gap>
-                    <Icon>{icon}</Icon>
-                    <Text>{label}</Text>
-                    {external && (
-                      <Icon color="muted" size="sm">
-                        <ExternalLink />
-                      </Icon>
-                    )}
-                  </Row>
-                </MenuItem>
-              );
-            })}
+      <Menu>
+        <MenuItem
+          id="settings"
+          icon={<Settings />}
+          label={t(labels.settings)}
+          onAction={() => handleNavigate(getUrl('/settings'))}
+        />
+        <SubmenuTrigger>
+          <MenuItem id="language" icon={<Globe />} label={t(labels.language)} showSubMenuIcon />
+          <LanguageMenu onSelect={() => onClose?.()} />
+        </SubmenuTrigger>
+        <SubmenuTrigger>
+          <MenuItem id="theme" icon={<SunMoon />} label={t(labels.theme)} showSubMenuIcon />
+          <Menu selectionMode="single" selectedKeys={new Set([theme])}>
+            <MenuItem
+              id="light"
+              icon={<Sun />}
+              label="Light"
+              onAction={() => handleSelectTheme('light')}
+            />
+            <MenuItem
+              id="dark"
+              icon={<Moon />}
+              label="Dark"
+              onAction={() => handleSelectTheme('dark')}
+            />
           </Menu>
-        </Column>
-      </Popover>
+        </SubmenuTrigger>
+        {items.map(({ id, path, label, icon, separator, target, external, variant }: any) => {
+          if (separator) {
+            return <MenuSeparator key={id} />;
+          }
+
+          return (
+            <MenuItem
+              key={id}
+              id={id}
+              icon={icon}
+              label={label}
+              data-variant={variant}
+              onAction={() => handleNavigate(path, target)}
+            >
+              {external && (
+                <Icon color="muted" size="sm">
+                  <ExternalLink />
+                </Icon>
+              )}
+            </MenuItem>
+          );
+        })}
+      </Menu>
     </MenuTrigger>
   );
 

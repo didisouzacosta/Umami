@@ -265,6 +265,7 @@ export const labels: Record<string, string> = {
   tag: 'label.tag',
   source: 'label.source',
   medium: 'label.medium',
+  menu: 'label.menu',
   campaign: 'label.campaign',
   content: 'label.content',
   term: 'label.term',

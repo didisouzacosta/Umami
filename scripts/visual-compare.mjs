@@ -232,6 +232,7 @@ const SUITES = {
 
 // Quadros exportados em 2x: as medidas continuam em px da tela.
 const L3_MODAL = { dir: 'l3-sobreposicoes', image: 'l3-2-modal-confirmacao', scale: 2 };
+const L3_MENU = { dir: 'l3-sobreposicoes', image: 'l3-3-menu-tooltip-gaveta' };
 const L4_FILTERS = { dir: 'l4-componentes-analytics', image: 'l4-2-periodo-filtros' };
 const L4_MAP = { dir: 'l4-componentes-analytics', image: 'l4-3-mapa-metricas-online' };
 const L4_FILTERS_PHONE = { ...L4_FILTERS, image: 'l4-2-periodo-filtros-375', scale: 2 };
@@ -364,6 +365,11 @@ const COMPONENTS = {
     width: 784,
     height: 58,
   },
+  'itens-de-menu': { ...L3_MENU, x: 73, y: 153, width: 688, height: 152 },
+  menus: { ...L3_MENU, x: 73, y: 353, width: 972, height: 176 },
+  'tooltip-e-popover': { ...L3_MENU, x: 73, y: 706, width: 888, height: 188 },
+  gaveta: { ...L3_MENU, x: 73, y: 1046, width: 375, height: 560 },
+  'icones-de-menu': { ...L3_MENU, x: 73, y: 1734, width: 304, height: 16 },
   'paleta-dos-graficos': {
     dir: 'l4-componentes-analytics',
     image: 'l4-1-paleta-graficos',
