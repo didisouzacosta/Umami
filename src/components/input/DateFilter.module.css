@@ -1,0 +1,256 @@
+/*
+ * Seletor de período (E0.6.5; design/l4-componentes-analytics/README.md, L4.2): o grupo unido do
+ * painel, a comparação, o mês e a lista de períodos. Fora do painel, o período é um campo comum,
+ * com o visual do controls.css.
+ */
+
+.controls,
+.months {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  min-width: 0;
+}
+
+.months {
+  flex-wrap: nowrap;
+  gap: calc(var(--spacing) * 2);
+}
+
+/* ---- Grupo: seta, período e seta ---- */
+
+.group {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  min-height: calc(var(--spacing) * 9);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--zen-radius);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface);
+}
+
+/* A divisória é do meio: a seta desabilitada se apaga, e a linha não. */
+.group > .period {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.group > .arrow + .period .trigger {
+  border-inline-width: 1px;
+}
+
+.arrow,
+.trigger {
+  corner-shape: var(--ds-corner-shape);
+  background-color: transparent;
+}
+
+/* Cantos concêntricos: o raio do grupo menos a borda. */
+.arrow {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 9);
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.arrow:first-child {
+  border-start-start-radius: calc(var(--zen-radius) - 1px);
+  border-end-start-radius: calc(var(--zen-radius) - 1px);
+}
+
+.arrow:last-child {
+  border-start-end-radius: calc(var(--zen-radius) - 1px);
+  border-end-end-radius: calc(var(--zen-radius) - 1px);
+}
+
+/* Um desenho só para as duas setas; nos idiomas da direita para a esquerda, elas trocam de lado. */
+.arrow:first-child svg,
+:global([dir="rtl"]) .arrow:last-child svg {
+  transform: scaleX(-1);
+}
+
+:global([dir="rtl"]) .arrow:first-child svg {
+  transform: none;
+}
+
+.group .trigger {
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: calc(var(--spacing) * 8.5);
+  padding-block: calc(var(--spacing) * 1.5);
+  border: 0 solid var(--zen-border);
+  border-radius: calc(var(--zen-radius) - 1px);
+}
+
+.group > .arrow + .period .trigger {
+  border-radius: 0;
+}
+
+.arrow:not(:disabled):hover,
+.group .trigger:is(:hover, [data-popup-open]) {
+  background-color: var(--zen-interactive-bg);
+}
+
+.arrow:not(:disabled):active,
+.group .trigger:active {
+  background-color: var(--zen-interactive-bg-hover);
+}
+
+/* O anel fica por cima do vizinho. */
+.arrow:focus-visible,
+.group .trigger:focus-visible {
+  z-index: 1;
+  border-color: var(--zen-border);
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}
+
+.arrow,
+.group .trigger {
+  position: relative;
+}
+
+.arrow svg,
+.group .trigger svg {
+  color: var(--zen-fg);
+  stroke-width: 2.25;
+}
+
+.group .trigger [data-slot="select-value"] {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  min-width: 0;
+  overflow: visible;
+  white-space: normal;
+}
+
+.group .trigger[data-popup-open] [data-slot="select-icon"] svg {
+  transform: rotate(180deg);
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+/*
+ * O fuso some quando não cabe: sem largura, ele passa para a linha de baixo e, como não tem
+ * altura, fica fora da caixa, que recorta. O rótulo nunca é cortado: quebra linha.
+ */
+.value {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: calc(var(--spacing) * 2);
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--ds-text-heading-s);
+  line-height: var(--ds-text-heading-s--line-height);
+}
+
+.label {
+  min-width: 0;
+  color: var(--zen-fg);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.timezone {
+  height: 0;
+  color: var(--ds-fg-subtle);
+  font-size: var(--ds-text-body-s);
+  white-space: nowrap;
+}
+
+/* ---- Comparação e mês ---- */
+
+.compare {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  min-width: 0;
+  color: var(--zen-fg-muted);
+}
+
+/* A largura do layout é o mínimo: o campo cresce com o rótulo, que muda com o idioma. */
+.compareSelect {
+  min-width: calc(var(--spacing) * 46);
+}
+
+.month {
+  min-width: calc(var(--spacing) * 38);
+}
+
+.year {
+  width: calc(var(--spacing) * 26);
+  flex-shrink: 0;
+}
+
+/* No celular, o período tem a linha dele e ocupa a largura toda. */
+@media (width < 48rem) {
+  .controls,
+  .months,
+  .group,
+  .compare {
+    width: 100%;
+  }
+
+  .compareSelect,
+  .month {
+    flex: 1;
+  }
+}
+
+/* ---- Lista ---- */
+
+.list [data-slot="select-content"] {
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface-raised);
+  box-shadow: var(--ds-shadow-overlay);
+}
+
+/* 240 px, e não a largura do grupo. */
+.periods [data-slot="select-content"] {
+  min-width: calc(var(--spacing) * 60);
+}
+
+/* O espaço entre os itens é o recuo de cada um. */
+.list [role="listbox"] {
+  align-content: start;
+  gap: 0;
+}
+
+.list [data-slot="list-item"] {
+  min-height: calc(var(--spacing) * 8);
+  padding: calc(var(--spacing) * 1.75) calc(var(--spacing) * 2);
+  border-radius: var(--radius-md);
+  corner-shape: var(--ds-corner-shape);
+  font-weight: var(--ds-text-body-s--font-weight);
+}
+
+.list [data-slot="list-item"][data-highlighted] {
+  background-color: var(--zen-interactive-bg);
+}
+
+.list [data-slot="list-item"] svg {
+  color: var(--ds-accent-text);
+  stroke-width: 2.25;
+}
+
+.list [role="listbox"] > :not([data-slot]) {
+  margin: calc(var(--spacing) * 1) calc(var(--spacing) * 2);
+  background-color: var(--zen-border);
+}
+
+/* Em tela cheia, a altura é a da tela, e não a que sobra abaixo do botão. */
+.list :global(.zen-popover-fullscreen) {
+  max-height: none;
+}
