@@ -32,7 +32,7 @@ export function App({ children }) {
   const needsTwoFactorSetup = !!(twoFactorStatus?.isRequired && !twoFactorStatus?.isEnabled);
   const accessBlocked = needsTwoFactorSetup;
   // The status query refetches on window focus, so it may say enabled before the codes are saved.
-  const [isShowingBackupCodes, setIsShowingBackupCodes] = useState(false);
+  const [isTwoFactorHeld, setIsTwoFactorHeld] = useState(false);
 
   useEffect(() => {
     if (teamId) {
@@ -121,11 +121,11 @@ export function App({ children }) {
           {children}
         </Column>
       </Column>
-      {(needsTwoFactorSetup || isShowingBackupCodes) && (
+      {(needsTwoFactorSetup || isTwoFactorHeld) && (
         <TwoFactorSetupModal
           required={true}
-          onBackupCodes={() => setIsShowingBackupCodes(true)}
-          onClose={() => setIsShowingBackupCodes(false)}
+          onHoldChange={setIsTwoFactorHeld}
+          onClose={() => setIsTwoFactorHeld(false)}
         />
       )}
       <UpdateNotice user={user} config={config} />

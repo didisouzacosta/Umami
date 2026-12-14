@@ -50,16 +50,12 @@ function Step({
 
 interface TwoFactorSetupModalProps {
   required: boolean;
-  /** O 2FA foi ligado e os códigos de backup entraram na tela. */
-  onBackupCodes?: () => void;
+  /** Do envio do código até os códigos de backup serem fechados, o modal não pode sair da tela. */
+  onHoldChange?: (isHeld: boolean) => void;
   onClose?: () => void;
 }
 
-export function TwoFactorSetupModal({
-  required,
-  onBackupCodes,
-  onClose,
-}: TwoFactorSetupModalProps) {
+export function TwoFactorSetupModal({ required, onHoldChange, onClose }: TwoFactorSetupModalProps) {
   const { t, labels, messages, getErrorMessage } = useMessages();
   const [qrCodeDataUrl, setQrCodeDataUrl] = useState<string | null>(null);
   const [manualKey, setManualKey] = useState<string | null>(null);
@@ -90,11 +86,12 @@ export function TwoFactorSetupModal({
     const token = value ?? otpValue;
     if (token.length !== 6) return;
     setError(null);
+    onHoldChange?.(true);
     try {
       const data: any = await confirm({ token });
-      onBackupCodes?.();
       setBackupCodes(data.backupCodes);
     } catch (err: any) {
+      onHoldChange?.(false);
       setOtpValue('');
       setError(getErrorMessage(err) || t(messages.error));
     }

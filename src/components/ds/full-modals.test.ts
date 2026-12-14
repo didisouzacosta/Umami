@@ -56,14 +56,16 @@ describe('moldura', () => {
       expect(readSource(path), path).not.toMatch(/<X \/>/);
     }
     expect(readSource(`${SITE}/WebsiteExpandedView.tsx`)).not.toContain('onClose');
+    expect(readSource('src/components/metrics/MetricsExpandedTable.tsx')).not.toContain('onClose');
     // O player também abre dentro da lista da sessão, e lá o × dele fecha só o player.
     expect(readSource(`${SITE}/replays/ReplayModal.tsx`)).not.toContain('onClose');
   });
 });
 
 describe('pela URL', () => {
-  it('fechar não rola a página', () => {
-    for (const path of FULL.slice(0, 4)) {
+  it('fechar ou trocar de replay não rola a página', () => {
+    const player = `${SITE}/replays/[replayId]/ReplayPlayback.tsx`;
+    for (const path of [...FULL.slice(0, 4), player]) {
       for (const [call] of readSource(path).matchAll(/router\.(?:push|replace)\(.*\);/g)) {
         expect(call, path).toContain('{ scroll: false }');
       }
@@ -94,12 +96,16 @@ describe('2FA', () => {
 
   // O status do 2FA é buscado de novo quando a pessoa volta à aba, e já vem ligado: sem isto, os
   // códigos sumiriam enquanto ela os guarda em outro lugar.
+  // Segura desde o envio: o status pode chegar antes da resposta que traz os códigos.
   it('os códigos de backup ficam na tela até a pessoa fechar, mesmo com o 2FA já ligado', () => {
     const app = readSource('src/app/(main)/App.tsx').replace(/\s+/g, ' ');
-    expect(app).toContain('{(needsTwoFactorSetup || isShowingBackupCodes) && (');
-    expect(app).toContain('onBackupCodes={() => setIsShowingBackupCodes(true)}');
-    expect(app).toContain('onClose={() => setIsShowingBackupCodes(false)}');
-    expect(readSource(SETUP)).toMatch(/onBackupCodes\?\.\(\);\s+setBackupCodes\(/);
+    expect(app).toContain('{(needsTwoFactorSetup || isTwoFactorHeld) && (');
+    expect(app).toContain('onHoldChange={setIsTwoFactorHeld}');
+    expect(app).toContain('onClose={() => setIsTwoFactorHeld(false)}');
+
+    const setup = readSource(SETUP);
+    expect(setup).toMatch(/onHoldChange\?\.\(true\);\s+try \{\s+const data: any = await confirm\(/);
+    expect(setup).toMatch(/catch \(err: any\) \{\s+onHoldChange\?\.\(false\);/);
   });
 
   it('enviando, não fecha', () => {

@@ -55,7 +55,7 @@ export function ReplayPlayback({
       : null;
 
   const navigateToReplay = (id: string) => {
-    router.push(updateParams({ replay: id }));
+    router.push(updateParams({ replay: id }), { scroll: false });
   };
 
   const saved = savedState?.replayId === replayId ? savedState.isSaved : (replaySaved?.isSaved ?? false);
