@@ -36,6 +36,18 @@ Regras:
 - `BoardControls` usa a entidade do board ou a do primeiro componente.
 - Ver um board: `canViewBoard`, ou share. Criar: quem não é view-only. Share de board nunca expõe sessões.
 
+## Redesign (L10, UMR-90)
+
+Layout em [`design/l10-links-pixels-quadros/`](../../design/l10-links-pixels-quadros/README.md). Mudanças de função
+aprovadas em 2026-12-14, que valem quando a E6 for implementada (o código ainda não mudou):
+
+- a altura da linha sai do editor (a visualização já ignora `row.size`); a largura das colunas continua;
+- ações do editor sempre visíveis, sem depender do hover, e componente escolhido em dois passos;
+- "Cancelar" só pergunta quando há mudança;
+- editar layout, configurações, duplicar, adicionar e excluir somem para quem só pode ver;
+- aviso de que trocar o slug ou o endereço faz o antigo parar de funcionar;
+- em 768, até dois componentes por linha; em 375, um abaixo do outro.
+
 ## Testes existentes
 
 Testes de API em `tests/api` (boards, links, pixels).
