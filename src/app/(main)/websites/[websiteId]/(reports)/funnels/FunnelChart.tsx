@@ -1,3 +1,4 @@
+import { useTheme } from '@umami/react-zen';
 import { colord } from 'colord';
 import { useCallback, useMemo } from 'react';
 import { BarChart } from '@/components/charts/BarChart';
@@ -11,7 +12,7 @@ import {
   useTimezone,
 } from '@/components/hooks';
 import { renderDateLabels } from '@/lib/charts';
-import { CHART_COLORS } from '@/lib/constants';
+import { getChartColor } from '@/lib/colors';
 import { generateTimeSeries } from '@/lib/date';
 
 // Conversion rate of the whole funnel, by when sessions entered it.
@@ -29,6 +30,7 @@ export function ConversionChart({
   isLoading?: boolean;
   error?: unknown;
 }) {
+  const { theme } = useTheme();
   const { t, labels } = useMessages();
   const { timezone } = useTimezone();
   const {
@@ -39,7 +41,7 @@ export function ConversionChart({
   const chartData: any = useMemo(() => {
     if (!data) return { datasets: [] };
 
-    const color = colord(CHART_COLORS[0]);
+    const color = colord(getChartColor(theme, 0));
 
     return {
       datasets: [
@@ -65,7 +67,7 @@ export function ConversionChart({
         },
       ],
     };
-  }, [data, startDate, endDate, unit, dateLocale, t, labels]);
+  }, [data, startDate, endDate, unit, dateLocale, t, labels, theme]);
 
   const renderXLabel = useCallback(renderDateLabels(unit, locale), [unit, locale]);
 
