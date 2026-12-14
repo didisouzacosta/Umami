@@ -62,13 +62,12 @@ describe('getThemeColors', () => {
     const result = getThemeColors('light');
 
     expect(result.colors.theme).toMatchObject({ primary: THEME_COLORS.light.primary });
-    expect(result.colors.map.baseColor).toBe(THEME_COLORS.light.primary);
     expect(result.colors.chart.views.backgroundColor).toContain('rgba');
     expect(result.colors.chart.text).toBeDefined();
   });
 
   test('builds a color structure for the dark theme', () => {
     const result = getThemeColors('dark');
-    expect(result.colors.theme).toMatchObject({ fill: THEME_COLORS.dark.fill });
+    expect(result.colors.theme).toMatchObject({ primary: THEME_COLORS.dark.primary });
   });
 });

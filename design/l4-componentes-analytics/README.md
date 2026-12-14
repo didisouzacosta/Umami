@@ -94,6 +94,15 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
   - País sem dados fica em `border`; com dados, em accent de 15% a 100% de opacidade.
   - Legenda "Menos / Mais".
   - Sem arrastar e sem zoom, o que foi aprovado pelo dono.
+  - **No código (E0.6.9, UMR-161):**
+    - o desenho é o `src/components/metrics/DotMap.tsx`; o `WorldMap` busca os dados e mostra o tooltip;
+    - os pontos estão em `src/lib/world-map-data.ts`, gerado por `pnpm build:map` a partir de
+      `scripts/data/world.geo.json`. Só o `d3-geo` foi preciso, e ele é de desenvolvimento;
+    - ilhas e países pequenos ganham um ponto na célula livre mais próxima, então há mais pontos no mar do que no
+      quadro;
+    - o país com mais visitantes fica em 100%, e os outros seguem a raiz da fatia dele: 15% + 85% × √(visitantes ÷
+      maior);
+    - no mapa com até 480 px, o país sem dados fica em `border-strong`, como no quadro de 375.
 - **Modo Online agora:** troca de visão no cabeçalho do cartão do mapa (Visitantes / Online agora).
   - **Mapa neutro:** cada país com gente online nos últimos 5 minutos ganha o componente novo "Marcador online", no
     centro do país.

@@ -233,6 +233,7 @@ const SUITES = {
 // Quadros exportados em 2x: as medidas continuam em px da tela.
 const L3_MODAL = { dir: 'l3-sobreposicoes', image: 'l3-2-modal-confirmacao', scale: 2 };
 const L4_FILTERS = { dir: 'l4-componentes-analytics', image: 'l4-2-periodo-filtros' };
+const L4_MAP = { dir: 'l4-componentes-analytics', image: 'l4-3-mapa-metricas-online' };
 const L4_FILTERS_PHONE = { ...L4_FILTERS, image: 'l4-2-periodo-filtros-375', scale: 2 };
 
 // Cada bloco da galeria (`data-gallery`) e onde ele fica no quadro do layout, sem a borda tracejada que
@@ -379,6 +380,18 @@ const COMPONENTS = {
     width: 494,
     height: 56,
   },
+  mapa: { ...L4_MAP, x: 73, y: 1563, darkY: 1561, width: 728, height: 401 },
+  'mapa-compacto': {
+    ...L4_MAP,
+    image: 'l4-3-mapa-metricas-online-375',
+    scale: 2,
+    x: 505,
+    y: 152,
+    width: 311,
+    height: 190,
+  },
+  // O skeleton do quadro é mais baixo que a proporção do mapa, que é a que vale.
+  'mapa-carregando': { ...L4_MAP, x: 849, y: 1637, darkY: 1635, width: 408, height: 170 },
 };
 // Cada componente do bloco, para achar o pior.
 const CELLS = ':scope > * > :not(form), :scope form > *';

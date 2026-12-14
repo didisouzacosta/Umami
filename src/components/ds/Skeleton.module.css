@@ -53,6 +53,14 @@
   min-width: 0;
 }
 
+.map {
+  width: 100%;
+  height: auto;
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  aspect-ratio: 728 / 369;
+}
+
 .list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

@@ -1,0 +1,77 @@
+/* Mapa de pontos (E0.6.9), conforme a L4.3. */
+.map {
+  --map-dot: var(--zen-border);
+
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+  width: 100%;
+  min-height: 0;
+  container-type: inline-size;
+}
+
+/* Encolhe junto com o painel de altura fixa dos quadros. */
+.root {
+  min-height: 0;
+}
+
+/* O painel do site abre o cartão sem recuo, e a legenda encostaria na borda. Sai com a tela nova. */
+:global([data-slot="panel"].px-0) > .root {
+  padding: calc(var(--spacing) * 4);
+}
+
+@media (min-width: 768px) {
+  :global([data-slot="panel"].px-0) > .root {
+    padding: calc(var(--spacing) * 6);
+  }
+}
+
+/* No mapa pequeno os pontos têm pouco mais de 1 px e somem em `border`. */
+@container (max-width: 480px) {
+  .svg {
+    --map-dot: var(--zen-border-strong);
+  }
+}
+
+/* Num quadro baixo o mapa encolhe inteiro, sem cortar. */
+.svg {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  flex: 0 1 auto;
+}
+
+/* As medidas são da grade: uma célula vale 1, e o ponto de 3,2 px vale 0,64. */
+.country {
+  fill: none;
+  stroke: color-mix(in srgb, var(--zen-primary) var(--map-share, 0%), var(--map-dot));
+  stroke-dasharray: 0 1;
+  stroke-linecap: round;
+  stroke-width: 0.64;
+}
+
+.country[data-active] {
+  stroke: var(--ds-accent-hover);
+}
+
+.legend {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  color: var(--ds-fg-subtle);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+}
+
+.scale {
+  display: flex;
+  gap: var(--spacing);
+}
+
+.scale > span {
+  width: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 2);
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--zen-primary) var(--map-share, 0%), var(--map-dot));
+}
