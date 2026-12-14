@@ -90,8 +90,11 @@ Todas são `raised`, com a sombra `shadow-overlay`.
   - **G e tela cheia:** ocupam a tela, com o rodapé fixo.
 - **No código (E0.5.3):** `components/ds/Modal.tsx` e `ProgressBar.tsx`, usados por todo `DialogButton`, com a forma
   de cada largura em `lib/modal.ts`. A opção `fillPhone` abre qualquer tamanho na tela cheia da L4.2, com 16 de
-  margem. Os modais ainda montados à mão ganham só a moldura, em `src/app/modals.css`. A confirmação fica para a
-  UMR-150 e o estado de erro, para a UMR-151.
+  margem. Os modais ainda montados à mão ganham só a moldura, em `src/app/modals.css`. O estado de erro dos formulários
+  fica para a UMR-151.
+- **No código (E0.5.4):** `components/ds/Confirmation.tsx`: `Confirmation` é a moldura (P, sem ×, `isDanger` para a
+  destrutiva) e `ConfirmationForm`, o conteúdo, com `confirmationValue` para digitar. As regras do botão estão em
+  `lib/confirmation.ts`. Os textos continuam os de antes; os do quadro entram com cada tela (L7 a L11).
 - **No código (E0.5.6, UMR-152):**
   - **Tela cheia** (`size="full"`): sessão, perfil da sessão, replay, visão expandida, funil e meta expandidos, páginas
     do mapa de calor e o seletor de componente do quadro. O × é só o do cabeçalho.

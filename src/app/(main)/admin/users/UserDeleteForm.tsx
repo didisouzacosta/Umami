@@ -1,4 +1,4 @@
-import { AlertDialog, Row } from '@umami/react-zen';
+import { ConfirmationForm } from '@/components/ds/Confirmation';
 import { useDeleteQuery, useMessages, useModified } from '@/components/hooks';
 
 export function UserDeleteForm({
@@ -13,7 +13,7 @@ export function UserDeleteForm({
   onClose?: () => void;
 }) {
   const { messages, labels, t } = useMessages();
-  const { mutateAsync } = useDeleteQuery(`/users/${userId}`);
+  const { mutateAsync, isPending, error } = useDeleteQuery(`/users/${userId}`);
   const { touch } = useModified();
 
   const handleConfirm = async () => {
@@ -28,14 +28,14 @@ export function UserDeleteForm({
   };
 
   return (
-    <AlertDialog
-      title={t(labels.delete)}
+    <ConfirmationForm
+      message={t(messages.confirmDelete, { target: username })}
       onConfirm={handleConfirm}
-      onCancel={onClose}
-      confirmLabel={t(labels.delete)}
-      isDanger
-    >
-      <Row gap="1">{t(messages.confirmDelete, { target: username })}</Row>
-    </AlertDialog>
+      onClose={onClose}
+      isLoading={isPending}
+      error={error}
+      buttonLabel={t(labels.delete)}
+      loadingLabel={t(labels.deleting)}
+    />
   );
 }

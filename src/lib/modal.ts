@@ -26,3 +26,17 @@ export function canCloseModal({
 }) {
   return !isSending && !isRequired;
 }
+
+/** No modal sem botão próprio (aberto por menu): só devolve o foco se ninguém ficou com ele. */
+export function shouldReturnFocus(previous: Element | null, active: Element | null) {
+  return !!previous?.isConnected && (!active || active === document.body);
+}
+
+/** Quem recebe o foco de volta. O item de menu some ao abrir o modal: vale o botão do menu. */
+export function getReturnTarget(element: HTMLElement | null): HTMLElement | null {
+  const menu = element?.closest('[role="menu"]');
+  if (!menu) return element;
+  const label = document.getElementById(menu.getAttribute('aria-labelledby') ?? '');
+  // O menu também pode ter um título próprio, que não é botão.
+  return menu.contains(label) ? null : getReturnTarget(label);
+}

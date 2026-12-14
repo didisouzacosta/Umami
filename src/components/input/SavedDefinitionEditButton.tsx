@@ -1,17 +1,6 @@
-import {
-  AlertDialog,
-  Button,
-  Icon,
-  Menu,
-  MenuItem,
-  MenuTrigger,
-  Modal,
-  Popover,
-  Row,
-  Text,
-} from '@umami/react-zen';
+import { Button, Icon, Menu, MenuItem, MenuTrigger, Popover, Text } from '@umami/react-zen';
 import { type ReactNode, useState } from 'react';
-import { ControlledDialog } from '@/components/common/ControlledDialog';
+import { Confirmation, ConfirmationForm } from '@/components/ds/Confirmation';
 import { useMessages } from '@/components/hooks';
 import { useDeleteQuery } from '@/components/hooks/queries/useDeleteQuery';
 import { Edit, MoreHorizontal, Trash } from '@/components/icons';
@@ -40,7 +29,9 @@ export function SavedDefinitionEditButton({
   const { t, labels, messages } = useMessages();
   const [showEdit, setShowEdit] = useState(false);
   const [showDelete, setShowDelete] = useState(false);
-  const { mutateAsync, touch } = useDeleteQuery(`/websites/${websiteId}/${type}s/${id}`);
+  const { mutateAsync, isPending, error, touch } = useDeleteQuery(
+    `/websites/${websiteId}/${type}s/${id}`,
+  );
 
   const handleAction = (id: any) => {
     if (id === 'edit') {
@@ -81,7 +72,7 @@ export function SavedDefinitionEditButton({
               </Icon>
               <Text>{t(labels.edit)}</Text>
             </MenuItem>
-            <MenuItem id="delete" onAction={handleAction}>
+            <MenuItem id="delete" data-variant="danger" onAction={handleAction}>
               <Icon>
                 <Trash />
               </Icon>
@@ -98,18 +89,22 @@ export function SavedDefinitionEditButton({
       >
         {children}
       </DialogButton>
-      <ControlledDialog>
-        <Modal isOpen={showDelete} onOpenChange={open => !open && handleClose()}>
-          <AlertDialog
-            title={t(labels.delete)}
-            onConfirm={handleDelete}
-            onCancel={handleClose}
-            isDanger
-          >
-            <Row gap="1">{t(messages.confirmDelete, { target: name })}</Row>
-          </AlertDialog>
-        </Modal>
-      </ControlledDialog>
+      <Confirmation
+        isDanger
+        title={t(labels.delete)}
+        isOpen={showDelete}
+        onOpenChange={open => !open && handleClose()}
+      >
+        <ConfirmationForm
+          message={t(messages.confirmDelete, { target: name })}
+          isLoading={isPending}
+          error={error}
+          onConfirm={handleDelete}
+          onClose={handleClose}
+          buttonLabel={t(labels.delete)}
+          loadingLabel={t(labels.deleting)}
+        />
+      </Confirmation>
     </>
   );
 }

@@ -13,6 +13,13 @@ import {
 import { BotaoDeIconeSection, BotaoSection } from './botoes';
 import { CampoDeFormularioSection, CampoSection, MultiSelectSection } from './campos';
 import { BarraDeMetricasSection, CartaoSection, MetricaSection, VariacaoSection } from './cartoes';
+import {
+  ConfirmacaoAbertaSection,
+  ConfirmacaoEnviandoSection,
+  ConfirmacaoNaTelaSection,
+  ConfirmacaoNoCelularSection,
+  ConfirmacaoSection,
+} from './confirmacoes';
 import { ErroSection, EstadosVaziosSection, SkeletonSection } from './estados';
 import styles from './galeria.module.css';
 import {
@@ -219,6 +226,21 @@ export function Galeria() {
       </Section>
       <Section id="modal-aberto" title="Modal aberto">
         <ModalAbertoSection />
+      </Section>
+      <Section id="confirmacao" title="Confirmação">
+        <ConfirmacaoSection />
+      </Section>
+      <Section id="confirmacao-enviando" title="Confirmação enviando">
+        <ConfirmacaoEnviandoSection />
+      </Section>
+      <Section id="confirmacao-no-celular" title="Confirmação no celular">
+        <ConfirmacaoNoCelularSection />
+      </Section>
+      <Section id="confirmacao-na-tela" title="Confirmação na tela do celular">
+        <ConfirmacaoNaTelaSection />
+      </Section>
+      <Section id="confirmacao-aberta" title="Confirmação aberta">
+        <ConfirmacaoAbertaSection />
       </Section>
       <Section id="alerta" title="Alerta">
         <AlertaSection />

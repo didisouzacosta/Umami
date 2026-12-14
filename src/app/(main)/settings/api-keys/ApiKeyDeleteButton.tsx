@@ -1,7 +1,8 @@
-import { ConfirmationForm } from '@/components/common/ConfirmationForm';
+import { Button } from '@umami/react-zen';
+import { IconLabel } from '@/components/common/IconLabel';
+import { Confirmation, ConfirmationForm } from '@/components/ds/Confirmation';
 import { useDeleteQuery, useMessages, useModified } from '@/components/hooks';
 import { Trash } from '@/components/icons';
-import { DialogButton } from '@/components/input/DialogButton';
 
 export function ApiKeyDeleteButton({
   keyId,
@@ -27,7 +28,15 @@ export function ApiKeyDeleteButton({
   };
 
   return (
-    <DialogButton icon={<Trash />} title={t(labels.confirm)} variant="quiet" size="P">
+    <Confirmation
+      isDanger
+      title={t(labels.confirm)}
+      trigger={
+        <Button variant="quiet">
+          <IconLabel icon={<Trash />} />
+        </Button>
+      }
+    >
       {({ close }) => (
         <ConfirmationForm
           message={t.rich(messages.confirmRemove, {
@@ -39,9 +48,9 @@ export function ApiKeyDeleteButton({
           onConfirm={handleConfirm.bind(null, close)}
           onClose={close}
           buttonLabel={t(labels.delete)}
-          buttonVariant="danger"
+          loadingLabel={t(labels.deleting)}
         />
       )}
-    </DialogButton>
+    </Confirmation>
   );
 }

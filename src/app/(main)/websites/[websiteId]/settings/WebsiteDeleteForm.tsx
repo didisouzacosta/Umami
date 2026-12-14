@@ -1,4 +1,4 @@
-import { TypeConfirmationForm } from '@/components/common/TypeConfirmationForm';
+import { ConfirmationForm } from '@/components/ds/Confirmation';
 import { useDeleteQuery, useMessages } from '@/components/hooks';
 
 const CONFIRM_VALUE = 'DELETE';
@@ -27,14 +27,14 @@ export function WebsiteDeleteForm({
   };
 
   return (
-    <TypeConfirmationForm
+    <ConfirmationForm
       confirmationValue={CONFIRM_VALUE}
       onConfirm={handleConfirm}
       onClose={onClose}
       isLoading={isPending}
       error={error}
       buttonLabel={t(labels.delete)}
-      buttonVariant="danger"
+      loadingLabel={t(labels.deleting)}
     />
   );
 }
