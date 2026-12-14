@@ -94,8 +94,10 @@ export function PropertyNumericChart({
           ),
           barPercentage: 0.9,
           categoryPercentage: 0.9,
-          ...colors.chart.visitors,
+          // A média nunca passa da soma: fica na frente, em cor cheia.
+          ...colors.chart.views,
           borderWidth: 1,
+          order: 2,
         },
         {
           type: 'bar',
@@ -109,8 +111,9 @@ export function PropertyNumericChart({
           ),
           barPercentage: 0.9,
           categoryPercentage: 0.9,
-          ...colors.chart.views,
+          ...colors.chart.visitors,
           borderWidth: 1,
+          order: 1,
         },
       ],
     };

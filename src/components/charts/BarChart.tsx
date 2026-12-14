@@ -3,12 +3,22 @@ import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { Chart, type ChartProps } from '@/components/charts/Chart';
 import { ChartTooltip } from '@/components/charts/ChartTooltip';
 import { useLocale } from '@/components/hooks';
-import { renderNumberLabels } from '@/lib/charts';
+import { getValueTickLimit, renderNumberLabels } from '@/lib/charts';
 import { getThemeColors } from '@/lib/colors';
 import { DATE_FORMATS, DATE_FUNCTIONS, formatDate, parseBackendDate } from '@/lib/date';
 import { formatLongCurrency, formatLongNumber } from '@/lib/format';
 
 const MemoChart = memo(Chart);
+
+// Medidas do quadro da L4.1. O canvas não lê as variáveis do CSS: o texto é o `caption` (12/16).
+const TICK_FONT = { size: 12, lineHeight: '16px' };
+const TICK_PADDING = 8;
+const TICK_SPACING = 32;
+const GRID_DASH = [4, 4];
+const BAR_RADIUS = 4;
+const BAR_MAX_WIDTH = 56;
+// Largura mínima dos rótulos do eixo: o gráfico não anda quando o maior valor muda.
+const VALUE_AXIS_WIDTH = 40;
 
 const dateFormats = {
   millisecond: 'T',
@@ -80,9 +90,16 @@ function BarChartComponent({
   const chartOptions: any = useMemo(() => {
     const min = formatDate(minDate, DATE_FORMATS[unit], locale);
     const max = formatDate(maxDate, DATE_FORMATS[unit], locale);
+    const isSinglePeriod = fitSinglePeriod && min === max;
 
     return {
       __id: Date.now(),
+      datasets: {
+        bar: {
+          borderRadius: BAR_RADIUS,
+          maxBarThickness: BAR_MAX_WIDTH,
+        },
+      },
       ...(isClickable && {
         onClick: (
           event: { native?: { target?: HTMLElement; pointerType?: string } },
@@ -122,21 +139,29 @@ function BarChartComponent({
           min,
           max,
           offset: true,
+          // O Chart.js soma o recuo dos rótulos também por fora, e o gráfico perderia essa altura.
+          afterFit: (scale: { height: number }) => {
+            scale.height -= TICK_PADDING;
+          },
           time: {
             unit,
           },
           grid: {
             display: false,
+            drawTicks: false,
           },
           border: {
             color: colors.chart.line,
           },
           ticks: {
             color: colors.chart.text,
-            autoSkip: false,
+            font: TICK_FONT,
+            padding: TICK_PADDING,
+            // Com um período só, pular rótulos poderia tirar justamente o dele.
+            autoSkipPadding: isSinglePeriod ? 0 : TICK_SPACING,
             maxRotation: 0,
             callback:
-              fitSinglePeriod && min === max && renderXLabel
+              isSinglePeriod && renderXLabel
                 ? (label: string, index: number, values: any[]) =>
                     DATE_FUNCTIONS[unit].start(values[index].value).getTime() ===
                     values[index].value
@@ -150,14 +175,25 @@ function BarChartComponent({
           min: 0,
           beginAtZero: true,
           stacked: !!stacked,
+          afterFit: (scale: { width: number; paddingTop: number; paddingBottom: number }) => {
+            scale.width = Math.max(scale.width - TICK_PADDING, VALUE_AXIS_WIDTH);
+            scale.paddingTop -= TICK_PADDING;
+            scale.paddingBottom -= TICK_PADDING;
+          },
           grid: {
             color: colors.chart.line,
+            drawTicks: false,
           },
           border: {
-            color: colors.chart.line,
+            display: false,
+            dash: GRID_DASH,
           },
           ticks: {
             color: colors.chart.text,
+            font: TICK_FONT,
+            padding: TICK_PADDING,
+            maxTicksLimit: ({ chart }: { chart: { height: number } }) =>
+              getValueTickLimit(chart.height),
             callback: renderYLabel || renderNumberLabels,
           },
         },

@@ -1,6 +1,7 @@
 import { useTheme } from '@umami/react-zen';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BarChart, type BarChartProps } from '@/components/charts/BarChart';
+import { Empty } from '@/components/common/Empty';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { ChartSkeleton } from '@/components/ds/Skeleton';
 import {
@@ -55,30 +56,18 @@ export function EventsChart({ websiteId, focusLabel, limit, allowBarDrill }: Eve
       return obj;
     }, {});
 
-    if (!map || Object.keys(map).length === 0) {
-      return {
-        datasets: [
-          {
-            data: generateTimeSeries([], startDate, endDate, unit, dateLocale),
-            lineTension: 0,
-            borderWidth: 1,
-          },
-        ],
-      };
-    } else {
-      const colorIndexes = getChartColorIndexes(Object.keys(map));
+    const colorIndexes = getChartColorIndexes(Object.keys(map));
 
-      return {
-        datasets: Object.keys(map).map(key => ({
-          label: key,
-          data: generateTimeSeries(map[key], startDate, endDate, unit, dateLocale),
-          lineTension: 0,
-          ...getChartBarColors(theme, colorIndexes[key]),
-          borderWidth: 1,
-        })),
-        focusLabel,
-      };
-    }
+    return {
+      datasets: Object.keys(map).map(key => ({
+        label: key,
+        data: generateTimeSeries(map[key], startDate, endDate, unit, dateLocale),
+        lineTension: 0,
+        ...getChartBarColors(theme, colorIndexes[key]),
+        borderWidth: 1,
+      })),
+      focusLabel,
+    };
   }, [data, startDate, endDate, unit, focusLabel, theme]);
 
   useEffect(() => {
@@ -103,6 +92,7 @@ export function EventsChart({ websiteId, focusLabel, limit, allowBarDrill }: Eve
           hiddenLabels={hiddenLabels}
           onLegendClick={handleLegendClick}
           onBarClick={handleBarClick}
+          placeholder={data?.length ? undefined : <Empty />}
         />
       )}
     </LoadingPanel>

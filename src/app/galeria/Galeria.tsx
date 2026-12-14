@@ -15,7 +15,14 @@ import { CampoDeFormularioSection, CampoSection, MultiSelectSection } from './ca
 import { BarraDeMetricasSection, CartaoSection, MetricaSection, VariacaoSection } from './cartoes';
 import { ErroSection, EstadosVaziosSection, SkeletonSection } from './estados';
 import styles from './galeria.module.css';
-import { PaletaSection, SeriesSection, TooltipSection } from './graficos';
+import {
+  ComparacaoSection,
+  EstadosDoGraficoSection,
+  GraficoPrincipalSection,
+  PaletaSection,
+  SeriesSection,
+  TooltipSection,
+} from './graficos';
 import {
   AvatarDeSessaoSection,
   AvatarSection,
@@ -222,6 +229,15 @@ export function Galeria() {
       </Section>
       <Section id="tooltip-dos-graficos" title="Tooltip dos gráficos">
         <TooltipSection />
+      </Section>
+      <Section id="grafico-principal" title="Gráfico principal">
+        <GraficoPrincipalSection />
+      </Section>
+      <Section id="comparacao" title="Comparação">
+        <ComparacaoSection />
+      </Section>
+      <Section id="estados-do-grafico" title="Gráfico carregando e vazio">
+        <EstadosDoGraficoSection />
       </Section>
       <Section id="series" title="Treze séries, texto longo e tema ao vivo">
         <SeriesSection />

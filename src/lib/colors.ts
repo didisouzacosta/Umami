@@ -60,6 +60,17 @@ export function getColor(seed: string, min: number = 0, max: number = 255) {
 export function getThemeColors(theme: string) {
   const { text, line } = THEME_COLORS[theme];
   const primaryColor = colord(THEME_COLORS[theme].primary);
+  const getBarColors = (alpha: number, hoverAlpha: number) => {
+    const color = primaryColor.alpha(alpha).toRgbString();
+    const hoverColor = primaryColor.alpha(hoverAlpha).toRgbString();
+
+    return {
+      backgroundColor: color,
+      borderColor: color,
+      hoverBackgroundColor: hoverColor,
+      hoverBorderColor: hoverColor,
+    };
+  };
 
   return {
     colors: {
@@ -69,17 +80,13 @@ export function getThemeColors(theme: string) {
       chart: {
         text,
         line,
-        views: {
-          hoverBackgroundColor: primaryColor.alpha(0.7).toRgbString(),
-          backgroundColor: primaryColor.alpha(0.4).toRgbString(),
-          borderColor: primaryColor.alpha(0.7).toRgbString(),
-          hoverBorderColor: primaryColor.toRgbString(),
-        },
-        visitors: {
-          hoverBackgroundColor: primaryColor.alpha(0.9).toRgbString(),
-          backgroundColor: primaryColor.alpha(0.6).toRgbString(),
-          borderColor: primaryColor.alpha(0.9).toRgbString(),
-          hoverBorderColor: primaryColor.toRgbString(),
+        // Visitantes na frente, em accent cheio; visualizações atrás, a 40%.
+        visitors: getBarColors(1, 0.85),
+        views: getBarColors(0.4, 0.55),
+        // O período anterior, em linha, na cor da série que ele compara.
+        compare: {
+          visitors: primaryColor.toRgbString(),
+          views: primaryColor.alpha(0.5).toRgbString(),
         },
       },
     },
