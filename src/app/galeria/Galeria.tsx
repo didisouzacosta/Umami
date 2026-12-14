@@ -24,6 +24,22 @@ import {
   TagSection,
 } from './indicadores';
 import { AbasSection, LinhaDeListaSection, ListaSection, RotuloEValorSection } from './listas';
+import {
+  BarraDeProgressoSection,
+  ModalAbertoSection,
+  ModalCabecalhoSection,
+  ModalComProgressoSection,
+  ModalCompactoCabecalhoSection,
+  ModalCompactoRodapeInteiroSection,
+  ModalCompactoRodapeSection,
+  ModalEnviandoSection,
+  ModalNoFundoSection,
+  ModalRodapeSection,
+  ModalSection,
+  ModalTelaCheiaSection,
+  PainelInferiorNaTelaSection,
+  PainelInferiorSection,
+} from './modais';
 import { CheckboxSection, SegmentadoSection, SegmentoSection, SwitchSection } from './selecao';
 import {
   CartaoDeLinhaSection,
@@ -142,6 +158,51 @@ export function Galeria() {
       </Section>
       <Section id="erro" title="Erro ao carregar e skeleton em cartões">
         <ErroSection />
+      </Section>
+      <Section id="modal" title="Modal">
+        <ModalSection />
+      </Section>
+      <Section id="modal-no-fundo" title="Modal sobre o fundo">
+        <ModalNoFundoSection />
+      </Section>
+      <Section id="barra-de-progresso" title="Barra de progresso">
+        <BarraDeProgressoSection />
+      </Section>
+      <Section id="modal-enviando" title="Modal enviando">
+        <ModalEnviandoSection />
+      </Section>
+      <Section id="modal-com-progresso" title="Modal com progresso">
+        <ModalComProgressoSection />
+      </Section>
+      <Section id="painel-inferior" title="Painel inferior">
+        <PainelInferiorSection />
+      </Section>
+      <Section id="painel-inferior-na-tela" title="Painel inferior na tela">
+        <PainelInferiorNaTelaSection />
+      </Section>
+      <Section id="modal-tela-cheia" title="Modal em tela cheia no celular">
+        <ModalTelaCheiaSection />
+      </Section>
+      <Section id="modal-cabecalho" title="Modal com controle no cabeçalho">
+        <ModalCabecalhoSection />
+      </Section>
+      <Section id="modal-rodape" title="Modal com botão à esquerda">
+        <ModalRodapeSection />
+      </Section>
+      <Section id="modal-compacto-cabecalho" title="Tela cheia por opção: cabeçalho">
+        <ModalCompactoCabecalhoSection />
+      </Section>
+      <Section id="modal-compacto-rodape" title="Tela cheia por opção: rodapé">
+        <ModalCompactoRodapeSection />
+      </Section>
+      <Section
+        id="modal-compacto-rodape-inteiro"
+        title="Tela cheia por opção: rodapé na largura toda"
+      >
+        <ModalCompactoRodapeInteiroSection />
+      </Section>
+      <Section id="modal-aberto" title="Modal aberto">
+        <ModalAbertoSection />
       </Section>
       <Section id="alerta" title="Alerta">
         <AlertaSection />

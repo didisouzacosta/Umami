@@ -1,0 +1,60 @@
+/* Barra de progresso (E0.5.3), conforme a L3.2. */
+.bar {
+  display: block;
+  width: 100%;
+}
+
+.track {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: var(--spacing);
+  border-radius: 999px;
+  background-color: var(--zen-interactive-bg);
+}
+
+.indicator {
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--zen-primary);
+}
+
+/* 2 px, de ponta a ponta: fica numa divisa, sem canto. */
+.thin .track {
+  height: calc(var(--spacing) / 2);
+  border-radius: 0;
+}
+
+.thin .indicator {
+  border-radius: 999px;
+}
+
+.indeterminate .indicator {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--spacing) * 16);
+  width: calc(var(--spacing) * 24);
+  animation: run 1.4s ease-in-out infinite;
+}
+
+@keyframes run {
+  from {
+    inset-inline-start: calc(var(--spacing) * -24);
+  }
+
+  to {
+    inset-inline-start: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indeterminate .indicator {
+    animation: pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

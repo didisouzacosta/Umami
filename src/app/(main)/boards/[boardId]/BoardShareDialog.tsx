@@ -1,4 +1,4 @@
-import { Button, Column, Heading, Row, Text } from '@umami/react-zen';
+import { Button, Column, Row, Text } from '@umami/react-zen';
 import { useState } from 'react';
 import { Empty } from '@/components/common/Empty';
 import { IconLabel } from '@/components/common/IconLabel';
@@ -35,14 +35,13 @@ function BoardShareDialogContent({
 
   return (
     <Column gap="4">
-      <Row justifyContent="space-between" alignItems="center">
-        <Heading>{t(labels.share)}</Heading>
-        {!isCreating && (
+      {!isCreating && (
+        <Row justifyContent="flex-end">
           <Button variant="primary" onPress={() => setIsCreating(true)}>
             <IconLabel icon={<Plus size={16} />} label={t(labels.add)} />
           </Button>
-        )}
-      </Row>
+        </Row>
+      )}
       {showCreateForm && (
         <BoardShareCreateForm
           boardId={boardId}
@@ -51,12 +50,7 @@ function BoardShareDialogContent({
         />
       )}
       {hasShares && <Text>{t(messages.shareUrl)}</Text>}
-      {!showCreateForm &&
-        (hasShares ? (
-          <BoardSharesTable data={shares} />
-        ) : (
-          <Empty />
-        ))}
+      {!showCreateForm && (hasShares ? <BoardSharesTable data={shares} /> : <Empty />)}
     </Column>
   );
 }

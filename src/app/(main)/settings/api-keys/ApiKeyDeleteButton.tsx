@@ -27,7 +27,7 @@ export function ApiKeyDeleteButton({
   };
 
   return (
-    <DialogButton icon={<Trash />} title={t(labels.confirm)} variant="quiet" width="400px">
+    <DialogButton icon={<Trash />} title={t(labels.confirm)} variant="quiet" size="P">
       {({ close }) => (
         <ConfirmationForm
           message={t.rich(messages.confirmRemove, {

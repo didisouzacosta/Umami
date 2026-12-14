@@ -230,8 +230,13 @@ const SUITES = {
   },
 };
 
+// Quadros exportados em 2x: as medidas continuam em px da tela.
+const L3_MODAL = { dir: 'l3-sobreposicoes', image: 'l3-2-modal-confirmacao', scale: 2 };
+const L4_FILTERS = { dir: 'l4-componentes-analytics', image: 'l4-2-periodo-filtros' };
+const L4_FILTERS_PHONE = { ...L4_FILTERS, image: 'l4-2-periodo-filtros-375', scale: 2 };
+
 // Cada bloco da galeria (`data-gallery`) e onde ele fica no quadro do layout, sem a borda tracejada que
-// o FigCraft desenha em volta do conjunto.
+// o FigCraft desenha em volta do conjunto. `darkY`: quando o quadro escuro tem outra altura.
 const COMPONENTS = {
   botao: { image: 'l1-1-botao', x: 25, y: 79, width: 1056, height: 536 },
   'botao-de-icone': { image: 'l1-1-botao', x: 25, y: 743, width: 300, height: 352 },
@@ -313,6 +318,26 @@ const COMPONENTS = {
     y: 1120,
     width: 1296,
     height: 726,
+  },
+  modal: { ...L3_MODAL, x: 73, y: 153, width: 1296, height: 951 },
+  'modal-no-fundo': { ...L3_MODAL, x: 73, y: 1239, width: 1296, height: 480 },
+  'barra-de-progresso': { ...L3_MODAL, x: 73, y: 2371, width: 504, height: 12 },
+  'modal-enviando': { ...L3_MODAL, x: 73, y: 2427, width: 824, height: 289 },
+  'modal-com-progresso': { ...L3_MODAL, x: 497, y: 2847, width: 400, height: 229 },
+  'painel-inferior': { ...L3_MODAL, x: 73, y: 3267, width: 375, height: 321 },
+  'painel-inferior-na-tela': { ...L3_MODAL, x: 73, y: 3637, width: 375, height: 640 },
+  'modal-tela-cheia': { ...L3_MODAL, x: 871, y: 3637, width: 375, height: 640 },
+  // Do modal de filtros, só o cabeçalho e o rodapé: o conteúdo é da E0.6.
+  'modal-cabecalho': { ...L4_FILTERS, x: 320, y: 1925, darkY: 1917, width: 800, height: 64 },
+  'modal-rodape': { ...L4_FILTERS, x: 320, y: 2470, darkY: 2462, width: 800, height: 76 },
+  'modal-compacto-cabecalho': { ...L4_FILTERS_PHONE, x: 471, y: 82, width: 375, height: 104 },
+  'modal-compacto-rodape': { ...L4_FILTERS_PHONE, x: 471, y: 816, width: 375, height: 77 },
+  'modal-compacto-rodape-inteiro': {
+    ...L4_FILTERS_PHONE,
+    x: 48,
+    y: 816,
+    width: 375,
+    height: 77,
   },
   alerta: {
     dir: 'l3-sobreposicoes',
@@ -425,13 +450,19 @@ async function forceStates(page) {
   }
 }
 
-async function compareComponents(browser, theme) {
-  const components = Object.entries(COMPONENTS).filter(([name]) => !only || only.includes(name));
+// Recorte em px da tela → px da imagem.
+const scaled = (box, scale) =>
+  Object.fromEntries(Object.entries(box).map(([key, value]) => [key, value * scale]));
+
+async function compareComponents(browser, theme, scale) {
+  const components = Object.entries(COMPONENTS).filter(
+    ([name, component]) => (component.scale ?? 1) === scale && (!only || only.includes(name)),
+  );
   if (!components.length) return [];
 
   const context = await browser.newContext({
-    viewport: { width: 1440, height: 11000 },
-    deviceScaleFactor: 1,
+    viewport: { width: 1440, height: 11000 / scale },
+    deviceScaleFactor: scale,
     colorScheme: theme,
     reducedMotion: 'reduce',
   });
@@ -460,10 +491,17 @@ async function compareComponents(browser, theme) {
 
   const rows = [];
 
-  for (const [name, { dir = 'l1-componentes', image, ...frame }] of components) {
+  for (const [name, component] of components) {
+    const { dir = 'l1-componentes', image, darkY, width, height, x } = component;
+    const y = theme === 'dark' ? (darkY ?? component.y) : component.y;
+    const frame = { x, y, width, height };
     const key = `${name}-${theme}`;
     const block = page.locator(`[data-gallery="${name}"]`);
-    const origin = await block.boundingBox();
+    // Na página inteira: o bloco pode estar fora da janela.
+    const origin = await block.evaluate(element => {
+      const box = element.getBoundingClientRect();
+      return { x: box.x + window.scrollX, y: box.y + window.scrollY };
+    });
     const cells = await block.locator(CELLS).evaluateAll((elements, margin) => {
       const parent = elements[0].closest('[data-gallery]').getBoundingClientRect();
       return elements.map(element => {
@@ -486,27 +524,32 @@ async function compareComponents(browser, theme) {
     };
     const shot = await page.screenshot({
       clip: { x: origin.x, y: origin.y, width: frame.width, height: frame.height },
+      fullPage: true,
       animations: 'disabled',
       caret: 'hide',
     });
     const actual = PNG.sync.read(shot);
     const expected = cropPng(
       PNG.sync.read(readFileSync(join(root, 'design', dir, `${image}-${THEME_SUFFIX[theme]}.png`))),
-      frame,
+      scaled(frame, scale),
     );
     writeFileSync(file, PNG.sync.write(actual));
     writeFileSync(join(outDir, `${key}-layout.png`), PNG.sync.write(expected));
 
-    const diff = new PNG({ width: inner.width, height: inner.height });
-    const score = similarity(cropPng(actual, inner), cropPng(expected, inner), diff);
+    const innerArea = scaled(inner, scale);
+    const diff = new PNG({ width: innerArea.width, height: innerArea.height });
+    const score = similarity(cropPng(actual, innerArea), cropPng(expected, innerArea), diff);
     writeFileSync(join(outDir, `${key}-diff.png`), PNG.sync.write(diff));
 
     const scores = cells.map((box, index) => {
-      const cell = {
-        ...box,
-        width: Math.min(box.width, frame.width - box.x),
-        height: Math.min(box.height, frame.height - box.y),
-      };
+      const cell = scaled(
+        {
+          ...box,
+          width: Math.min(box.width, frame.width - box.x),
+          height: Math.min(box.height, frame.height - box.y),
+        },
+        scale,
+      );
       return { index, score: similarity(cropPng(actual, cell), cropPng(expected, cell)) };
     });
     const worst = scores.reduce((a, b) => (b.score < a.score ? b : a));
@@ -604,7 +647,9 @@ async function main() {
 
   try {
     if (!onlySuite || onlySuite === 'componentes') {
-      for (const theme of THEMES) rows.push(...(await compareComponents(browser, theme)));
+      for (const theme of THEMES) {
+        for (const scale of [1, 2]) rows.push(...(await compareComponents(browser, theme, scale)));
+      }
     }
 
     for (const [suiteName, suite] of Object.entries(SUITES)) {

@@ -15,6 +15,7 @@ import { ControlledDialog } from '@/components/common/ControlledDialog';
 import { useMessages } from '@/components/hooks';
 import { useDeleteQuery } from '@/components/hooks/queries/useDeleteQuery';
 import { Edit, MoreHorizontal, Trash } from '@/components/icons';
+import type { ModalSize } from '@/lib/modal';
 import { DialogButton } from './DialogButton';
 
 export function SavedDefinitionEditButton({
@@ -23,10 +24,7 @@ export function SavedDefinitionEditButton({
   name,
   type,
   title,
-  width,
-  height,
-  minWidth,
-  minHeight,
+  size,
   children,
   onDelete,
 }: {
@@ -35,10 +33,7 @@ export function SavedDefinitionEditButton({
   name: string;
   type: string;
   title?: ReactNode;
-  width?: string;
-  height?: string;
-  minWidth?: string;
-  minHeight?: string;
+  size?: ModalSize;
   onDelete?: () => void;
   children: ({ close }: { close: () => void }) => ReactNode;
 }) {
@@ -99,10 +94,7 @@ export function SavedDefinitionEditButton({
         isOpen={showEdit}
         onOpenChange={open => !open && handleClose()}
         title={title}
-        width={width}
-        height={height}
-        minWidth={minWidth}
-        minHeight={minHeight}
+        size={size}
       >
         {children}
       </DialogButton>

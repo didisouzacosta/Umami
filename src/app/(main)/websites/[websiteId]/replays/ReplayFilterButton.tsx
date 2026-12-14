@@ -55,7 +55,7 @@ function ReplayFilterForm({
   };
 
   return (
-    <Column width="320px" gap="4">
+    <Column gap="4">
       <Column gap="2">
         <Label>{t(labels.minDurationSeconds)}</Label>
         <Text color="muted">{t(messages.replayMinDurationDescription)}</Text>
@@ -89,7 +89,7 @@ export function ReplayFilterButton() {
   const label = minDuration ? `${title} (${minDuration}s+)` : title;
 
   return (
-    <DialogButton icon={<ListFilter />} label={label} title={title} variant="outline">
+    <DialogButton icon={<ListFilter />} label={label} title={title} variant="outline" size="P">
       {({ close }) => <ReplayFilterForm minDuration={minDuration} onClose={close} />}
     </DialogButton>
   );

@@ -54,7 +54,7 @@ export function SessionDeleteButton({
       icon={<Trash />}
       title={t(labels.confirm)}
       variant="quiet"
-      width="400px"
+      size="P"
     >
       {({ close }) => (
         <ConfirmationForm

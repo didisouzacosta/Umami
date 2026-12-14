@@ -80,8 +80,7 @@ export function Goal({
               name={name}
               type={type}
               title={t(labels.goal)}
-              minWidth="400px"
-              minHeight="300px"
+              size="M"
             >
               {({ close }) => <GoalEditForm id={id} websiteId={websiteId} onClose={close} />}
             </SavedDefinitionEditButton>
