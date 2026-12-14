@@ -1,5 +1,5 @@
 import { colord } from 'colord';
-import { THEME_COLORS } from '@/lib/constants';
+import { CHART_COLORS, THEME_COLORS } from '@/lib/constants';
 
 export function hex6(str: string) {
   let h = 0x811c9dc5; // FNV-1a 32-bit offset
@@ -90,6 +90,43 @@ export function getThemeColors(theme: string) {
       },
     },
   };
+}
+
+// A cor da série pelo lugar dela na paleta do tema. Depois da última cor vem o cinza: a paleta
+// nunca se repete.
+export function getChartColor(theme: string, index: number): string {
+  return CHART_COLORS[theme][index] ?? THEME_COLORS[theme].other;
+}
+
+// As cores da barra empilhada. O cinza fica opaco, porque a 60% ele some no fundo.
+export function getChartBarColors(theme: string, index: number) {
+  const color = getChartColor(theme, index);
+  const alpha = (value: number) =>
+    index < CHART_COLORS[theme].length ? colord(color).alpha(value).toRgbString() : color;
+
+  return { backgroundColor: alpha(0.6), borderColor: alpha(0.7) };
+}
+
+// O lugar de cada série na paleta, escolhido pelo nome: a cor segue a série quando a ordem muda.
+// Quem fica sem lugar livre recebe um índice fora da paleta (cinza).
+export function getChartColorIndexes(names: string[]): Record<string, number> {
+  const size = CHART_COLORS.light.length;
+  const used = new Set<number>();
+  const hashes = names.map(name => ({ name, hash: parseInt(hex6(name), 16) }));
+
+  return Object.fromEntries(
+    hashes
+      .sort((a, b) => a.hash - b.hash)
+      .map(({ name, hash }) => {
+        const start = (hash >>> 4) % size;
+        const free = Array.from({ length: size }, (_, i) => (start + i) % size).find(
+          index => !used.has(index),
+        );
+        const index = free ?? size;
+        used.add(index);
+        return [name, index];
+      }),
+  );
 }
 
 // Intensidade do país com menos tráfego: a fração do caminho entre o fundo "sem dados" e o accent.

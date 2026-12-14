@@ -363,6 +363,22 @@ const COMPONENTS = {
     width: 784,
     height: 58,
   },
+  'paleta-dos-graficos': {
+    dir: 'l4-componentes-analytics',
+    image: 'l4-1-paleta-graficos',
+    x: 73,
+    y: 153,
+    width: 1294,
+    height: 127,
+  },
+  'tooltip-dos-graficos': {
+    dir: 'l4-componentes-analytics',
+    image: 'l4-1-paleta-graficos',
+    x: 73,
+    y: 1095,
+    width: 494,
+    height: 56,
+  },
 };
 // Cada componente do bloco, para achar o pior.
 const CELLS = ':scope > * > :not(form), :scope form > *';

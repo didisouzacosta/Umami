@@ -44,6 +44,12 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
   - vazio: o vazio compacto;
   - recarregando: a barra indeterminada de 2 px no topo do cartão.
 - **Componentes:** "Gráfico de barras" e "Tooltip de gráfico".
+- **No código (E0.6.1, UMR-153):**
+  - a paleta está no `theme.css` (`--ds-chart-1…12`) e em `CHART_COLORS.light` e `.dark` (`src/lib/constants.ts`); quem
+    desenha pega a cor com `getChartColor(theme, índice)` (`src/lib/colors.ts`);
+  - da 13ª série em diante a cor é `border-strong`, o cinza de "Outros" na rosca;
+  - o tooltip é o `src/components/charts/ChartTooltip.tsx`. O mapa e o tráfego semanal passam a usá-lo nas tarefas deles;
+  - o gráfico principal, a rosca e as barras horizontais ainda têm a forma antiga: só a paleta mudou.
 
 ## L4.2 · Período e filtros
 

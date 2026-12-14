@@ -451,3 +451,54 @@
   grid-template-columns: repeat(2, calc(var(--spacing) * 95));
   gap: calc(var(--spacing) * 6);
 }
+
+/* Quadro da L4.1: as 12 cores em 1294 px e os três tooltips, com a sombra entre eles. */
+.palette {
+  display: grid;
+  width: calc(var(--spacing) * 323.5);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 3);
+}
+
+.swatch {
+  height: calc(var(--spacing) * 10);
+  margin-bottom: calc(var(--spacing) * 2);
+  border-radius: var(--radius-lg);
+  corner-shape: var(--ds-corner-shape);
+}
+
+.swatchToken {
+  margin-bottom: calc(var(--spacing) * 1);
+  font-size: var(--ds-text-heading-s);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  line-height: var(--ds-text-heading-s--line-height);
+}
+
+.swatchName,
+.swatchHex {
+  color: var(--zen-fg-muted);
+}
+
+.swatchName {
+  margin-bottom: calc(var(--spacing) * 1);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+.swatchHex {
+  display: block;
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+  text-transform: uppercase;
+}
+
+.tooltips {
+  display: flex;
+  gap: calc(var(--spacing) * 6);
+}
+
+.series {
+  display: grid;
+  max-width: calc(var(--spacing) * 160);
+  gap: calc(var(--spacing) * 4);
+}
