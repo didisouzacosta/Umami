@@ -235,7 +235,11 @@ const SUITES = {
 const COMPONENTS = {
   botao: { image: 'l1-1-botao', x: 25, y: 79, width: 1056, height: 536 },
   'botao-de-icone': { image: 'l1-1-botao', x: 25, y: 743, width: 300, height: 352 },
+  campo: { image: 'l1-2-campos', x: 25, y: 97, width: 1272, height: 416 },
+  'campo-de-formulario': { image: 'l1-2-campos', x: 25, y: 641, width: 640, height: 146 },
 };
+// Cada componente do bloco, para achar o pior.
+const CELLS = ':scope > * > :not(form), :scope form > *';
 const FRAME_BORDER = 2;
 // O anel de foco passa 4 px do componente.
 const CELL_MARGIN = 5;
@@ -255,19 +259,38 @@ function similarity(actual, expected, diff) {
   return 100 * (1 - different / (width * height));
 }
 
-// Força :hover, :active e :focus-visible pelo protocolo do navegador, todos ao mesmo tempo.
+// Estado da galeria (`data-state`, no botão ou em volta do campo) → pseudoclasses forçadas.
+const FORCED_STATES = {
+  hover: ['hover'],
+  active: ['hover', 'active'],
+  'focus-visible': ['focus-visible'],
+};
+const FORCED_FIELD_STATES = [
+  ['[data-state="hover"] :is([data-slot="input-group"], [data-slot="select-trigger"])', 'hover'],
+  ['[data-state="focus"] [data-slot="input-group"]', 'focus-within'],
+  ['[data-state="focus"] [data-slot="select-trigger"]', 'focus-visible'],
+];
+
+// Força os estados pelo protocolo do navegador, todos ao mesmo tempo.
 async function forceStates(page) {
   const session = await page.context().newCDPSession(page);
   await session.send('DOM.enable');
   await session.send('CSS.enable');
   const { root: documentNode } = await session.send('DOM.getDocument');
 
-  for (const state of ['hover', 'active', 'focus-visible']) {
+  const targets = [
+    ...Object.entries(FORCED_STATES).map(([state, forced]) => [
+      `button[data-state="${state}"]`,
+      forced,
+    ]),
+    ...FORCED_FIELD_STATES.map(([selector, state]) => [selector, [state]]),
+  ];
+
+  for (const [selector, forcedPseudoClasses] of targets) {
     const { nodeIds } = await session.send('DOM.querySelectorAll', {
       nodeId: documentNode.nodeId,
-      selector: `[data-state="${state}"]`,
+      selector,
     });
-    const forcedPseudoClasses = state === 'active' ? ['hover', 'active'] : [state];
     for (const nodeId of nodeIds) {
       await session.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses });
     }
@@ -279,7 +302,7 @@ async function compareComponents(browser, theme) {
   if (!components.length) return [];
 
   const context = await browser.newContext({
-    viewport: { width: 1440, height: 2000 },
+    viewport: { width: 1440, height: 3000 },
     deviceScaleFactor: 1,
     colorScheme: theme,
     reducedMotion: 'reduce',
@@ -313,7 +336,7 @@ async function compareComponents(browser, theme) {
     const key = `${name}-${theme}`;
     const block = page.locator(`[data-gallery="${name}"]`);
     const origin = await block.boundingBox();
-    const cells = await block.locator(':scope > * > *').evaluateAll((elements, margin) => {
+    const cells = await block.locator(CELLS).evaluateAll((elements, margin) => {
       const parent = elements[0].closest('[data-gallery]').getBoundingClientRect();
       return elements.map(element => {
         const box = element.getBoundingClientRect();

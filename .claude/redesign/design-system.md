@@ -360,6 +360,13 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   ou um menu.
 - **Botão (E0.3.1):** rótulo com peso 600; botão sem `variant` igual ao `outline`. O "zero" da L1 (link de texto) é a
   variante `link` do zen: o `zero` do zen é só um embrulho sem estilo, usado em menus e ícones, e fica como está.
+- **Campo (E0.3.2):** a caixa é o `input-group` do zen (texto, senha, busca, combobox, textarea), o botão do select e o
+  da data, ou um botão nosso com `data-field` (o `MultiSelect`). **Só a caixa desenha o foco** (borda `accent` e halo de
+  3 px em `accent-subtle`); o controle de dentro não tem anel (pedido de 2026-12-14). Desabilitado não usa opacidade:
+  fundo `subtle` e texto `fg-subtle`. Inválido mantém a borda `error` mesmo com foco.
+- **Campo sem borda:** com a classe `border-transparent` (selects da barra do topo), o campo fica fora destas regras.
+- **Select inválido:** o zen não leva o `aria-invalid` do `FormField` até o botão do select; a borda `error` vem da
+  mensagem de erro ao lado.
 - **Galeria:** `http://localhost:3000/galeria`, com os componentes em todos os estados, na mesma grade dos quadros da L1
   (era da E0.7, foi adiantada). O arquivo é `src/app/galeria/page.dev.tsx`, e a extensão `dev.tsx` só é rota no
   `next dev` (`src/lib/page-extensions.ts`): a galeria não existe no build de produção.

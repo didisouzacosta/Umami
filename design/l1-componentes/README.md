@@ -31,6 +31,8 @@ Quadros exportados da página **Componentes** do `design/umami-redesign.figcraft
   em `accent-subtle`; desabilitado fundo `subtle`, borda `border`, texto `fg-subtle`; inválido borda `error`.
 - **Campo de formulário (FormField):** rótulo 13 px SemiBold em `fg`, campo, mensagem em caption `fg-muted`; no
   inválido a mensagem é o erro em `error`. Gap 8. Propriedade: Rótulo.
+- **No código (E0.3.2):** `src/app/controls.css`. No celular o texto é 16 px, para o iPhone não dar zoom ao focar; 13 px
+  a partir de 768.
 
 ## L1.3 · Seleção (aprovado em 2026-12-11)
 
