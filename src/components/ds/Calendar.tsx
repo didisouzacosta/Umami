@@ -4,7 +4,10 @@ import { useLocale, useMessages } from '@/components/hooks';
 import { getMonthLabel, getWeekdayLabel } from '@/lib/custom-period';
 import { formatDate } from '@/lib/date';
 
-export type CalendarProps = ComponentProps<typeof ZenCalendar> & {
+export type CalendarProps = Omit<
+  ComponentProps<typeof ZenCalendar>,
+  'locale' | 'dir' | 'formatters' | 'labels' | 'modifiers' | 'modifiersClassNames'
+> & {
   /** O dia de hoje no fuso da preferência: ganha o anel, e os seguintes ficam apagados. */
   today: Date;
 };
