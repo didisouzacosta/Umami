@@ -6,6 +6,7 @@ import prisma from '@/lib/prisma';
 import redis from '@/lib/redis';
 import { sanitizeSortFilters } from '@/lib/sort';
 import type { PageResult, QueryFilters, Role } from '@/lib/types';
+import { deleteWebsite } from './website';
 
 import UserFindManyArgs = Prisma.UserFindManyArgs;
 
@@ -165,16 +166,6 @@ export async function deleteUser(userId: string) {
   const { client, transaction } = prisma;
   const cloudMode = !!process.env.CLOUD_MODE;
 
-  const websites = await client.website.findMany({
-    where: { userId },
-  });
-
-  let websiteIds = [];
-
-  if (websites.length > 0) {
-    websiteIds = websites.map(a => a.id);
-  }
-
   const teams = await client.team.findMany({
     where: {
       members: {
@@ -189,6 +180,20 @@ export async function deleteUser(userId: string) {
   const teamIds = teams.map(a => a.id);
 
   const ownedFilter = cloudMode ? { userId } : { OR: [{ userId }, { teamId: { in: teamIds } }] };
+
+  const websites = await client.website.findMany({
+    where: ownedFilter,
+    select: { id: true },
+  });
+  const websiteIds = websites.map(a => a.id);
+
+  // UMI-44: deleteWebsite removes everything that hangs off a website, as deleteTeam relies on.
+  // Each one commits on its own, so if one fails the user is still there and can be deleted again.
+  if (!cloudMode) {
+    for (const websiteId of websiteIds) {
+      await deleteWebsite(websiteId);
+    }
+  }
 
   const [links, pixels, boards] = await Promise.all([
     client.link.findMany({
@@ -253,18 +258,6 @@ export async function deleteUser(userId: string) {
   }
 
   return transaction([
-    client.eventData.deleteMany({
-      where: { websiteId: { in: websiteIds } },
-    }),
-    client.sessionData.deleteMany({
-      where: { websiteId: { in: websiteIds } },
-    }),
-    client.websiteEvent.deleteMany({
-      where: { websiteId: { in: websiteIds } },
-    }),
-    client.session.deleteMany({
-      where: { websiteId: { in: websiteIds } },
-    }),
     client.teamUser.deleteMany({
       where: {
         OR: [
@@ -286,27 +279,11 @@ export async function deleteUser(userId: string) {
         },
       },
     }),
-    client.report.deleteMany({
-      where: {
-        OR: [
-          {
-            websiteId: {
-              in: websiteIds,
-            },
-          },
-          {
-            userId,
-          },
-        ],
-      },
-    }),
+    client.report.deleteMany({ where: { userId } }),
     client.share.deleteMany({ where: { entityId: { in: entityIds } } }),
     client.link.deleteMany({ where: ownedFilter }),
     client.pixel.deleteMany({ where: ownedFilter }),
     client.board.deleteMany({ where: ownedFilter }),
-    client.website.deleteMany({
-      where: { id: { in: websiteIds } },
-    }),
     client.user.delete({
       where: {
         id: userId,

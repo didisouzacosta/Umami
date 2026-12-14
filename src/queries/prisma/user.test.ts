@@ -9,15 +9,31 @@ import {
   updateUserEmail,
 } from './user';
 
-const { findUniqueMock, updateMock, createMock, tokenDeleteManyMock, transactionMock } = vi.hoisted(
-  () => ({
-    findUniqueMock: vi.fn(),
-    updateMock: vi.fn(),
-    createMock: vi.fn(),
-    tokenDeleteManyMock: vi.fn(),
-    transactionMock: vi.fn(),
-  }),
-);
+const {
+  findUniqueMock,
+  updateMock,
+  createMock,
+  deleteMock,
+  tokenDeleteManyMock,
+  websiteFindManyMock,
+  websiteUpdateManyMock,
+  teamFindManyMock,
+  reportDeleteManyMock,
+  transactionMock,
+  deleteWebsiteMock,
+} = vi.hoisted(() => ({
+  findUniqueMock: vi.fn(),
+  updateMock: vi.fn(),
+  createMock: vi.fn(),
+  deleteMock: vi.fn(),
+  tokenDeleteManyMock: vi.fn(),
+  websiteFindManyMock: vi.fn(),
+  websiteUpdateManyMock: vi.fn(),
+  teamFindManyMock: vi.fn(),
+  reportDeleteManyMock: vi.fn(),
+  transactionMock: vi.fn(),
+  deleteWebsiteMock: vi.fn(),
+}));
 
 vi.mock('@/lib/prisma', () => {
   const none = () => vi.fn().mockResolvedValue([]);
@@ -29,19 +45,27 @@ vi.mock('@/lib/prisma', () => {
           findUnique: findUniqueMock,
           update: updateMock,
           create: createMock,
+          delete: deleteMock,
         },
         magicLinkToken: { deleteMany: tokenDeleteManyMock },
-        website: { findMany: none(), updateMany: vi.fn() },
-        team: { findMany: none() },
-        link: { findMany: none(), updateMany: vi.fn() },
-        pixel: { findMany: none(), updateMany: vi.fn() },
+        website: {
+          findMany: websiteFindManyMock,
+          updateMany: websiteUpdateManyMock,
+        },
+        team: { findMany: teamFindManyMock, deleteMany: vi.fn() },
+        teamUser: { deleteMany: vi.fn() },
+        link: { findMany: none(), updateMany: vi.fn(), deleteMany: vi.fn() },
+        pixel: { findMany: none(), updateMany: vi.fn(), deleteMany: vi.fn() },
         board: { findMany: none(), deleteMany: vi.fn() },
         share: { deleteMany: vi.fn() },
+        report: { deleteMany: reportDeleteManyMock },
       },
       transaction: transactionMock,
     },
   };
 });
+
+vi.mock('./website', () => ({ deleteWebsite: deleteWebsiteMock }));
 
 vi.mock('@/lib/redis', () => ({ default: { enabled: false } }));
 
@@ -235,17 +259,101 @@ describe('normalização do e-mail na escrita', () => {
   });
 });
 
-describe('deleteUser em CLOUD_MODE', () => {
+function resetDeleteUserMocks() {
+  for (const mock of [
+    updateMock,
+    deleteMock,
+    tokenDeleteManyMock,
+    websiteUpdateManyMock,
+    reportDeleteManyMock,
+    deleteWebsiteMock,
+  ]) {
+    mock.mockReset();
+  }
+
+  websiteFindManyMock.mockReset().mockResolvedValue([]);
+  teamFindManyMock.mockReset().mockResolvedValue([]);
+  transactionMock.mockReset().mockResolvedValue([]);
+}
+
+// UMI-44: sites de equipe têm só teamId, e deleteWebsite é quem conhece todos os dados do site.
+describe('deleteUser fora do CLOUD_MODE', () => {
   beforeEach(() => {
-    vi.stubEnv('CLOUD_MODE', '1');
-    updateMock.mockReset();
-    tokenDeleteManyMock.mockReset();
-    transactionMock.mockReset();
-    transactionMock.mockResolvedValue([]);
+    vi.stubEnv('CLOUD_MODE', '');
+    resetDeleteUserMocks();
   });
 
   afterEach(() => {
     vi.unstubAllEnvs();
+  });
+
+  test('busca os sites do usuário e os das equipes de que ele é dono', async () => {
+    teamFindManyMock.mockResolvedValue([{ id: 't1' }, { id: 't2' }]);
+
+    await deleteUser('u1');
+
+    expect(teamFindManyMock).toHaveBeenCalledWith({
+      where: { members: { some: { userId: 'u1', role: 'team-owner' } } },
+    });
+    expect(websiteFindManyMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { OR: [{ userId: 'u1' }, { teamId: { in: ['t1', 't2'] } }] },
+      }),
+    );
+  });
+
+  test('apaga cada site com deleteWebsite antes de apagar o usuário', async () => {
+    websiteFindManyMock.mockResolvedValue([{ id: 'pessoal' }, { id: 'da-equipe' }]);
+
+    await deleteUser('u1');
+
+    expect(deleteWebsiteMock.mock.calls).toEqual([['pessoal'], ['da-equipe']]);
+    expect(deleteMock).toHaveBeenCalledWith({ where: { id: 'u1' } });
+    expect(deleteWebsiteMock.mock.invocationCallOrder[1]).toBeLessThan(
+      transactionMock.mock.invocationCallOrder[0],
+    );
+  });
+
+  test('se um site falhar, o usuário não é apagado', async () => {
+    websiteFindManyMock.mockResolvedValue([{ id: 'pessoal' }]);
+    deleteWebsiteMock.mockRejectedValue(new Error('falhou'));
+
+    await expect(deleteUser('u1')).rejects.toThrow('falhou');
+
+    expect(transactionMock).not.toHaveBeenCalled();
+  });
+
+  test('apaga os relatórios do usuário em sites que continuam', async () => {
+    await deleteUser('u1');
+
+    expect(reportDeleteManyMock).toHaveBeenCalledWith({ where: { userId: 'u1' } });
+  });
+});
+
+describe('deleteUser em CLOUD_MODE', () => {
+  beforeEach(() => {
+    vi.stubEnv('CLOUD_MODE', '1');
+    resetDeleteUserMocks();
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  test('só marca como apagados os sites do próprio usuário', async () => {
+    teamFindManyMock.mockResolvedValue([{ id: 't1' }]);
+    websiteFindManyMock.mockResolvedValue([{ id: 'pessoal' }]);
+
+    await deleteUser('u1');
+
+    expect(websiteFindManyMock).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { userId: 'u1' } }),
+    );
+    expect(websiteUpdateManyMock).toHaveBeenCalledWith({
+      data: { deletedAt: expect.any(Date) },
+      where: { id: { in: ['pessoal'] } },
+    });
+    expect(deleteWebsiteMock).not.toHaveBeenCalled();
   });
 
   test('libera o e-mail do usuário apagado', async () => {
