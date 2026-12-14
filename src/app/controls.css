@@ -339,3 +339,153 @@
   font-size: var(--ds-text-caption);
   line-height: var(--ds-text-caption--line-height);
 }
+
+/* ---- Checkbox e switch ----
+ *
+ * O controle do zen é um `span`, com `data-checked`, `data-indeterminate` e `data-disabled`. O
+ * rótulo ao lado também marca: passar o mouse nele mostra o hover no controle.
+ */
+
+:where(:has(> :is([data-slot="checkbox"], [data-slot="switch"]) ~ label)) {
+  gap: calc(var(--spacing) * 2);
+}
+
+:where([data-slot="checkbox"]) {
+  border: 1px solid;
+  border-color: var(--zen-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--zen-surface);
+  box-shadow: none;
+  transition-property: background-color, border-color, box-shadow;
+}
+
+:where([data-slot="checkbox"]:not([data-disabled]):is(:hover, :has(~ label:hover))) {
+  border-color: var(--ds-fg-subtle);
+}
+
+:where([data-slot="checkbox"]:is([data-checked], [data-indeterminate])) {
+  border-color: var(--zen-primary);
+  background-color: var(--zen-primary);
+}
+
+:where(
+  [data-slot="checkbox"]:is([data-checked], [data-indeterminate]):not([data-disabled]):is(
+    :hover,
+    :has(~ label:hover)
+  )
+) {
+  border-color: var(--ds-accent-hover);
+  background-color: var(--ds-accent-hover);
+}
+
+:where([data-slot="checkbox-indicator"] svg) {
+  width: calc(var(--spacing) * 3);
+  height: calc(var(--spacing) * 3);
+  stroke-width: 3;
+}
+
+:where([data-slot="checkbox"]:focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}
+
+:where([data-slot="checkbox"][aria-invalid="true"]) {
+  border-color: var(--zen-status-error);
+}
+
+:where([data-slot="switch"]) {
+  background-color: var(--ds-fg-subtle);
+  box-shadow: none;
+}
+
+/* O trilho tem 32 × 18: 2 px em volta da bolinha de 14. */
+:where([data-slot="switch"][data-size="md"]) {
+  height: calc(var(--spacing) * 4.5);
+  padding: 2px;
+  border: 0;
+}
+
+:where([data-slot="switch-thumb"]) {
+  background-color: var(--zen-primary-fg);
+}
+
+:where([data-slot="switch"][data-size="md"] > [data-slot="switch-thumb"]) {
+  width: calc(var(--spacing) * 3.5);
+  height: calc(var(--spacing) * 3.5);
+}
+
+:where([data-slot="switch"][data-size="md"] > [data-slot="switch-thumb"][data-checked]) {
+  translate: 100%;
+}
+
+:where([data-slot="switch"]:not([data-disabled]):is(:hover, :has(~ label:hover))) {
+  background-color: var(--zen-fg-muted);
+}
+
+:where([data-slot="switch"][data-checked]) {
+  background-color: var(--zen-primary);
+}
+
+:where([data-slot="switch"][data-checked]:not([data-disabled]):is(:hover, :has(~ label:hover))) {
+  background-color: var(--ds-accent-hover);
+}
+
+:where([data-slot="switch"]:focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}
+
+:where(:is([data-slot="checkbox"], [data-slot="switch"])[data-disabled] ~ label) {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---- Segmentado ---- */
+
+/* Sem espaço na tela, rola por dentro; o padding guarda o lugar do anel de foco. */
+:where([data-slot="toggle-group"]) {
+  gap: var(--spacing);
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--spacing);
+  border: 0;
+  border-radius: var(--zen-radius);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-interactive-bg);
+  box-shadow: none;
+}
+
+/*
+ * No quadro só o selecionado tem borda, e ele cresce 2 px. Aqui todos têm, e a diferença é dividida:
+ * o grupo fica com a mesma largura e nada anda ao selecionar.
+ */
+:where([data-slot="toggle-group-item"]) {
+  min-width: 0;
+  height: calc(var(--spacing) * 7);
+  padding: 0 calc(var(--spacing) * 3 - 0.5px);
+  border: 1px solid;
+  border-color: transparent;
+  border-radius: var(--radius-md);
+  corner-shape: var(--ds-corner-shape);
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--zen-fg-muted);
+  font-weight: 600;
+}
+
+:where([data-slot="toggle-group-item"]:hover) {
+  color: var(--zen-fg);
+}
+
+:where([data-slot="toggle-group-item"][data-pressed]) {
+  border-color: var(--zen-border);
+  background-color: var(--zen-surface);
+  box-shadow: var(--ds-shadow-control);
+  color: var(--zen-fg);
+}
+
+:where([data-slot="toggle-group-item"]:focus-visible) {
+  box-shadow: 0 0 0 2px var(--zen-focus-ring);
+}

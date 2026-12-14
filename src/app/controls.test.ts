@@ -294,3 +294,138 @@ describe('campo', () => {
     ).toContain('data-field=');
   });
 });
+
+// Regra cujo seletor é exatamente este, dentro do `:where()`.
+const exact = (selector: string) =>
+  Object.assign(
+    {},
+    ...rules.filter(r => r.selector === `:where(${selector})`).map(r => r.declarations),
+  );
+const RING = '0 0 0 2px var(--zen-focus-offset), 0 0 0 4px var(--zen-focus-ring)';
+
+describe('checkbox', () => {
+  const BOX = '[data-slot="checkbox"]';
+  const ON = `${BOX}:is([data-checked], [data-indeterminate])`;
+  // O rótulo também marca: passar o mouse nele mostra o hover na caixa.
+  const HOVER = ':not([data-disabled]):is(:hover, :has(~ label:hover))';
+
+  it('desmarcado: surface com borda forte, raio 4 e sem sombra; hover fg-subtle', () => {
+    expect(exact(BOX)).toMatchObject({
+      'background-color': 'var(--zen-surface)',
+      'border-color': 'var(--zen-border-strong)',
+      'border-radius': 'var(--radius-sm)',
+      'box-shadow': 'none',
+    });
+    expect(exact(`${BOX}${HOVER}`)['border-color']).toBe('var(--ds-fg-subtle)');
+  });
+
+  it('marcado e indeterminado: accent, e accent-hover no hover', () => {
+    expect(exact(ON)).toMatchObject({
+      'background-color': 'var(--zen-primary)',
+      'border-color': 'var(--zen-primary)',
+    });
+    expect(exact(`${ON}${HOVER}`)).toMatchObject({
+      'background-color': 'var(--ds-accent-hover)',
+      'border-color': 'var(--ds-accent-hover)',
+    });
+  });
+
+  it('marca de 12 px, com traço de 1,5 px', () => {
+    expect(exact('[data-slot="checkbox-indicator"] svg')).toMatchObject({
+      width: 'calc(var(--spacing) * 3)',
+      height: 'calc(var(--spacing) * 3)',
+      'stroke-width': '3',
+    });
+  });
+
+  it('foco: anel padrão; inválido: borda error, mesmo marcado', () => {
+    expect(exact(`${BOX}:focus-visible`)['box-shadow']).toBe(RING);
+    expect(exact(`${BOX}[aria-invalid="true"]`)['border-color']).toBe('var(--zen-status-error)');
+    const at = (selector: string) => rules.findIndex(r => r.selector === `:where(${selector})`);
+    expect(at(`${BOX}[aria-invalid="true"]`)).toBeGreaterThan(at(`${ON}${HOVER}`));
+  });
+});
+
+describe('switch', () => {
+  const TRACK = '[data-slot="switch"]';
+  const HOVER = ':not([data-disabled]):is(:hover, :has(~ label:hover))';
+
+  it('desligado em fg-subtle (3:1 sobre o fundo), ligado em accent', () => {
+    expect(exact(TRACK)['background-color']).toBe('var(--ds-fg-subtle)');
+    expect(exact(`${TRACK}${HOVER}`)['background-color']).toBe('var(--zen-fg-muted)');
+    expect(exact(`${TRACK}[data-checked]`)['background-color']).toBe('var(--zen-primary)');
+    expect(exact(`${TRACK}[data-checked]${HOVER}`)['background-color']).toBe(
+      'var(--ds-accent-hover)',
+    );
+  });
+
+  it('bolinha em accent-fg, que é clara nos dois temas', () => {
+    expect(exact('[data-slot="switch-thumb"]')['background-color']).toBe('var(--zen-primary-fg)');
+  });
+
+  it('foco: anel padrão', () => {
+    expect(exact(`${TRACK}:focus-visible`)['box-shadow']).toBe(RING);
+  });
+});
+
+// O zen só apaga o rótulo de um <input> desabilitado; aqui o controle é um <span>.
+it('checkbox e switch desabilitados apagam também o rótulo, com 8 px até ele', () => {
+  expect(
+    exact(':is([data-slot="checkbox"], [data-slot="switch"])[data-disabled] ~ label'),
+  ).toMatchObject({ opacity: '0.5' });
+  expect(exact(':has(> :is([data-slot="checkbox"], [data-slot="switch"]) ~ label)').gap).toBe(
+    'calc(var(--spacing) * 2)',
+  );
+});
+
+describe('segmentado', () => {
+  const GROUP = '[data-slot="toggle-group"]';
+  const ITEM = '[data-slot="toggle-group-item"]';
+
+  it('grupo: fundo subtle, sem borda nem sombra, padding e gap de 4 px', () => {
+    expect(exact(GROUP)).toMatchObject({
+      'background-color': 'var(--zen-interactive-bg)',
+      'border-radius': 'var(--zen-radius)',
+      'corner-shape': 'var(--ds-corner-shape)',
+      'box-shadow': 'none',
+      border: '0',
+      gap: 'var(--spacing)',
+      padding: 'var(--spacing)',
+    });
+  });
+
+  it('não passa da largura da tela: rola por dentro', () => {
+    expect(exact(GROUP)).toMatchObject({ 'max-width': '100%', 'overflow-x': 'auto' });
+  });
+
+  it('segmento: 28 px, raio 6, peso 600 em fg-muted; hover só muda o texto', () => {
+    expect(exact(ITEM)).toMatchObject({
+      height: 'calc(var(--spacing) * 7)',
+      'border-radius': 'var(--radius-md)',
+      'font-weight': '600',
+      color: 'var(--zen-fg-muted)',
+      'background-color': 'transparent',
+    });
+    expect(exact(`${ITEM}:hover`)).toEqual({ color: 'var(--zen-fg)' });
+  });
+
+  it('a largura do segmento não muda ao selecionar', () => {
+    const pressed = exact(`${ITEM}[data-pressed]`);
+
+    expect(exact(ITEM).border).toBe('1px solid');
+    expect(Object.keys(pressed).filter(name => /^(?:padding|border$|font)/.test(name))).toEqual([]);
+  });
+
+  it('selecionado: surface com borda e sombra curta', () => {
+    expect(exact(`${ITEM}[data-pressed]`)).toMatchObject({
+      'background-color': 'var(--zen-surface)',
+      'border-color': 'var(--zen-border)',
+      'box-shadow': 'var(--ds-shadow-control)',
+      color: 'var(--zen-fg)',
+    });
+  });
+
+  it('foco: anel de 2 px em accent, sem folga, que o padding do grupo não corta', () => {
+    expect(exact(`${ITEM}:focus-visible`)['box-shadow']).toBe('0 0 0 2px var(--zen-focus-ring)');
+  });
+});

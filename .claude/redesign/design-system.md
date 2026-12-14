@@ -367,6 +367,11 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
 - **Campo sem borda:** com a classe `border-transparent` (selects da barra do topo), o campo fica fora destas regras.
 - **Select inválido:** o zen não leva o `aria-invalid` do `FormField` até o botão do select; a borda `error` vem da
   mensagem de erro ao lado.
+- **Checkbox e switch (E0.3.3):** passar o mouse no rótulo também mostra o hover no controle, porque o rótulo marca.
+  Desabilitado apaga o controle e o rótulo (50%).
+- **Segmentado (E0.3.3):** `ToggleGroup` e `FilterButtons`. Todo segmento tem borda, transparente fora do selecionado,
+  para nada andar ao selecionar. Sem espaço na tela, o grupo rola por dentro. A sombra do selecionado é
+  `--ds-shadow-control`: a cor do `shadow-overlay`, mais curta.
 - **Galeria:** `http://localhost:3000/galeria`, com os componentes em todos os estados, na mesma grade dos quadros da L1
   (era da E0.7, foi adiantada). O arquivo é `src/app/galeria/page.dev.tsx`, e a extensão `dev.tsx` só é rota no
   `next dev` (`src/lib/page-extensions.ts`): a galeria não existe no build de produção.

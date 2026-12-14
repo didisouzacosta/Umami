@@ -237,6 +237,10 @@ const COMPONENTS = {
   'botao-de-icone': { image: 'l1-1-botao', x: 25, y: 743, width: 300, height: 352 },
   campo: { image: 'l1-2-campos', x: 25, y: 97, width: 1272, height: 416 },
   'campo-de-formulario': { image: 'l1-2-campos', x: 25, y: 641, width: 640, height: 146 },
+  checkbox: { image: 'l1-3-selecao', x: 25, y: 79, width: 720, height: 146 },
+  switch: { image: 'l1-3-selecao', x: 25, y: 353, width: 800, height: 106 },
+  segmento: { image: 'l1-3-selecao', x: 25, y: 605, width: 544, height: 76 },
+  segmentado: { image: 'l1-3-selecao', x: 25, y: 697, width: 248, height: 36 },
 };
 // Cada componente do bloco, para achar o pior.
 const CELLS = ':scope > * > :not(form), :scope form > *';
@@ -269,6 +273,8 @@ const FORCED_FIELD_STATES = [
   ['[data-state="hover"] :is([data-slot="input-group"], [data-slot="select-trigger"])', 'hover'],
   ['[data-state="focus"] [data-slot="input-group"]', 'focus-within'],
   ['[data-state="focus"] [data-slot="select-trigger"]', 'focus-visible'],
+  ['[data-state="hover"] :is([data-slot="checkbox"], [data-slot="switch"])', 'hover'],
+  ['[data-state="focus"] :is([data-slot="checkbox"], [data-slot="switch"])', 'focus-visible'],
 ];
 
 // Força os estados pelo protocolo do navegador, todos ao mesmo tempo.
@@ -375,10 +381,14 @@ async function compareComponents(browser, theme) {
     const score = similarity(cropPng(actual, inner), cropPng(expected, inner), diff);
     writeFileSync(join(outDir, `${key}-diff.png`), PNG.sync.write(diff));
 
-    const scores = cells.map((cell, index) => ({
-      index,
-      score: similarity(cropPng(actual, cell), cropPng(expected, cell)),
-    }));
+    const scores = cells.map((box, index) => {
+      const cell = {
+        ...box,
+        width: Math.min(box.width, frame.width - box.x),
+        height: Math.min(box.height, frame.height - box.y),
+      };
+      return { index, score: similarity(cropPng(actual, cell), cropPng(expected, cell)) };
+    });
     const worst = scores.reduce((a, b) => (b.score < a.score ? b : a));
 
     rows.push({ key: `componentes/${key}`, score, worst, cells: scores });

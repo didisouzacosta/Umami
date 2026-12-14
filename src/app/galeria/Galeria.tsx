@@ -7,6 +7,7 @@ import type { ReactNode } from 'react';
 import { BotaoDeIconeSection, BotaoSection } from './botoes';
 import { CampoDeFormularioSection, CampoSection, MultiSelectSection } from './campos';
 import styles from './galeria.module.css';
+import { CheckboxSection, SegmentadoSection, SegmentoSection, SwitchSection } from './selecao';
 
 export function Section({
   id,
@@ -46,6 +47,18 @@ export function Galeria() {
       </Section>
       <Section id="selecao-multipla" title="Seleção múltipla, ao lado do select">
         <MultiSelectSection />
+      </Section>
+      <Section id="checkbox" title="Checkbox">
+        <CheckboxSection />
+      </Section>
+      <Section id="switch" title="Switch">
+        <SwitchSection />
+      </Section>
+      <Section id="segmento" title="Segmento">
+        <SegmentoSection />
+      </Section>
+      <Section id="segmentado" title="Segmentado">
+        <SegmentadoSection />
       </Section>
     </main>
   );
