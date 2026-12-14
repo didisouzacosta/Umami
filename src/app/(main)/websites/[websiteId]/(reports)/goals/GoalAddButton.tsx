@@ -12,8 +12,7 @@ export function GoalAddButton({ websiteId }: { websiteId: string }) {
       icon={<Plus />}
       label={t(labels.goal)}
       title={t(labels.goal)}
-      minWidth="400px"
-      minHeight="300px"
+      size="M"
     >
       {({ close }) => <GoalEditForm websiteId={websiteId} onClose={close} />}
     </DialogButton>

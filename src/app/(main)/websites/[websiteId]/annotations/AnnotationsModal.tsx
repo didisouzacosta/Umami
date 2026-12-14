@@ -1,4 +1,4 @@
-import { Button, Column, DataColumn, Heading, Loading, Row, Text } from '@umami/react-zen';
+import { Button, Column, DataColumn, Loading, Row, Text } from '@umami/react-zen';
 import { useState } from 'react';
 import { formatAnnotationDate } from '@/components/charts/ChartAnnotationMarkers';
 import { Empty } from '@/components/common/Empty';
@@ -72,15 +72,12 @@ export function AnnotationsModal({
 
   if (view.mode !== 'list') {
     return (
-      <Column gap>
-        <Heading size="xl">{t(labels.notes)}</Heading>
-        <AnnotationEditForm
-          websiteId={websiteId}
-          annotation={view.mode === 'edit' ? view.annotation : undefined}
-          onSave={showList}
-          onClose={showList}
-        />
-      </Column>
+      <AnnotationEditForm
+        websiteId={websiteId}
+        annotation={view.mode === 'edit' ? view.annotation : undefined}
+        onSave={showList}
+        onClose={showList}
+      />
     );
   }
 
@@ -92,15 +89,14 @@ export function AnnotationsModal({
 
   return (
     <Column gap flexGrow={1}>
-      <Row alignItems="center" justifyContent="space-between">
-        <Heading size="xl">{t(labels.notes)}</Heading>
-        {!share && (
+      {!share && (
+        <Row justifyContent="flex-end">
           <Button variant="primary" onPress={() => setView({ mode: 'add' })}>
             <Plus />
             {t(labels.addNote)}
           </Button>
-        )}
-      </Row>
+        </Row>
+      )}
       <FilterButtons
         value={filter}
         onChange={handleFilterChange}

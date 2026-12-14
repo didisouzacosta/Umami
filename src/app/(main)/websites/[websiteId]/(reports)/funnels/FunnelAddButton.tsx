@@ -12,8 +12,7 @@ export function FunnelAddButton({ websiteId }: { websiteId: string }) {
       icon={<Plus />}
       label={t(labels.funnel)}
       title={t(labels.funnel)}
-      width="700px"
-      height="600px"
+      size="G"
     >
       {({ close }) => <FunnelEditForm websiteId={websiteId} onClose={close} />}
     </DialogButton>

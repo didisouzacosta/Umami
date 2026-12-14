@@ -77,6 +77,10 @@ Todas são `raised`, com a sombra `shadow-overlay`.
     largura toda e 32 de recuo embaixo.
   - **Confirmação:** também vira bottom sheet.
   - **G e tela cheia:** ocupam a tela, com o rodapé fixo.
+- **No código (E0.5.3):** `components/ds/Modal.tsx` e `ProgressBar.tsx`, usados por todo `DialogButton`, com a forma
+  de cada largura em `lib/modal.ts`. A opção `fillPhone` abre qualquer tamanho na tela cheia da L4.2, com 16 de
+  margem. Os modais ainda montados à mão ganham só a moldura, em `src/app/modals.css`. A confirmação fica para a
+  UMR-150 e o estado de erro, para a UMR-151.
 
 ## L3.3 · Menu, tooltip, popover e gaveta (aguardando aprovação)
 

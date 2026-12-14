@@ -305,3 +305,130 @@
 .skeletonTable {
   padding: var(--spacing);
 }
+
+/* Quadros da L3.2: os modais de 400, 600, 800 e 1296 px, e os de 375 na tela de 640. */
+.modals {
+  display: flex;
+  width: calc(var(--spacing) * 324);
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 6);
+}
+
+/* A moldura enche o contêiner, como no popup do modal. */
+.modalP,
+.modalM,
+.modalG,
+.modalFull,
+.modalPhone {
+  display: flex;
+}
+
+.modalP {
+  width: calc(var(--spacing) * 100);
+}
+
+.modalM {
+  width: calc(var(--spacing) * 150);
+}
+
+.modalG {
+  width: calc(var(--spacing) * 200);
+}
+
+.modalFull {
+  width: 100%;
+}
+
+.modalPhone {
+  width: calc(var(--spacing) * 93.75);
+}
+
+.modalContent {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: var(--zen-radius);
+  background: var(--zen-interactive-bg);
+  color: var(--ds-fg-subtle);
+  font-size: var(--ds-text-caption);
+}
+
+.modalBackdrop {
+  display: grid;
+  width: calc(var(--spacing) * 324);
+  height: calc(var(--spacing) * 120);
+  place-items: center;
+  border-radius: var(--zen-radius);
+  background: var(--ds-backdrop);
+}
+
+.modalScreen {
+  overflow: hidden;
+  height: calc(var(--spacing) * 160);
+  border-radius: var(--ds-radius-sheet);
+  box-shadow: inset 0 0 0 1px var(--zen-border);
+}
+
+.modalOver {
+  align-items: flex-end;
+  background: var(--ds-backdrop);
+}
+
+/* Só o cabeçalho ou só o rodapé, para as opções da L4.2. */
+.modalTop,
+.modalBottom {
+  overflow: hidden;
+}
+
+.modalTop {
+  height: calc(var(--spacing) * 16);
+  align-items: flex-start;
+}
+
+.modalTop.modalPhone {
+  height: calc(var(--spacing) * 26);
+}
+
+.modalBottom.modalPhone {
+  height: calc(var(--spacing) * 19.25);
+}
+
+.modalTop > * {
+  height: calc(var(--spacing) * 60);
+  flex-shrink: 0;
+}
+
+.modalBottom {
+  height: calc(var(--spacing) * 19);
+  align-items: flex-end;
+}
+
+.modalBottom > * {
+  height: calc(var(--spacing) * 60);
+  flex-shrink: 0;
+}
+
+.progressBars {
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(2, calc(var(--spacing) * 60));
+  gap: calc(var(--spacing) * 6);
+  padding-block: var(--spacing);
+}
+
+.progressBody {
+  display: grid;
+  gap: calc(var(--spacing) * 3);
+  color: var(--zen-fg-muted);
+}
+
+.progressBody > div:last-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--ds-text-caption);
+}
+
+.progressBody [data-numeric] {
+  color: var(--zen-fg);
+}
