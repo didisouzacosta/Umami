@@ -37,6 +37,7 @@
   - **Quem troca o e-mail:** só o admin (decisão 15). O usuário comum não troca nem o próprio; o campo é ignorado. E-mail vazio na edição não mexe no campo, porque usuários antigos podem estar sem e-mail.
   - **Troca de e-mail:** apaga os Magic Links pendentes do usuário (`deleteMagicLinkTokens`).
   - **Quem devolve o e-mail:** `GET /api/admin/users`, `GET /api/users/{id}`, a criação e a edição devolvem o `email`, nunca o hash. Ele também aparece no `auth.user` (`/api/me`, `/api/auth/verify`), só para o próprio usuário.
+  - **Exclusão (UMI-44):** só o admin, e nunca a si mesmo. Fora do modo Cloud, apaga também as equipes de que a pessoa é dona e todos os sites (os pessoais e os dessas equipes), com os dados. Sites de equipes em que ela é só membro continuam. Cada site é apagado na própria transação (`deleteWebsite`, até 2 minutos); se um falhar, o usuário continua existindo e a exclusão pode ser repetida.
 - **2FA obrigatório:** global (`/admin/security`), por time (no admin do time) ou por usuário. Sem `TWO_FACTOR_ENCRYPTION_KEY`, mostra o erro de configuração e desabilita o switch.
 - Código morto ou duplicado: `SettingsButton`, `ProfileButton`, `AdminWebsitePage`, `TeamWebsitesDataTable`, `WebsiteMenu`, `/settings/websites` (órfã) e `/teams` (repete `/settings/teams`). O redesign não precisa redesenhá-los; a limpeza deles é decidida na etapa final.
 
