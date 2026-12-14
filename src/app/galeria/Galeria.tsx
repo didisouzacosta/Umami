@@ -31,6 +31,16 @@ import {
   ConfirmacaoNoCelularSection,
   ConfirmacaoSection,
 } from './confirmacoes';
+import {
+  BarrasHorizontaisSection,
+  MinigraficoCarregandoSection,
+  MinigraficoSection,
+  RoscaLimitesSection,
+  RoscaSection,
+  TrafegoSemanalCarregandoSection,
+  TrafegoSemanalNoCelularSection,
+  TrafegoSemanalSection,
+} from './distribuicao';
 import { ErroSection, EstadosVaziosSection, SkeletonSection } from './estados';
 import { ChipsLongosSection, ChipsNoCelularSection, ChipsSection } from './filtros';
 import styles from './galeria.module.css';
@@ -344,6 +354,33 @@ export function Galeria() {
       </Section>
       <Section id="series" title="Treze séries, texto longo e tema ao vivo">
         <SeriesSection />
+      </Section>
+      <Section id="rosca" title="Rosca">
+        <RoscaSection />
+      </Section>
+      <Section id="rosca-limites" title="Rosca com muitos itens, uma fatia e a lista ao lado">
+        <RoscaLimitesSection />
+      </Section>
+      <Section id="barras-horizontais" title="Barras horizontais">
+        <BarrasHorizontaisSection />
+      </Section>
+      <Section id="minigrafico" title="Minigráfico">
+        <MinigraficoSection />
+      </Section>
+      <Section id="minigrafico-em-queda" title="Minigráfico em queda">
+        <MinigraficoSection falling />
+      </Section>
+      <Section id="minigrafico-carregando" title="Minigráfico carregando">
+        <MinigraficoCarregandoSection />
+      </Section>
+      <Section id="trafego-semanal" title="Tráfego semanal">
+        <TrafegoSemanalSection />
+      </Section>
+      <Section id="trafego-semanal-no-celular" title="Tráfego semanal no celular">
+        <TrafegoSemanalNoCelularSection />
+      </Section>
+      <Section id="trafego-semanal-carregando" title="Tráfego semanal carregando">
+        <TrafegoSemanalCarregandoSection />
       </Section>
       <Section id="mapa" title="Mapa de pontos">
         <MapaSection />

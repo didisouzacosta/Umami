@@ -40,7 +40,7 @@ export function SessionPropertyChart({
   return (
     <LoadingPanel isLoading={statsQuery.isLoading} error={statsQuery.error} minHeight="300px">
       <Column gap="6">
-        <Column minHeight="320px">
+        <Column minHeight={chartData.length ? undefined : '320px'}>
           {chartData.length ? (
             <Column gap="3">
               <Text weight="bold">{t(labels.activityByProperty)}</Text>

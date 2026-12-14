@@ -3,19 +3,21 @@ import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { Chart, type ChartProps } from '@/components/charts/Chart';
 import { ChartTooltip } from '@/components/charts/ChartTooltip';
 import { useLocale } from '@/components/hooks';
-import { getValueTickLimit, renderNumberLabels } from '@/lib/charts';
+import {
+  BAR_RADIUS,
+  getValueTickLimit,
+  renderNumberLabels,
+  TICK_FONT,
+  TICK_PADDING,
+} from '@/lib/charts';
 import { getThemeColors } from '@/lib/colors';
 import { DATE_FORMATS, DATE_FUNCTIONS, formatDate, parseBackendDate } from '@/lib/date';
 import { formatLongCurrency, formatLongNumber } from '@/lib/format';
 
 const MemoChart = memo(Chart);
 
-// Medidas do quadro da L4.1. O canvas não lê as variáveis do CSS: o texto é o `caption` (12/16).
-const TICK_FONT = { size: 12, lineHeight: '16px' };
-const TICK_PADDING = 8;
 const TICK_SPACING = 32;
 const GRID_DASH = [4, 4];
-const BAR_RADIUS = 4;
 const BAR_MAX_WIDTH = 56;
 // Largura mínima dos rótulos do eixo: o gráfico não anda quando o maior valor muda.
 const VALUE_AXIS_WIDTH = 40;

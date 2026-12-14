@@ -16,6 +16,8 @@ interface ListData {
   label: string;
   count: number;
   percent: number;
+  /** A cor da fatia, quando a lista é a legenda da rosca ao lado. */
+  color?: string;
 }
 
 export interface ListTableProps {
@@ -48,7 +50,7 @@ export function ListTable({
   const reducedMotion = useReducedMotion();
 
   const getRow = (row: ListData, index: number) => {
-    const { label, count, percent } = row;
+    const { label, count, percent, color } = row;
 
     return (
       <AnimatedRow
@@ -56,6 +58,7 @@ export function ListTable({
         label={renderLabel ? renderLabel(row, index) : (label ?? t(labels.unknown))}
         value={count}
         percent={percent}
+        color={color}
         animate={animate && !virtualize && !reducedMotion}
         showPercentage={showPercentage}
         change={renderChange ? renderChange(row, index) : null}
@@ -101,6 +104,7 @@ const AnimatedRow = ({
   label,
   value = 0,
   percent,
+  color,
   change,
   animate,
   showPercentage = true,
@@ -132,6 +136,7 @@ const AnimatedRow = ({
           style={{ width: animate ? barWidth : getBarWidth(percent) }}
         />
       )}
+      {color && <span aria-hidden className={styles.dot} style={{ backgroundColor: color }} />}
       <div className={styles.label}>{label}</div>
       <div className={styles.value}>
         {change}

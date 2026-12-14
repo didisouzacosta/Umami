@@ -31,6 +31,8 @@ export interface ChartProps extends BoxProps {
   onTooltip?: (model: any) => void;
   hiddenLabels?: Set<string>;
   onLegendClick?: (label: string, willBeHidden: boolean) => void;
+  /** Sem a legenda, quando a tela já nomeia as séries. */
+  showLegend?: boolean;
   /** Controles à direita da legenda. */
   legendActions?: ReactNode;
   /** No lugar das barras, com o cabeçalho mantido: carregando ou sem dados. */
@@ -76,6 +78,7 @@ export function Chart({
   chartOptions,
   hiddenLabels,
   onLegendClick,
+  showLegend = true,
   legendActions,
   placeholder,
   annotations,
@@ -224,9 +227,9 @@ export function Chart({
 
   return (
     <div className={styles.chart}>
-      {(legend.length > 0 || legendActions) && (
+      {((showLegend && legend.length > 0) || legendActions) && (
         <div className={styles.header}>
-          <Legend items={legend} onClick={handleLegendClick} />
+          {showLegend && <Legend items={legend} onClick={handleLegendClick} />}
           {legendActions && <div className={styles.actions}>{legendActions}</div>}
         </div>
       )}

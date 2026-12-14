@@ -1,0 +1,105 @@
+/* Rosca (E0.6.3), conforme a L4.1. */
+.root {
+  container-type: inline-size;
+}
+
+.withLegend {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+}
+
+.donut {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 34);
+}
+
+.donut > div > div {
+  aspect-ratio: 1;
+}
+
+/* O recuo do hover sai para fora: o ponto e a porcentagem ficam no alinhamento do cartão. */
+.legend {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  margin-inline-end: calc(var(--spacing) * -2);
+}
+
+@container (max-width: 320px) {
+  .withLegend {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .donut {
+    align-self: center;
+  }
+
+  .legend {
+    margin-inline-start: calc(var(--spacing) * -2);
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  min-height: calc(var(--spacing) * 7);
+  padding-inline: calc(var(--spacing) * 2);
+  border-radius: var(--radius-md);
+  corner-shape: var(--ds-corner-shape);
+  color: var(--zen-fg);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+  cursor: pointer;
+}
+
+.item:hover {
+  background-color: var(--zen-interactive-bg);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--zen-focus-ring);
+  outline-offset: -2px;
+}
+
+.item[aria-pressed="false"] {
+  color: var(--ds-fg-subtle);
+  text-decoration: line-through;
+}
+
+.item[aria-pressed="false"] .dot {
+  opacity: 0.4;
+}
+
+.dot {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 2);
+  border-radius: 50%;
+}
+
+.label {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.percent {
+  min-width: calc(var(--spacing) * 7);
+  color: var(--zen-fg-muted);
+  text-align: end;
+}
+
+.other {
+  margin-top: calc(var(--spacing) * 3);
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+  text-align: center;
+}
