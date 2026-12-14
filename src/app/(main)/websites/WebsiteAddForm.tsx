@@ -1,4 +1,5 @@
-import { Button, Form, FormField, FormSubmitButton, Row, TextField } from '@umami/react-zen';
+import { FormField, TextField } from '@umami/react-zen';
+import { ModalForm } from '@/components/ds/ModalForm';
 import { useMessages, useUpdateQuery } from '@/components/hooks';
 import { DOMAIN_REGEX } from '@/lib/constants';
 
@@ -14,7 +15,7 @@ export function WebsiteAddForm({
   closeOnSave?: boolean;
 }) {
   const { t, labels, messages } = useMessages();
-  const { mutateAsync, error, isPending } = useUpdateQuery('/websites', { teamId });
+  const { mutateAsync, error } = useUpdateQuery('/websites', { teamId });
 
   const handleSubmit = async (data: any) => {
     const website = await mutateAsync(data);
@@ -27,7 +28,7 @@ export function WebsiteAddForm({
   };
 
   return (
-    <Form onSubmit={handleSubmit} error={error?.message}>
+    <ModalForm onSubmit={handleSubmit} error={error?.message} onClose={onClose}>
       <FormField
         label={t(labels.name)}
         data-test="input-name"
@@ -48,16 +49,6 @@ export function WebsiteAddForm({
       >
         <TextField autoComplete="off" />
       </FormField>
-      <Row justifyContent="flex-end" paddingTop="3" gap="3">
-        {onClose && (
-          <Button isDisabled={isPending} onPress={onClose}>
-            {t(labels.cancel)}
-          </Button>
-        )}
-        <FormSubmitButton data-test="button-submit" isDisabled={false}>
-          {t(labels.save)}
-        </FormSubmitButton>
-      </Row>
-    </Form>
+    </ModalForm>
   );
 }

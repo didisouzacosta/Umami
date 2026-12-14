@@ -35,7 +35,8 @@ const SendingContext = createContext<((isSending: boolean) => void) | null>(null
 
 /**
  * Avisa o modal em volta que o formulário está enviando: a barra corre e ele não fecha. Fora de um
- * modal não faz nada, então serve para o formulário que também vive em página.
+ * modal não faz nada, então serve para o formulário que também vive em página. Devolve se há um
+ * modal em volta.
  */
 export function useModalSending(isSending: boolean) {
   const setSending = useContext(SendingContext);
@@ -45,6 +46,8 @@ export function useModalSending(isSending: boolean) {
     setSending?.(true);
     return () => setSending?.(false);
   }, [isSending, setSending]);
+
+  return setSending !== null;
 }
 
 /** Guarda quem tinha o foco antes do modal e o devolve quando ele sai da tela. */

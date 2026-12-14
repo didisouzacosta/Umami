@@ -1,12 +1,5 @@
-import {
-  Button,
-  Form,
-  FormButtons,
-  FormField,
-  FormSubmitButton,
-  ListItem,
-  Select,
-} from '@umami/react-zen';
+import { FormField, ListItem, Select } from '@umami/react-zen';
+import { ModalForm } from '@/components/ds/ModalForm';
 import { useMessages, useUpdateQuery } from '@/components/hooks';
 import { UserSelect } from '@/components/input/UserSelect';
 import { ROLES } from '@/lib/constants';
@@ -23,7 +16,7 @@ export function TeamMemberAddForm({
   onClose?: () => void;
 }) {
   const { t, labels, getErrorMessage } = useMessages();
-  const { mutateAsync, error, isPending } = useUpdateQuery(`/teams/${teamId}/users`);
+  const { mutateAsync, error } = useUpdateQuery(`/teams/${teamId}/users`);
 
   const handleSubmit = async (data: any) => {
     await mutateAsync(data, {
@@ -46,7 +39,7 @@ export function TeamMemberAddForm({
   };
 
   return (
-    <Form onSubmit={handleSubmit} error={getErrorMessage(error)}>
+    <ModalForm onSubmit={handleSubmit} error={getErrorMessage(error)} onClose={onClose}>
       <FormField name="userId" label={t(labels.username)} rules={{ required: 'Required' }}>
         <UserSelect teamId={teamId} />
       </FormField>
@@ -59,14 +52,6 @@ export function TeamMemberAddForm({
           ))}
         </Select>
       </FormField>
-      <FormButtons>
-        <Button isDisabled={isPending} onPress={onClose}>
-          {t(labels.cancel)}
-        </Button>
-        <FormSubmitButton variant="primary" isDisabled={isPending}>
-          {t(labels.save)}
-        </FormSubmitButton>
-      </FormButtons>
-    </Form>
+    </ModalForm>
   );
 }

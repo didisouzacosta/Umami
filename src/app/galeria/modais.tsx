@@ -1,5 +1,14 @@
-import { Button, Checkbox, Form, FormField, LoadingButton, TextField } from '@umami/react-zen';
+import {
+  Button,
+  Checkbox,
+  Form,
+  FormField,
+  LoadingButton,
+  TextField,
+  useToast,
+} from '@umami/react-zen';
 import { type ReactNode, useState } from 'react';
+import { Alert } from '@/components/ds/Alert';
 import {
   Modal,
   ModalCloseButton,
@@ -8,6 +17,7 @@ import {
   type ModalPanelProps,
   type ModalProps,
 } from '@/components/ds/Modal';
+import { ModalForm, ModalFormButtons, ModalFormFields } from '@/components/ds/ModalForm';
 import { ProgressBar } from '@/components/ds/ProgressBar';
 import styles from './galeria.module.css';
 
@@ -91,22 +101,26 @@ export function BarraDeProgressoSection() {
   );
 }
 
-function FormularioDeSite({ isSending }: { isSending?: boolean }) {
+function FormularioDeSite({ isSending, hasError }: { isSending?: boolean; hasError?: boolean }) {
   return (
     <Form defaultValues={{ name: 'Blog pessoal', domain: 'blog.exemplo.com.br' }}>
-      <FormField name="name" label="Nome">
-        <TextField isDisabled={isSending} />
-      </FormField>
-      <FormField name="domain" label="Domínio">
-        <TextField isDisabled={isSending} />
-      </FormField>
+      {hasError && (
+        <Alert
+          variant="error"
+          title="Não foi possível salvar"
+          description="Verifique a conexão e tente de novo."
+        />
+      )}
+      <ModalFormFields isSending={isSending}>
+        <FormField name="name" label="Nome">
+          <TextField />
+        </FormField>
+        <FormField name="domain" label="Domínio">
+          <TextField />
+        </FormField>
+      </ModalFormFields>
       <ModalFooter>
-        <Button variant="outline" isDisabled={isSending}>
-          Cancelar
-        </Button>
-        <LoadingButton variant="primary" isLoading={isSending}>
-          {isSending ? 'Salvando' : 'Salvar'}
-        </LoadingButton>
+        <ModalFormButtons isSending={isSending} hasError={hasError} onClose={() => {}} />
       </ModalFooter>
     </Form>
   );
@@ -125,6 +139,16 @@ export function ModalEnviandoSection() {
           <FormularioDeSite isSending />
         </Moldura>
       </div>
+    </div>
+  );
+}
+
+export function ModalErroSection() {
+  return (
+    <div className={styles.modalP}>
+      <Moldura title="Adicionar site">
+        <FormularioDeSite hasError />
+      </Moldura>
     </div>
   );
 }
@@ -254,38 +278,35 @@ const EXEMPLOS: { label: string; props?: Partial<ModalProps>; lines?: number }[]
   { label: 'Obrigatório', props: { size: 'M', isRequired: true } },
 ];
 
+// O primeiro envio falha e o segundo dá certo.
 function ModalEnviando() {
-  const [isSending, setIsSending] = useState(false);
+  const [error, setError] = useState<string>();
+  const { toast } = useToast();
 
   return (
-    <Modal
-      title="Adicionar site"
-      size="P"
-      isSending={isSending}
-      trigger={<Button>Enviando</Button>}
-    >
+    <Modal title="Adicionar site" size="P" trigger={<Button>Enviando</Button>}>
       {({ close }) => (
-        <>
-          <TextField aria-label="Nome" isDisabled={isSending} />
-          <ModalFooter>
-            <Button variant="outline" onPress={close} isDisabled={isSending}>
-              Cancelar
-            </Button>
-            <LoadingButton
-              variant="primary"
-              isLoading={isSending}
-              onPress={() => {
-                setIsSending(true);
-                setTimeout(() => {
-                  close();
-                  setIsSending(false);
-                }, 3000);
-              }}
-            >
-              {isSending ? 'Salvando' : 'Salvar'}
-            </LoadingButton>
-          </ModalFooter>
-        </>
+        <ModalForm
+          error={error}
+          onClose={close}
+          onSubmit={async () => {
+            setError(undefined);
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            if (!error) {
+              setError('Ocorreu um erro.');
+              return;
+            }
+            toast('Salvo com sucesso.');
+            close();
+          }}
+        >
+          <FormField name="name" label="Nome" rules={{ required: 'Obrigatório' }}>
+            <TextField />
+          </FormField>
+          <FormField name="active">
+            <Checkbox>Ativo</Checkbox>
+          </FormField>
+        </ModalForm>
       )}
     </Modal>
   );

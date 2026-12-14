@@ -1,14 +1,6 @@
-import {
-  Button,
-  Checkbox,
-  Column,
-  Form,
-  FormField,
-  FormSubmitButton,
-  Row,
-  TextField,
-} from '@umami/react-zen';
+import { Checkbox, Column, FormField, TextField } from '@umami/react-zen';
 import { useState } from 'react';
+import { ModalForm } from '@/components/ds/ModalForm';
 import { useApi, useMessages, useModified } from '@/components/hooks';
 import { ThemeModeSelector } from '@/components/input/ThemeModeSelector';
 
@@ -24,11 +16,9 @@ export function BoardShareCreateForm({
   const { post } = useApi();
   const { touch } = useModified();
   const { t, labels, getErrorMessage } = useMessages();
-  const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<any>(null);
 
   const handleSubmit = async (data: { name: string; allowFilter?: boolean; theme?: string }) => {
-    setIsPending(true);
     setError(null);
 
     try {
@@ -44,15 +34,15 @@ export function BoardShareCreateForm({
       onSave?.();
     } catch (e) {
       setError(e);
-    } finally {
-      setIsPending(false);
     }
   };
 
   return (
-    <Form
+    <ModalForm
       onSubmit={handleSubmit}
       error={getErrorMessage(error)}
+      onClose={onCancel}
+      submitLabel={t(labels.add)}
       defaultValues={{ name: '', allowFilter: true, theme: 'system' }}
     >
       {({ watch, setValue }) => (
@@ -70,18 +60,8 @@ export function BoardShareCreateForm({
               onChange={value => setValue('theme', value, { shouldDirty: true })}
             />
           </FormField>
-          <Row justifyContent="flex-end" gap="3">
-            {onCancel && (
-              <Button isDisabled={isPending} onPress={onCancel}>
-                {t(labels.cancel)}
-              </Button>
-            )}
-            <FormSubmitButton variant="primary" isDisabled={isPending}>
-              {t(labels.add)}
-            </FormSubmitButton>
-          </Row>
         </Column>
       )}
-    </Form>
+    </ModalForm>
   );
 }

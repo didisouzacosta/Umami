@@ -1,19 +1,16 @@
 import {
-  Button,
   Checkbox,
   Column,
-  Form,
   FormField,
-  FormSubmitButton,
   Grid,
   ListSeparator,
   Loading,
-  Row,
   Switch,
   Text,
   TextField,
 } from '@umami/react-zen';
 import { useEffect, useState } from 'react';
+import { ModalForm } from '@/components/ds/ModalForm';
 import { useApi, useConfig, useMessages, useModified } from '@/components/hooks';
 import { ThemeModeSelector } from '@/components/input/ThemeModeSelector';
 import { SHARE_NAV_ITEMS } from './constants';
@@ -36,7 +33,6 @@ export function ShareEditForm({
   const { modified } = useModified('shares');
   const [share, setShare] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(!!shareId);
-  const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<any>(null);
 
   const isEditing = !!shareId;
@@ -70,7 +66,6 @@ export function ShareEditForm({
     parameters.allowFilter = data.allowFilter ?? true;
     parameters.theme = data.theme === 'system' ? undefined : data.theme;
 
-    setIsPending(true);
     setError(null);
 
     try {
@@ -91,8 +86,6 @@ export function ShareEditForm({
       onClose?.();
     } catch (e) {
       setError(e);
-    } finally {
-      setIsPending(false);
     }
   };
 
@@ -117,13 +110,21 @@ export function ShareEditForm({
 
   // Get all item ids for validation
   const allItemIds = SHARE_NAV_ITEMS.flatMap(section => section.items.map(item => item.id));
+  const isIncomplete = ({ watch }) => {
+    const values = watch();
+
+    return !values.name || !allItemIds.some(id => values[id]);
+  };
 
   return (
-    <Form onSubmit={handleSubmit} error={getErrorMessage(error)} defaultValues={defaultValues}>
+    <ModalForm
+      onSubmit={handleSubmit}
+      error={getErrorMessage(error)}
+      onClose={onClose}
+      isSubmitDisabled={isIncomplete}
+      defaultValues={defaultValues}
+    >
       {({ watch, setValue }) => {
-        const values = watch();
-        const hasSelection = allItemIds.some(id => values[id]);
-
         return (
           <Column gap="6">
             {url && <TextField label={t(labels.shareUrl)} value={url} isReadOnly allowCopy />}
@@ -162,22 +163,9 @@ export function ShareEditForm({
                 </Column>
               ))}
             </Grid>
-            <Row justifyContent="flex-end" paddingTop="3" gap="3">
-              {onClose && (
-                <Button isDisabled={isPending} onPress={onClose}>
-                  {t(labels.cancel)}
-                </Button>
-              )}
-              <FormSubmitButton
-                variant="primary"
-                isDisabled={isPending || !hasSelection || !values.name}
-              >
-                {t(labels.save)}
-              </FormSubmitButton>
-            </Row>
           </Column>
         );
       }}
-    </Form>
+    </ModalForm>
   );
 }

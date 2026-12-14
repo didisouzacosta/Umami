@@ -1,12 +1,5 @@
-import {
-  Button,
-  Form,
-  FormButtons,
-  FormField,
-  FormSubmitButton,
-  ListItem,
-  Select,
-} from '@umami/react-zen';
+import { FormField, ListItem, Select } from '@umami/react-zen';
+import { ModalForm } from '@/components/ds/ModalForm';
 import { useMessages, useUpdateQuery } from '@/components/hooks';
 import { ROLES } from '@/lib/constants';
 
@@ -23,7 +16,7 @@ export function TeamMemberEditForm({
   onSave?: () => void;
   onClose?: () => void;
 }) {
-  const { mutateAsync, error, isPending } = useUpdateQuery(`/teams/${teamId}/users/${userId}`);
+  const { mutateAsync, error } = useUpdateQuery(`/teams/${teamId}/users/${userId}`);
   const { t, labels, getErrorMessage } = useMessages();
 
   const handleSubmit = async (data: any) => {
@@ -36,7 +29,12 @@ export function TeamMemberEditForm({
   };
 
   return (
-    <Form onSubmit={handleSubmit} error={getErrorMessage(error)} defaultValues={{ role }}>
+    <ModalForm
+      onSubmit={handleSubmit}
+      error={getErrorMessage(error)}
+      onClose={onClose}
+      defaultValues={{ role }}
+    >
       <FormField name="role" rules={{ required: t(labels.required) }} label={t(labels.role)}>
         <Select>
           <ListItem id={ROLES.teamManager}>{t(labels.manager)}</ListItem>
@@ -44,15 +42,6 @@ export function TeamMemberEditForm({
           <ListItem id={ROLES.teamViewOnly}>{t(labels.viewOnly)}</ListItem>
         </Select>
       </FormField>
-
-      <FormButtons>
-        <Button isDisabled={isPending} onPress={onClose}>
-          {t(labels.cancel)}
-        </Button>
-        <FormSubmitButton variant="primary" isDisabled={false}>
-          {t(labels.save)}
-        </FormSubmitButton>
-      </FormButtons>
-    </Form>
+    </ModalForm>
   );
 }

@@ -56,6 +56,7 @@ import {
   ModalCompactoRodapeInteiroSection,
   ModalCompactoRodapeSection,
   ModalEnviandoSection,
+  ModalErroSection,
   ModalNoFundoSection,
   ModalRodapeSection,
   ModalSection,
@@ -193,6 +194,9 @@ export function Galeria() {
       </Section>
       <Section id="modal-enviando" title="Modal enviando">
         <ModalEnviandoSection />
+      </Section>
+      <Section id="modal-com-erro" title="Modal com erro">
+        <ModalErroSection />
       </Section>
       <Section id="modal-com-progresso" title="Modal com progresso">
         <ModalComProgressoSection />
