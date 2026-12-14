@@ -1,6 +1,7 @@
-import { Alert, AlertTitle, Button, Column, Row } from '@umami/react-zen';
+import { Button, Column, Row } from '@umami/react-zen';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
+import { Alert } from '@/components/ds/Alert';
 import { useMessages } from '@/components/hooks';
 import { REPO_URL, VERSION_CHECK } from '@/lib/constants';
 import { setItem } from '@/lib/storage';
@@ -51,21 +52,26 @@ export function UpdateNotice({ user, config }) {
       justifyContent="center"
       alignItems="center"
       position="fixed"
-      top="10px"
+      top="calc(var(--spacing) * 4)"
       width="100%"
+      paddingX="4"
       zIndex={200}
       pointerEvents="none"
     >
-      <Row width="600px" pointerEvents="auto">
-        <Alert className="shadow-lg px-5 py-4" style={{ width: '100%' }}>
-          <AlertTitle>{t(messages.newVersionAvailable, { version: `v${latest}` })}</AlertTitle>
-          <Row gap="3" paddingTop="2">
-            <Button variant="primary" onPress={handleViewClick}>
-              {t(labels.viewDetails)}
-            </Button>
-            <Button onPress={handleDismissClick}>{t(labels.dismiss)}</Button>
-          </Row>
-        </Alert>
+      <Row width="100%" maxWidth="600px" pointerEvents="auto">
+        <Alert
+          title={t(messages.newVersionAvailable, { version: `v${latest}` })}
+          actions={
+            <>
+              <Button variant="outline" size="sm" onPress={handleViewClick}>
+                {t(labels.viewDetails)}
+              </Button>
+              <Button variant="quiet" size="sm" onPress={handleDismissClick}>
+                {t(labels.dismiss)}
+              </Button>
+            </>
+          }
+        />
       </Row>
     </Column>
   );

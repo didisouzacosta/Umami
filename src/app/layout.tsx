@@ -12,6 +12,7 @@ import '@umami/react-zen/styles.full.css';
 import './global.css';
 import './theme.css';
 import './controls.css';
+import './feedback.css';
 
 const inter = Inter({
   subsets: ['latin'],

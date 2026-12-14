@@ -4,6 +4,12 @@
 // Fora do app: sem i18n, e só o `next dev` a serve (page.dev.tsx).
 import { ThemeButton } from '@umami/react-zen';
 import type { ReactNode } from 'react';
+import {
+  AlertaSection,
+  AvisoDeAtualizacaoSection,
+  ToastNaTelaSection,
+  ToastSection,
+} from './avisos';
 import { BotaoDeIconeSection, BotaoSection } from './botoes';
 import { CampoDeFormularioSection, CampoSection, MultiSelectSection } from './campos';
 import { BarraDeMetricasSection, CartaoSection, MetricaSection, VariacaoSection } from './cartoes';
@@ -136,6 +142,18 @@ export function Galeria() {
       </Section>
       <Section id="erro" title="Erro ao carregar e skeleton em cartões">
         <ErroSection />
+      </Section>
+      <Section id="alerta" title="Alerta">
+        <AlertaSection />
+      </Section>
+      <Section id="aviso-de-atualizacao" title="Aviso de atualização">
+        <AvisoDeAtualizacaoSection />
+      </Section>
+      <Section id="toast" title="Toast">
+        <ToastSection />
+      </Section>
+      <Section id="toast-na-tela" title="Toast na tela">
+        <ToastNaTelaSection />
       </Section>
       <Section id="paleta-dos-graficos" title="Paleta dos gráficos">
         <PaletaSection />

@@ -1,0 +1,159 @@
+/*
+ * Alerta e toast do zen com o visual da L3.1 (E0.5.1; design/l3-sobreposicoes/README.md).
+ *
+ * Vale para o `Alert` de components/ds, para o alerta de erro que o `Form` do zen já mostra e para
+ * o `toast()`. O zen não marca a variante em nenhum dos dois: o erro sai pela classe dele
+ * (`border-status-error` no alerta, `bg-status-error-bg` no toast), conferida no teste.
+ *
+ * O ícone é um `::before` com máscara, porque o toast e o alerta do `Form` não aceitam ícone.
+ * Como em controls.css, tudo em `:where()`: vence os utilitários do zen e perde para os CSS Modules.
+ *
+ * Só tokens: nenhuma cor solta aqui (src/app/feedback.test.ts).
+ */
+
+/* Ícones do lucide (info, circle-check, triangle-alert e circle-alert), com 1,5 px de traço em 16 px. */
+:where(:root) {
+  --ds-icon-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E");
+  --ds-icon-circle-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m16 9-5.5 5.5L8 12'/%3E%3C/svg%3E");
+  --ds-icon-triangle-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01'/%3E%3C/svg%3E");
+  --ds-icon-circle-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E");
+}
+
+:where([data-slot="alert"]:is([data-variant], .border-status-error), [data-slot="toast"])::before {
+  content: "";
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  background-color: var(--ds-feedback-color);
+  mask: var(--ds-feedback-icon) center / contain no-repeat;
+}
+
+/* ---- Alerta ---- */
+
+:where([data-slot="alert"]) {
+  gap: calc(var(--spacing) * 1) calc(var(--spacing) * 3);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+}
+
+:where([data-slot="alert"]:is([data-variant], .border-status-error)) {
+  grid-template-columns: calc(var(--spacing) * 4) minmax(0, 1fr);
+}
+
+/* Centra o ícone na primeira linha do título. */
+:where([data-slot="alert"]:is([data-variant], .border-status-error))::before {
+  margin-top: calc(var(--spacing) * 0.5);
+}
+
+:where([data-slot="alert"][data-variant="info"]) {
+  --ds-feedback-color: var(--zen-status-info);
+  --ds-feedback-icon: var(--ds-icon-info);
+  border-width: 0;
+  background-color: var(--zen-status-info-bg);
+}
+
+:where([data-slot="alert"][data-variant="success"]) {
+  --ds-feedback-color: var(--zen-status-success);
+  --ds-feedback-icon: var(--ds-icon-circle-check);
+  border-width: 0;
+  background-color: var(--zen-status-success-bg);
+}
+
+:where([data-slot="alert"][data-variant="warning"]) {
+  --ds-feedback-color: var(--zen-status-warning);
+  --ds-feedback-icon: var(--ds-icon-triangle-alert);
+  border-width: 0;
+  background-color: var(--zen-status-warning-bg);
+}
+
+:where([data-slot="alert"]:is([data-variant="error"], .border-status-error)) {
+  --ds-feedback-color: var(--zen-status-error);
+  --ds-feedback-icon: var(--ds-icon-circle-alert);
+  border-width: 0;
+  background-color: var(--zen-status-error-bg);
+}
+
+/* O zen corta o título numa linha só. */
+:where([data-slot="alert-title"]) {
+  display: block;
+  overflow: visible;
+  justify-self: start;
+  overflow-wrap: anywhere;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-s);
+  line-height: var(--ds-text-heading-s--line-height);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  letter-spacing: var(--ds-text-heading-s--letter-spacing);
+}
+
+:where([data-slot="alert-description"]) {
+  overflow-wrap: anywhere;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+:where([data-slot="alert-actions"]) {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  gap: calc(var(--spacing) * 2);
+  margin-top: calc(var(--spacing) * 2);
+}
+
+/* ---- Toast ---- */
+
+/* Sem variante (todos os de hoje) é sucesso. */
+:where([data-slot="toast"]) {
+  --ds-feedback-color: var(--zen-status-success);
+  --ds-feedback-icon: var(--ds-icon-circle-check);
+  gap: calc(var(--spacing) * 3);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3) calc(var(--spacing) * 3)
+    calc(var(--spacing) * 4);
+  border-color: var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface-raised);
+  box-shadow: var(--ds-shadow-overlay);
+  color: var(--zen-fg);
+}
+
+:where([data-slot="toast"].bg-status-error-bg) {
+  --ds-feedback-color: var(--zen-status-error);
+  --ds-feedback-icon: var(--ds-icon-circle-alert);
+}
+
+/* A mensagem ocupa o meio e quebra linha antes de empurrar o ×. */
+:where([data-slot="toast"] > :first-child) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Botão de ícone quiet sm; o zen põe um de 24 px, em cinza e no alto. */
+:where([data-slot="toast"] [data-slot="toast-close"]) {
+  align-self: center;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  color: var(--zen-fg);
+}
+
+/* Celular: no topo, na largura da tela, a 16 px das bordas. */
+:where([data-slot="toaster"]) {
+  inset: calc(var(--spacing) * 4) calc(var(--spacing) * 4) auto;
+  align-items: stretch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* O zen desliza o toast por JavaScript, que o theme.css não alcança. */
+  :where([data-slot="toaster"] > *) {
+    transform: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  :where([data-slot="toaster"]) {
+    inset: auto calc(var(--spacing) * 4) calc(var(--spacing) * 4) auto;
+    width: calc(var(--spacing) * 95);
+  }
+}
