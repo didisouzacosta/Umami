@@ -160,7 +160,7 @@ export function DateFilter({
         popoverProps={{
           sideOffset: isGrouped ? 8 : 4,
           ...popoverProps,
-          className: classNames(styles.list, isGrouped && styles.periods),
+          className: classNames(styles.list, isGrouped && styles.periods, popoverProps?.className),
           side: side as any,
           align: (align === 'top' ? 'start' : align === 'bottom' ? 'end' : align) as any,
           style: isMobile

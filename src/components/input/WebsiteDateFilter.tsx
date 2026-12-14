@@ -1,5 +1,6 @@
 import { Button, Icon, ListItem, Select } from '@umami/react-zen';
-import { type ReactNode, useMemo, useRef } from 'react';
+import { toZonedTime } from 'date-fns-tz';
+import { type ReactNode, useRef } from 'react';
 import {
   useDateRange,
   useDateRangeQuery,
@@ -27,22 +28,22 @@ export function WebsiteDateFilter({
   showButtons = true,
   allowCompare,
 }: WebsiteDateFilterProps) {
-  const { dateRange, isAllTime } = useDateRange();
   const { timezone } = useTimezone();
+  // As datas são as dos gráficos: no fuso da preferência, e não no do navegador.
+  const { dateRange, isAllTime } = useDateRange({ timezone });
   const {
     router,
     updateParams,
     query: { compare = 'prev', offset = 0 },
   } = useNavigation();
-  const arrows = getPeriodArrows(dateRange);
+  const arrows = getPeriodArrows({ ...dateRange, now: toZonedTime(new Date(), timezone) });
   const websiteDateRange = useDateRangeQuery(websiteId);
   const hasData = !!websiteDateRange.startDate && !!websiteDateRange.endDate;
 
-  const dateValue = useMemo(() => {
-    return offset !== 0
+  const dateValue =
+    Number(offset) !== 0
       ? getDateRangeValue(dateRange.startDate, dateRange.endDate)
       : dateRange.value;
-  }, [dateRange]);
 
   return (
     <div className={styles.controls}>
@@ -57,7 +58,7 @@ export function WebsiteDateFilter({
             timezone={getPeriodTimezone(timezone, dateRange.endDate)}
             onChange={date => router.push(updateParams(getPeriodParams(date, websiteDateRange)))}
             showAllTime={hasData && showAllTime}
-            renderDate={+offset !== 0}
+            renderDate={Number(offset) !== 0}
             popoverProps={{ anchor }}
           />
         )}
