@@ -514,6 +514,38 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   país. Tooltip no mouse e no toque (tocar fora fecha), legenda "Menos / Mais", skeleton, vazio, erro e um resumo para
   leitor de tela. Sem arrastar e sem zoom. Os pontos ficam em `src/lib/world-map-data.ts`, gerado por `pnpm build:map`:
   não edite à mão.
+- **Variação com legenda (E0.6.4):** `changeLabel` no `MetricCard`, ou `MetricChange` quando o selo é montado à mão. O texto
+  e o "mostra ou não" vêm de `useMetricsComparison`, que segue os números na tela: com os antigos, vale a comparação
+  antiga. A legenda some com a barra abaixo de 479 px (até 2 colunas), e não pela janela.
+- **Atualizando (E0.6.4):** passe `isFetching` ao `LoadingPanel`. Com dados na tela, ele mantém o conteúdo e mostra a
+  `ProgressBar` de 2 px no topo do cartão (`Panel`, `DataGrid`, `MetricsBar`); sem dados, o skeleton. Um cartão montado à
+  mão precisa de `position: relative` e do `RefreshCard`. As regras estão em `src/lib/loading-state.ts`.
+- **Dado anterior (E0.6.4):** `placeholderData: keepPreviousOf({ websiteId, … })`, nunca o `keepPreviousData` do TanStack em
+  métricas e listas. Liste tudo o que diz de quem são os dados: site, tipo da lista, moeda, segmento. Gráfico não guarda:
+  período ou filtro novo mostra o skeleton. Em Performance, trocar só a métrica mantém o gráfico (`keepPreviousExcept`).
+- **Rótulo do dado anterior (E0.6.4):** o que descreve ou calcula com os números usa `useShownValue(valor,
+  isPlaceholderData)`, para não misturar número antigo com rótulo ou total novo.
+- **Indicador online (E0.6.4):** `OnlineIndicator` em `src/components/metrics/ActiveUsers.tsx`: cápsula de 24 px, anel que
+  pulsa em 2 s e fica parado com `prefers-reduced-motion`. Com `href` é link, com hover em `subtle`.
+- **Seletor de período (E0.6.5):** `WebsiteDateFilter`, nos painéis de site, link e pixel. Grupo unido de 36 px: seta,
+  calendário, período, fuso e seta. Fora do painel, use o `DateFilter` sem `isGrouped`: campo comum, sem calendário e sem
+  fuso. O visual está em `components/input/DateFilter.module.css`.
+- **Regras do período (E0.6.5):** fuso, datas, setas e parâmetros da URL são funções de `src/lib/period.ts`. As datas usam o
+  fuso da preferência, como os gráficos.
+- **Rótulo do período (E0.6.5):** nunca é cortado. Sem espaço, o fuso some e o texto quebra entre as datas. Abaixo de
+  768 px, o grupo ocupa a linha toda.
+- **Lista de períodos (E0.6.5):** 240 px, a 8 px do grupo. Abaixo de 1024 px, tela toda. Para estilizar a lista aberta de
+  um `Select`, use `[role='listbox']`: ela não tem `data-slot='list'`.
+- **Comparação e mês (E0.6.5):** `PeriodCompare` ("vs" e select) e `MonthSelect` (mês e ano) usam a mesma lista. Os 184 px
+  da comparação são o mínimo: o campo cresce com o idioma.
+- **Chip de filtro (E0.6.7):** `components/ds/FilterChip`, usado pela `FilterBar` e pela `PropertyFilterBar`. Cápsula de
+  28 px em `accent-subtle`: campo e operador em `fg-muted`, valor em `accent-text`. Sem `value`, o campo é o destaque
+  ("Excluir rejeição"). O valor vai até 500 px e é o primeiro a encolher; campo e operador têm teto de 45% e 30% da lista.
+  O × tem 20 px, e o toque pega a altura toda do chip.
+- **Barra de filtros (E0.6.7):** `FilterChipBar`, sem fundo, com `FilterChipAction` (botão de ícone quiet com dica) à
+  direita e, no celular, na linha de baixo. Ao remover um chip, o foco vai para a lista.
+- **Limpar filtros (E0.6.7):** `updateParams(clearFilterParams(query))`, de `src/lib/params.ts`, nunca `replaceParams()`:
+  tira só os filtros e a página. Período, unidade, comparação e o resto da URL ficam.
 - **Cabeçalho de página (E0.3.5):** com `inlineActions`, o `PageHeader` põe a ação na linha do título em qualquer
   largura, com o `label` (o "online" do site) acima dele. Vale para o site e para as listas com um botão só. Sem a
   prop, as ações descem para a linha de baixo no celular (Link, Pixel, Quadro e Equipes, que têm mais de uma).
