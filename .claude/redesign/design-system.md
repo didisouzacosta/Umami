@@ -372,6 +372,17 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
 - **Segmentado (E0.3.3):** `ToggleGroup` e `FilterButtons`. Todo segmento tem borda, transparente fora do selecionado,
   para nada andar ao selecionar. Sem espaço na tela, o grupo rola por dentro. A sombra do selecionado é
   `--ds-shadow-control`: a cor do `shadow-overlay`, mais curta.
+- **Selo (E0.3.4):** o `Badge` do zen com o visual da L1. O `components/common/Badge` só traduz os nomes usados nas
+  telas (`good`, `warning`, `danger`, `gray`) para os tons do zen; o ponto colorido saiu. `default` e `outline` são o
+  tom neutro, e `primary` é o accent.
+- **Tag (E0.3.4):** só a removível reage ao mouse. A `primary` do zen (numeração dos passos do 2FA) mantém o fundo em
+  accent.
+- **Luz de status (E0.3.4):** o zen não marca o `StatusLight` com `data-slot`, então o halo acha o ponto pelas classes
+  dele; um teste avisa se o zen mudar essas classes. Com cor livre (`color`), não há halo.
+- **Avatar (E0.3.4):** `components/ds/Avatar` é o das iniciais (pessoa redondo, site quadrado), ainda sem uso nas telas.
+  `components/common/Avatar` é o da sessão: um círculo com uma das 12 cores `--ds-chart-*`, calculada a partir do ID
+  (`src/lib/avatar.ts`). A cor vem por token: quando a paleta da L4.1, com valores próprios no escuro, entrar no
+  `tokens.json` (E0.6), o avatar acompanha. O `@dicebear` saiu do projeto.
 - **Galeria:** `http://localhost:3000/galeria`, com os componentes em todos os estados, na mesma grade dos quadros da L1
   (era da E0.7, foi adiantada). O arquivo é `src/app/galeria/page.dev.tsx`, e a extensão `dev.tsx` só é rota no
   `next dev` (`src/lib/page-extensions.ts`): a galeria não existe no build de produção.

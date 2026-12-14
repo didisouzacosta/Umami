@@ -241,6 +241,10 @@ const COMPONENTS = {
   switch: { image: 'l1-3-selecao', x: 25, y: 353, width: 800, height: 106 },
   segmento: { image: 'l1-3-selecao', x: 25, y: 605, width: 544, height: 76 },
   segmentado: { image: 'l1-3-selecao', x: 25, y: 697, width: 248, height: 36 },
+  selo: { image: 'l1-4-indicadores', x: 25, y: 97, width: 600, height: 68 },
+  tag: { image: 'l1-4-indicadores', x: 25, y: 395, width: 264, height: 72 },
+  'luz-de-status': { image: 'l1-4-indicadores', x: 25, y: 687, width: 800, height: 64 },
+  avatar: { image: 'l1-4-indicadores', x: 25, y: 897, width: 172, height: 128 },
 };
 // Cada componente do bloco, para achar o pior.
 const CELLS = ':scope > * > :not(form), :scope form > *';
@@ -275,6 +279,7 @@ const FORCED_FIELD_STATES = [
   ['[data-state="focus"] [data-slot="select-trigger"]', 'focus-visible'],
   ['[data-state="hover"] :is([data-slot="checkbox"], [data-slot="switch"])', 'hover'],
   ['[data-state="focus"] :is([data-slot="checkbox"], [data-slot="switch"])', 'focus-visible'],
+  ['[data-state="hover"] [data-slot="tag"]', 'hover'],
 ];
 
 // Força os estados pelo protocolo do navegador, todos ao mesmo tempo.
@@ -308,7 +313,7 @@ async function compareComponents(browser, theme) {
   if (!components.length) return [];
 
   const context = await browser.newContext({
-    viewport: { width: 1440, height: 3000 },
+    viewport: { width: 1440, height: 6000 },
     deviceScaleFactor: 1,
     colorScheme: theme,
     reducedMotion: 'reduce',

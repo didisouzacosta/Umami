@@ -7,6 +7,13 @@ import type { ReactNode } from 'react';
 import { BotaoDeIconeSection, BotaoSection } from './botoes';
 import { CampoDeFormularioSection, CampoSection, MultiSelectSection } from './campos';
 import styles from './galeria.module.css';
+import {
+  AvatarDeSessaoSection,
+  AvatarSection,
+  LuzDeStatusSection,
+  SeloSection,
+  TagSection,
+} from './indicadores';
 import { CheckboxSection, SegmentadoSection, SegmentoSection, SwitchSection } from './selecao';
 
 export function Section({
@@ -59,6 +66,21 @@ export function Galeria() {
       </Section>
       <Section id="segmentado" title="Segmentado">
         <SegmentadoSection />
+      </Section>
+      <Section id="selo" title="Selo">
+        <SeloSection />
+      </Section>
+      <Section id="tag" title="Tag">
+        <TagSection />
+      </Section>
+      <Section id="luz-de-status" title="Luz de status">
+        <LuzDeStatusSection />
+      </Section>
+      <Section id="avatar" title="Avatar">
+        <AvatarSection />
+      </Section>
+      <Section id="avatar-de-sessao" title="Avatar de sessão">
+        <AvatarDeSessaoSection />
       </Section>
     </main>
   );

@@ -43,6 +43,10 @@ const TOKEN_VARIABLES: Record<string, string[]> = {
   'success-bg': ['--zen-status-success-bg'],
   backdrop: ['--ds-backdrop'],
   'shadow-overlay': ['--ds-shadow-overlay', '--zen-shadow'],
+  // Paleta dos gráficos e da cor das sessões.
+  ...Object.fromEntries(
+    Array.from({ length: 12 }, (_, index) => [`chart-${index + 1}`, [`--ds-chart-${index + 1}`]]),
+  ),
 };
 
 // Pares de texto/fundo que precisam de 4,5:1 ou mais (seção 1.1 do sentinel-reference.md).
@@ -51,6 +55,7 @@ const CONTRAST_PAIRS: [string, string][] = [
   ['--zen-fg', '--zen-surface'],
   ['--zen-fg-muted', '--zen-surface'],
   ['--zen-fg-muted', '--zen-surface-raised'],
+  ['--zen-fg-muted', '--zen-interactive-bg'],
   ['--ds-fg-subtle', '--ds-canvas'],
   ['--ds-fg-subtle', '--zen-surface'],
   ['--ds-fg-subtle', '--zen-surface-raised'],
@@ -115,9 +120,8 @@ const tokens = loadColorTokens();
 const themes: Theme[] = ['light', 'dark'];
 
 describe('theme.css', () => {
-  it('mapeia todo token de cor do tokens.json, fora os dos gráficos', () => {
-    const semantic = Object.keys(tokens.light).filter(name => !name.startsWith('chart-'));
-    expect(semantic.sort()).toEqual(Object.keys(TOKEN_VARIABLES).sort());
+  it('mapeia todo token de cor do tokens.json', () => {
+    expect(Object.keys(tokens.light).sort()).toEqual(Object.keys(TOKEN_VARIABLES).sort());
   });
 
   // `:root` e `[data-theme="dark"]` têm a mesma especificidade: o escuro precisa vir depois.
