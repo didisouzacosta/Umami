@@ -9,7 +9,7 @@ export function DashboardViewHeader() {
   const { renderUrl } = useNavigation();
 
   return (
-    <PageHeader title={t(labels.dashboard)}>
+    <PageHeader title={t(labels.dashboard)} inlineActions>
       <LinkButton href={renderUrl('/dashboard/edit', false)}>
         <IconLabel icon={<LayoutDashboard />}>{t(labels.design)}</IconLabel>
       </LinkButton>

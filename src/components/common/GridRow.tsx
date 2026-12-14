@@ -1,21 +1,21 @@
 import { Grid } from '@umami/react-zen';
 
 const LAYOUTS = {
-  one: { columns: '1fr' },
+  one: { columns: 'minmax(0, 1fr)' },
   two: {
     columns: {
-      base: '1fr',
+      base: 'minmax(0, 1fr)',
       md: 'repeat(auto-fill, minmax(560px, 1fr))',
     },
   },
   three: {
     columns: {
-      base: '1fr',
+      base: 'minmax(0, 1fr)',
       md: 'repeat(auto-fill, minmax(360px, 1fr))',
     },
   },
-  'one-two': { columns: { base: '1fr', md: 'repeat(3, 1fr)' } },
-  'two-one': { columns: { base: '1fr', md: 'repeat(3, 1fr)' } },
+  'one-two': { columns: { base: 'minmax(0, 1fr)', lg: 'repeat(3, minmax(0, 1fr))' } },
+  'two-one': { columns: { base: 'minmax(0, 1fr)', lg: 'repeat(3, minmax(0, 1fr))' } },
 };
 
 export function GridRow(props: {

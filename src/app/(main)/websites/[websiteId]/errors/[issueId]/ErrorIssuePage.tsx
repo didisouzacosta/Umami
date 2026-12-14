@@ -1,16 +1,6 @@
 'use client';
 import { useQueryClient } from '@tanstack/react-query';
-import {
-  Button,
-  Code,
-  Column,
-  DataColumn,
-  DataTable,
-  Grid,
-  Label,
-  Row,
-  Text,
-} from '@umami/react-zen';
+import { Button, Code, Column, DataColumn, Grid, Label, Row, Text } from '@umami/react-zen';
 import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/common/Badge';
 import { DataGrid } from '@/components/common/DataGrid';
@@ -21,6 +11,7 @@ import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { PageHeader } from '@/components/common/PageHeader';
 import { Panel } from '@/components/common/Panel';
 import { TypeIcon } from '@/components/common/TypeIcon';
+import { DataTable } from '@/components/ds/DataTable';
 import { useApi } from '@/components/hooks/useApi';
 import { useFormat } from '@/components/hooks/useFormat';
 import { useNavigation } from '@/components/hooks/useNavigation';

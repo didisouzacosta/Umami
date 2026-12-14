@@ -7,6 +7,7 @@ import { LinkSelect } from '@/components/input/LinkSelect';
 import { PixelSelect } from '@/components/input/PixelSelect';
 import { TeamsButton } from '@/components/input/TeamsButton';
 import { WebsiteSelect } from '@/components/input/WebsiteSelect';
+import styles from './TopNav.module.css';
 
 export function TopNav() {
   const { websiteId, linkId, pixelId, boardId, teamId, router, renderUrl } = useNavigation();
@@ -48,7 +49,7 @@ export function TopNav() {
       zIndex={100}
       style={{ backgroundColor: 'var(--ds-canvas)' }}
     >
-      <Row alignItems="center">
+      <div className={styles.items}>
         <TeamsButton />
         {(websiteId || linkId || pixelId || boardId) && (
           <>
@@ -61,9 +62,7 @@ export function TopNav() {
                 teamId={teamId}
                 includeTeams={!teamId}
                 onChange={handleWebsiteChange}
-                buttonProps={{
-                  style: { minWidth: 200, maxWidth: 200 },
-                }}
+                buttonProps={{ style: { gap: 'calc(var(--spacing) * 2)' } }}
               />
             )}
             {linkId && (
@@ -74,7 +73,7 @@ export function TopNav() {
                 buttonProps={{
                   className:
                     'border-transparent bg-transparent shadow-none hover:border-transparent hover:bg-interactive active:bg-interactive-hover',
-                  style: { minHeight: 40, minWidth: 200, maxWidth: 200 },
+                  style: { minHeight: 40 },
                 }}
               />
             )}
@@ -86,7 +85,7 @@ export function TopNav() {
                 buttonProps={{
                   className:
                     'border-transparent bg-transparent shadow-none hover:border-transparent hover:bg-interactive active:bg-interactive-hover',
-                  style: { minHeight: 40, minWidth: 200, maxWidth: 200 },
+                  style: { minHeight: 40 },
                 }}
               />
             )}
@@ -98,13 +97,13 @@ export function TopNav() {
                 buttonProps={{
                   className:
                     'border-transparent bg-transparent shadow-none hover:border-transparent hover:bg-interactive active:bg-interactive-hover',
-                  style: { minHeight: 40, minWidth: 200, maxWidth: 200 },
+                  style: { minHeight: 40 },
                 }}
               />
             )}
           </>
         )}
-      </Row>
+      </div>
       <div
         style={{
           position: 'absolute',

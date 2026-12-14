@@ -1,8 +1,9 @@
-import { DataColumn, DataTable, Row, Text } from '@umami/react-zen';
+import { DataColumn, Row, Text } from '@umami/react-zen';
 import { useTranslations } from 'next-intl';
 import { Empty } from '@/components/common/Empty';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { TypeIcon } from '@/components/common/TypeIcon';
+import { DataTable } from '@/components/ds/DataTable';
 import {
   type SearchConsoleDimension,
   type SearchConsoleRow,
@@ -42,8 +43,7 @@ export function SearchConsoleTable({
       {data?.rows?.length === 0 && <Empty />}
       {data?.rows?.length > 0 && (
         <DataTable data={data.rows}>
-          {/* The header and each row are separate grids, so every column needs a size that does not
-              depend on its contents, or the columns drift out of line. */}
+          {/* Fixed widths, so long values never push the other columns. */}
           <DataColumn id="key" label={t(dimension)} width="minmax(120px, 1fr)">
             {(row: SearchConsoleRow) => <DimensionLabel dimension={dimension} value={row.key} />}
           </DataColumn>

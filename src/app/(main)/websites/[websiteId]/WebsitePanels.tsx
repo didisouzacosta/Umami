@@ -19,7 +19,7 @@ export function WebsitePanels({ websiteId }: { websiteId: string }) {
   const { isMobile } = useMobile();
 
   return (
-    <Grid gap="3">
+    <Grid columns="minmax(0, 1fr)" gap="3">
       <GridRow layout="two" {...rowProps}>
         <Panel>
           <Heading size="2xl">{t(labels.pages)}</Heading>

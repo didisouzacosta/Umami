@@ -39,7 +39,7 @@ export function LinksPage() {
   return (
     <PageBody>
       <Column gap="6" margin="2">
-        <PageHeader title={t(labels.links)}>
+        <PageHeader title={t(labels.links)} inlineActions>
           {showActions && user.role !== ROLES.viewOnly && !isLoading && !showUpgrade && (
             <LinkAddButton teamId={teamId} upgradeRequired={upgradeRequired} />
           )}

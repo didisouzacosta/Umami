@@ -1,19 +1,11 @@
-import {
-  Button,
-  Column,
-  DataColumn,
-  DataTable,
-  Icon,
-  Row,
-  SearchField,
-  Text,
-} from '@umami/react-zen';
+import { Button, Column, DataColumn, Icon, Row, SearchField, Text } from '@umami/react-zen';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { Empty } from '@/components/common/Empty';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { Pager } from '@/components/common/Pager';
 import { SortableLabel } from '@/components/common/SortableLabel';
+import { DataTable } from '@/components/ds/DataTable';
 import {
   type GoogleAdsDimension,
   type GoogleAdsRow,
@@ -258,8 +250,7 @@ export function GoogleAdsTable({
           // window drops the two columns the others already imply. They are left out rather
           // than marked hidden: a hidden column still takes its width in the grid.
           <DataTable data={pageRows} displayMode={isPhone ? 'cards' : 'table'}>
-            {/* The header and each row are separate grids, so every column needs a size that does
-                not depend on its contents, or the columns drift out of line. */}
+            {/* Fixed widths, so long values never push the other columns. */}
             <DataColumn
               id="name"
               label={sortable('name', t(DIMENSION_LABELS[dimension]))}

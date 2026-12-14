@@ -1,0 +1,57 @@
+.title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: color 150ms;
+}
+
+.link:hover {
+  color: var(--ds-accent-text);
+}
+
+/* Ícone, título e ações na mesma linha; o `label` em cima, alinhado com o título. */
+.inline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  row-gap: calc(var(--spacing) * 1);
+  margin-bottom: calc(var(--spacing) * 6);
+  padding-block: calc(var(--spacing) * 6);
+}
+
+.inline[data-border] {
+  border-bottom: 1px solid var(--zen-border);
+}
+
+.icon {
+  display: flex;
+  grid-row: 2;
+  grid-column: 1;
+  margin-inline-end: calc(var(--spacing) * 3);
+}
+
+.label {
+  grid-row: 1;
+  grid-column: 2 / -1;
+  justify-self: start;
+}
+
+.inline > .title {
+  grid-row: 2;
+  grid-column: 2;
+}
+
+.actions {
+  grid-row: 2;
+  grid-column: 3;
+  margin-inline-start: calc(var(--spacing) * 4);
+}
+
+.actions:empty {
+  display: none;
+}

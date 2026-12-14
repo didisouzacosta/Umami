@@ -383,6 +383,15 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   `components/common/Avatar` é o da sessão: um círculo com uma das 12 cores `--ds-chart-*`, calculada a partir do ID
   (`src/lib/avatar.ts`). A cor vem por token: quando a paleta da L4.1, com valores próprios no escuro, entrar no
   `tokens.json` (E0.6), o avatar acompanha. O `@dicebear` saiu do projeto.
+- **Tabela (E0.3.5):** use o `DataTable` de `components/ds/DataTable`, nunca o do zen (`DataColumn` continua vindo do
+  zen). O cabeçalho e as linhas usam as mesmas colunas (subgrid), e **nenhuma coluna fica menor que o próprio nome**: a
+  `width` em px é o alvo, e o nome manda quando for maior (`src/lib/table-columns.ts`). Se ainda faltar espaço, a
+  tabela rola por dentro do cartão.
+- **Cartões do celular (E0.3.5):** é o mesmo `DataTable`, com `displayMode="cards"`. Rótulo e valor dividem a largura da
+  tela, e um valor comprido quebra a linha em vez de ser cortado.
+- **Cabeçalho de página (E0.3.5):** com `inlineActions`, o `PageHeader` põe a ação na linha do título em qualquer
+  largura, com o `label` (o "online" do site) acima dele. Vale para o site e para as listas com um botão só. Sem a
+  prop, as ações descem para a linha de baixo no celular (Link, Pixel, Quadro e Equipes, que têm mais de uma).
 - **Galeria:** `http://localhost:3000/galeria`, com os componentes em todos os estados, na mesma grade dos quadros da L1
   (era da E0.7, foi adiantada). O arquivo é `src/app/galeria/page.dev.tsx`, e a extensão `dev.tsx` só é rota no
   `next dev` (`src/lib/page-extensions.ts`): a galeria não existe no build de produção.

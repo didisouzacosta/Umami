@@ -13,7 +13,7 @@ export function AdminTeamsPage() {
 
   return (
     <Column gap="6" margin="2">
-      <PageHeader title={t(labels.teams)}>
+      <PageHeader title={t(labels.teams)} inlineActions>
         <TeamsAddButton onSave={handleSave} isAdmin={true} />
       </PageHeader>
       <Panel>

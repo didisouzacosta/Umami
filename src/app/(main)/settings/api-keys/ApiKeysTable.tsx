@@ -1,7 +1,8 @@
-import { DataColumn, DataTable, Text } from '@umami/react-zen';
+import { DataColumn, Text } from '@umami/react-zen';
 import { DateDistance } from '@/components/common/DateDistance';
 import { EmptyPlaceholder } from '@/components/common/EmptyPlaceholder';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { DataTable } from '@/components/ds/DataTable';
 import { type ApiKeyData, useApiKeysQuery, useMessages } from '@/components/hooks';
 import { KeyRound } from '@/components/icons';
 import { ApiKeyDeleteButton } from './ApiKeyDeleteButton';

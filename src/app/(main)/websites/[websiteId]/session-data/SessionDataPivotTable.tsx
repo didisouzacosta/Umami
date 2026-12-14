@@ -1,5 +1,5 @@
 'use client';
-import { Column, DataColumn, DataTable, Row, Text } from '@umami/react-zen';
+import { Column, DataColumn, Row, Text } from '@umami/react-zen';
 import { useMemo } from 'react';
 import { Avatar } from '@/components/common/Avatar';
 import { DateDistance } from '@/components/common/DateDistance';
@@ -7,6 +7,7 @@ import { Empty } from '@/components/common/Empty';
 import Link from '@/components/common/Link';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { Pager } from '@/components/common/Pager';
+import { DataTable } from '@/components/ds/DataTable';
 import {
   useMessages,
   useMobile,

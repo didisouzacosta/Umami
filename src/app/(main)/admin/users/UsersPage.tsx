@@ -13,7 +13,7 @@ export function UsersPage() {
 
   return (
     <Column gap="6" margin="2">
-      <PageHeader title={t(labels.users)}>
+      <PageHeader title={t(labels.users)} inlineActions>
         <UserAddButton onSave={handleSave} />
       </PageHeader>
       <Panel>
