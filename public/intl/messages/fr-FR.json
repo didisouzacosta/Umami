@@ -449,7 +449,9 @@
     "copy": "Copier",
     "authorize": "Autoriser",
     "deny": "Refuser",
-    "sign-out-everywhere": "Se déconnecter de tous les appareils"
+    "sign-out-everywhere": "Se déconnecter de tous les appareils",
+    "try-again": "Réessayer",
+    "loading": "Chargement"
   },
   "message": {
     "action-confirmation": "Taper {confirmation} ci-dessous pour confirmer.",

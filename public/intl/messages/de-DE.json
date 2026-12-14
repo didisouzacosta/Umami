@@ -449,7 +449,9 @@
     "copy": "Kopieren",
     "authorize": "Autorisieren",
     "deny": "Ablehnen",
-    "sign-out-everywhere": "Auf allen Geräten abmelden"
+    "sign-out-everywhere": "Auf allen Geräten abmelden",
+    "try-again": "Erneut versuchen",
+    "loading": "Wird geladen"
   },
   "message": {
     "action-confirmation": "Schreibe {confirmation} in die Box zur bestätigung.",

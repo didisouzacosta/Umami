@@ -449,7 +449,9 @@
     "copy": "Kopiuj",
     "authorize": "Autoryzuj",
     "deny": "Odmów",
-    "sign-out-everywhere": "Wyloguj ze wszystkich urządzeń"
+    "sign-out-everywhere": "Wyloguj ze wszystkich urządzeń",
+    "try-again": "Spróbuj ponownie",
+    "loading": "Ładowanie"
   },
   "message": {
     "action-confirmation": "Wpisz {confirmation}, aby potwierdzić.",

@@ -2,6 +2,7 @@ import { Grid, Row } from '@umami/react-zen';
 import { useEffect, useMemo } from 'react';
 import { LinkButton } from '@/components/common/LinkButton';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { ListSkeleton } from '@/components/ds/Skeleton';
 import { useMessages, useNavigation, useWebsiteMetricsQuery } from '@/components/hooks';
 import { MetricLabel } from '@/components/metrics/MetricLabel';
 import { percentFilter } from '@/lib/filters';
@@ -74,7 +75,7 @@ export function MetricsTable({
       isFetching={isFetching}
       isLoading={isLoading}
       error={error}
-      minHeight="400px"
+      skeleton={<ListSkeleton />}
     >
       <Grid>
         {data && <ListTable {...props} data={filteredData} renderLabel={renderLabel} />}

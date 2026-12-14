@@ -449,7 +449,9 @@
     "copy": "복사",
     "authorize": "승인",
     "deny": "거부",
-    "sign-out-everywhere": "모든 기기에서 로그아웃"
+    "sign-out-everywhere": "모든 기기에서 로그아웃",
+    "try-again": "다시 시도",
+    "loading": "불러오는 중"
   },
   "message": {
     "action-confirmation": "확인을 위해 아래 상자에 {confirmation}을(를) 입력하세요.",

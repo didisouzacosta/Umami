@@ -449,7 +449,9 @@
     "copy": "Kopiraj",
     "authorize": "Pooblasti",
     "deny": "Zavrni",
-    "sign-out-everywhere": "Odjava z vseh naprav"
+    "sign-out-everywhere": "Odjava z vseh naprav",
+    "try-again": "Poskusi znova",
+    "loading": "Nalaganje"
   },
   "message": {
     "action-confirmation": "Za potrditev v spodnje polje vnesite {confirmation}.",

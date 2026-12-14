@@ -449,7 +449,9 @@
     "copy": "Avrita",
     "authorize": "Heimila",
     "deny": "Nokta",
-    "sign-out-everywhere": "Rita út á øllum tólum"
+    "sign-out-everywhere": "Rita út á øllum tólum",
+    "try-again": "Royn aftur",
+    "loading": "Lesur inn"
   },
   "message": {
     "action-confirmation": "Skriva {confirmation} í teigin niðanfyri at vátta.",

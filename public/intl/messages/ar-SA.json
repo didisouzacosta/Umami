@@ -449,7 +449,9 @@
     "copy": "نسخ",
     "authorize": "تفويض",
     "deny": "رفض",
-    "sign-out-everywhere": "تسجيل الخروج من جميع الأجهزة"
+    "sign-out-everywhere": "تسجيل الخروج من جميع الأجهزة",
+    "try-again": "حاول مرة أخرى",
+    "loading": "جارٍ التحميل"
   },
   "message": {
     "action-confirmation": "اكتب {confirmation} في المربع أدناه للتأكيد.",

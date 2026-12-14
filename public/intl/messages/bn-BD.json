@@ -449,7 +449,9 @@
     "copy": "কপি করুন",
     "authorize": "অনুমোদন করুন",
     "deny": "প্রত্যাখ্যান করুন",
-    "sign-out-everywhere": "সব ডিভাইস থেকে সাইন আউট"
+    "sign-out-everywhere": "সব ডিভাইস থেকে সাইন আউট",
+    "try-again": "আবার চেষ্টা করুন",
+    "loading": "লোড হচ্ছে"
   },
   "message": {
     "action-confirmation": "নিশ্চিত করতে নিচের বক্সে {confirmation} টাইপ করুন।",

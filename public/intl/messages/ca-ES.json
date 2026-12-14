@@ -449,7 +449,9 @@
     "copy": "Copia",
     "authorize": "Autoritza",
     "deny": "Denega",
-    "sign-out-everywhere": "Tanca la sessió a tots els dispositius"
+    "sign-out-everywhere": "Tanca la sessió a tots els dispositius",
+    "try-again": "Torna-ho a provar",
+    "loading": "S'està carregant"
   },
   "message": {
     "action-confirmation": "Escrigui {confirmation} al cuadre inferior per confirmar.",

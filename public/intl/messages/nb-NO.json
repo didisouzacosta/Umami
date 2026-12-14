@@ -449,7 +449,9 @@
     "copy": "Kopier",
     "authorize": "Autoriser",
     "deny": "Avslå",
-    "sign-out-everywhere": "Logg ut på alle enheter"
+    "sign-out-everywhere": "Logg ut på alle enheter",
+    "try-again": "Prøv igjen",
+    "loading": "Laster inn"
   },
   "message": {
     "action-confirmation": "Skriv {confirmation} i feltet nedenfor for å bekrefte.",

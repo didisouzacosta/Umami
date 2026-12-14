@@ -4,6 +4,7 @@ import { Empty } from '@/components/common/Empty';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { TypeIcon } from '@/components/common/TypeIcon';
 import { DataTable } from '@/components/ds/DataTable';
+import { TableSkeleton } from '@/components/ds/Skeleton';
 import {
   type SearchConsoleDimension,
   type SearchConsoleRow,
@@ -39,7 +40,7 @@ export function SearchConsoleTable({
   });
 
   return (
-    <LoadingPanel data={data} isLoading={isLoading} error={error} minHeight="300px">
+    <LoadingPanel data={data} isLoading={isLoading} error={error} skeleton={<TableSkeleton />}>
       {data?.rows?.length === 0 && <Empty />}
       {data?.rows?.length > 0 && (
         <DataTable data={data.rows}>

@@ -13,6 +13,7 @@ import { useState } from 'react';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { TypeIcon } from '@/components/common/TypeIcon';
 import { DataTable } from '@/components/ds/DataTable';
+import { TableSkeleton } from '@/components/ds/Skeleton';
 import { useFormat, useFunnelBreakdownQuery, useMessages } from '@/components/hooks';
 import { BREAKDOWN_FIELDS } from '@/lib/constants';
 import { formatLongNumber } from '@/lib/format';
@@ -56,7 +57,7 @@ export function FunnelBreakdown({
           ))}
         </Select>
       </Row>
-      <LoadingPanel data={data} isLoading={isLoading} error={error}>
+      <LoadingPanel data={data} isLoading={isLoading} error={error} skeleton={<TableSkeleton />}>
         {data && (
           <DataTable data={data}>
             <DataColumn id="name" label={fieldLabels[field]} width="minmax(160px, 1fr)">

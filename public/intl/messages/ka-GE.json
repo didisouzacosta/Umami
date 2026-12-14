@@ -449,7 +449,9 @@
     "copy": "კოპირება",
     "authorize": "ავტორიზაცია",
     "deny": "უარყოფა",
-    "sign-out-everywhere": "ყველა მოწყობილობიდან გასვლა"
+    "sign-out-everywhere": "ყველა მოწყობილობიდან გასვლა",
+    "try-again": "სცადეთ თავიდან",
+    "loading": "იტვირთება"
   },
   "message": {
     "action-confirmation": "დასადასტურებლად ქვემოთ მოცემულ ველში ჩაწერეთ {confirmation}.",

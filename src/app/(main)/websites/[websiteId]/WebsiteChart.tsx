@@ -2,6 +2,7 @@ import { isSameDay } from 'date-fns';
 import { type ReactNode, useCallback, useMemo } from 'react';
 import type { ChartAnnotation } from '@/components/charts/ChartAnnotationMarkers';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { ChartSkeleton } from '@/components/ds/Skeleton';
 import {
   useBarDrillDown,
   useDateParameters,
@@ -145,7 +146,13 @@ export function WebsiteChart({
   );
 
   return (
-    <LoadingPanel data={data} isFetching={isFetching} isLoading={isLoading} error={error}>
+    <LoadingPanel
+      data={data}
+      isFetching={isFetching}
+      isLoading={isLoading}
+      error={error}
+      skeleton={<ChartSkeleton />}
+    >
       <PageviewsChart
         key={value}
         data={chartData}

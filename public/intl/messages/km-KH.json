@@ -449,7 +449,9 @@
     "copy": "ចម្លង",
     "authorize": "អនុញ្ញាត",
     "deny": "បដិសេធ",
-    "sign-out-everywhere": "ចាកចេញពីឧបករណ៍ទាំងអស់"
+    "sign-out-everywhere": "ចាកចេញពីឧបករណ៍ទាំងអស់",
+    "try-again": "ព្យាយាមម្តងទៀត",
+    "loading": "កំពុងផ្ទុក"
   },
   "message": {
     "action-confirmation": "សសេរ {confirmation} នៅក្នុងប្រអប់ខាងក្រោមដើម្បីបញ្ជាក់។",

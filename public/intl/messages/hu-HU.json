@@ -449,7 +449,9 @@
     "copy": "Másolás",
     "authorize": "Engedélyezés",
     "deny": "Elutasítás",
-    "sign-out-everywhere": "Kijelentkezés minden eszközről"
+    "sign-out-everywhere": "Kijelentkezés minden eszközről",
+    "try-again": "Próbálja újra",
+    "loading": "Betöltés"
   },
   "message": {
     "action-confirmation": "Írja be a(z) {confirmation} szót az alábbi mezőbe a megerősítéshez.",

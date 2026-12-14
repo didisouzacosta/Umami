@@ -449,7 +449,9 @@
     "deny": "رد کردن",
     "recorder-code": "کد پخش مجدد نشست",
     "replay-enabled": "بازپخش فعال است",
-    "sign-out-everywhere": "خروج از همه دستگاه‌ها"
+    "sign-out-everywhere": "خروج از همه دستگاه‌ها",
+    "try-again": "دوباره تلاش کنید",
+    "loading": "در حال بارگذاری"
   },
   "message": {
     "action-confirmation": "برای تأیید این عملیات، لطفاً {confirmation} را تایپ کنید.",

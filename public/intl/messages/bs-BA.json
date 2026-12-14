@@ -449,7 +449,9 @@
     "copy": "Kopiraj",
     "authorize": "Autoriziraj",
     "deny": "Odbij",
-    "sign-out-everywhere": "Odjava sa svih uređaja"
+    "sign-out-everywhere": "Odjava sa svih uređaja",
+    "try-again": "Pokušaj ponovo",
+    "loading": "Učitavanje"
   },
   "message": {
     "action-confirmation": "Unesite {confirmation} ispod da potvrdite.",

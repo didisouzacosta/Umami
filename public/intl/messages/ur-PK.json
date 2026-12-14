@@ -449,7 +449,9 @@
     "copy": "کاپی کریں",
     "authorize": "اجازت دیں",
     "deny": "مسترد کریں",
-    "sign-out-everywhere": "تمام آلات سے سائن آؤٹ کریں"
+    "sign-out-everywhere": "تمام آلات سے سائن آؤٹ کریں",
+    "try-again": "دوبارہ کوشش کریں",
+    "loading": "لوڈ ہو رہا ہے"
   },
   "message": {
     "action-confirmation": "تصدیق کے لیے نیچے دیے گئے خانے میں {confirmation} ٹائپ کریں۔",

@@ -3,6 +3,7 @@ import { Column, useTheme } from '@umami/react-zen';
 import { useCallback, useMemo } from 'react';
 import { BarChart } from '@/components/charts/BarChart';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { ChartSkeleton, MetricsSkeleton } from '@/components/ds/Skeleton';
 import {
   useDateRange,
   useLocale,
@@ -137,7 +138,7 @@ export function PropertyNumericChart({
         isLoading={sumQuery.isLoading || avgQuery.isLoading || statsQuery.isLoading}
         isFetching={sumQuery.isFetching || avgQuery.isFetching || statsQuery.isFetching}
         error={sumQuery.error || avgQuery.error || statsQuery.error}
-        minHeight="100px"
+        skeleton={<MetricsSkeleton count={5} />}
       >
         <MetricsBar>
           <MetricCard
@@ -166,7 +167,7 @@ export function PropertyNumericChart({
       <LoadingPanel
         isLoading={sumQuery.isLoading || avgQuery.isLoading || statsQuery.isLoading}
         error={sumQuery.error || avgQuery.error || statsQuery.error}
-        minHeight="400px"
+        skeleton={<ChartSkeleton />}
       >
         {chartData && (
           <BarChart

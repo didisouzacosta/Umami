@@ -449,7 +449,9 @@
     "copy": "Kopiëren",
     "authorize": "Autoriseren",
     "deny": "Weigeren",
-    "sign-out-everywhere": "Afmelden op alle apparaten"
+    "sign-out-everywhere": "Afmelden op alle apparaten",
+    "try-again": "Opnieuw proberen",
+    "loading": "Laden"
   },
   "message": {
     "action-confirmation": "Typ {confirmation} in het veld hieronder om te bevestigen.",

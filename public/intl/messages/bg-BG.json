@@ -449,7 +449,9 @@
     "copy": "Копирай",
     "authorize": "Разреши",
     "deny": "Откажи",
-    "sign-out-everywhere": "Изход от всички устройства"
+    "sign-out-everywhere": "Изход от всички устройства",
+    "try-again": "Опитайте отново",
+    "loading": "Зареждане"
   },
   "message": {
     "action-confirmation": "Въведете {confirmation} в полето по-долу, за да потвърдите.",

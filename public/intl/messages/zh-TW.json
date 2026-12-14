@@ -449,7 +449,9 @@
     "copy": "複製",
     "authorize": "授權",
     "deny": "拒絕",
-    "sign-out-everywhere": "在所有裝置上登出"
+    "sign-out-everywhere": "在所有裝置上登出",
+    "try-again": "重試",
+    "loading": "載入中"
   },
   "message": {
     "action-confirmation": "請在下方欄位輸入 {confirmation} 以確認。",

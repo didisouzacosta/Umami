@@ -6,6 +6,7 @@ import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { Pager } from '@/components/common/Pager';
 import { SortableLabel } from '@/components/common/SortableLabel';
 import { DataTable } from '@/components/ds/DataTable';
+import { TableSkeleton } from '@/components/ds/Skeleton';
 import {
   type GoogleAdsDimension,
   type GoogleAdsRow,
@@ -221,7 +222,7 @@ export function GoogleAdsTable({
   );
 
   return (
-    <LoadingPanel data={data} isLoading={isLoading} error={error} minHeight="300px">
+    <LoadingPanel data={data} isLoading={isLoading} error={error} skeleton={<TableSkeleton />}>
       <Column gap>
         {(data?.rows?.length > 0 || activeFilter) && (
           <Row alignItems="center" gap="3" wrap="wrap">

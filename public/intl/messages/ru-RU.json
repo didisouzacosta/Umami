@@ -449,7 +449,9 @@
     "copy": "Копировать",
     "authorize": "Разрешить",
     "deny": "Отклонить",
-    "sign-out-everywhere": "Выйти на всех устройствах"
+    "sign-out-everywhere": "Выйти на всех устройствах",
+    "try-again": "Повторить попытку",
+    "loading": "Загрузка"
   },
   "message": {
     "action-confirmation": "Введите {confirmation} в поле ниже, чтобы подтвердить.",

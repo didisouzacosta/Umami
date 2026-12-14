@@ -5,6 +5,7 @@ import { useCallback, useMemo } from 'react';
 import { BarChart } from '@/components/charts/BarChart';
 import { PieChart } from '@/components/charts/PieChart';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { ChartSkeleton, ListSkeleton } from '@/components/ds/Skeleton';
 import {
   useDateRange,
   useLocale,
@@ -160,7 +161,7 @@ export function PropertyChart({
 
   return (
     <Column gap="6">
-      <LoadingPanel isLoading={isLoading} error={error} minHeight="400px">
+      <LoadingPanel isLoading={isLoading} error={error} skeleton={<ChartSkeleton />}>
         {chartData && (
           <BarChart
             chartData={chartData}
@@ -178,7 +179,7 @@ export function PropertyChart({
         isLoading={isLoading}
         isFetching={isFetching}
         error={error}
-        minHeight="300px"
+        skeleton={<ListSkeleton />}
       >
         <Grid columns={{ base: '1fr', md: '1fr 1fr' }} gap padding="2" alignItems="start">
           <ListTable title={propertyName} metric={t(labels.count)} data={tableData} />

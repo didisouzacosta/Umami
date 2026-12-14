@@ -449,7 +449,9 @@
     "copy": "Kopyala",
     "authorize": "Yetkilendir",
     "deny": "Reddet",
-    "sign-out-everywhere": "Tüm cihazlardan çıkış yap"
+    "sign-out-everywhere": "Tüm cihazlardan çıkış yap",
+    "try-again": "Tekrar dene",
+    "loading": "Yükleniyor"
   },
   "message": {
     "action-confirmation": "Onaylamak için aşağıdaki kutuya {confirmation} yazın.",

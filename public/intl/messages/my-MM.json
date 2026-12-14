@@ -449,7 +449,9 @@
     "copy": "ကူးယူမည်",
     "authorize": "ခွင့်ပြုမည်",
     "deny": "ငြင်းပယ်မည်",
-    "sign-out-everywhere": "စက်ပစ္စည်းအားလုံးမှ ထွက်ရန်"
+    "sign-out-everywhere": "စက်ပစ္စည်းအားလုံးမှ ထွက်ရန်",
+    "try-again": "ထပ်ကြိုးစားပါ",
+    "loading": "ဖွင့်နေသည်"
   },
   "message": {
     "action-confirmation": "အတည်ပြုရန် အောက်ပါအကွက်တွင် {confirmation} ကို ရိုက်ထည့်ပါ။",

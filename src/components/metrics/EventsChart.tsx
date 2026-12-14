@@ -2,6 +2,7 @@ import { colord } from 'colord';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BarChart, type BarChartProps } from '@/components/charts/BarChart';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { ChartSkeleton } from '@/components/ds/Skeleton';
 import {
   useBarDrillDown,
   useDateRange,
@@ -111,7 +112,7 @@ export function EventsChart({ websiteId, focusLabel, limit, allowBarDrill }: Eve
   const renderXLabel = useCallback(renderDateLabels(unit, locale), [unit, locale]);
 
   return (
-    <LoadingPanel isLoading={isLoading} error={error} minHeight="400px">
+    <LoadingPanel isLoading={isLoading} error={error} skeleton={<ChartSkeleton />}>
       {chartData && (
         <BarChart
           chartData={chartData}

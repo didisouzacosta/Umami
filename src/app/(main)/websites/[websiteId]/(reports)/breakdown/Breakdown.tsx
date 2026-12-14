@@ -1,6 +1,7 @@
 import { Column, DataColumn, Text } from '@umami/react-zen';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { DataTable } from '@/components/ds/DataTable';
+import { TableSkeleton } from '@/components/ds/Skeleton';
 import {
   useBreakdownQuery,
   useFields,
@@ -33,7 +34,12 @@ export function Breakdown({ websiteId, selectedFields = [], startDate, endDate }
   );
 
   return (
-    <LoadingPanel data={data} isLoading={isLoading} error={error}>
+    <LoadingPanel
+      data={data}
+      isLoading={isLoading}
+      error={error}
+      skeleton={<TableSkeleton displayMode={isMobile ? 'cards' : 'table'} />}
+    >
       <Column overflow="auto" minHeight="0" height="100%">
         <DataTable data={data} displayMode={isMobile ? 'cards' : 'table'}>
           {selectedFields.map(field => {

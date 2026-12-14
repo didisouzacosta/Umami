@@ -1,0 +1,56 @@
+/* Telas vazias (E0.4.4), conforme a L2.3. */
+.compact {
+  display: grid;
+  flex-grow: 1;
+  place-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: calc(var(--spacing) * 18);
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+  text-align: center;
+}
+
+.full {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 4);
+  width: 100%;
+  height: 100%;
+  text-align: center;
+}
+
+.icon {
+  display: grid;
+  place-content: center;
+  width: calc(var(--spacing) * 10);
+  height: calc(var(--spacing) * 10);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--ds-accent-subtle);
+  color: var(--ds-accent-text);
+}
+
+.text {
+  display: grid;
+  gap: var(--spacing);
+  max-width: calc(var(--spacing) * 80);
+  overflow-wrap: anywhere;
+}
+
+.title {
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-s);
+  font-weight: 600;
+  letter-spacing: var(--ds-text-heading-s--letter-spacing);
+  line-height: var(--ds-text-heading-s--line-height);
+}
+
+.description {
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}

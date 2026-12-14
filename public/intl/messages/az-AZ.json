@@ -449,7 +449,9 @@
     "copy": "Kopyala",
     "authorize": "İcazə ver",
     "deny": "Rədd et",
-    "sign-out-everywhere": "Bütün cihazlardan çıxış"
+    "sign-out-everywhere": "Bütün cihazlardan çıxış",
+    "try-again": "Yenidən cəhd et",
+    "loading": "Yüklənir"
   },
   "message": {
     "action-confirmation": "Təsdiqləmək üçün aşağıdakı xanaya {confirmation} yazın.",
