@@ -126,8 +126,8 @@
 /* ---- Tooltip e popover ---- */
 
 /*
- * Ficam de fora os que têm visual próprio: `bg-transparent` (tráfego semanal e anotações do
- * gráfico) e o único com seta, o de Jornadas.
+ * Ficam de fora o `bg-transparent` (tráfego semanal, com fundo próprio) e o único com seta, o de
+ * Jornadas. O das anotações do gráfico zera fundo e recuo no CSS Module dele.
  */
 :where([data-slot="tooltip"]:not(.bg-transparent, :has(> [data-slot="tooltip-arrow"]))) {
   padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2);

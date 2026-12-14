@@ -21,7 +21,7 @@ const DANGER = ':where([data-slot="menu-item"][data-variant="danger"])';
 const DANGER_ACTIVE =
   ':where([data-slot="menu-item"][data-variant="danger"]:is([data-highlighted], :focus-visible))';
 const DISABLED = ':where([data-slot="menu-item"][data-disabled])';
-// Tráfego semanal e anotações têm fundo próprio; o de Jornadas é o único com seta.
+// O do tráfego semanal tem fundo próprio; o de Jornadas é o único com seta.
 const TOOLTIP = '[data-slot="tooltip"]:not(.bg-transparent, :has(> [data-slot="tooltip-arrow"]))';
 const POPOVER = ':where([data-slot="popover"])';
 const SHEET = ':where([data-slot="sheet"][data-side="left"])';
