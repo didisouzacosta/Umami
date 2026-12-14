@@ -118,7 +118,7 @@ const PropertiesButton = props => {
           </Icon>
         </Row>
       </Button>
-      <Popover side="right" sideOffset={8}>
+      <Popover side="right">
         <Dialog>
           <EventData {...props} />
         </Dialog>

@@ -1,4 +1,4 @@
-import { Button, DialogTrigger, Icon, Menu, Popover } from '@umami/react-zen';
+import { Button, Icon, Menu, MenuTrigger } from '@umami/react-zen';
 import {
   Children,
   cloneElement,
@@ -23,30 +23,28 @@ export function MenuButton({
   };
 
   return (
-    <DialogTrigger>
+    <MenuTrigger>
       <Button variant="quiet" isDisabled={isDisabled}>
         <Icon>
           <Ellipsis />
         </Icon>
       </Button>
-      <Popover side="bottom" align="start">
-        <Menu aria-label="menu" style={{ minWidth: '140px' }}>
-          {Children.map(children, child => {
-            if (!isValidElement(child)) {
-              return child;
-            }
+      <Menu aria-label="menu">
+        {Children.map(children, child => {
+          if (!isValidElement(child)) {
+            return child;
+          }
 
-            const menuChild = child as ReactElement<{ onAction?: (key: Key) => void }>;
+          const menuChild = child as ReactElement<{ onAction?: (key: Key) => void }>;
 
-            return cloneElement(menuChild, {
-              onAction: (key: Key) => {
-                menuChild.props.onAction?.(key);
-                handleAction(key);
-              },
-            });
-          })}
-        </Menu>
-      </Popover>
-    </DialogTrigger>
+          return cloneElement(menuChild, {
+            onAction: (key: Key) => {
+              menuChild.props.onAction?.(key);
+              handleAction(key);
+            },
+          });
+        })}
+      </Menu>
+    </MenuTrigger>
   );
 }

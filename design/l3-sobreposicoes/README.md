@@ -93,7 +93,7 @@ Todas são `raised`, com a sombra `shadow-overlay`.
   margem. Os modais ainda montados à mão ganham só a moldura, em `src/app/modals.css`. A confirmação fica para a
   UMR-150 e o estado de erro, para a UMR-151.
 
-## L3.3 · Menu, tooltip, popover e gaveta (aguardando aprovação)
+## L3.3 · Menu, tooltip, popover e gaveta (aprovada)
 
 `l3-3-menu-tooltip-gaveta-claro.png`, `l3-3-menu-tooltip-gaveta-escuro.png`
 
@@ -120,5 +120,19 @@ Todas são `raised`, com a sombra `shadow-overlay`.
   - **Comportamento:** sai pelo mesmo lado por onde entrou.
   - A navegação dentro dela fica na L5.
 - **Ícones de menu (lucide):** Check, ChevronRight, User, Globe, Moon, LogOut, Pencil, Trash2, Users e Plus.
+
+**No código (E0.5.2, UMR-148):**
+
+- O visual está em `src/app/menus.css`, por cima do `Menu`, do `Tooltip`, do `Popover` e do `Sheet` do zen.
+- O item destrutivo é um `MenuItem` com `data-variant="danger"`. Hoje só o "Sair" usa; o "Excluir" entra na E0.5.4.
+- O menu vai até 320 px, ou até a largura livre da tela. Nome longo quebra linha em vez de ser cortado.
+- Nenhum menu passa do espaço livre da tela, nem com altura no `style`. Para um menu mais baixo, use
+  `--menu-max-height`, como o de idiomas.
+- O submenu fica a 4 px do painel; tooltip e popover, a 8 px. O zen fixa 4 px, e o resto vem de margem no CSS: não passe
+  `sideOffset` nas telas.
+- O popover tem 320 px; `w-auto` deixa a largura por conta do conteúdo.
+- O tooltip com seta (Jornadas) e o de fundo próprio (`bg-transparent`, no tráfego semanal) ficam fora da regra. O das
+  anotações do gráfico zera fundo e recuo no CSS Module dele.
+- A gaveta é o `MobileMenuButton`, com o título "Menu" e o × no cabeçalho.
 
 `design.audit` nos seis quadros: 100, sem achados.
