@@ -1,6 +1,7 @@
 // Regras do seletor de período (E0.6.5): fuso, rótulo do intervalo, setas e parâmetros da URL.
 import { describe, expect, it } from 'vitest';
 import {
+  changeMonth,
   getPeriodArrows,
   getPeriodLabel,
   getPeriodParams,
@@ -144,5 +145,34 @@ describe('parâmetros da URL', () => {
     expect(getShiftParams(undefined, -1)).toEqual({ offset: -1 });
     expect(getShiftParams('-2', 1)).toEqual({ offset: -1 });
     expect(getShiftParams('-1', 1)).toEqual({ offset: 0 });
+  });
+});
+
+// Na retenção, o mês e o ano são escolhidos em campos separados.
+describe('changeMonth', () => {
+  it.each([29, 30, 31])('no dia %i, escolher fevereiro cai em fevereiro', day => {
+    const date = changeMonth(new Date(2026, 0, day), { month: 1 });
+    expect([date.getFullYear(), date.getMonth()]).toEqual([2026, 1]);
+  });
+
+  it('do dia 31, cada mês escolhido é o mês que fica', () => {
+    for (let month = 0; month < 12; month++) {
+      const date = changeMonth(new Date(2026, 11, 31, 23, 59), { month });
+      expect([date.getFullYear(), date.getMonth()]).toEqual([2026, month]);
+    }
+  });
+
+  it('de 29 de fevereiro, trocar o ano continua em fevereiro', () => {
+    const leapDay = new Date(2024, 1, 29);
+    for (const year of [2025, 2026, 2028]) {
+      const date = changeMonth(leapDay, { year });
+      expect([date.getFullYear(), date.getMonth()]).toEqual([year, 1]);
+    }
+  });
+
+  it('não muda a data recebida', () => {
+    const date = new Date(2026, 0, 31);
+    changeMonth(date, { month: 1 });
+    expect(date).toEqual(new Date(2026, 0, 31));
   });
 });

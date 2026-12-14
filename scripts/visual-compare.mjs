@@ -482,7 +482,19 @@ const COMPONENTS = {
     width: 343,
     height: 36,
   },
+  calendario: { ...L4_FILTERS, x: 73, y: 950, darkY: 942, width: 252, height: 268 },
+  'periodo-personalizado': { ...L4_FILTERS, x: 374, y: 916, darkY: 908, width: 600, height: 518 },
+  'periodo-personalizado-no-celular': {
+    ...L4_FILTERS_PHONE,
+    x: 48,
+    y: 82,
+    width: 375,
+    height: 812,
+    isPhone: true,
+  },
 };
+// Largura da janela dos blocos com `isPhone`, para valer a forma do celular.
+const PHONE_WINDOW = 480;
 // Cada componente do bloco, para achar o pior.
 const CELLS = ':scope > * > :not(form), :scope form > *';
 const FRAME_BORDER = 2;
@@ -524,6 +536,7 @@ const FORCED_FIELD_STATES = [
   ['[data-state="hover"] > button[aria-pressed]', 'hover'],
   ['[data-state="hover"][data-list-row] > * > :last-child > *', 'hover'],
   ['[data-list] > * > :last-child > :nth-child(2)', 'hover'],
+  ['[data-state="hover"] [data-day="2026-12-08"] > button', 'hover'],
   ['[data-state="hover"] [data-slot="tabs-trigger"]', 'hover'],
   ['[data-state="focus"] [data-slot="tabs-trigger"]', 'focus-visible'],
   ['[data-state="hover"] [data-slot="toggle-group-item"]:not([data-pressed])', 'hover'],
@@ -559,14 +572,17 @@ async function forceStates(page) {
 const scaled = (box, scale) =>
   Object.fromEntries(Object.entries(box).map(([key, value]) => [key, value * scale]));
 
-async function compareComponents(browser, theme, scale) {
+async function compareComponents(browser, theme, scale, isPhone = false) {
   const components = Object.entries(COMPONENTS).filter(
-    ([name, component]) => (component.scale ?? 1) === scale && (!only || only.includes(name)),
+    ([name, component]) =>
+      (component.scale ?? 1) === scale &&
+      (component.isPhone ?? false) === isPhone &&
+      (!only || only.includes(name)),
   );
   if (!components.length) return [];
 
   const context = await browser.newContext({
-    viewport: { width: 1440, height: 11000 / scale },
+    viewport: { width: isPhone ? PHONE_WINDOW : 1440, height: 11000 / scale },
     deviceScaleFactor: scale,
     colorScheme: theme,
     reducedMotion: 'reduce',
@@ -756,6 +772,7 @@ async function main() {
     if (!onlySuite || onlySuite === 'componentes') {
       for (const theme of THEMES) {
         for (const scale of [1, 2]) rows.push(...(await compareComponents(browser, theme, scale)));
+        rows.push(...(await compareComponents(browser, theme, 2, true)));
       }
     }
 
