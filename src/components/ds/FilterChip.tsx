@@ -8,7 +8,10 @@ import styles from './FilterChip.module.css';
 export function FilterChipBar({ actions, children }: { actions: ReactNode; children: ReactNode }) {
   return (
     <div className={styles.bar}>
-      <ul className={styles.chips}>{children}</ul>
+      {/* Recebe o foco quando um chip some, para o teclado não voltar ao começo da página. */}
+      <ul className={styles.chips} tabIndex={-1}>
+        {children}
+      </ul>
       <div className={styles.actions}>{actions}</div>
     </div>
   );
@@ -74,7 +77,10 @@ export function FilterChip({
           aria-label={t(labels.removeFilter)}
           aria-describedby={id}
           data-slot="filter-chip-remove"
-          onClick={onRemove}
+          onClick={event => {
+            event.currentTarget.closest('ul')?.focus();
+            onRemove();
+          }}
         >
           <X aria-hidden />
         </button>
