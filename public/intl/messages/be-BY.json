@@ -449,7 +449,9 @@
     "copy": "Капіяваць",
     "authorize": "Дазволіць",
     "deny": "Адхіліць",
-    "sign-out-everywhere": "Выйсці на ўсіх прыладах"
+    "sign-out-everywhere": "Выйсці на ўсіх прыладах",
+    "try-again": "Паспрабаваць зноў",
+    "loading": "Загрузка"
   },
   "message": {
     "action-confirmation": "Увядзіце {confirmation} у поле ніжэй, каб пацвердзіць.",

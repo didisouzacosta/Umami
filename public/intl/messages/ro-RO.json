@@ -449,7 +449,9 @@
     "copy": "Copiază",
     "authorize": "Autorizează",
     "deny": "Refuză",
-    "sign-out-everywhere": "Deconectare de pe toate dispozitivele"
+    "sign-out-everywhere": "Deconectare de pe toate dispozitivele",
+    "try-again": "Încearcă din nou",
+    "loading": "Se încarcă"
   },
   "message": {
     "action-confirmation": "Scrie {confirmation} în câmpul de mai jos pentru a confirma.",

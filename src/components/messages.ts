@@ -458,6 +458,8 @@ export const labels: Record<string, string> = {
   lastUsed: 'label.last-used',
   never: 'label.never',
   copy: 'label.copy',
+  tryAgain: 'label.try-again',
+  loading: 'label.loading',
 };
 
 export const messages: Record<string, string> = {

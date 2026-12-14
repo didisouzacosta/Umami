@@ -66,6 +66,8 @@ cartão de métrica e abas têm variante de hover nos dois quadros.
   desktop e 2 no celular, com 24 px entre colunas e entre linhas.
 - **No código (E0.4.3):** a lista em `components/metrics/ListTable.tsx`, as abas em `src/app/controls.css` e o rótulo e
   valor em `components/ds/Details.tsx`. No celular, as abas que não cabem quebram linha.
+- **No código (E0.4.4):** os vazios em `components/common/Empty.tsx` e `EmptyPlaceholder.tsx`, o skeleton em
+  `components/ds/Skeleton.tsx` e o erro em `components/common/ErrorMessage.tsx`.
 - **Estados vazios:** compacto, dentro de um cartão com dados (só a mensagem, centrada na área do conteúdo); completo,
   quando a tela inteira está vazia (ícone num quadrado de 40 px `accent-subtle` com raio 10, título 14 px SemiBold,
   descrição 13 px `fg-muted` e a ação; 16 px entre os grupos).

@@ -449,7 +449,9 @@
     "copy": "පිටපත් කරන්න",
     "authorize": "අවසර දෙන්න",
     "deny": "ප්‍රතික්ෂේප කරන්න",
-    "sign-out-everywhere": "සියලු උපාංගවලින් වරන්න"
+    "sign-out-everywhere": "සියලු උපාංගවලින් වරන්න",
+    "try-again": "නැවත උත්සාහ කරන්න",
+    "loading": "පූරණය වෙමින්"
   },
   "message": {
     "action-confirmation": "තහවුරු කිරීමට පහත කොටුවේ {confirmation} ටයිප් කරන්න.",

@@ -8,6 +8,7 @@ import { WebsiteControls } from '@/app/(main)/websites/[websiteId]/WebsiteContro
 import { EmptyPlaceholder } from '@/components/common/EmptyPlaceholder';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { Panel } from '@/components/common/Panel';
+import { ChartSkeleton, MetricsSkeleton } from '@/components/ds/Skeleton';
 import {
   type GoogleAdsQueryError,
   type GoogleAdsRow,
@@ -194,7 +195,7 @@ function GoogleAdsReport({ websiteId }: { websiteId: string }) {
             data={daily.data}
             isLoading={daily.isLoading}
             error={daily.error}
-            minHeight="120px"
+            skeleton={<MetricsSkeleton count={PERFORMANCE_METRICS.length} />}
           >
             {daily.data && (
               <GoogleAdsMetricCards
@@ -212,7 +213,7 @@ function GoogleAdsReport({ websiteId }: { websiteId: string }) {
               data={daily.data}
               isLoading={daily.isLoading}
               error={daily.error}
-              minHeight="400px"
+              skeleton={<ChartSkeleton />}
             >
               {daily.data && (
                 <GoogleAdsChart
@@ -231,7 +232,7 @@ function GoogleAdsReport({ websiteId }: { websiteId: string }) {
             data={daily.data}
             isLoading={daily.isLoading}
             error={daily.error}
-            minHeight="120px"
+            skeleton={<MetricsSkeleton count={CONVERSION_METRICS.length} />}
           >
             {daily.data && (
               <GoogleAdsMetricCards
@@ -249,7 +250,7 @@ function GoogleAdsReport({ websiteId }: { websiteId: string }) {
               data={daily.data}
               isLoading={daily.isLoading}
               error={daily.error}
-              minHeight="400px"
+              skeleton={<ChartSkeleton />}
             >
               {daily.data && (
                 <GoogleAdsChart

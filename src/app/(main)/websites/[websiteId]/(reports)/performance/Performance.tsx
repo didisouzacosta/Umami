@@ -19,6 +19,7 @@ import { Badge } from '@/components/common/Badge';
 import { GridRow } from '@/components/common/GridRow';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { Panel } from '@/components/common/Panel';
+import { ListSkeleton, MetricsSkeleton } from '@/components/ds/Skeleton';
 import {
   useBarDrillDown,
   useLocale,
@@ -189,7 +190,12 @@ export function Performance({ websiteId, startDate, endDate, unit }: Performance
         </Select>
       </Grid>
       <Column gap>
-        <LoadingPanel data={stats.data} isLoading={stats.isLoading} error={stats.error}>
+        <LoadingPanel
+          data={stats.data}
+          isLoading={stats.isLoading}
+          error={stats.error}
+          skeleton={<MetricsSkeleton count={METRICS.length} change />}
+        >
           <MetricsBar>
             {METRICS.map(metric => {
               const value = Number(stats.data?.[metric]?.[selectedPercentile] || 0);
@@ -308,7 +314,7 @@ function PerformanceMetricsTable({
   const { data, isLoading, isPlaceholderData, error } = usePerformanceMetricsQuery(params);
   const metric = useShownMetric(params.metric, isPlaceholderData);
   return (
-    <LoadingPanel data={data} isLoading={isLoading} error={error}>
+    <LoadingPanel data={data} isLoading={isLoading} error={error} skeleton={<ListSkeleton />}>
       <ListTable
         metric={t(labels[metric]) || metric.toUpperCase()}
         showPercentage={false}

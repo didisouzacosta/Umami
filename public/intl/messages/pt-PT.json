@@ -449,7 +449,9 @@
     "copy": "Copiar",
     "authorize": "Autorizar",
     "deny": "Recusar",
-    "sign-out-everywhere": "Terminar sessão em todos os dispositivos"
+    "sign-out-everywhere": "Terminar sessão em todos os dispositivos",
+    "try-again": "Tentar novamente",
+    "loading": "A carregar"
   },
   "message": {
     "action-confirmation": "Escreva {confirmation} na caixa abaixo para confirmar.",

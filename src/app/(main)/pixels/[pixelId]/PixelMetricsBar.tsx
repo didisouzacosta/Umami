@@ -1,4 +1,5 @@
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { MetricsSkeleton } from '@/components/ds/Skeleton';
 import { useDateRange, useMessages, useTimezone } from '@/components/hooks';
 import { useWebsiteStatsQuery } from '@/components/hooks/queries/useWebsiteStatsQuery';
 import { MetricCard } from '@/components/metrics/MetricCard';
@@ -48,7 +49,7 @@ export function PixelMetricsBar({
       isLoading={isLoading}
       isFetching={isFetching}
       error={error}
-      minHeight="136px"
+      skeleton={<MetricsSkeleton count={3} change={!isAllTime && hasComparison} />}
     >
       <MetricsBar>
         {metrics?.map(({ label, value, prev, change, formatValue, reverseColors }: any) => {

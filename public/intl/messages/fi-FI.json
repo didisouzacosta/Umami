@@ -449,7 +449,9 @@
     "copy": "Kopioi",
     "authorize": "Valtuuta",
     "deny": "Hylkää",
-    "sign-out-everywhere": "Kirjaudu ulos kaikilta laitteilta"
+    "sign-out-everywhere": "Kirjaudu ulos kaikilta laitteilta",
+    "try-again": "Yritä uudelleen",
+    "loading": "Ladataan"
   },
   "message": {
     "action-confirmation": "Kirjoita {confirmation} alla olevaan kenttään vahvistaaksesi.",

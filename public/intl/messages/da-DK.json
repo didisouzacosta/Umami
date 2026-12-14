@@ -449,7 +449,9 @@
     "copy": "Kopiér",
     "authorize": "Godkend",
     "deny": "Afvis",
-    "sign-out-everywhere": "Log ud på alle enheder"
+    "sign-out-everywhere": "Log ud på alle enheder",
+    "try-again": "Prøv igen",
+    "loading": "Indlæser"
   },
   "message": {
     "action-confirmation": "Skriv {confirmation} i feltet herunder for at bekræfte.",

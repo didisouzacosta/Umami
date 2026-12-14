@@ -2,6 +2,7 @@ import { colord } from 'colord';
 import { useCallback, useMemo } from 'react';
 import { BarChart } from '@/components/charts/BarChart';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { ChartSkeleton } from '@/components/ds/Skeleton';
 import {
   useDateRange,
   useFunnelChartQuery,
@@ -69,7 +70,12 @@ export function ConversionChart({
   const renderXLabel = useCallback(renderDateLabels(unit, locale), [unit, locale]);
 
   return (
-    <LoadingPanel data={data} isLoading={isLoading} error={error}>
+    <LoadingPanel
+      data={data}
+      isLoading={isLoading}
+      error={error}
+      skeleton={<ChartSkeleton height="320px" />}
+    >
       <BarChart
         chartData={chartData}
         minDate={startDate}

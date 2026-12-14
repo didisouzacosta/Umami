@@ -14,6 +14,7 @@ import { Empty } from '@/components/common/Empty';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { Pager } from '@/components/common/Pager';
 import { ViewToggle } from '@/components/common/ViewToggle';
+import { TableSkeleton } from '@/components/ds/Skeleton';
 import { useMessages, useMobile, useNavigation } from '@/components/hooks';
 import { getItem, setItem } from '@/lib/storage';
 import { type DisplayMode, getDisplayMode } from '@/lib/table-cards';
@@ -45,7 +46,7 @@ export function DataGrid({
   children,
 }: DataGridProps) {
   const { t, labels } = useMessages();
-  const { data, error, isLoading, isFetching } = query;
+  const { data, error, isLoading, isFetching, refetch } = query;
   const { router, updateParams, query: queryParams } = useNavigation();
   const [search, setSearch] = useState(queryParams?.search || data?.search || '');
   const pushedSearch = useRef<string | null>(null);
@@ -108,7 +109,8 @@ export function DataGrid({
 
   const child = data ? (typeof children === 'function' ? children(data) : children) : null;
 
-  const hasRows = !isLoading && !isFetching && !error && data?.data?.length > 0;
+  const isPending = isLoading || isFetching;
+  const hasRows = !isPending && !error && data?.data?.length > 0;
   const showBar = allowSearch || renderActions || !isPhone;
 
   return (
@@ -137,7 +139,9 @@ export function DataGrid({
       )}
       <div
         className={
-          displayMode === 'table' && hasRows ? `${styles.content} ${styles.box}` : styles.content
+          displayMode === 'table' && (isPending || hasRows)
+            ? `${styles.content} ${styles.box}`
+            : styles.content
         }
       >
         <LoadingPanel
@@ -145,6 +149,8 @@ export function DataGrid({
           isLoading={isLoading}
           isFetching={isFetching}
           error={error}
+          skeleton={<TableSkeleton displayMode={displayMode} />}
+          onRetry={refetch && (() => refetch())}
           renderEmpty={renderEmpty}
         >
           {data && (

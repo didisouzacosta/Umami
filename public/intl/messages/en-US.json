@@ -453,7 +453,9 @@
     "copy": "Copy",
     "authorize": "Authorize",
     "deny": "Deny",
-    "sign-out-everywhere": "Sign out of all devices"
+    "sign-out-everywhere": "Sign out of all devices",
+    "try-again": "Try again",
+    "loading": "Loading"
   },
   "message": {
     "action-confirmation": "Type {confirmation} in the box below to confirm.",

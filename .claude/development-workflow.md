@@ -133,6 +133,12 @@ Antes de qualquer código:
 - Move para `done`.
 - Se a mudança alterou uma regra, uma tela ou o fluxo, atualize o doc correspondente em `.claude/` no mesmo commit.
 - **Sessão limpa a cada subtarefa:** o estado fica todo no commit e no comentário do Kaneo. O agente abre a próxima subtarefa numa **sessão nova, com contexto limpo**, ligada à conversa atual, e passa como instrução a tarefa do Kaneo e este ciclo. O agente não consegue rodar o `/compact` sozinho.
+- **Até 3 sessões ao mesmo tempo** (decisão de 2026-12-14). A conversa principal coordena: escolhe as tarefas sem dependência entre si, abre uma sessão para cada uma e confere o resultado.
+  - O grooming de uma tarefa é uma sessão própria, só de leitura. As subtarefas aprovadas viram as sessões seguintes.
+  - Cada sessão que escreve código tem a sua worktree e a sua branch, com porta própria para o `next dev` (3078, 3079 ou 3080).
+  - Duas sessões nunca mudam o mesmo componente. Arquivos em que todas acrescentam (galeria, `visual-compare.mjs`, `messages.ts`, traduções) podem conflitar: quem mergeia depois traz a `develop` para a sua branch, resolve e repete o `pnpm verify`.
+  - As sessões laterais não gravam em `.claude/`: deixam o texto no relatório final, e a conversa principal grava.
+  - **No fim de cada tarefa, o contexto é limpo:** PR mergeado, Kaneo fechado, worktree e branch apagadas e a sessão limpa. O que precisa durar fica no commit, no Kaneo e nos docs.
 
 ## Definição de pronto
 

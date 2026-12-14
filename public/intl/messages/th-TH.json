@@ -449,7 +449,9 @@
     "copy": "คัดลอก",
     "authorize": "อนุญาต",
     "deny": "ปฏิเสธ",
-    "sign-out-everywhere": "ออกจากระบบทุกอุปกรณ์"
+    "sign-out-everywhere": "ออกจากระบบทุกอุปกรณ์",
+    "try-again": "ลองอีกครั้ง",
+    "loading": "กำลังโหลด"
   },
   "message": {
     "action-confirmation": "พิมพ์ {confirmation} ในช่องด้านล่างเพื่อยืนยัน",

@@ -298,6 +298,22 @@ const COMPONENTS = {
     width: 1296,
     height: 148,
   },
+  'estados-vazios': {
+    dir: 'l2-superficies',
+    image: 'l2-3-estados',
+    x: 24,
+    y: 626,
+    width: 1296,
+    height: 360,
+  },
+  skeleton: {
+    dir: 'l2-superficies',
+    image: 'l2-3-estados',
+    x: 24,
+    y: 1120,
+    width: 1296,
+    height: 726,
+  },
 };
 // Cada componente do bloco, para achar o pior.
 const CELLS = ':scope > * > :not(form), :scope form > *';
@@ -374,7 +390,7 @@ async function compareComponents(browser, theme) {
   if (!components.length) return [];
 
   const context = await browser.newContext({
-    viewport: { width: 1440, height: 9000 },
+    viewport: { width: 1440, height: 11000 },
     deviceScaleFactor: 1,
     colorScheme: theme,
     reducedMotion: 'reduce',

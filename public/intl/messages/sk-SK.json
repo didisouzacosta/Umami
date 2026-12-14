@@ -449,7 +449,9 @@
     "copy": "Kopírovať",
     "authorize": "Autorizovať",
     "deny": "Zamietnuť",
-    "sign-out-everywhere": "Odhlásiť zo všetkých zariadení"
+    "sign-out-everywhere": "Odhlásiť zo všetkých zariadení",
+    "try-again": "Skúsiť znova",
+    "loading": "Načítava sa"
   },
   "message": {
     "action-confirmation": "Zadajte {confirmation} do poľa nižšie na potvrdenie.",

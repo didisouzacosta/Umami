@@ -449,7 +449,9 @@
     "copy": "Kopijuoti",
     "authorize": "Suteikti prieigą",
     "deny": "Atmesti",
-    "sign-out-everywhere": "Atsijungti visuose įrenginiuose"
+    "sign-out-everywhere": "Atsijungti visuose įrenginiuose",
+    "try-again": "Bandyti dar kartą",
+    "loading": "Įkeliama"
   },
   "message": {
     "action-confirmation": "Įrašykite {confirmation} žemiau, kad patvirtintumėte.",

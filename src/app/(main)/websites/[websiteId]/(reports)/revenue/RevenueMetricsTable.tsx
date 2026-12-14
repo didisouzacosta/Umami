@@ -1,6 +1,7 @@
 import { Grid } from '@umami/react-zen';
 import { useMemo } from 'react';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { ListSkeleton } from '@/components/ds/Skeleton';
 import { type RevenueMetricType, useMessages, useRevenueMetricsQuery } from '@/components/hooks';
 import { ListTable } from '@/components/metrics/ListTable';
 import { MetricLabel } from '@/components/metrics/MetricLabel';
@@ -51,7 +52,7 @@ export function RevenueMetricsTable({
       isFetching={isFetching}
       isLoading={isLoading}
       error={error}
-      minHeight="400px"
+      skeleton={<ListSkeleton />}
     >
       <Grid padding="2">
         {data && (

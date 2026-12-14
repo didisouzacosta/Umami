@@ -449,7 +449,9 @@
     "copy": "Nusxalash",
     "authorize": "Ruxsat berish",
     "deny": "Rad etish",
-    "sign-out-everywhere": "Barcha qurilmalardan chiqish"
+    "sign-out-everywhere": "Barcha qurilmalardan chiqish",
+    "try-again": "Qayta urinish",
+    "loading": "Yuklanmoqda"
   },
   "message": {
     "action-confirmation": "Tasdiqlash uchun pastdagi qutiga **{confirmation}** yozing.",

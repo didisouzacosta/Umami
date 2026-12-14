@@ -449,7 +449,9 @@
     "copy": "Sao chép",
     "authorize": "Cấp quyền",
     "deny": "Từ chối",
-    "sign-out-everywhere": "Đăng xuất khỏi mọi thiết bị"
+    "sign-out-everywhere": "Đăng xuất khỏi mọi thiết bị",
+    "try-again": "Thử lại",
+    "loading": "Đang tải"
   },
   "message": {
     "action-confirmation": "Nhập {confirmation} vào ô bên dưới để xác nhận.",

@@ -7,6 +7,7 @@ import type { ReactNode } from 'react';
 import { BotaoDeIconeSection, BotaoSection } from './botoes';
 import { CampoDeFormularioSection, CampoSection, MultiSelectSection } from './campos';
 import { BarraDeMetricasSection, CartaoSection, MetricaSection, VariacaoSection } from './cartoes';
+import { ErroSection, EstadosVaziosSection, SkeletonSection } from './estados';
 import styles from './galeria.module.css';
 import {
   AvatarDeSessaoSection,
@@ -125,6 +126,15 @@ export function Galeria() {
       </Section>
       <Section id="rotulo-e-valor" title="Rótulo e valor">
         <RotuloEValorSection />
+      </Section>
+      <Section id="estados-vazios" title="Estados vazios">
+        <EstadosVaziosSection />
+      </Section>
+      <Section id="skeleton" title="Skeleton">
+        <SkeletonSection />
+      </Section>
+      <Section id="erro" title="Erro ao carregar e skeleton em cartões">
+        <ErroSection />
       </Section>
     </main>
   );

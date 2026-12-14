@@ -449,7 +449,9 @@
     "copy": "Αντιγραφή",
     "authorize": "Εξουσιοδότηση",
     "deny": "Απόρριψη",
-    "sign-out-everywhere": "Αποσύνδεση από όλες τις συσκευές"
+    "sign-out-everywhere": "Αποσύνδεση από όλες τις συσκευές",
+    "try-again": "Δοκιμάστε ξανά",
+    "loading": "Φόρτωση"
   },
   "message": {
     "action-confirmation": "Πληκτρολογήστε {confirmation} στο παρακάτω πεδίο για επιβεβαίωση.",

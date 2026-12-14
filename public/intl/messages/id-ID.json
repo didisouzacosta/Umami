@@ -449,7 +449,9 @@
     "copy": "Salin",
     "authorize": "Izinkan",
     "deny": "Tolak",
-    "sign-out-everywhere": "Keluar dari semua perangkat"
+    "sign-out-everywhere": "Keluar dari semua perangkat",
+    "try-again": "Coba lagi",
+    "loading": "Memuat"
   },
   "message": {
     "action-confirmation": "Ketik {confirmation} pada kotak di bawah untuk mengonfirmasi.",

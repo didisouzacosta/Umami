@@ -449,7 +449,9 @@
     "copy": "Salin",
     "authorize": "Benarkan",
     "deny": "Tolak",
-    "sign-out-everywhere": "Log keluar daripada semua peranti"
+    "sign-out-everywhere": "Log keluar daripada semua peranti",
+    "try-again": "Cuba lagi",
+    "loading": "Memuatkan"
   },
   "message": {
     "action-confirmation": "Taip {confirmation} dalam kotak di bawah untuk mengesahkan.",

@@ -8,6 +8,7 @@ import Link from '@/components/common/Link';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { Pager } from '@/components/common/Pager';
 import { DataTable } from '@/components/ds/DataTable';
+import { TableSkeleton } from '@/components/ds/Skeleton';
 import {
   useEventDataPivotQuery,
   useEventDataPropertiesQuery,
@@ -98,6 +99,7 @@ export function EventDataPivotTable({
         isFetching={pivotQuery.isFetching}
         error={pivotQuery.error}
         renderEmpty={() => <Empty />}
+        skeleton={<TableSkeleton displayMode={isMobile ? 'cards' : 'table'} />}
       >
         <Column gap="4" minWidth="0" width="100%" maxWidth="100%">
           {isMobile ? (

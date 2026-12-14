@@ -16,6 +16,7 @@ import { type ReactNode, useCallback, useMemo } from 'react';
 import { BarChart } from '@/components/charts/BarChart';
 import { PieChart } from '@/components/charts/PieChart';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { ChartSkeleton, ListSkeleton, MetricsSkeleton } from '@/components/ds/Skeleton';
 import {
   useLocale,
   useMessages,
@@ -287,7 +288,7 @@ export function PropertyDateChart({
         isLoading={query.isLoading}
         isFetching={query.isFetching}
         error={query.error}
-        minHeight="100px"
+        skeleton={<MetricsSkeleton count={4} change />}
       >
         <MetricsBar>
           <InsightCard
@@ -328,7 +329,7 @@ export function PropertyDateChart({
           />
         </MetricsBar>
       </LoadingPanel>
-      <LoadingPanel isLoading={query.isLoading} error={query.error} minHeight="400px">
+      <LoadingPanel isLoading={query.isLoading} error={query.error} skeleton={<ChartSkeleton />}>
         {chartData && (
           <BarChart
             chartData={chartData}
@@ -346,7 +347,7 @@ export function PropertyDateChart({
         isLoading={query.isLoading}
         isFetching={query.isFetching}
         error={query.error}
-        minHeight="300px"
+        skeleton={<ListSkeleton />}
       >
         <Grid columns={{ base: '1fr', md: '1fr 1fr' }} gap padding="2" alignItems="start">
           <ListTable title={propertyName} metric={t(labels.count)} data={weekdayTableData} />

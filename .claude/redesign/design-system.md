@@ -412,6 +412,13 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   curto e o Select da L8 entram com cada tela, porque dependem de textos novos.
 - **Rótulo e valor (E0.4.3):** `Details` e `Detail`, em `components/ds/Details`. Três colunas no computador e duas no
   celular; `compact` fica em duas (popover). Sem valor aparece "—"; zero é valor.
+- **Vazio (E0.4.4):** `Empty` (só a frase, dentro de painel) e `EmptyPlaceholder` (ícone, título, descrição e ação). Visual
+  em `components/common/Empty.module.css`.
+- **Skeleton (E0.4.4):** `components/ds/Skeleton`: `MetricsSkeleton`, `ChartSkeleton`, `ListSkeleton` e `TableSkeleton`
+  (cartões no celular). Entra pela prop `skeleton` do `LoadingPanel`, na forma do conteúdo que vai chegar; os pontinhos
+  só ficam nos painéis compostos, até a tela de cada um. Pulsa só sem `prefers-reduced-motion`.
+- **Erro de carregamento (E0.4.4):** `ErrorMessage`. Com `onRetry`, ganha o botão "Tentar de novo" e `role="alert"`; hoje só o
+  `DataGrid` (listas com busca e paginação) passa.
 - **Cabeçalho de página (E0.3.5):** com `inlineActions`, o `PageHeader` põe a ação na linha do título em qualquer
   largura, com o `label` (o "online" do site) acima dele. Vale para o site e para as listas com um botão só. Sem a
   prop, as ações descem para a linha de baixo no celular (Link, Pixel, Quadro e Equipes, que têm mais de uma).

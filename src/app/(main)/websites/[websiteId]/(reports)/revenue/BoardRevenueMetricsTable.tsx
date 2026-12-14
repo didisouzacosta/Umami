@@ -1,11 +1,16 @@
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { ListSkeleton } from '@/components/ds/Skeleton';
 import { useDateRange, useMessages } from '@/components/hooks';
 import type { RevenueMetricType } from '@/components/hooks/queries/useRevenueMetricsQuery';
 import { useRevenueStatsQuery } from '@/components/hooks/queries/useRevenueStatsQuery';
 import { RevenueMetricsTable } from './RevenueMetricsTable';
 import { useBoardRevenueCurrency } from './useBoardRevenueCurrency';
 
-function getRevenueTableTitle(type: RevenueMetricType, labels: Record<string, string>, t: (key: string) => string) {
+function getRevenueTableTitle(
+  type: RevenueMetricType,
+  labels: Record<string, string>,
+  t: (key: string) => string,
+) {
   switch (type) {
     case 'referrer':
       return t(labels.referrer);
@@ -37,7 +42,13 @@ export function BoardRevenueMetricsTable({
   });
 
   return (
-    <LoadingPanel data={data} isLoading={isLoading} isFetching={isFetching} error={error}>
+    <LoadingPanel
+      data={data}
+      isLoading={isLoading}
+      isFetching={isFetching}
+      error={error}
+      skeleton={<ListSkeleton />}
+    >
       {data && (
         <RevenueMetricsTable
           websiteId={websiteId}

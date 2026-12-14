@@ -449,7 +449,9 @@
     "copy": "Хуулах",
     "authorize": "Зөвшөөрөх",
     "deny": "Татгалзах",
-    "sign-out-everywhere": "Бүх төхөөрөмжөөс гарах"
+    "sign-out-everywhere": "Бүх төхөөрөмжөөс гарах",
+    "try-again": "Дахин оролдох",
+    "loading": "Ачаалж байна"
   },
   "message": {
     "action-confirmation": "Доорх хэсэгт {confirmation} гэж бичин баталгаажуулна уу.",

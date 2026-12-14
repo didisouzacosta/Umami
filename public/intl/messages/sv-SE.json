@@ -449,7 +449,9 @@
     "copy": "Kopiera",
     "authorize": "Auktorisera",
     "deny": "Neka",
-    "sign-out-everywhere": "Logga ut från alla enheter"
+    "sign-out-everywhere": "Logga ut från alla enheter",
+    "try-again": "Försök igen",
+    "loading": "Läser in"
   },
   "message": {
     "action-confirmation": "Skriv {confirmation} i rutan nedan för att bekräfta.",

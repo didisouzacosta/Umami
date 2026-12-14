@@ -4,6 +4,7 @@ import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { OverlayScrollArea } from '@/components/common/OverlayScrollArea';
 import { Pager } from '@/components/common/Pager';
 import { DataTable } from '@/components/ds/DataTable';
+import { TableSkeleton } from '@/components/ds/Skeleton';
 import { useMessages, useMobile, useWebsiteExpandedMetricsQuery } from '@/components/hooks';
 import { X } from '@/components/icons';
 import { DownloadButton } from '@/components/input/DownloadButton';
@@ -85,6 +86,7 @@ export function MetricsExpandedTable({
         error={error}
         height="100%"
         loadingIcon="spinner"
+        skeleton={<TableSkeleton displayMode={isMobile ? 'cards' : 'table'} />}
       >
         <OverlayScrollArea
           orientation="both"

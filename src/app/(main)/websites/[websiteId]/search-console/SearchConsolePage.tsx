@@ -8,6 +8,7 @@ import { EmptyPlaceholder } from '@/components/common/EmptyPlaceholder';
 import { GridRow } from '@/components/common/GridRow';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { Panel } from '@/components/common/Panel';
+import { ChartSkeleton, MetricsSkeleton } from '@/components/ds/Skeleton';
 import {
   type SearchConsoleError,
   useDateRange,
@@ -108,7 +109,7 @@ function SearchConsoleReport({ websiteId }: { websiteId: string }) {
             data={daily.data}
             isLoading={daily.isLoading}
             error={daily.error}
-            minHeight="120px"
+            skeleton={<MetricsSkeleton count={4} />}
           >
             {daily.data && <SearchConsoleMetrics rows={daily.data.rows} />}
           </LoadingPanel>
@@ -117,7 +118,7 @@ function SearchConsoleReport({ websiteId }: { websiteId: string }) {
               data={daily.data}
               isLoading={daily.isLoading}
               error={daily.error}
-              minHeight="400px"
+              skeleton={<ChartSkeleton />}
             >
               {daily.data && (
                 <SearchConsoleChart

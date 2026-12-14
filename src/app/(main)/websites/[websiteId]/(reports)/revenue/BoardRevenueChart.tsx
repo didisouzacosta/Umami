@@ -1,4 +1,5 @@
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { ChartSkeleton } from '@/components/ds/Skeleton';
 import { useDateRange, useTimezone } from '@/components/hooks';
 import { useRevenueChartQuery } from '@/components/hooks/queries/useRevenueChartQuery';
 import { RevenueChart } from './RevenueChart';
@@ -19,7 +20,13 @@ export function BoardRevenueChart({
   const { data, isLoading, isFetching, error } = useRevenueChartQuery(websiteId, currency);
 
   return (
-    <LoadingPanel data={data} isLoading={isLoading} isFetching={isFetching} error={error}>
+    <LoadingPanel
+      data={data}
+      isLoading={isLoading}
+      isFetching={isFetching}
+      error={error}
+      skeleton={<ChartSkeleton />}
+    >
       {data && (
         <RevenueChart
           data={data.chart}

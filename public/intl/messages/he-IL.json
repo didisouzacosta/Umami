@@ -449,7 +449,9 @@
     "copy": "העתקה",
     "authorize": "אישור גישה",
     "deny": "דחייה",
-    "sign-out-everywhere": "התנתקות מכל המכשירים"
+    "sign-out-everywhere": "התנתקות מכל המכשירים",
+    "try-again": "נסו שוב",
+    "loading": "טוען"
   },
   "message": {
     "action-confirmation": "הקלידו {confirmation} בתיבה למטה לאישור.",

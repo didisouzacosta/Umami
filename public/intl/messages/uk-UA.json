@@ -449,7 +449,9 @@
     "copy": "Копіювати",
     "authorize": "Дозволити",
     "deny": "Відхилити",
-    "sign-out-everywhere": "Вийти на всіх пристроях"
+    "sign-out-everywhere": "Вийти на всіх пристроях",
+    "try-again": "Спробувати ще раз",
+    "loading": "Завантаження"
   },
   "message": {
     "action-confirmation": "Введіть {confirmation} у полі нижче, щоб підтвердити.",
