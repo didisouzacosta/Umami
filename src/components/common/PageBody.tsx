@@ -1,6 +1,7 @@
 'use client';
-import { Alert, AlertTitle, Column, type ColumnProps, Loading } from '@umami/react-zen';
+import { Column, type ColumnProps, Loading } from '@umami/react-zen';
 import type { ReactNode } from 'react';
+import { Alert } from '@/components/ds/Alert';
 import { useMessages } from '@/components/hooks';
 
 const DEFAULT_WIDTH = '1320px';
@@ -20,11 +21,7 @@ export function PageBody({
   const { t, messages } = useMessages();
 
   if (error) {
-    return (
-      <Alert variant="danger">
-        <AlertTitle>{t(messages.error)}</AlertTitle>
-      </Alert>
-    );
+    return <Alert variant="error" title={t(messages.error)} />;
   }
 
   if (isLoading) {

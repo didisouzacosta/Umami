@@ -28,7 +28,7 @@ As molduras seguem a decisão 8:
 
 Todas são `raised`, com a sombra `shadow-overlay`.
 
-## L3.1 · Alerta e toast (aguardando aprovação)
+## L3.1 · Alerta e toast (aprovada)
 
 `l3-1-alerta-toast-claro.png`, `l3-1-alerta-toast-escuro.png`
 
@@ -45,6 +45,17 @@ Todas são `raised`, com a sombra `shadow-overlay`.
   - **Posição:** canto inferior direito no desktop, topo no celular, a 16 px das bordas.
   - **Tempo:** 3 s, como hoje.
 - **Ícones de status (lucide):** Info, CircleCheck, TriangleAlert, CircleAlert e X.
+
+**No código (E0.5.1, UMR-147):**
+
+- O visual dos dois está em `src/app/feedback.css`; o alerta é o `Alert` de `components/ds/Alert`, e o toast continua
+  sendo o `toast()` do zen.
+- Os ícones de status entram por máscara no CSS, com o traçado do lucide: o toast e o alerta de erro do `Form` do zen
+  não aceitam ícone.
+- O aviso de atualização usa só o título, com o texto de hoje ("Uma nova versão v3.1.0 do Umami está disponível!"), e os
+  rótulos de hoje nos botões. Fica a 16 px do topo e, no celular, a 16 px dos lados.
+- Do tablet para cima (768 px), o toast fica no canto inferior direito; abaixo disso, no topo.
+- Com movimento reduzido, o toast aparece sem deslizar.
 
 ## L3.2 · Modal, confirmação e modal dinâmico (aguardando aprovação)
 
