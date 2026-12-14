@@ -391,6 +391,7 @@
     "untitled": "শিরোনামহীন",
     "upgrade": "আপগ্রেড করুন",
     "update": "আপডেট",
+    "updating": "আপডেট হচ্ছে",
     "url": "URL",
     "user": "ব্যবহারকারী",
     "username": "ব্যবহারকারীর নাম",
@@ -460,7 +461,9 @@
     "deny": "প্রত্যাখ্যান করুন",
     "sign-out-everywhere": "সব ডিভাইস থেকে সাইন আউট",
     "try-again": "আবার চেষ্টা করুন",
-    "loading": "লোড হচ্ছে"
+    "loading": "লোড হচ্ছে",
+    "vs-previous-period": "আগের সময়কালের তুলনায়",
+    "vs-previous-year": "গত বছরের তুলনায়"
   },
   "message": {
     "action-confirmation": "নিশ্চিত করতে নিচের বক্সে {confirmation} টাইপ করুন।",

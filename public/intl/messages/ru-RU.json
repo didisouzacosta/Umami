@@ -391,6 +391,7 @@
     "untitled": "Без названия",
     "upgrade": "Улучшить план",
     "update": "Обновление",
+    "updating": "Обновление",
     "url": "URL",
     "user": "Пользователь",
     "username": "Имя пользователя",
@@ -460,7 +461,9 @@
     "deny": "Отклонить",
     "sign-out-everywhere": "Выйти на всех устройствах",
     "try-again": "Повторить попытку",
-    "loading": "Загрузка"
+    "loading": "Загрузка",
+    "vs-previous-period": "к предыдущему периоду",
+    "vs-previous-year": "к предыдущему году"
   },
   "message": {
     "action-confirmation": "Введите {confirmation} в поле ниже, чтобы подтвердить.",

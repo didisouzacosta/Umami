@@ -391,6 +391,7 @@
     "untitled": "නම් නොකළ",
     "upgrade": "උත්ශ්‍රේණි කරන්න",
     "update": "යාවත්කාලීන කරන්න",
+    "updating": "යාවත්කාලීන වෙමින්",
     "url": "URL",
     "user": "පරිශීලකයා",
     "username": "පරිශීලක නාමය",
@@ -460,7 +461,9 @@
     "deny": "ප්‍රතික්ෂේප කරන්න",
     "sign-out-everywhere": "සියලු උපාංගවලින් වරන්න",
     "try-again": "නැවත උත්සාහ කරන්න",
-    "loading": "පූරණය වෙමින්"
+    "loading": "පූරණය වෙමින්",
+    "vs-previous-period": "පෙර කාලයට සාපේක්ෂව",
+    "vs-previous-year": "පෙර වසරට සාපේක්ෂව"
   },
   "message": {
     "action-confirmation": "තහවුරු කිරීමට පහත කොටුවේ {confirmation} ටයිප් කරන්න.",

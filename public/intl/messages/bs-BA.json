@@ -391,6 +391,7 @@
     "untitled": "Bezimeno",
     "upgrade": "Nadogradi",
     "update": "Ažuriraj",
+    "updating": "Ažuriranje",
     "url": "URL",
     "user": "Korisnik",
     "username": "Korisničko ime",
@@ -460,7 +461,9 @@
     "deny": "Odbij",
     "sign-out-everywhere": "Odjava sa svih uređaja",
     "try-again": "Pokušaj ponovo",
-    "loading": "Učitavanje"
+    "loading": "Učitavanje",
+    "vs-previous-period": "u odnosu na prethodni period",
+    "vs-previous-year": "u odnosu na prethodnu godinu"
   },
   "message": {
     "action-confirmation": "Unesite {confirmation} ispod da potvrdite.",

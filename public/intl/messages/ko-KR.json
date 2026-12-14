@@ -391,6 +391,7 @@
     "untitled": "제목 없음",
     "upgrade": "업그레이드",
     "update": "업데이트",
+    "updating": "업데이트 중",
     "url": "URL",
     "user": "사용자",
     "username": "사용자 이름",
@@ -460,7 +461,9 @@
     "deny": "거부",
     "sign-out-everywhere": "모든 기기에서 로그아웃",
     "try-again": "다시 시도",
-    "loading": "불러오는 중"
+    "loading": "불러오는 중",
+    "vs-previous-period": "이전 기간 대비",
+    "vs-previous-year": "전년 대비"
   },
   "message": {
     "action-confirmation": "확인을 위해 아래 상자에 {confirmation}을(를) 입력하세요.",

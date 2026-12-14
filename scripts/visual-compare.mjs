@@ -404,6 +404,48 @@ const COMPONENTS = {
     height: 190,
   },
   // O skeleton do quadro é mais baixo que a proporção do mapa, que é a que vale.
+  'barra-de-metricas': { ...L4_MAP, x: 73, y: 213, width: 1294, height: 132 },
+  'barra-sem-comparacao': { ...L4_MAP, x: 73, y: 411, width: 1294, height: 104 },
+  'barra-com-selecao': { ...L4_MAP, x: 73, y: 581, width: 1294, height: 132 },
+  'barra-carregando': { ...L4_MAP, x: 73, y: 779, width: 1294, height: 132 },
+  'barra-atualizando': { ...L4_MAP, x: 73, y: 977, width: 1294, height: 132 },
+  // Com 4 px de folga em volta. No quadro escuro as duas cápsulas ficam uma embaixo da outra.
+  'indicador-online': {
+    ...L4_MAP,
+    x: 86,
+    y: 1276,
+    darkX: 69,
+    darkY: 1259,
+    width: 104,
+    height: 32,
+  },
+  'indicador-online-hover': {
+    ...L4_MAP,
+    x: 198,
+    y: 1276,
+    darkX: 69,
+    darkY: 1291,
+    width: 104,
+    height: 32,
+  },
+  'barra-no-celular': {
+    ...L4_MAP,
+    image: 'l4-3-mapa-metricas-online-375',
+    scale: 2,
+    x: 65,
+    y: 139,
+    width: 342,
+    height: 400,
+  },
+  'indicador-online-no-celular': {
+    ...L4_MAP,
+    image: 'l4-3-mapa-metricas-online-375',
+    scale: 2,
+    x: 310,
+    y: 99,
+    width: 96,
+    height: 24,
+  },
   'mapa-carregando': { ...L4_MAP, x: 849, y: 1637, darkY: 1635, width: 408, height: 170 },
   'grafico-principal': {
     dir: 'l4-componentes-analytics',
@@ -478,6 +520,7 @@ const FORCED_FIELD_STATES = [
   ['[data-state="hover"] [data-slot="filter-chip-remove"]', 'hover'],
   ['[data-state="hover"] > [role="button"]', 'hover'],
   ['[data-state="focus"] > [role="button"]', 'focus-visible'],
+  ['[data-state="hover"] > a', 'hover'],
   ['[data-state="hover"] > button[aria-pressed]', 'hover'],
   ['[data-state="hover"][data-list-row] > * > :last-child > *', 'hover'],
   ['[data-list] > * > :last-child > :nth-child(2)', 'hover'],
@@ -555,7 +598,8 @@ async function compareComponents(browser, theme, scale) {
   const rows = [];
 
   for (const [name, component] of components) {
-    const { dir = 'l1-componentes', image, darkY, width, height, x } = component;
+    const { dir = 'l1-componentes', image, darkX, darkY, width, height } = component;
+    const x = theme === 'dark' ? (darkX ?? component.x) : component.x;
     const y = theme === 'dark' ? (darkY ?? component.y) : component.y;
     const frame = { x, y, width, height };
     const key = `${name}-${theme}`;

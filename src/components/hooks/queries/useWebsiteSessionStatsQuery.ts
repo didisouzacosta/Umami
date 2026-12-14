@@ -1,3 +1,4 @@
+import { keepPreviousOf } from '@/lib/keep-previous';
 import { useApi } from '../useApi';
 import { useDateParameters } from '../useDateParameters';
 import { useFilterParameters } from '../useFilterParameters';
@@ -12,6 +13,7 @@ export function useWebsiteSessionStatsQuery(websiteId: string, options?: Record<
     queryFn: () =>
       get(`/websites/${websiteId}/sessions/stats`, { startAt, endAt, unit, timezone, ...filters }),
     enabled: !!websiteId,
+    placeholderData: keepPreviousOf({ websiteId }),
     ...options,
   });
 }

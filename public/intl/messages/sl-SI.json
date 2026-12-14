@@ -391,6 +391,7 @@
     "untitled": "Brez naslova",
     "upgrade": "Nadgradi",
     "update": "Posodobi",
+    "updating": "Posodabljanje",
     "url": "URL",
     "user": "Uporabnik",
     "username": "Uporabniško ime",
@@ -460,7 +461,9 @@
     "deny": "Zavrni",
     "sign-out-everywhere": "Odjava z vseh naprav",
     "try-again": "Poskusi znova",
-    "loading": "Nalaganje"
+    "loading": "Nalaganje",
+    "vs-previous-period": "glede na prejšnje obdobje",
+    "vs-previous-year": "glede na prejšnje leto"
   },
   "message": {
     "action-confirmation": "Za potrditev v spodnje polje vnesite {confirmation}.",

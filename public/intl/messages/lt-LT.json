@@ -391,6 +391,7 @@
     "untitled": "Be pavadinimo",
     "upgrade": "Atnaujinti",
     "update": "Atnaujinti",
+    "updating": "Atnaujinama",
     "url": "URL",
     "user": "Vartotojas",
     "username": "Vartotojo vardas",
@@ -460,7 +461,9 @@
     "deny": "Atmesti",
     "sign-out-everywhere": "Atsijungti visuose įrenginiuose",
     "try-again": "Bandyti dar kartą",
-    "loading": "Įkeliama"
+    "loading": "Įkeliama",
+    "vs-previous-period": "palyginti su ankstesniu laikotarpiu",
+    "vs-previous-year": "palyginti su ankstesniais metais"
   },
   "message": {
     "action-confirmation": "Įrašykite {confirmation} žemiau, kad patvirtintumėte.",

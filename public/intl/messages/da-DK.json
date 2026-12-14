@@ -391,6 +391,7 @@
     "untitled": "Uden titel",
     "upgrade": "Opgrader",
     "update": "Opdater",
+    "updating": "Opdaterer",
     "url": "URL",
     "user": "Bruger",
     "username": "Brugernavn",
@@ -460,7 +461,9 @@
     "deny": "Afvis",
     "sign-out-everywhere": "Log ud på alle enheder",
     "try-again": "Prøv igen",
-    "loading": "Indlæser"
+    "loading": "Indlæser",
+    "vs-previous-period": "ift. forrige periode",
+    "vs-previous-year": "ift. forrige år"
   },
   "message": {
     "action-confirmation": "Skriv {confirmation} i feltet herunder for at bekræfte.",

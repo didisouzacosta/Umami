@@ -391,6 +391,7 @@
     "untitled": "Unbenannt",
     "upgrade": "Upgrade",
     "update": "Aktualisieren",
+    "updating": "Wird aktualisiert",
     "url": "URL",
     "user": "Benutzer",
     "username": "Benutzername",
@@ -460,7 +461,9 @@
     "deny": "Ablehnen",
     "sign-out-everywhere": "Auf allen Geräten abmelden",
     "try-again": "Erneut versuchen",
-    "loading": "Wird geladen"
+    "loading": "Wird geladen",
+    "vs-previous-period": "vs. vorherige Periode",
+    "vs-previous-year": "vs. vorheriges Jahr"
   },
   "message": {
     "action-confirmation": "Schreibe {confirmation} in die Box zur bestätigung.",

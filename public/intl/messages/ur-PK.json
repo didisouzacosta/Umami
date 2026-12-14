@@ -391,6 +391,7 @@
     "untitled": "بے عنوان",
     "upgrade": "اپ گریڈ کریں۔",
     "update": "اپ ڈیٹ",
+    "updating": "اپ ڈیٹ ہو رہا ہے",
     "url": "URL",
     "user": "صارف",
     "username": "صارف نام",
@@ -460,7 +461,9 @@
     "deny": "مسترد کریں",
     "sign-out-everywhere": "تمام آلات سے سائن آؤٹ کریں",
     "try-again": "دوبارہ کوشش کریں",
-    "loading": "لوڈ ہو رہا ہے"
+    "loading": "لوڈ ہو رہا ہے",
+    "vs-previous-period": "پچھلے عرصے کے مقابلے میں",
+    "vs-previous-year": "پچھلے سال کے مقابلے میں"
   },
   "message": {
     "action-confirmation": "تصدیق کے لیے نیچے دیے گئے خانے میں {confirmation} ٹائپ کریں۔",

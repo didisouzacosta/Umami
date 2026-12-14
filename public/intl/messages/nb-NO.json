@@ -391,6 +391,7 @@
     "untitled": "Uten tittel",
     "upgrade": "Oppgrader",
     "update": "Oppdater",
+    "updating": "Oppdaterer",
     "url": "URL",
     "user": "Bruker",
     "username": "Brukernavn",
@@ -460,7 +461,9 @@
     "deny": "Avslå",
     "sign-out-everywhere": "Logg ut på alle enheter",
     "try-again": "Prøv igjen",
-    "loading": "Laster inn"
+    "loading": "Laster inn",
+    "vs-previous-period": "mot forrige periode",
+    "vs-previous-year": "mot forrige år"
   },
   "message": {
     "action-confirmation": "Skriv {confirmation} i feltet nedenfor for å bekrefte.",

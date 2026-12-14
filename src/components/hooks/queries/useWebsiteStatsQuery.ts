@@ -1,5 +1,6 @@
 import type { UseQueryOptions } from '@tanstack/react-query';
 import { useDateParameters } from '@/components/hooks/useDateParameters';
+import { keepPreviousOf } from '@/lib/keep-previous';
 import { useApi } from '../useApi';
 import { useFilterParameters } from '../useFilterParameters';
 
@@ -30,6 +31,7 @@ export function useWebsiteStatsQuery(
     queryKey: ['websites:stats', { websiteId, compare, startAt, endAt, ...filters }],
     queryFn: () => get(`/websites/${websiteId}/stats`, { compare, startAt, endAt, ...filters }),
     enabled: !!websiteId,
+    placeholderData: keepPreviousOf({ websiteId }),
     ...options,
   });
 }

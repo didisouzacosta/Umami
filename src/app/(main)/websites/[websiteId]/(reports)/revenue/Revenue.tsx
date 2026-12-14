@@ -10,10 +10,11 @@ import {
   TabPanel,
   Tabs,
 } from '@umami/react-zen';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { GridRow } from '@/components/common/GridRow';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { Panel } from '@/components/common/Panel';
+import { ChartSkeleton } from '@/components/ds/Skeleton';
 import {
   useDateRange,
   useMessages,
@@ -68,26 +69,24 @@ export function Revenue({ websiteId, startDate, endDate, unit }: RevenueProps) {
   const { compare } = useDateRange();
   const chartQuery = useRevenueChartQuery(websiteId, currency);
   const statsQuery = useRevenueStatsQuery({ websiteId, currency, compare });
-  const data = useMemo(
-    () =>
-      chartQuery.data && statsQuery.data
-        ? { chart: chartQuery.data.chart, total: statsQuery.data }
-        : null,
-    [chartQuery.data, statsQuery.data],
-  );
+  const total = statsQuery.data;
   const error = chartQuery.error || statsQuery.error;
-  const isFetching = chartQuery.isFetching || statsQuery.isFetching;
-  const isLoading = chartQuery.isLoading || statsQuery.isLoading;
 
   return (
     <Column gap>
       <Grid columns="280px" gap>
         <CurrencySelect value={currency} onChange={handleCurrencyChange} />
       </Grid>
-      <LoadingPanel data={data} isLoading={isLoading} isFetching={isFetching} error={error}>
-        {data && (
+      <LoadingPanel data={total} isLoading={statsQuery.isLoading} error={error}>
+        {total && (
           <Column gap>
-            <RevenueMetricsBar data={data.total} currency={currency} />
+            <LoadingPanel data={total} isFetching={statsQuery.isFetching}>
+              <RevenueMetricsBar
+                data={total}
+                currency={currency}
+                isPlaceholderData={statsQuery.isPlaceholderData}
+              />
+            </LoadingPanel>
             <Panel>
               <Row justifyContent="end">
                 <Select
@@ -100,15 +99,23 @@ export function Revenue({ websiteId, startDate, endDate, unit }: RevenueProps) {
                   <ListItem id="cumulative">{t(labels.cumulative)}</ListItem>
                 </Select>
               </Row>
-              <RevenueChart
-                data={data.chart}
-                mode={revenueChartMode}
-                unit={unit}
-                minDate={startDate}
-                maxDate={endDate}
-                currency={currency}
-                allowBarDrill={true}
-              />
+              <LoadingPanel
+                data={chartQuery.data}
+                isLoading={chartQuery.isFetching}
+                skeleton={<ChartSkeleton />}
+              >
+                {chartQuery.data && (
+                  <RevenueChart
+                    data={chartQuery.data.chart}
+                    mode={revenueChartMode}
+                    unit={unit}
+                    minDate={startDate}
+                    maxDate={endDate}
+                    currency={currency}
+                    allowBarDrill={true}
+                  />
+                )}
+              </LoadingPanel>
             </Panel>
             <Grid gap="3">
               <GridRow layout="two">
@@ -128,7 +135,8 @@ export function Revenue({ websiteId, startDate, endDate, unit }: RevenueProps) {
                         currency={currency}
                         type="referrer"
                         title={t(labels.referrer)}
-                        totalRevenue={Number(data?.total.sum) || 0}
+                        totalRevenue={Number(total.sum) || 0}
+                        isTotalPlaceholder={statsQuery.isPlaceholderData}
                         enabled={sourceTab === 'referrer'}
                       />
                     </TabPanel>
@@ -138,7 +146,8 @@ export function Revenue({ websiteId, startDate, endDate, unit }: RevenueProps) {
                         currency={currency}
                         type="channel"
                         title={t(labels.channel)}
-                        totalRevenue={Number(data?.total.sum) || 0}
+                        totalRevenue={Number(total.sum) || 0}
+                        isTotalPlaceholder={statsQuery.isPlaceholderData}
                         enabled={sourceTab === 'channel'}
                       />
                     </TabPanel>
@@ -160,7 +169,8 @@ export function Revenue({ websiteId, startDate, endDate, unit }: RevenueProps) {
                         currency={currency}
                         type="country"
                         title={t(labels.country)}
-                        totalRevenue={Number(data?.total.sum) || 0}
+                        totalRevenue={Number(total.sum) || 0}
+                        isTotalPlaceholder={statsQuery.isPlaceholderData}
                         enabled={locationTab === 'country'}
                       />
                     </TabPanel>
@@ -170,7 +180,8 @@ export function Revenue({ websiteId, startDate, endDate, unit }: RevenueProps) {
                         currency={currency}
                         type="region"
                         title={t(labels.region)}
-                        totalRevenue={Number(data?.total.sum) || 0}
+                        totalRevenue={Number(total.sum) || 0}
+                        isTotalPlaceholder={statsQuery.isPlaceholderData}
                         enabled={locationTab === 'region'}
                       />
                     </TabPanel>

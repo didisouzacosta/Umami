@@ -391,6 +391,7 @@
     "untitled": "Sem título",
     "upgrade": "Atualizar",
     "update": "Atualizar",
+    "updating": "Atualizando",
     "url": "URL",
     "user": "Usuário",
     "username": "Nome de usuário",
@@ -460,7 +461,9 @@
     "deny": "Negar",
     "sign-out-everywhere": "Sair de todos os aparelhos",
     "try-again": "Tentar de novo",
-    "loading": "Carregando"
+    "loading": "Carregando",
+    "vs-previous-period": "vs. período anterior",
+    "vs-previous-year": "vs. ano anterior"
   },
   "message": {
     "action-confirmation": "Digite {confirmation} na caixa abaixo para confirmar.",

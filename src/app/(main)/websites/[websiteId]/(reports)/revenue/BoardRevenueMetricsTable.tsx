@@ -35,7 +35,7 @@ export function BoardRevenueMetricsTable({
   const currency = useBoardRevenueCurrency(selectedCurrency);
   const { compare } = useDateRange();
   const { t, labels } = useMessages();
-  const { data, isLoading, isFetching, error } = useRevenueStatsQuery({
+  const { data, isLoading, isFetching, isPlaceholderData, error } = useRevenueStatsQuery({
     websiteId,
     currency,
     compare,
@@ -56,6 +56,7 @@ export function BoardRevenueMetricsTable({
           type={type}
           title={getRevenueTableTitle(type, labels, t)}
           totalRevenue={Number(data.sum) || 0}
+          isTotalPlaceholder={isPlaceholderData}
           enabled={true}
         />
       )}

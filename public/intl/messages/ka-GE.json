@@ -391,6 +391,7 @@
     "untitled": "უსათაურო",
     "upgrade": "გეგმის გაუმჯობესება",
     "update": "განახლება",
+    "updating": "ახლდება",
     "url": "URL",
     "user": "მომხმარებელი",
     "username": "მომხმარებლის სახელი",
@@ -460,7 +461,9 @@
     "deny": "უარყოფა",
     "sign-out-everywhere": "ყველა მოწყობილობიდან გასვლა",
     "try-again": "სცადეთ თავიდან",
-    "loading": "იტვირთება"
+    "loading": "იტვირთება",
+    "vs-previous-period": "წინა პერიოდთან შედარებით",
+    "vs-previous-year": "წინა წელთან შედარებით"
   },
   "message": {
     "action-confirmation": "დასადასტურებლად ქვემოთ მოცემულ ველში ჩაწერეთ {confirmation}.",

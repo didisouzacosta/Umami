@@ -1,7 +1,26 @@
-import { StatusLight, Text } from '@umami/react-zen';
-import { useMemo } from 'react';
 import Link from '@/components/common/Link';
-import { useActiveUsersQuery, useMessages } from '@/components/hooks';
+import { useActiveUsersQuery, useLocale, useMessages } from '@/components/hooks';
+import styles from './ActiveUsers.module.css';
+
+/** A cápsula "N online". Com `href`, é um link. */
+export function OnlineIndicator({ count, href }: { count: number; href?: string }) {
+  const { t, labels } = useMessages();
+  const { locale } = useLocale();
+  const content = (
+    <>
+      <span className={styles.dot} aria-hidden />
+      {count} {t(labels.online).toLocaleLowerCase(locale)}
+    </>
+  );
+
+  return href ? (
+    <Link href={href} className={`${styles.online} ${styles.link}`}>
+      {content}
+    </Link>
+  ) : (
+    <span className={styles.online}>{content}</span>
+  );
+}
 
 export function ActiveUsers({
   websiteId,
@@ -14,32 +33,17 @@ export function ActiveUsers({
   refetchInterval?: number;
   allowLink?: boolean;
 }) {
-  const { t, labels } = useMessages();
   const { data } = useActiveUsersQuery(websiteId, { refetchInterval });
-
-  const count = useMemo(() => {
-    if (websiteId) {
-      return data?.visitors || 0;
-    }
-
-    return value !== undefined ? value : 0;
-  }, [data, value, websiteId]);
+  const count = (websiteId ? data?.visitors : value) || 0;
 
   if (count === 0) {
     return null;
   }
 
-  const content = (
-    <StatusLight variant="success">
-      <Text size="sm" weight="medium">
-        {count} {t(labels.online)}
-      </Text>
-    </StatusLight>
+  return (
+    <OnlineIndicator
+      count={count}
+      href={allowLink ? `/websites/${websiteId}/realtime` : undefined}
+    />
   );
-
-  if (!allowLink) {
-    return content;
-  }
-
-  return <Link href={`/websites/${websiteId}/realtime`}>{content}</Link>;
 }

@@ -171,9 +171,23 @@
   padding: calc(var(--spacing) * 1);
 }
 
-.bars {
-  display: grid;
-  gap: calc(var(--spacing) * 6);
+/* Quadros da L4.3: a barra de 1294 px, a de 342 no celular e a cápsula do indicador. */
+.metricsBar {
+  width: calc(var(--spacing) * 323.5);
+}
+
+.metricsBarPhone {
+  width: calc(var(--spacing) * 85.5);
+}
+
+.online {
+  display: flex;
+  width: max-content;
+  padding: var(--spacing);
+}
+
+.onlinePhone {
+  width: max-content;
 }
 
 /* Quadros da L2.2: as ordens a cada 62 px, na altura do cabeçalho, a tabela de 849 px e o cartão de 416 px. */

@@ -391,6 +391,7 @@
     "untitled": "Untitled",
     "upgrade": "Upgrade",
     "update": "Update",
+    "updating": "Updating",
     "url": "URL",
     "user": "User",
     "username": "Username",
@@ -460,7 +461,9 @@
     "deny": "Deny",
     "sign-out-everywhere": "Sign out of all devices",
     "try-again": "Try again",
-    "loading": "Loading"
+    "loading": "Loading",
+    "vs-previous-period": "vs. previous period",
+    "vs-previous-year": "vs. previous year"
   },
   "message": {
     "action-confirmation": "Type {confirmation} in the box below to confirm.",

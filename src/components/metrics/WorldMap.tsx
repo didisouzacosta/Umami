@@ -60,6 +60,7 @@ export function WorldMap({ websiteId, data, className, ...props }: WorldMapProps
       <LoadingPanel
         data={rows}
         isLoading={!data && query.isLoading}
+        isFetching={!data && query.isFetching}
         error={!data && query.error}
         skeleton={<MapSkeleton />}
       >

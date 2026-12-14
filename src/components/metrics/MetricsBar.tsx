@@ -1,5 +1,6 @@
 import { Grid, type GridProps } from '@umami/react-zen';
 import { createContext, type ReactNode, useContext } from 'react';
+import { RefreshCard } from '@/components/common/RefreshCard';
 import styles from './MetricsBar.module.css';
 
 const FLUID_COLUMNS = 'repeat(auto-fit, minmax(160px, 1fr))';
@@ -28,11 +29,13 @@ export function MetricsBar({
 
     return (
       <div className={styles.bar}>
-        <Grid columns={columns} className={`${styles.joined} ${fill}`} {...props}>
-          <MetricsBarJoinedContext.Provider value={true}>
-            {children}
-          </MetricsBarJoinedContext.Provider>
-        </Grid>
+        <RefreshCard>
+          <Grid columns={columns} className={`${styles.joined} ${fill}`} {...props}>
+            <MetricsBarJoinedContext.Provider value={true}>
+              {children}
+            </MetricsBarJoinedContext.Provider>
+          </Grid>
+        </RefreshCard>
       </div>
     );
   }

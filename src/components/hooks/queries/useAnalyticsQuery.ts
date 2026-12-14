@@ -1,4 +1,5 @@
 import { type AnalyticsParameters, serializeAnalyticsQuery } from '@/lib/analytics-query';
+import type { keepPreviousOf } from '@/lib/keep-previous';
 import type { ReactQueryOptions } from '@/lib/types';
 import { useApi } from '../useApi';
 import { useDateParameters } from '../useDateParameters';
@@ -10,6 +11,8 @@ export function useAnalyticsQuery<T>(
   path: string,
   params: AnalyticsParameters & Record<string, any>,
   options?: ReactQueryOptions<T>,
+  /** Quando os dados anteriores ficam na tela durante a nova busca, a partir da chave. */
+  getPlaceholder?: (key: Record<string, unknown>) => ReturnType<typeof keepPreviousOf>,
 ) {
   const { get, useQuery } = useApi();
   const { startAt, endAt, timezone, unit } = useDateParameters();
@@ -28,10 +31,13 @@ export function useAnalyticsQuery<T>(
     ...(startDate != null && { startDate: toUtc(startDate) }),
     ...(endDate != null && { endDate: toUtc(endDate) }),
   });
+  const key: Record<string, unknown> = { websiteId: params.websiteId, ...query, modified };
+
   return useQuery<T>({
-    queryKey: [`websites:${path}`, { websiteId: params.websiteId, ...query, modified }],
+    queryKey: [`websites:${path}`, key],
     queryFn: () => get(`/websites/${params.websiteId}/${path}`, query),
     enabled: !!params.websiteId,
+    placeholderData: getPlaceholder?.(key),
     ...options,
   });
 }

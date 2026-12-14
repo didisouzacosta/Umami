@@ -1,4 +1,3 @@
-import { keepPreviousData } from '@tanstack/react-query';
 import type { ReactQueryOptions } from '@/lib/types';
 import { useApi } from '../useApi';
 import { useDateParameters } from '../useDateParameters';
@@ -40,7 +39,6 @@ export function useRevenueChartQuery(
         ...filters,
       }),
     enabled: !!(websiteId && currency),
-    placeholderData: keepPreviousData,
     ...options,
   });
 }

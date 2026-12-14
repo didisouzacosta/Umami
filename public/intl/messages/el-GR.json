@@ -391,6 +391,7 @@
     "untitled": "Χωρίς τίτλο",
     "upgrade": "Αναβάθμιση",
     "update": "Ενημέρωση",
+    "updating": "Γίνεται ενημέρωση",
     "url": "URL",
     "user": "Χρήστης",
     "username": "Όνομα χρήστη",
@@ -460,7 +461,9 @@
     "deny": "Απόρριψη",
     "sign-out-everywhere": "Αποσύνδεση από όλες τις συσκευές",
     "try-again": "Δοκιμάστε ξανά",
-    "loading": "Φόρτωση"
+    "loading": "Φόρτωση",
+    "vs-previous-period": "έναντι προηγούμενης περιόδου",
+    "vs-previous-year": "έναντι προηγούμενου έτους"
   },
   "message": {
     "action-confirmation": "Πληκτρολογήστε {confirmation} στο παρακάτω πεδίο για επιβεβαίωση.",

@@ -391,6 +391,7 @@
     "untitled": "Sans titre",
     "upgrade": "Mettre à niveau",
     "update": "Modifier",
+    "updating": "Actualisation",
     "url": "URL",
     "user": "Utilisateur",
     "username": "Nom d'utilisateur",
@@ -460,7 +461,9 @@
     "deny": "Refuser",
     "sign-out-everywhere": "Se déconnecter de tous les appareils",
     "try-again": "Réessayer",
-    "loading": "Chargement"
+    "loading": "Chargement",
+    "vs-previous-period": "vs période précédente",
+    "vs-previous-year": "vs année précédente"
   },
   "message": {
     "action-confirmation": "Taper {confirmation} ci-dessous pour confirmer.",

@@ -391,6 +391,7 @@
     "untitled": "Sense títol",
     "upgrade": "Actualitza",
     "update": "Actualitzar",
+    "updating": "S'està actualitzant",
     "url": "URL",
     "user": "Usuari",
     "username": "Nom d'usuari",
@@ -460,7 +461,9 @@
     "deny": "Denega",
     "sign-out-everywhere": "Tanca la sessió a tots els dispositius",
     "try-again": "Torna-ho a provar",
-    "loading": "S'està carregant"
+    "loading": "S'està carregant",
+    "vs-previous-period": "vs. període anterior",
+    "vs-previous-year": "vs. any anterior"
   },
   "message": {
     "action-confirmation": "Escrigui {confirmation} al cuadre inferior per confirmar.",

@@ -391,6 +391,7 @@
     "untitled": "無題",
     "upgrade": "アップグレード",
     "update": "更新",
+    "updating": "更新中",
     "url": "URL",
     "user": "ユーザー",
     "username": "ユーザー名",
@@ -460,7 +461,9 @@
     "deny": "拒否",
     "sign-out-everywhere": "すべてのデバイスからサインアウト",
     "try-again": "再試行",
-    "loading": "読み込み中"
+    "loading": "読み込み中",
+    "vs-previous-period": "前期比",
+    "vs-previous-year": "前年比"
   },
   "message": {
     "action-confirmation": "承認する場合は、下のフォームに「{confirmation}」と入力してください。",

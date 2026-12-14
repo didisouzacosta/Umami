@@ -1,9 +1,10 @@
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { MetricsSkeleton } from '@/components/ds/Skeleton';
-import { useDateRange, useMessages, useTimezone } from '@/components/hooks';
+import { useDateRange, useMessages } from '@/components/hooks';
 import { useWebsiteStatsQuery } from '@/components/hooks/queries/useWebsiteStatsQuery';
 import { MetricCard } from '@/components/metrics/MetricCard';
 import { MetricsBar } from '@/components/metrics/MetricsBar';
+import { useMetricsComparison } from '@/components/metrics/useMetricsComparison';
 import { formatLongNumber, formatShortTime } from '@/lib/format';
 
 interface WebsiteMetric {
@@ -23,13 +24,14 @@ export function WebsiteMetricsBar({
   showChange?: boolean;
   compareMode?: boolean;
 }) {
-  const { timezone } = useTimezone();
-  const { isAllTime, dateCompare, hasComparison } = useDateRange({ timezone });
+  const { dateCompare } = useDateRange();
   const { t, labels, getErrorMessage } = useMessages();
-  const { data, isLoading, isFetching, error } = useWebsiteStatsQuery({
+  const compare = compareMode ? dateCompare?.compare : undefined;
+  const { data, isLoading, isFetching, isPlaceholderData, error } = useWebsiteStatsQuery({
     websiteId,
-    compare: compareMode ? dateCompare?.compare : undefined,
+    compare,
   });
+  const { showChange, changeLabel } = useMetricsComparison({ compare, isPlaceholderData });
 
   const { pageviews, visitors, visits, bounces, totaltime, comparison } = data || {};
 
@@ -80,7 +82,7 @@ export function WebsiteMetricsBar({
       isLoading={isLoading}
       isFetching={isFetching}
       error={getErrorMessage(error)}
-      skeleton={<MetricsSkeleton count={5} change={!isAllTime && hasComparison} />}
+      skeleton={<MetricsSkeleton count={5} change={showChange} />}
     >
       <MetricsBar>
         {metrics?.map(({ label, value, prev, change, formatValue, reverseColors }) => {
@@ -93,7 +95,8 @@ export function WebsiteMetricsBar({
               change={change}
               formatValue={formatValue}
               reverseColors={reverseColors}
-              showChange={!isAllTime && hasComparison}
+              showChange={showChange}
+              changeLabel={changeLabel}
             />
           );
         })}
