@@ -1,0 +1,133 @@
+/* Chips de filtro (E0.6.7), conforme a L4.2. */
+
+/* No celular, as ações ficam na linha de baixo, à direita. */
+.bar {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+}
+
+/* Os textos do chip medem o limite pela largura da lista (`cqi`). */
+.chips {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  container-type: inline-size;
+  list-style: none;
+}
+
+.chips > li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  align-self: flex-end;
+  gap: var(--spacing);
+}
+
+@media (min-width: 768px) {
+  .bar {
+    flex-direction: row;
+    gap: calc(var(--spacing) * 4);
+  }
+
+  .actions {
+    align-self: flex-start;
+  }
+
+  /* Centraliza a primeira linha de chips (28 px) com os botões (32 px). */
+  .chips {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+  box-sizing: border-box;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  height: calc(var(--spacing) * 7);
+  padding-inline: calc(var(--spacing) * 3) var(--spacing);
+  border: 1px solid var(--zen-primary);
+  border-radius: calc(var(--spacing) * 3.5);
+  background-color: var(--ds-accent-subtle);
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+.chip > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Quem encolhe é o valor; nome e operador só param num teto, para sempre sobrar espaço para ele. */
+.label {
+  flex-shrink: 0;
+  max-width: 45cqi;
+}
+
+.operator {
+  flex-shrink: 0;
+  max-width: 30cqi;
+  text-transform: lowercase;
+}
+
+.value {
+  min-width: 0;
+  max-width: calc(var(--spacing) * 125);
+  color: var(--ds-accent-text);
+  font-weight: 600;
+}
+
+.remove {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 5);
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: calc(var(--spacing) * 2.5);
+  background-color: transparent;
+  color: var(--ds-accent-text);
+  cursor: pointer;
+  transition: background-color var(--default-transition-duration);
+}
+
+/* O toque pega a altura toda do chip. */
+.remove::after {
+  position: absolute;
+  inset: calc(var(--spacing) * -1);
+  content: "";
+}
+
+.remove:hover {
+  background-color: color-mix(in srgb, var(--zen-primary) 12%, transparent);
+}
+
+.remove:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}
+
+.remove svg {
+  width: calc(var(--spacing) * 3.5);
+  height: calc(var(--spacing) * 3.5);
+  stroke-width: 2.5;
+}
