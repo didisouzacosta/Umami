@@ -379,6 +379,30 @@ const COMPONENTS = {
     width: 494,
     height: 56,
   },
+  'grafico-principal': {
+    dir: 'l4-componentes-analytics',
+    image: 'l4-1-paleta-graficos',
+    x: 73,
+    y: 451,
+    width: 1294,
+    height: 454,
+  },
+  comparacao: {
+    dir: 'l4-componentes-analytics',
+    image: 'l4-1-paleta-graficos',
+    x: 757,
+    y: 1075,
+    width: 610,
+    height: 276,
+  },
+  'estados-do-grafico': {
+    dir: 'l4-componentes-analytics',
+    image: 'l4-1-paleta-graficos',
+    x: 73,
+    y: 1880,
+    width: 854,
+    height: 300,
+  },
 };
 // Cada componente do bloco, para achar o pior.
 const CELLS = ':scope > * > :not(form), :scope form > *';
@@ -468,6 +492,7 @@ async function compareComponents(browser, theme, scale) {
   });
   await context.addInitScript(value => {
     localStorage.setItem('umami.theme', JSON.stringify(value));
+    localStorage.setItem('umami.locale', JSON.stringify('pt-BR'));
   }, theme);
 
   const page = await context.newPage();

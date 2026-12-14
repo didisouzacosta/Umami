@@ -49,7 +49,17 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
     desenha pega a cor com `getChartColor(theme, índice)` (`src/lib/colors.ts`);
   - da 13ª série em diante a cor é `border-strong`, o cinza de "Outros" na rosca;
   - o tooltip é o `src/components/charts/ChartTooltip.tsx`. O mapa e o tráfego semanal passam a usá-lo nas tarefas deles;
-  - o gráfico principal, a rosca e as barras horizontais ainda têm a forma antiga: só a paleta mudou.
+  - a rosca e as barras horizontais ainda têm a forma antiga: só a paleta mudou.
+- **No código (E0.6.2, UMR-154):**
+  - a forma das barras, da grade e dos eixos está em `src/components/charts/BarChart.tsx`, e vale para todos os gráficos
+    de barras do app;
+  - o cabeçalho (legenda à esquerda, controles à direita) é do `src/components/charts/Chart.tsx`; a legenda é o
+    `src/components/metrics/Legend.tsx`, com um botão por série. A partir da quarta linha ela rola dentro dela;
+  - a série escondida é guardada pelo nome: continua escondida quando o tema, a unidade ou os dados mudam;
+  - a linha do período anterior vem de `getCompareStyle` (`src/lib/charts.ts`), e o movimento de `getAnimationOptions`;
+  - a unidade é o `src/components/input/UnitFilter.tsx`, com as opções de `getUnitConfig`;
+  - carregando e vazio mantêm o cabeçalho e entram no lugar das barras (`placeholder`);
+  - o estado "recarregando" fica para a E0.6.4 (UMR-156).
 
 ## L4.2 · Período e filtros
 
