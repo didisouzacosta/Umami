@@ -86,7 +86,7 @@ Diagnóstico do visual atual (E0.1.1, `UMR-69`, medido em 2026-12-10 na `develop
 | CSS Modules | Usados em métricas, gráficos, modais e relatórios (jornadas, heatmap, performance). | **15** `.module.css`, com **21** hex em 3 deles (`Heatmap`, `ChartAnnotationMarkers`, `Badge`) | `src/**/*.module.css` | M7, M10 |
 | Estilo inline | `style={{…}}` no JSX, ao lado das props do zen. | **278** ocorrências em **116** arquivos | `src/**/*.tsx` | M8 |
 | Hex em `.tsx` | Cores soltas: `theme-color`, `mask-icon` e `TileColor` no layout; `OTHER_COLOR` (`#a0a0a0`) nos eventos; `#fff` no logo; `#8601B0` e `#f15bb5` no gráfico de visualizações. | **11** ocorrências em **4** arquivos | `src/app/layout.tsx`, `src/app/(main)/websites/[websiteId]/events/BoardEventProperties.tsx`, `src/components/svg/LogoWhite.tsx`, `src/components/metrics/PageviewsChart.tsx` | M9 |
-| Gráficos | Chart.js 4 (`chart.js` `^4.6.1`, `chartjs-adapter-date-fns`), aliasado para um stub no build da Cloudflare; mapa com `react-simple-maps`. Cores fixas em hex: `THEME_COLORS` (claro/escuro: primary `#2680eb`, texto, linha, preenchimento) e `CHART_COLORS` (12 cores), derivadas em `getThemeColors` com `colord`. O primary dos gráficos (`#2680eb`) não é o accent do tema (azul-500). | Chart.js importado em **2** arquivos; `THEME_COLORS`/`CHART_COLORS` em **12** arquivos; **20** hex em `constants.ts` | `src/components/charts/Chart.tsx`, `src/components/metrics/Legend.tsx`, `src/lib/constants.ts:245`, `src/lib/colors.ts`, `cloudflare/stubs/chart.js` | M11 |
+| Gráficos | Chart.js 4 (`chart.js` `^4.6.1`, `chartjs-adapter-date-fns`), aliasado para um stub no build da Cloudflare; mapa com `react-simple-maps` (trocado pelo `DotMap` na E0.6.9). Cores fixas em hex: `THEME_COLORS` (claro/escuro: primary `#2680eb`, texto, linha, preenchimento) e `CHART_COLORS` (12 cores), derivadas em `getThemeColors` com `colord`. O primary dos gráficos (`#2680eb`) não é o accent do tema (azul-500). | Chart.js importado em **2** arquivos; `THEME_COLORS`/`CHART_COLORS` em **12** arquivos; **20** hex em `constants.ts` | `src/components/charts/Chart.tsx`, `src/components/metrics/Legend.tsx`, `src/lib/constants.ts:245`, `src/lib/colors.ts`, `cloudflare/stubs/chart.js` | M11 |
 | Fontes | Inter pelo `next/font/google` (subset `latin`, `display: swap`, variável `--font-inter`): baixada no build e servida pelo próprio app, sem chamada ao Google em tempo de execução. Mono = pilha do sistema (`--zen-font-family-mono`). | 1 família | `src/app/layout.tsx:14` | — |
 | Ícones | lucide-react `^1.74.0`. O app reexporta só os que usa em `src/components/icons.ts`; no Worker, `lucide-react` é aliasado para `cloudflare/stubs/lucide-react.js` (ícones do app + do zen), regenerado por `node cloudflare/stubs/generate-lucide-react.mjs`. Há ainda 45 componentes SVG próprios (logos, bandeiras etc.). | **90** ícones em `icons.ts`, usado em **153** arquivos; **11** arquivos importam `lucide-react` direto; **121** ícones no stub | `src/components/icons.ts`, `cloudflare/stubs/lucide-react.js`, `next.config.ts:276`, `src/components/svg/` | M12 |
 | Responsivo | Breakpoints do zen: `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536 px. `useMobile` (`src/components/hooks/useMobile.ts`) trata `base`/`sm`/`md` como celular. Abaixo de `lg`, o `App` troca o `SideNav` pelo `MobileNav`. | `useMobile` em **38** arquivos; props responsivas (`{ base: … }`) em **29** | `node_modules/@umami/react-zen/dist/index.mjs` (`breakpoints`), `src/app/(main)/App.tsx:82` | M13 |
@@ -402,6 +402,8 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   lado dele e as outras viram campos com o rótulo sobre o valor (`splitCardColumns`, em `src/lib/table-cards.ts`).
   Sem `displayMode`, **toda tabela vira cartões no celular**; passe `"table"` só quando houver motivo. A ordenação
   aparece uma vez, acima dos cartões: os quadros não a mostram, mas sem ela o celular perderia a função.
+- **Métrica sozinha (E0.4.5):** na `MetricsBar`, a métrica que sobra sozinha na última linha ocupa a linha toda, pela
+  largura da própria barra (container query). Ao desenhar uma tela, prefira um número par de métricas.
 - **Lista com busca (E0.4.2):** `DataGrid`. Busca de 280 px (largura toda no celular), ações e a troca de visão
   (`ViewToggle`) à direita. Abre em tabela no computador, em cartões no tablet e só em cartões no celular
   (`getDisplayMode`); a escolha da pessoa vale nos dois primeiros. A tabela e a paginação ficam numa caixa com borda,
@@ -447,6 +449,39 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   `thin` é a de 2 px. Com `prefers-reduced-motion`, pulsa em vez de correr.
 - **Modais montados à mão (E0.5.3):** os que ainda usam o `Modal` e o `Dialog` do zen ganham só a moldura e o fundo, em
   `src/app/modals.css`, até passarem para o `components/ds/Modal`.
+- **Menu (E0.5.2):** `MenuTrigger` + `Menu` do zen, sem `Popover` em volta (o zen o ignora), com `icon` e `label` no
+  `MenuItem`. Painel de 200 a 320 px, raio 10, recuo 4; item de 32 px, raio 6; nome longo quebra linha. Item destrutivo:
+  `data-variant='danger'`. O submenu abre a 4 px do painel, com o primeiro item na altura do que o abre.
+- **Altura do menu (E0.5.2):** nenhum menu passa do espaço livre da tela, nem com `maxHeight` no `style`. Para um menu mais
+  baixo, use `--menu-max-height`, como o de idiomas.
+- **Tooltip (E0.5.2):** fundo `fg`, 12 px, raio 6, a 8 px do gatilho, sem seta. Ficam fora da regra o de Jornadas (com
+  seta) e o `bg-transparent` (tráfego semanal); o das anotações zera fundo e recuo no CSS Module dele.
+- **Popover (E0.5.2):** 320 px, raio 10, recuo 16, a 8 px do gatilho; `className='w-auto'` segue o conteúdo. Não passe
+  `sideOffset`: o zen já põe 4 px e o CSS soma os outros 4.
+- **Gaveta (E0.5.2):** `MobileMenuButton`, com 288 px ou 85% da tela, raio 18 à direita, título "Menu" e ×. O conteúdo rola
+  dentro dela; use `height: 100%`, não `100dvh`.
+- **Onde fica (E0.5.2):** menu, tooltip, popover e gaveta têm o visual em `src/app/menus.css`, por cima das peças do zen e
+  em `:where()`: perde para CSS Modules e `style`, menos a altura do menu, que usa `!important`.
+- **Barras (E0.6.2):** `BarChart`, em todos os gráficos de barras. Raio 4, até 56 px de largura. A série menor fica na
+  frente, em accent cheio; a maior fica atrás, a 40%.
+- **Eixos (E0.6.2):** grade só horizontal, tracejada 4/4, em `border`; rótulos 12/16 em `fg-subtle`, com 8 px de recuo e
+  32 px entre datas.
+- **Cabeçalho do gráfico (E0.6.2):** no `Chart`, a legenda à esquerda e `legendActions` à direita; quebra linha no celular.
+  Carregando e vazio entram no lugar das barras (`placeholder`), e o cabeçalho fica.
+- **Legenda (E0.6.2):** `Legend`, um botão de 28 px por série, com `aria-pressed`. Escondida: texto riscado e ponto a 40%.
+  A partir da quarta linha, rola dentro dela. A série escondida é guardada pelo nome, e por isso a troca de tema a mantém.
+- **Período anterior (E0.6.2):** `getCompareStyle`: curva suave de 2 px, tracejada 6/4, sem pontos, na cor da série
+  (visualizações a 50%). A legenda mostra o traço.
+- **Unidade do gráfico (E0.6.2):** `UnitFilter` e `getUnitConfig`: controle segmentado, da menor para a maior; some quando o
+  período não tem escolha.
+- **Notas no gráfico (E0.6.2):** ponto de 10 px com anel de 2 px em `accent-text`. Mais de uma nota no mesmo ponto vira
+  cápsula com a quantidade. A área de toque é de 24 px.
+- **Movimento dos gráficos (E0.6.2):** com `prefers-reduced-motion` (`getAnimationOptions`), nenhum gráfico anima, nem no
+  hover.
+- **Mapa (E0.6.9):** `WorldMap` busca os dados e o `DotMap` desenha: SVG de pontos na projeção Equal Earth, um `<path>` por
+  país. Tooltip no mouse e no toque (tocar fora fecha), legenda "Menos / Mais", skeleton, vazio, erro e um resumo para
+  leitor de tela. Sem arrastar e sem zoom. Os pontos ficam em `src/lib/world-map-data.ts`, gerado por `pnpm build:map`:
+  não edite à mão.
 - **Cabeçalho de página (E0.3.5):** com `inlineActions`, o `PageHeader` põe a ação na linha do título em qualquer
   largura, com o `label` (o "online" do site) acima dele. Vale para o site e para as listas com um botão só. Sem a
   prop, as ações descem para a linha de baixo no celular (Link, Pixel, Quadro e Equipes, que têm mais de uma).
