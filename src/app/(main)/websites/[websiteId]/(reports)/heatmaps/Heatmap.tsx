@@ -2,23 +2,21 @@
 import {
   Button,
   Column,
-  Dialog,
   Grid,
   Heading,
   Icon,
   ListItem,
   Loading,
-  Modal,
   Row,
   Select,
   Text,
 } from '@umami/react-zen';
 import { Laptop, Monitor, Smartphone, Tablet } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ControlledDialog } from '@/components/common/ControlledDialog';
 import { IconLabel } from '@/components/common/IconLabel';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
-import { useHeatmapQuery, useMobile } from '@/components/hooks';
+import { Modal } from '@/components/ds/Modal';
+import { useHeatmapQuery, useMessages, useMobile } from '@/components/hooks';
 import { ListCheck } from '@/components/icons';
 import { formatLongNumber } from '@/lib/format';
 import type { HeatmapMode, HeatmapPoint, HeatmapResult, HeatmapSnapshot } from '@/queries/sql';
@@ -60,6 +58,7 @@ interface HeatmapProps {
 
 export function Heatmap({ websiteId, urlPath, onUrlPathChange, mode, search }: HeatmapProps) {
   const { isPhone } = useMobile();
+  const { t, labels } = useMessages();
   const [isPagePickerOpen, setIsPagePickerOpen] = useState(false);
   const {
     data: pagesData,
@@ -182,39 +181,24 @@ export function Heatmap({ websiteId, urlPath, onUrlPathChange, mode, search }: H
             <EmptyState />
           )}
 
-          <ControlledDialog>
-            <Modal
-              isOpen={isPagePickerOpen}
-              onOpenChange={isOpen => setIsPagePickerOpen(isOpen)}
-              placement="fullscreen"
-            >
-              <Dialog
-                title="Pages"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  maxHeight: '100%',
-                  overflowY: 'auto',
-                  padding: '24px',
-                }}
-              >
-                {({ close }) => (
-                  <PageList
-                    pages={filteredPages}
-                    selected={urlPath}
-                    onSelect={nextUrlPath => {
-                      onUrlPathChange(nextUrlPath);
-                      setIsPagePickerOpen(false);
-                      close();
-                    }}
-                    mode={mode}
-                    hasSearch={Boolean(search)}
-                    showHeading={false}
-                  />
-                )}
-              </Dialog>
-            </Modal>
-          </ControlledDialog>
+          <Modal
+            title={t(labels.pages)}
+            size="full"
+            isOpen={isPagePickerOpen}
+            onOpenChange={setIsPagePickerOpen}
+          >
+            <PageList
+              pages={filteredPages}
+              selected={urlPath}
+              onSelect={nextUrlPath => {
+                onUrlPathChange(nextUrlPath);
+                setIsPagePickerOpen(false);
+              }}
+              mode={mode}
+              hasSearch={Boolean(search)}
+              showHeading={false}
+            />
+          </Modal>
         </Column>
       ) : (
         <Grid columns="320px 12px 1fr" minHeight="900px" className={styles.layoutGrid}>

@@ -1,5 +1,10 @@
 import { describe, expect, test } from 'vitest';
-import { allowShareFilter, excludeShareFilterParam, getShareTheme } from './share';
+import {
+  allowShareFilter,
+  canViewSharedSession,
+  excludeShareFilterParam,
+  getShareTheme,
+} from './share';
 
 describe('allowShareFilter', () => {
   test('returns true when parameters are missing', () => {
@@ -11,6 +16,24 @@ describe('allowShareFilter', () => {
     expect(allowShareFilter({ allowFilter: true } as any)).toBe(true);
     expect(allowShareFilter({} as any)).toBe(true);
     expect(allowShareFilter({ allowFilter: false } as any)).toBe(false);
+  });
+});
+
+describe('canViewSharedSession', () => {
+  test('fora de um compartilhamento, a sessão sempre abre', () => {
+    expect(canViewSharedSession()).toBe(true);
+    expect(canViewSharedSession(null)).toBe(true);
+  });
+
+  test('só abre quando a seção Sessões está liberada', () => {
+    expect(canViewSharedSession({ overview: true, sessions: true } as any)).toBe(true);
+    expect(canViewSharedSession({ overview: true, sessions: false } as any)).toBe(false);
+    expect(canViewSharedSession({ overview: true } as any)).toBe(false);
+  });
+
+  test('compartilhamento antigo, sem seções, continua abrindo', () => {
+    expect(canViewSharedSession({} as any)).toBe(true);
+    expect(canViewSharedSession({ allowFilter: false, theme: 'dark' } as any)).toBe(true);
   });
 });
 

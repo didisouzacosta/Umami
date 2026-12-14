@@ -1,9 +1,10 @@
 'use client';
 import { useQueryClient } from '@tanstack/react-query';
-import { ConfirmationForm } from '@/components/common/ConfirmationForm';
+import { Button } from '@umami/react-zen';
+import { IconLabel } from '@/components/common/IconLabel';
+import { Confirmation, ConfirmationForm } from '@/components/ds/Confirmation';
 import { useDeleteQuery, useMessages } from '@/components/hooks';
 import { Trash } from '@/components/icons';
-import { DialogButton } from '@/components/input/DialogButton';
 
 const invalidationKeys = [
   ['sessions:stats'],
@@ -48,13 +49,14 @@ export function SessionDeleteButton({
   };
 
   return (
-    <DialogButton
-      aria-label={t(labels.delete)}
-      data-test="button-delete-session"
-      icon={<Trash />}
+    <Confirmation
+      isDanger
       title={t(labels.confirm)}
-      variant="quiet"
-      size="P"
+      trigger={
+        <Button variant="quiet" aria-label={t(labels.delete)} data-test="button-delete-session">
+          <IconLabel icon={<Trash />} />
+        </Button>
+      }
     >
       {({ close }) => (
         <ConfirmationForm
@@ -64,9 +66,9 @@ export function SessionDeleteButton({
           onConfirm={handleConfirm.bind(null, close)}
           onClose={close}
           buttonLabel={t(labels.delete)}
-          buttonVariant="danger"
+          loadingLabel={t(labels.deleting)}
         />
       )}
-    </DialogButton>
+    </Confirmation>
   );
 }

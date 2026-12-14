@@ -1,15 +1,7 @@
 'use client';
-import {
-  Button,
-  Column,
-  Icon,
-  Row,
-  Tab,
-  TabList,
-  TabPanel,
-  Tabs,
-  TextField,
-} from '@umami/react-zen';
+import { Column, Row, Tab, TabList, TabPanel, Tabs, TextField } from '@umami/react-zen';
+import { Avatar } from '@/components/common/Avatar';
+import { LoadingPanel } from '@/components/common/LoadingPanel';
 import {
   useConfig,
   useMessages,
@@ -17,12 +9,9 @@ import {
   useNavigation,
   useWebsiteSessionQuery,
 } from '@/components/hooks';
-import { X } from '@/components/icons';
-import { Avatar } from '@/components/common/Avatar';
-import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { SessionActivity } from './SessionActivity';
-import { SessionDeleteButton } from './SessionDeleteButton';
 import { SessionData } from './SessionData';
+import { SessionDeleteButton } from './SessionDeleteButton';
 import { SessionInfo } from './SessionInfo';
 import { SessionReplaysDataTable } from './SessionReplaysDataTable';
 import { SessionStats } from './SessionStats';
@@ -58,25 +47,14 @@ export function SessionProfile({
     >
       {data && (
         <Column gap width="100%" minWidth="0" position="relative">
-          {onClose && (
+          {onClose && showDeleteButton && (
             // Overlaid in the corner so the actions don't push the profile down.
             <Row
               justifyContent="flex-end"
               gap="1"
               style={{ position: 'absolute', top: 0, right: 0, zIndex: 1 }}
             >
-              {showDeleteButton && (
-                <SessionDeleteButton
-                  websiteId={websiteId}
-                  sessionId={sessionId}
-                  onSave={onClose}
-                />
-              )}
-              <Button onPress={onClose} variant="quiet">
-                <Icon>
-                  <X />
-                </Icon>
-              </Button>
+              <SessionDeleteButton websiteId={websiteId} sessionId={sessionId} onSave={onClose} />
             </Row>
           )}
           <Column gap="6" width="100%" minWidth="0">

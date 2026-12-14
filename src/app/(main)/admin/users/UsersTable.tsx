@@ -1,11 +1,11 @@
-import { DataColumn, Icon, MenuItem, Modal, Row, Text } from '@umami/react-zen';
+import { DataColumn, Icon, MenuItem, Row, Text } from '@umami/react-zen';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Badge } from '@/components/common/Badge';
-import { ControlledDialog } from '@/components/common/ControlledDialog';
 import { DateDistance } from '@/components/common/DateDistance';
 import Link from '@/components/common/Link';
 import { SortableLabel } from '@/components/common/SortableLabel';
+import { Confirmation } from '@/components/ds/Confirmation';
 import { DataTable } from '@/components/ds/DataTable';
 import { useMessages } from '@/components/hooks';
 import { Edit, Trash } from '@/components/icons';
@@ -80,6 +80,7 @@ export function UsersTable({
                   </MenuItem>
                   <MenuItem
                     id="delete"
+                    data-variant="danger"
                     onAction={() => setDeleteUser(row)}
                     data-test="link-button-delete"
                   >
@@ -96,17 +97,20 @@ export function UsersTable({
           </DataColumn>
         )}
       </DataTable>
-      <ControlledDialog>
-        <Modal isOpen={!!deleteUser}>
-          <UserDeleteForm
-            userId={deleteUser?.id}
-            username={deleteUser?.username}
-            onClose={() => {
-              setDeleteUser(null);
-            }}
-          />
-        </Modal>
-      </ControlledDialog>
+      <Confirmation
+        isDanger
+        title={t(labels.deleteUser)}
+        isOpen={!!deleteUser}
+        onOpenChange={open => !open && setDeleteUser(null)}
+      >
+        <UserDeleteForm
+          userId={deleteUser?.id}
+          username={deleteUser?.username}
+          onClose={() => {
+            setDeleteUser(null);
+          }}
+        />
+      </Confirmation>
     </>
   );
 }

@@ -1,0 +1,53 @@
+/* Confirmação (E0.5.4), conforme a L3.2. A moldura é a do Modal, sem × e sem linha de cabeçalho. */
+
+.icon {
+  display: grid;
+  width: calc(var(--spacing) * 10);
+  height: calc(var(--spacing) * 10);
+  margin-block-end: calc(var(--spacing) * 4);
+  place-items: center;
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-status-error-bg);
+  color: var(--zen-status-error);
+}
+
+/* 2,25 no desenho de 24 dá o traço de 1,5 px do layout no ícone de 16 px. */
+.icon svg {
+  stroke-width: 2.25;
+}
+
+.message {
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+  overflow-wrap: anywhere;
+}
+
+/* O alerta de erro vem entre o título e a descrição. */
+.form > [data-slot="alert"] {
+  margin-block-start: calc(var(--spacing) * 2);
+}
+
+/* 16 da descrição: 12 do espaço do formulário e 4 daqui. */
+.field {
+  margin-block-start: var(--spacing);
+}
+
+/*
+ * A barra corre na divisa, a 16 da descrição e 14 dos botões: o rodapé cresce 8 px enquanto envia,
+ * devagar para o botão não pular.
+ */
+.form [data-slot="modal-footer"] {
+  transition: padding-block-start 150ms ease-out;
+}
+
+.form [data-slot="modal-footer"]:has(> .sending) {
+  padding-block-start: calc(var(--spacing) * 5);
+}
+
+.sending {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: var(--spacing);
+}

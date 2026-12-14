@@ -330,6 +330,10 @@ const COMPONENTS = {
   'painel-inferior': { ...L3_MODAL, x: 73, y: 3267, width: 375, height: 321 },
   'painel-inferior-na-tela': { ...L3_MODAL, x: 73, y: 3637, width: 375, height: 640 },
   'modal-tela-cheia': { ...L3_MODAL, x: 871, y: 3637, width: 375, height: 640 },
+  confirmacao: { ...L3_MODAL, x: 73, y: 1873, width: 1248, height: 312 },
+  'confirmacao-enviando': { ...L3_MODAL, x: 73, y: 2847, width: 400, height: 242 },
+  'confirmacao-no-celular': { ...L3_MODAL, x: 472, y: 3343, width: 375, height: 246 },
+  'confirmacao-na-tela': { ...L3_MODAL, x: 472, y: 3637, width: 375, height: 640 },
   // Do modal de filtros, só o cabeçalho e o rodapé: o conteúdo é da E0.6.
   'modal-cabecalho': { ...L4_FILTERS, x: 320, y: 1925, darkY: 1917, width: 800, height: 64 },
   'modal-rodape': { ...L4_FILTERS, x: 320, y: 2470, darkY: 2462, width: 800, height: 76 },
