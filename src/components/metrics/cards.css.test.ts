@@ -113,6 +113,32 @@ describe('cartão de métrica', () => {
   });
 });
 
+describe('última métrica sozinha na linha', () => {
+  const css = stripCssComments(readSource(FILES.bar));
+  // Cada coluna tem 160 px no mínimo, e a grade passa 1 px da barra.
+  const MIN = 160;
+
+  it.each([2, 3, 4, 5, 6])('com %i colunas, ocupa a linha toda', columns => {
+    const query = `@container (${MIN * columns - 1}px <= width < ${MIN * (columns + 1) - 1}px)`;
+    const start = css.indexOf(query);
+    expect(start).toBeGreaterThan(-1);
+    const [rule] = parseCssRules(css.slice(start + query.length + 2));
+    expect(rule).toEqual({
+      selector: `.fluid > :last-child:nth-child(${columns}n + 1)`,
+      declarations: { 'grid-column': '1 / -1' },
+    });
+  });
+
+  it('vale também para a barra de 2 colunas fixas, até a largura em que todas cabem', () => {
+    expect(css).toContain('@media (width < 80rem) {\n  .pairs');
+    expect(bar('.pairs > :last-child:nth-child(odd)')).toEqual({ 'grid-column': '1 / -1' });
+  });
+
+  it('mede a própria barra, e não a janela', () => {
+    expect(bar('.bar')).toMatchObject({ 'container-type': 'inline-size' });
+  });
+});
+
 describe('variação', () => {
   it('a mesma forma do selo: 20 px, cápsula e 12 px SemiBold', () => {
     expect(change('.change')).toMatchObject({
