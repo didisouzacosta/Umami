@@ -39,8 +39,9 @@ posicionamento, o espaçamento e o alinhamento. Um quadro bonito fora do grid n�
   - **Fixa:** raio da escala que não muda com o tamanho (botões, campos, cartões).
   - **Cápsula:** raio igual à metade da altura (999), para selos, chips e avatares.
   - **Cantos contínuos:** todo raio usa curva contínua (squircle), não o arco circular. No FigCraft é
-    `cornerSmoothing` 0,6, a suavização do iOS. No código, `corner-shape: squircle` (ou `superellipse()`) como
-    melhoria progressiva sobre o `border-radius`: quem não tem suporte vê o canto comum, sem dependência nova.
+    `cornerSmoothing` 0,6, a suavização do iOS. No código, `corner-shape: var(--ds-corner-shape)` (`superellipse(1.1)`, a
+    mais próxima do FigCraft na medição da E0.3.1; o `squircle` puro sai quadrado demais) como melhoria progressiva
+    sobre o `border-radius`: quem não tem suporte vê o canto comum, sem dependência nova.
   - O anel de foco (sombra com espalhamento) segue o raio do elemento por fora, concêntrico por construção.
 - **Recuo interno mínimo em tudo** (pedido de 2026-12-11): nenhum conteúdo encosta na borda, no fundo ou no anel de
   foco do elemento que o contém. Todo elemento com fundo, borda, hover com fundo ou anel de foco tem recuo de pelo menos
@@ -344,6 +345,27 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
 
   O helper `src/test/design-tokens.ts` lê o `tokens.json` pelo `process.cwd()`, então o vitest roda da raiz do repositório.
 - **Como mudar um token:** mude no FigCraft, exporte de novo o `tokens.json` (`variable.export`) e ajuste o `theme.css` ou o `constants.ts` até os testes passarem.
+
+## Componentes base no código (E0.3)
+
+- **`src/app/controls.css`:** o visual da L1 por cima dos controles do zen, num arquivo só, carregado em `layout.tsx`
+  depois do `theme.css`. As telas antigas recebem os controles novos sem mudar de código. Componente próprio
+  (`src/components/ds/`) só onde o zen não cobre.
+- **Especificidade zero:** toda regra fica dentro de `:where()`. Vence os utilitários do zen (que estão em camadas) e
+  perde para os CSS Modules e para o `style`. Como tudo empata, a **ordem** decide: base, hover, pressionado, foco,
+  desabilitado, carregando. Atenção: um utilitário do Tailwind no `className` de um botão (`px-2`, `bg-…`) perde para
+  este arquivo; use `style` ou CSS Module.
+- **Seletor do botão:** `:is(button, a)[data-variant][data-size]`, menos os itens do segmentado
+  (`data-slot="toggle-group-item"`). O `data-slot` não serve para achar o botão: ele muda quando o botão abre um modal
+  ou um menu.
+- **Botão (E0.3.1):** rótulo com peso 600; botão sem `variant` igual ao `outline`. O "zero" da L1 (link de texto) é a
+  variante `link` do zen: o `zero` do zen é só um embrulho sem estilo, usado em menus e ícones, e fica como está.
+- **Galeria:** `http://localhost:3000/galeria`, com os componentes em todos os estados, na mesma grade dos quadros da L1
+  (era da E0.7, foi adiantada). O arquivo é `src/app/galeria/page.dev.tsx`, e a extensão `dev.tsx` só é rota no
+  `next dev` (`src/lib/page-extensions.ts`): a galeria não existe no build de produção.
+- **Comparação:** `node scripts/visual-compare.mjs --suite componentes` confere a galeria com os quadros, nos dois
+  temas. O resultado mostra também o pior componente de cada quadro, porque o fundo vazio esconde a diferença de um só.
+- **Testes:** `src/app/controls.test.ts` lê o CSS e cobra a especificidade zero, os tokens e os estados.
 
 ## O que a E0 precisa fechar aqui
 

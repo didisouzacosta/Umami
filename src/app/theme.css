@@ -185,6 +185,8 @@
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
   --ds-radius-card: 0.625rem;
+  /* Curva contínua: a mais próxima da suavização 0,6 do FigCraft. Sem suporte, fica o canto comum. */
+  --ds-corner-shape: superellipse(1.1);
 
   /* Movimento: hovers e transições do Tailwind */
   --default-transition-duration: 150ms;
