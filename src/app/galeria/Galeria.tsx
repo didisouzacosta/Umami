@@ -25,6 +25,14 @@ import {
 } from './indicadores';
 import { AbasSection, LinhaDeListaSection, ListaSection, RotuloEValorSection } from './listas';
 import {
+  DicasEPopoverSection,
+  GavetaSection,
+  IconesDeMenuSection,
+  ItensDeMenuSection,
+  MenusNaTelaSection,
+  MenusSection,
+} from './menus';
+import {
   BarraDeProgressoSection,
   ModalAbertoSection,
   ModalCabecalhoSection,
@@ -215,6 +223,24 @@ export function Galeria() {
       </Section>
       <Section id="toast-na-tela" title="Toast na tela">
         <ToastNaTelaSection />
+      </Section>
+      <Section id="itens-de-menu" title="Itens de menu">
+        <ItensDeMenuSection />
+      </Section>
+      <Section id="menus" title="Menus">
+        <MenusSection />
+      </Section>
+      <Section id="tooltip-e-popover" title="Tooltip e popover">
+        <DicasEPopoverSection />
+      </Section>
+      <Section id="gaveta" title="Gaveta">
+        <GavetaSection />
+      </Section>
+      <Section id="icones-de-menu" title="Ícones de menu">
+        <IconesDeMenuSection />
+      </Section>
+      <Section id="menus-na-tela" title="Menus, tooltip, popover e gaveta na tela">
+        <MenusNaTelaSection />
       </Section>
       <Section id="paleta-dos-graficos" title="Paleta dos gráficos">
         <PaletaSection />

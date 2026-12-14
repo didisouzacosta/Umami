@@ -6,9 +6,6 @@ import {
   MenuSection,
   MenuSeparator,
   MenuTrigger,
-  Popover,
-  Row,
-  Text,
 } from '@umami/react-zen';
 import { Fragment } from 'react';
 import { useLoginQuery, useMessages, useNavigation } from '@/components/hooks';
@@ -39,6 +36,7 @@ export function ProfileButton() {
       path: '/logout',
       icon: <LogOut />,
       separator: true,
+      variant: 'danger',
     },
   ].filter(n => n);
 
@@ -49,26 +47,25 @@ export function ProfileButton() {
           <UserCircle />
         </Icon>
       </Button>
-      <Popover side="bottom" align="end">
-        <Menu>
-          <MenuSection title={user.username}>
-            <MenuSeparator />
-            {items.map(({ id, path, label, icon, separator }) => {
-              return (
-                <Fragment key={id}>
-                  {separator && <MenuSeparator />}
-                  <MenuItem id={id} onAction={() => router.push(path)}>
-                    <Row alignItems="center" gap>
-                      <Icon>{icon}</Icon>
-                      <Text>{label}</Text>
-                    </Row>
-                  </MenuItem>
-                </Fragment>
-              );
-            })}
-          </MenuSection>
-        </Menu>
-      </Popover>
+      <Menu>
+        <MenuSection title={user.username}>
+          <MenuSeparator />
+          {items.map(({ id, path, label, icon, separator, variant }) => {
+            return (
+              <Fragment key={id}>
+                {separator && <MenuSeparator />}
+                <MenuItem
+                  id={id}
+                  icon={icon}
+                  label={label}
+                  data-variant={variant}
+                  onAction={() => router.push(path)}
+                />
+              </Fragment>
+            );
+          })}
+        </MenuSection>
+      </Menu>
     </MenuTrigger>
   );
 }

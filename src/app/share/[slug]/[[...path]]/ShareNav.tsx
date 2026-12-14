@@ -152,7 +152,7 @@ export function ShareNav({
       paddingY="3"
       width={isMobile ? '100%' : collapsed ? '60px' : '240px'}
       maxHeight="100dvh"
-      height="100dvh"
+      height={isMobile ? '100%' : '100dvh'}
       border={isMobile ? undefined : 'right'}
     >
       <Row

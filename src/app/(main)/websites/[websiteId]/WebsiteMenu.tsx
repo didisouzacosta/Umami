@@ -1,13 +1,4 @@
-import {
-  Button,
-  Icon,
-  Menu,
-  MenuItem,
-  MenuSeparator,
-  MenuTrigger,
-  Popover,
-  Text,
-} from '@umami/react-zen';
+import { Button, Icon, Menu, MenuItem, MenuSeparator, MenuTrigger } from '@umami/react-zen';
 import { Fragment } from 'react';
 import { useMessages, useNavigation } from '@/components/hooks';
 import { Edit, MoreHorizontal, Share } from '@/components/icons';
@@ -36,21 +27,16 @@ export function WebsiteMenu({ websiteId }: { websiteId: string }) {
           <MoreHorizontal />
         </Icon>
       </Button>
-      <Popover side="bottom">
-        <Menu>
-          {menuItems.map(({ id, label, icon, seperator }, index) => {
-            return (
-              <Fragment key={index}>
-                {seperator && <MenuSeparator />}
-                <MenuItem id={id} onAction={handleAction}>
-                  <Icon>{icon}</Icon>
-                  <Text>{label}</Text>
-                </MenuItem>
-              </Fragment>
-            );
-          })}
-        </Menu>
-      </Popover>
+      <Menu>
+        {menuItems.map(({ id, label, icon, seperator }, index) => {
+          return (
+            <Fragment key={index}>
+              {seperator && <MenuSeparator />}
+              <MenuItem id={id} icon={icon} label={label} onAction={handleAction} />
+            </Fragment>
+          );
+        })}
+      </Menu>
     </MenuTrigger>
   );
 }

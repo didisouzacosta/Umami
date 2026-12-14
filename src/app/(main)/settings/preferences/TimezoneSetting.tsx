@@ -30,7 +30,7 @@ export function TimezoneSetting() {
         onSearch={setSearch}
         onOpenChange={handleOpen}
         maxHeight={480}
-        buttonProps={{ style: { minWidth: '250px' } }}
+        buttonProps={{ style: { minWidth: 'min(calc(var(--spacing) * 62.5), 50vw)' } }}
       >
         {items.map((item: any) => (
           <ListItem key={item} id={item}>

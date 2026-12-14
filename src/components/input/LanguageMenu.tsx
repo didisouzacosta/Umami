@@ -1,4 +1,5 @@
 import { Menu, MenuItem, Text } from '@umami/react-zen';
+import type { CSSProperties } from 'react';
 import { useLocale } from '@/components/hooks';
 import { languages } from '@/lib/lang';
 
@@ -23,11 +24,11 @@ export function LanguageMenu({ onSelect }: LanguageMenuProps) {
     <Menu
       selectionMode="single"
       selectedKeys={new Set([locale])}
-      style={{ maxHeight: 300, overflow: 'auto' }}
+      style={{ '--menu-max-height': 'calc(var(--spacing) * 75)' } as CSSProperties}
     >
       {languageItems.map(({ value, label }) => (
         <MenuItem key={value} id={value} onAction={() => handleSelect(value)}>
-          <Text weight={value === locale ? 'bold' : undefined}>{label}</Text>
+          <Text>{label}</Text>
         </MenuItem>
       ))}
     </Menu>
