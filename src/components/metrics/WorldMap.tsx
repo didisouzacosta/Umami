@@ -69,14 +69,14 @@ export function WorldMap({ websiteId, data, className, ...props }: WorldMapProps
           active={active}
           onActiveChange={setActive}
         />
+        {active && (
+          <ChartTooltip
+            title={getName(active)}
+            value={getVisitors(values[active])}
+            color="var(--zen-primary)"
+          />
+        )}
       </LoadingPanel>
-      {active && (
-        <ChartTooltip
-          title={getName(active)}
-          value={getVisitors(values[active])}
-          color="var(--zen-primary)"
-        />
-      )}
     </Column>
   );
 }

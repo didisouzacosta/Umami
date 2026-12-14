@@ -24,12 +24,7 @@ import {
   TagSection,
 } from './indicadores';
 import { AbasSection, LinhaDeListaSection, ListaSection, RotuloEValorSection } from './listas';
-import {
-  MapaAoVivoSection,
-  MapaCarregandoSection,
-  MapaCompactoSection,
-  MapaSection,
-} from './mapa';
+import { MapaAoVivoSection, MapaCarregandoSection, MapaCompactoSection, MapaSection } from './mapa';
 import {
   BarraDeProgressoSection,
   ModalAbertoSection,
