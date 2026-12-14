@@ -34,6 +34,7 @@ function styleOf(variant: string, state?: string) {
   return Object.assign(
     {},
     ...rules
+      .filter(({ selector }) => selector.includes(':is(button, a)'))
       .filter(({ selector }) => selector.includes(`[data-variant="${variant}"]`))
       .filter(({ selector }) => STATES.every(item => selector.includes(item) === (item === state)))
       .map(({ declarations }) => declarations),
@@ -167,7 +168,7 @@ describe('botão', () => {
 
   // Os itens do segmentado também têm data-variant e data-size.
   it('não pega os itens do segmentado', () => {
-    for (const { selector } of rules.filter(rule => rule.selector.includes('[data-variant'))) {
+    for (const { selector } of rules.filter(rule => rule.selector.includes(':is(button, a)'))) {
       expect(selector).toContain(':not([data-slot="toggle-group-item"])');
     }
   });
@@ -427,5 +428,91 @@ describe('segmentado', () => {
 
   it('foco: anel de 2 px em accent, sem folga, que o padding do grupo não corta', () => {
     expect(exact(`${ITEM}:focus-visible`)['box-shadow']).toBe('0 0 0 2px var(--zen-focus-ring)');
+  });
+});
+
+describe('selo', () => {
+  const BADGE = '[data-slot="badge"]';
+
+  it('20 px, cápsula, 12 px com peso 600', () => {
+    expect(exact(BADGE)).toMatchObject({
+      height: 'calc(var(--spacing) * 5)',
+      'font-size': 'var(--ds-text-caption)',
+      'font-weight': '600',
+    });
+  });
+
+  it('neutro em subtle com fg-muted; accent em accent-subtle com accent-text', () => {
+    expect(exact(`${BADGE}:is([data-variant="default"], [data-variant="outline"])`)).toMatchObject({
+      'border-color': 'transparent',
+      'background-color': 'var(--zen-interactive-bg)',
+      color: 'var(--zen-fg-muted)',
+    });
+    expect(exact(`${BADGE}[data-variant="primary"]`)).toMatchObject({
+      'background-color': 'var(--ds-accent-subtle)',
+      color: 'var(--ds-accent-text)',
+    });
+  });
+});
+
+describe('tag', () => {
+  const TAG = '[data-slot="tag"]';
+  const PLAIN = `${TAG}:not(.bg-primary)`;
+
+  it('24 px, raio 6, surface com borda', () => {
+    expect(exact(TAG)).toMatchObject({
+      height: 'calc(var(--spacing) * 6)',
+      'border-radius': 'var(--radius-md)',
+      'font-size': 'var(--ds-text-caption)',
+    });
+    expect(exact(PLAIN)).toMatchObject({
+      'background-color': 'var(--zen-surface)',
+      'border-color': 'var(--zen-border)',
+    });
+  });
+
+  it('remover com 16 px e ícone de 14 px', () => {
+    const REMOVE = '[data-slot="tag-remove"]';
+    expect(exact(REMOVE)).toMatchObject({
+      width: 'calc(var(--spacing) * 4)',
+      height: 'calc(var(--spacing) * 4)',
+    });
+    expect(exact(`${REMOVE} svg`)).toMatchObject({
+      width: 'calc(var(--spacing) * 3.5)',
+      height: 'calc(var(--spacing) * 3.5)',
+    });
+  });
+
+  it('só a removível reage ao mouse', () => {
+    expect(exact(`${PLAIN}:hover`)).toEqual({});
+    expect(exact(`${PLAIN}:has(> [data-slot="tag-remove"]):hover`)['border-color']).toBe(
+      'var(--zen-border-strong)',
+    );
+  });
+});
+
+describe('luz de status', () => {
+  const DOT = '.w-3.h-3 > .w-2.h-2';
+
+  it.each(['success', 'warning', 'error', 'info'])('%s: halo de 2 px no fundo do tom', tone => {
+    expect(exact(`${DOT}.bg-status-${tone}`)['box-shadow']).toBe(
+      `0 0 0 2px var(--zen-status-${tone}-bg)`,
+    );
+  });
+
+  it('inativa em fg-subtle, sem halo', () => {
+    expect(exact(`${DOT}.bg-neutral-400`)).toEqual({ 'background-color': 'var(--ds-fg-subtle)' });
+  });
+
+  // O zen não marca o StatusLight com data-slot: se ele mudar estas classes, o halo some.
+  it('o zen ainda usa as classes do seletor', () => {
+    const zen = readFileSync(
+      join(process.cwd(), 'node_modules/@umami/react-zen/dist/index.mjs'),
+      'utf8',
+    );
+
+    expect(zen).toContain('className: "relative w-3 h-3"');
+    expect(zen).toContain('cn("w-2 h-2", variantColors[variant])');
+    expect(zen).toContain('inactive: "bg-neutral-400"');
   });
 });

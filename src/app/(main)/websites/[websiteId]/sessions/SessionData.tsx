@@ -19,9 +19,7 @@ export function SessionData({ websiteId, sessionId }: { websiteId: string; sessi
               <Label>{row.dataKey}</Label>
               <Row alignItems="center" gap>
                 <Text>{getDisplayValue(row)}</Text>
-                <Badge variant="gray" dot={false}>
-                  {DATA_TYPES[row.dataType]}
-                </Badge>
+                <Badge variant="gray">{DATA_TYPES[row.dataType]}</Badge>
               </Row>
             </Column>
           );

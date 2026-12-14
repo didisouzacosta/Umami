@@ -74,3 +74,5 @@ Quadros exportados da página **Componentes** do `design/umami-redesign.figcraft
   Inativo (`fg-subtle`, sem halo) · Info.
 - **Avatar:** Redondo (pessoa) e Quadrado (site, raios 8 · 6 · 4) em 32 · 24 · 20 px. Fundo `accent-subtle`,
   iniciais em `accent-text` SemiBold, 12 px no 32 e 11 px nos menores. Propriedade: Iniciais.
+- **No código (E0.3.4):** selo, tag e luz de status em `src/app/controls.css`; avatar em `src/components/ds/Avatar.tsx`.
+  O selo de variação fica para a E0.4 e o chip de filtro para a E0.6.

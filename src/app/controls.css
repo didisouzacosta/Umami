@@ -489,3 +489,99 @@
 :where([data-slot="toggle-group-item"]:focus-visible) {
   box-shadow: 0 0 0 2px var(--zen-focus-ring);
 }
+
+/* ---- Selo ---- */
+
+/* A borda de 1 px do zen conta na largura. */
+:where([data-slot="badge"]) {
+  height: calc(var(--spacing) * 5);
+  padding: 0 calc(var(--spacing) * 2 - 1px);
+  font-size: var(--ds-text-caption);
+  font-weight: 600;
+  line-height: var(--ds-text-caption--line-height);
+}
+
+:where([data-slot="badge"]:is([data-variant="default"], [data-variant="outline"])) {
+  border-color: transparent;
+  background-color: var(--zen-interactive-bg);
+  color: var(--zen-fg-muted);
+}
+
+:where([data-slot="badge"][data-variant="primary"]) {
+  background-color: var(--ds-accent-subtle);
+  color: var(--ds-accent-text);
+}
+
+/* ---- Tag ---- */
+
+:where([data-slot="tag"]) {
+  height: calc(var(--spacing) * 6);
+  padding: 0 calc(var(--spacing) * 2);
+  border: 1px solid;
+  border-color: transparent;
+  border-radius: var(--radius-md);
+  corner-shape: var(--ds-corner-shape);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+}
+
+/* A `primary` do zen, usada na numeração dos passos do 2FA, mantém o fundo em accent. */
+:where([data-slot="tag"]:not(.bg-primary)) {
+  border-color: var(--zen-border);
+  background-color: var(--zen-surface);
+}
+
+:where([data-slot="tag"]:not(.bg-primary):has(> [data-slot="tag-remove"]):hover) {
+  border-color: var(--zen-border-strong);
+}
+
+:where([data-slot="tag-remove"]) {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  padding: 0;
+  border-radius: var(--radius-sm);
+  color: var(--zen-fg-muted);
+}
+
+:where([data-slot="tag-remove"] svg) {
+  width: calc(var(--spacing) * 3.5);
+  height: calc(var(--spacing) * 3.5);
+  stroke-width: 2.5;
+}
+
+:where([data-slot="tag"]:hover > [data-slot="tag-remove"]) {
+  background-color: var(--zen-interactive-bg);
+  color: var(--zen-fg);
+}
+
+:where([data-slot="tag"]:focus-visible, [data-slot="tag-remove"]:focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}
+
+/* ---- Luz de status ----
+ *
+ * O zen não marca o StatusLight com `data-slot`: o ponto é reconhecido pelas classes de tamanho e
+ * de tom. Cor livre (legenda de gráfico, visita) não tem halo.
+ */
+
+:where(.w-3.h-3 > .w-2.h-2.bg-status-success) {
+  box-shadow: 0 0 0 2px var(--zen-status-success-bg);
+}
+
+:where(.w-3.h-3 > .w-2.h-2.bg-status-warning) {
+  box-shadow: 0 0 0 2px var(--zen-status-warning-bg);
+}
+
+:where(.w-3.h-3 > .w-2.h-2.bg-status-error) {
+  box-shadow: 0 0 0 2px var(--zen-status-error-bg);
+}
+
+:where(.w-3.h-3 > .w-2.h-2.bg-status-info) {
+  box-shadow: 0 0 0 2px var(--zen-status-info-bg);
+}
+
+:where(.w-3.h-3 > .w-2.h-2.bg-neutral-400) {
+  background-color: var(--ds-fg-subtle);
+}
