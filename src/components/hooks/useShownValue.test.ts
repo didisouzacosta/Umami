@@ -22,3 +22,16 @@ it('com os dados anteriores na tela, devolve o valor deles até os novos chegare
   rerender({ value: 'yoy', isPlaceholderData: false });
   expect(result.current).toBe('yoy');
 });
+
+it('também guarda uma lista, como as linhas calculadas com o total do mesmo período', () => {
+  const old = [{ percent: 50 }];
+  const mixed = [{ percent: 355 }];
+  const next = [{ percent: 40 }];
+  const { result, rerender } = renderHook(({ rows, isStale }) => useShownValue(rows, isStale), {
+    initialProps: { rows: old, isStale: false },
+  });
+  rerender({ rows: mixed, isStale: true });
+  expect(result.current).toBe(old);
+  rerender({ rows: next, isStale: false });
+  expect(result.current).toBe(next);
+});

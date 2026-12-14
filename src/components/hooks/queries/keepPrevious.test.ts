@@ -42,6 +42,7 @@ vi.mock('../useTimezone', () => ({ useTimezone: () => ({ toUtc: (date: Date) => 
 const DATA = { data: 'anterior' };
 const NOW = new Date('2026-12-14T00:00:00Z');
 const MONTH = { startDate: NOW, endDate: NOW };
+const ADS = { websiteId: 'a', dimension: 'ad_group', ...MONTH } as const;
 
 beforeEach(() => {
   mocks.period = { startAt: 1000, endAt: 2000, timezone: 'UTC', unit: 'day' };
@@ -159,6 +160,16 @@ describe('outro assunto no mesmo site', () => {
       'outra coorte',
       () => useWebsiteCohortQuery('a', 'c1'),
       () => useWebsiteCohortQuery('a', 'c2'),
+    ],
+    [
+      'outra campanha do Google Ads',
+      () => useGoogleAdsQuery({ ...ADS, campaignId: '1' }),
+      () => useGoogleAdsQuery({ ...ADS, campaignId: '2' }),
+    ],
+    [
+      'outro grupo do Google Ads',
+      () => useGoogleAdsQuery({ ...ADS, adGroupId: '1' }),
+      () => useGoogleAdsQuery({ ...ADS, adGroupId: '2' }),
     ],
   ])('%s não mostra o anterior', (_, previous, next) => {
     expect(shown(previous, next)).toBeUndefined();

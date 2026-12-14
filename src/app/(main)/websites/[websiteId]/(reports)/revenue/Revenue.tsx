@@ -136,6 +136,7 @@ export function Revenue({ websiteId, startDate, endDate, unit }: RevenueProps) {
                         type="referrer"
                         title={t(labels.referrer)}
                         totalRevenue={Number(total.sum) || 0}
+                        isTotalPlaceholder={statsQuery.isPlaceholderData}
                         enabled={sourceTab === 'referrer'}
                       />
                     </TabPanel>
@@ -146,6 +147,7 @@ export function Revenue({ websiteId, startDate, endDate, unit }: RevenueProps) {
                         type="channel"
                         title={t(labels.channel)}
                         totalRevenue={Number(total.sum) || 0}
+                        isTotalPlaceholder={statsQuery.isPlaceholderData}
                         enabled={sourceTab === 'channel'}
                       />
                     </TabPanel>
@@ -168,6 +170,7 @@ export function Revenue({ websiteId, startDate, endDate, unit }: RevenueProps) {
                         type="country"
                         title={t(labels.country)}
                         totalRevenue={Number(total.sum) || 0}
+                        isTotalPlaceholder={statsQuery.isPlaceholderData}
                         enabled={locationTab === 'country'}
                       />
                     </TabPanel>
@@ -178,6 +181,7 @@ export function Revenue({ websiteId, startDate, endDate, unit }: RevenueProps) {
                         type="region"
                         title={t(labels.region)}
                         totalRevenue={Number(total.sum) || 0}
+                        isTotalPlaceholder={statsQuery.isPlaceholderData}
                         enabled={locationTab === 'region'}
                       />
                     </TabPanel>

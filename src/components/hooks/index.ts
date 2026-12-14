@@ -11,7 +11,6 @@ export * from './context/useWebsite';
 
 // Query hooks
 export * from './queries/useActiveUsersQuery';
-export * from './queries/useAdsConnectionsQuery';
 export * from './queries/useApiKeysQuery';
 export * from './queries/useAttributionQuery';
 export * from './queries/useBoardQuery';
@@ -26,7 +25,6 @@ export * from './queries/useEventDataPropertiesQuery';
 export * from './queries/useEventDataQuery';
 export * from './queries/useFunnelQuery';
 export * from './queries/useGoalQuery';
-export * from './queries/useGoogleAdsQuery';
 export * from './queries/useHeatmapQuery';
 export * from './queries/useJourneyQuery';
 export * from './queries/useLinkQuery';
@@ -55,9 +53,11 @@ export * from './queries/useRevenueChartQuery';
 export * from './queries/useRevenueMetricsQuery';
 export * from './queries/useRevenueSessionsQuery';
 export * from './queries/useRevenueStatsQuery';
+export * from './queries/useAdsConnectionsQuery';
+export * from './queries/useGoogleAdsQuery';
+export * from './queries/useSearchConsoleQuery';
 export * from './queries/useSavedDefinitionsQuery';
 export * from './queries/useSavedReplaysQuery';
-export * from './queries/useSearchConsoleQuery';
 export * from './queries/useSessionActivityQuery';
 export * from './queries/useSessionDataActivityStatsQuery';
 export * from './queries/useSessionDataPivotQuery';
