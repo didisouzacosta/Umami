@@ -1,4 +1,4 @@
-import { DataColumn, Row } from '@umami/react-zen';
+import { DataColumn, type DataTableProps, Row } from '@umami/react-zen';
 import { DataTable } from '@/components/ds/DataTable';
 import { useMessages } from '@/components/hooks';
 import { ROLES } from '@/lib/constants';
@@ -9,7 +9,8 @@ export function TeamMembersTable({
   data = [],
   teamId,
   allowEdit = false,
-}: {
+  ...props
+}: DataTableProps & {
   data: any[];
   teamId: string;
   allowEdit: boolean;
@@ -24,7 +25,7 @@ export function TeamMembersTable({
   };
 
   return (
-    <DataTable data={data}>
+    <DataTable {...props} data={data}>
       <DataColumn id="username" label={t(labels.username)}>
         {(row: any) => row?.user?.username}
       </DataColumn>

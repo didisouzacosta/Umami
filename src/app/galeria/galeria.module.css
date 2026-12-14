@@ -175,3 +175,28 @@
   display: grid;
   gap: calc(var(--spacing) * 6);
 }
+
+/* Quadros da L2.2: as ordens a cada 62 px, na altura do cabeçalho, a tabela de 849 px e o cartão de 416 px. */
+.sorts {
+  display: grid;
+  width: max-content;
+  height: calc(var(--spacing) * 9);
+  grid-template-columns: repeat(6, calc(var(--spacing) * 15.5));
+  align-items: center;
+  font-size: var(--ds-text-caption);
+  font-weight: 600;
+  line-height: var(--ds-text-caption--line-height);
+}
+
+.views {
+  display: flex;
+  gap: calc(var(--spacing) * 6);
+}
+
+.table {
+  width: calc(var(--spacing) * 212.25);
+}
+
+.rowCard {
+  width: calc(var(--spacing) * 104);
+}

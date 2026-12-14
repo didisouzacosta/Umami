@@ -51,6 +51,8 @@ cartão de métrica e abas têm variante de hover nos dois quadros.
   escolhido) e a ação principal à direita.
 - **Celular (375 px):** cada linha vira um cartão de linha (nome, ações e campos com rótulo 12 px `fg-muted` sobre o
   valor 13 px). Sem a troca de visão, porque no celular os cartões já são forçados.
+- **No código (E0.4.2):** `components/ds/DataTable.tsx`, `components/common/DataGrid.tsx`, `ViewToggle.tsx`,
+  `SortableLabel.tsx` e `Pager.tsx`. Nos cartões, a ordenação fica numa linha acima deles, para não perder a função.
 
 ## L2.3 · Abas, rótulo e valor, estados vazios e skeleton (aprovado)
 

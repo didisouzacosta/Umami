@@ -1,0 +1,8 @@
+.item {
+  width: calc(var(--spacing) * 7);
+  padding: 0;
+}
+
+.item:not([data-pressed]):hover {
+  background-color: var(--zen-interactive-bg-hover);
+}

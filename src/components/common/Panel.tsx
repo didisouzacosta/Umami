@@ -47,6 +47,7 @@ export function Panel({
       backgroundColor="surface"
       position="relative"
       gap="4"
+      data-slot="panel"
       {...props}
       className={[styles.panel, isFullscreen && styles.fullscreen, className]
         .filter(Boolean)

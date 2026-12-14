@@ -82,7 +82,7 @@ export function SessionPropertyChart({
                 <Empty />
               ) : isPhone ? (
                 <Column minWidth="0" width="100%">
-                  <DataTable data={activeTable} style={{ width: '100%' }}>
+                  <DataTable data={activeTable} style={{ width: '100%' }} displayMode="table">
                     <DataColumn id="label" label={propertyName} width="1fr" align="start">
                       {row => (
                         <Row overflow="hidden" minWidth="0" width="100%">

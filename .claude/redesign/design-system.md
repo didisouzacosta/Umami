@@ -394,8 +394,17 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   zen). O cabeçalho e as linhas usam as mesmas colunas (subgrid), e **nenhuma coluna fica menor que o próprio nome**: a
   `width` em px é o alvo, e o nome manda quando for maior (`src/lib/table-columns.ts`). Se ainda faltar espaço, a
   tabela rola por dentro do cartão.
-- **Cartões do celular (E0.3.5):** é o mesmo `DataTable`, com `displayMode="cards"`. Rótulo e valor dividem a largura da
-  tela, e um valor comprido quebra a linha em vez de ser cortado.
+- **Tabela (E0.4.2):** cabeçalho de 36 px, linhas de 44 px sem divisória, hover em `subtle`. O link da primeira coluna é o
+  texto forte da linha; os outros seguem a cor da célula, e o sublinhado só aparece no hover. Coluna sem nome é de
+  ação: botões de ícone de 32 px, com largura da coluna = 32 px por botão, mais os espaços, mais 16.
+- **Cartões (E0.4.2):** o mesmo `DataTable`, com `displayMode="cards"`. A primeira coluna é o título, as de ação ficam ao
+  lado dele e as outras viram campos com o rótulo sobre o valor (`splitCardColumns`, em `src/lib/table-cards.ts`).
+  Sem `displayMode`, **toda tabela vira cartões no celular**; passe `"table"` só quando houver motivo. A ordenação
+  aparece uma vez, acima dos cartões: os quadros não a mostram, mas sem ela o celular perderia a função.
+- **Lista com busca (E0.4.2):** `DataGrid`. Busca de 280 px (largura toda no celular), ações e a troca de visão
+  (`ViewToggle`) à direita. Abre em tabela no computador, em cartões no tablet e só em cartões no celular
+  (`getDisplayMode`); a escolha da pessoa vale nos dois primeiros. A tabela e a paginação ficam numa caixa com borda,
+  que some dentro de um `Panel`, para não haver caixa dentro de caixa.
 - **Cabeçalho de página (E0.3.5):** com `inlineActions`, o `PageHeader` põe a ação na linha do título em qualquer
   largura, com o `label` (o "online" do site) acima dele. Vale para o site e para as listas com um botão só. Sem a
   prop, as ações descem para a linha de baixo no celular (Link, Pixel, Quadro e Equipes, que têm mais de uma).

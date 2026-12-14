@@ -32,7 +32,7 @@ export function ErrorsPage({ websiteId }: { websiteId: string }) {
       </LoadingPanel>
       <Panel title={t('title')}>
         <ErrorFilters websiteId={websiteId} />
-        <DataGrid query={issues} allowSearch searchWidth={280} autoFocus={false}>
+        <DataGrid query={issues} allowSearch autoFocus={false}>
           {({ data }) => (
             <DataTable data={data}>
               <DataColumn id="title" label={t('issue')} width="2fr">
