@@ -7,24 +7,26 @@ x 80000 (escuro), y 72000 em diante:
 - **L9.2 · Detalhamento, jornadas e retenção** (UMR-125);
 - **L9.3 · UTM, receita e atribuição** (UMR-126);
 - **L9.4 · Desempenho e erros** (UMR-127);
-- **L9.5 · Replays, player e mapas de calor** (UMR-128);
+- **L9.5 · Mapas de calor** (UMR-128);
 - **L9.6 · Segmentos e coortes** (UMR-129).
 
 Os PNGs (escala 2) se chamam `l9-{1…6}-{estado}-{1440,768,375}-{claro,escuro}.png`. Cada estado existe nos três
 tamanhos, com exceção de: visões expandidas e "Nenhuma página" (só 1440), "Filtros dos erros" (só 375), "Ocorrência" e
 "Escolher página" (768 e 375). As decisões do grooming estão na UMR-89.
 
-Rotas, API, queries e estado na URL ficam iguais. Os quadros usam só sites, caminhos, erros e IDs de exemplo, e a página
-dentro do replay e do mapa de calor é um desenho, nunca uma captura real.
+Rotas, API, queries e estado na URL ficam iguais, com exceção do replay, que sai do produto. Os quadros usam só sites,
+caminhos, erros e IDs de exemplo, e a página dentro do mapa de calor é um desenho, nunca uma captura real.
 
 ## Mudanças de função aprovadas
 
 1. **Cartão do funil:** a barra e o percentual de cada etapa são sobre a primeira etapa. A perda entre etapas continua
    escrita. Hoje a barra e o número usam bases diferentes.
-2. **Ações sem permissão:** criar, editar e excluir metas, funis, segmentos e coortes, e salvar replay, somem para quem
-   não pode usar.
+2. **Ações sem permissão:** criar, editar e excluir metas, funis, segmentos e coortes somem para quem não pode usar.
 3. **Desempenho sem medição:** "Sem dados", sem selo. Hoje aparece 0 com "Bom". As tabelas usam a mesma unidade dos
    cartões (segundos ou milissegundos).
+4. **Sem replay (2026-12-14):** o dono decidiu remover o replay de sessão. Saíram a seção Replays (lista, salvos e
+   player), o item do menu, a aba do perfil da sessão (L8.5), a chave das configurações do site (L7.2) e "Ver replay" nos
+   erros. A remoção no código, na API e no banco é a UMI-43. Os mapas de calor continuam.
 
 ## Regras de todas as telas
 
@@ -34,7 +36,7 @@ dentro do replay e do mapa de calor é um desenho, nunca uma captura real.
   dentro. O botão de tela cheia continua.
 - **Dica do gráfico** só no hover, por isso só aparece nos quadros de 1440.
 - **Variação** só nos 5 cartões de Receita, porque só ali a API devolve o período anterior.
-- **Vazios que orientam:** metas, funis, segmentos e coortes têm o botão de criar. Replays, mapas, desempenho e erros dizem
+- **Vazios que orientam:** metas, funis, segmentos e coortes têm o botão de criar. Mapas, desempenho e erros dizem
   o que falta ligar e levam às configurações do site. O botão só aparece para quem pode usá-lo.
 - **Carregando** usa skeleton.
 
@@ -71,15 +73,6 @@ dentro do replay e do mapa de calor é um desenho, nunca uma captura real.
   tela inteira. O cartão "Problemas" sai, porque ali é sempre 1.
 - Sem excluir e sem ação em massa: não existem na API.
 
-## Replays e player (L9.5)
-
-- **Lista:** tabela em 1440, cartões em 768 (duas colunas) e em 375. "Duração mínima: 5 s" abre o modal com o valor.
-- **Player:** modal de até 1320 px, com os dados da sessão ao lado em 1440 e embaixo em 768. Em 375, tela inteira.
-- **Gravado em pé:** modal de 900 px, com a tela do celular centralizada.
-- **Controles:** a linha do tempo mostra os eventos (pontos) e os trechos parados (cinza). São os controles do
-  `rrweb-player`: na implementação, o ajuste é por CSS, e o texto "skip inactive" é traduzido por cima.
-- **Página própria** (`/replays/{id}`): o mesmo conteúdo num cartão, sem "Fechar".
-
 ## Mapas de calor (L9.5)
 
 - **1440:** lista de páginas à esquerda (320 px) e mapa à direita. **768 e 375:** um botão mostra a página escolhida e
@@ -97,16 +90,14 @@ dentro do replay e do mapa de calor é um desenho, nunca uma captura real.
 
 ## Componentes
 
-- **Ícones novos:** reticências (lucide `MoreHorizontal`, já usado no código) e pausar (desenhado para o player, que traz o
-  próprio ícone: não entra no stub do lucide).
-- **Aba:** sem fundo próprio. Antes aparecia como uma mancha nos modais do tema escuro. Vale para todas as telas; os PNGs
-  da L3 à L8 não foram refeitos por isso.
+- **Ícone novo:** reticências (lucide `MoreHorizontal`, já usado no código).
+- **Aba:** sem fundo próprio. Antes aparecia como uma mancha nos modais do tema escuro. Vale para todas as telas; parte
+  dos PNGs da L3 à L8 (768 e 375) não foi refeita por isso.
 
 ## Textos (para a implementação, pelo i18n)
 
 | Onde | Hoje | No layout |
 |---|---|---|
-| Menu, abas e player | "Reproduções", "Reprodução" | "Replays", "Replay", "Salvos" |
 | Coortes | "Cohorte" | "Coorte" |
 | UTM | "Fonte", "Médio", "UTM Campanha" etc. | "Origem", "Mídia", "Campanha", "Conteúdo", "Termo" |
 | Receita | siglas e nomes do i18n atual (`aov`, `arpu`) e "Cumulativo" | "Ticket médio", "Receita por sessão", "Acumulado", "Receita ao longo do tempo" |
@@ -119,9 +110,7 @@ dentro do replay e do mapa de calor é um desenho, nunca uma captura real.
 | Desempenho | "75th Percentile" e nomes em inglês (fixos) | "p75 · 75% das visitas", "Maior conteúdo visível", "Resposta à interação", "Mudança de layout", "Primeiro conteúdo visível", "Primeiro byte", "Amostra: N medições", "Sem dados" |
 | Desempenho sem medição | "Nenhum dado disponível" | "Ainda não há medições" e `data-performance="true"` |
 | Erros | "Ocorrências diárias de erros" | "Ocorrências por dia", "Pesquisar ocorrências", "Nenhum erro com esses filtros", "Limpar filtros" |
-| Duração mínima | "Reprodução Filtro (5s+)" | "Duração mínima: 5 s", "Mostra só os replays com essa duração ou mais. Use 0 para ver todos.", "Voltar para 5 segundos" |
-| Player | "skip inactive", "Replay unavailable." (fixos) | "Pular trechos parados", "Este replay não está disponível." |
-| Replays e mapas desligados | nada | "A gravação está desligada", "Os mapas de calor estão desligados" e o caminho para ligar |
+| Mapas desligados | nada | "Os mapas de calor estão desligados", "Ligue os mapas de calor nas configurações do site." |
 | Mapas de calor | "Clicks", "Scroll", "Pages", "Selected page", "Screen width", "N positions - N clicks" (fixos) | "Cliques", "Rolagem", "Páginas", "Largura da tela", "N posições · N cliques" |
 | Faixas de rolagem | "10% depth - 97% reached" (fixo) | "10% da página · 97% chegaram" |
 | Mapas sem dados | "No matching pages", "Choose a page…" e "No click data…" (fixos) | "Nenhuma página encontrada", "Escolha uma página", "Nenhum clique nesta página no período." |

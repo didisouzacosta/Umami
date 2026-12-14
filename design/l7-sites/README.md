@@ -35,9 +35,9 @@ versão Cloud (`WebsiteAddButton.tsx`). A implementação é da E3.1 (UMR-15). A
 - Página única, coluna de 768 px à esquerda, 24 px entre os cartões, sem abas e com a mesma URL. A sidebar é a do site,
   sem item ativo.
 - **Cabeçalho:** favicon, nome (leva ao painel do site) e domínio. O breadcrumb substitui o link "voltar".
-- **Ordem:** Dados do site, Código de rastreamento, Replays e mapas de calor, Compartilhar, Zona de perigo.
-- **Replays e mapas de calor:** uma chave para cada um, que grava na hora, como hoje. As opções só aparecem com a chave
-  ligada. O código do gravador (`recorder.js`) aparece uma vez só, porque vale para os dois. "Salvar" grava as opções.
+- **Ordem:** Dados do site, Código de rastreamento, Mapas de calor, Compartilhar, Zona de perigo.
+- **Mapas de calor:** a chave fica ao lado do título e grava na hora, como hoje. A amostragem e o código do gravador
+  (`recorder.js`) só aparecem com a chave ligada. "Salvar" grava as opções. O replay saiu em 2026-12-14 (código: UMI-43).
 - **Taxa de amostragem:** mostrada em porcentagem (15%). O valor gravado continua em fração (0,15).
 - **Compartilhar:** linhas com abrir, copiar, editar e excluir; em 375, cada link vira um cartão.
 - **Zona de perigo:** cartão próprio, com borda neutra. Redefinir e Excluir usam o botão de perigo. Transferir
@@ -67,10 +67,8 @@ versão Cloud (`WebsiteAddButton.tsx`). A implementação é da E3.1 (UMR-15). A
 | Onde | Hoje | No layout |
 |---|---|---|
 | Vazio da lista | sem texto próprio | "Adicione seu primeiro site" |
-| Nível de máscara | "strict", "moderate" | "Rigoroso", "Moderado" |
-| Duração máxima | "5 minutes" | "5 minutos" |
-| Amostragem | "Replay sample rate", "Heatmap sample rate" | "Taxa de amostragem", dentro do bloco de cada um |
-| Grupo e chave | "Reproduções" | "Replays" (igual à sidebar aprovada na L5) |
+| Amostragem | "Heatmap sample rate" | "Taxa de amostragem" |
+| Código do gravador | "Código de replay da sessão" | "Código dos mapas de calor", "Cole no <head> do site, junto com o código de rastreamento." |
 | Links de compartilhamento | sem descrição | "Quem tem o link e passa pelo Cloudflare Access vê as estatísticas, sem precisar de conta no Umami." |
 | Transferir desabilitado | sem explicação | Site pessoal: "Só quem é dono ou gerente de um time pode transferir o site." Site de time: "Só o dono do time pode transferir o site." |
 

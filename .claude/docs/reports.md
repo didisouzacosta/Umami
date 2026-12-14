@@ -33,6 +33,7 @@ API em `src/app/api/websites/[websiteId]/{breakdown,goals,funnels,journeys,reten
 - **Attribution:** modelo first-click ou last-click; tipo página ou evento; trocar o tipo limpa o passo; sem passo, mostra `Empty`.
 - **Revenue:** a moeda fica no localStorage (`CURRENCY_CONFIG`; padrão `DEFAULT_CURRENCY`, senão USD); o modo período/acumulado fica na URL (`?revenueChart=`).
 - **Performance e Errors:** dependem de `data-performance` / `data-errors` no script. Status de issue: unresolved, resolved, ignored (badge warning, good, gray); só muda com `canUpdate`. Errors não tem o filtro geral (usa os filtros próprios: status, versão, ambiente, navegador e caminho) e não entra em share.
+- **Replays (a remover):** em 2026-12-14 o dono decidiu tirar o replay por completo (UMI-43). Até lá as telas existem no código, mas não entram no redesign nem em tarefa nova. Os mapas de calor ficam: têm tabela e eventos próprios.
 - **Replays e Heatmaps:** dependem do `recorder.js` e do `replayConfig` do site (ligado nas configurações do site). **No fork, `/recorder.js` e `/api/record` estão atrás do Access**, então em produção essas telas ficam vazias. Para desenhar e testar, use dados locais.
 - **Segments e Cohorts:** sem filtro de período; tabela e modais de adicionar, editar e excluir.
 - Os painéis grandes (Breakdown, Journeys, Heatmaps) têm 900 px e tela cheia.
