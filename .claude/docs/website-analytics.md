@@ -21,7 +21,11 @@ Todas as telas ficam em `app/(main)/websites/[websiteId]/` e usam o layout `Webs
 
 - O estado vive na URL: `date`, `offset`, `unit`, `compare`, filtros por coluna (`path`, `referrer`…), `epf{n}`/`spf{n}`, `segment`, `cohort`, `match`, `excludeBounce`, `view`, `session`, `replay`, `page` e `search`. Links compartilhados e o botão voltar dependem disso. O período padrão é `24hour` (`DATE_RANGE_CONFIG`).
 - As setas de período somem em "All time" e no período customizado; avançar fica desabilitado quando o fim do período já passou de agora. "All time" só aparece se o site tem dados (`/daterange`).
+- As datas do período usam o fuso da preferência, como os gráficos, e não o do navegador (regras em `src/lib/period.ts`).
+- "Limpar tudo", na barra de filtros, tira só os filtros (campos, propriedades, segmento, coorte, correspondência e "Excluir rejeição") e volta à primeira página. Período, unidade, comparação e o resto da URL ficam.
+- "Excluir rejeição" tem chip próprio, removível, que sozinho já mostra a barra de filtros.
 - A variação (`ChangeLabel`) só aparece com comparação e fora de "All time". Algumas métricas invertem a cor (`reverseColors`, ex.: bounce).
+- Ao trocar período ou filtro, métricas e listas mantêm os números anteriores até os novos chegarem, com a barra de "atualizando"; o gráfico mostra o skeleton. Outro site, link ou pixel nunca mostra dados do anterior, e a busca que falha mostra o erro.
 - O filtro de bounce só existe no overview. Os filtros de propriedade de evento, só em `/events`.
 - O gráfico e a tabela de eventos mostram até 50 eventos. Os sufixos numéricos do nome da propriedade são preservados.
 - O modal da sessão abre por `?session=` e fecha com `router.replace` sem rolar a página. Clicar fora fecha.
