@@ -316,8 +316,14 @@ describe('theme.css: medidas', () => {
     expect(toMs(root()['--default-transition-duration'])).toBe(150);
   });
 
-  // Indicadores de carregamento do zen e do Tailwind: parados, parecem travados.
-  const SPINNERS = ['.zen-spinner-svg', '.zen-spinner-fill', '.zen-dot', '.animate-spin'];
+  // Indicadores de carregamento do zen, do Tailwind e a barra de progresso: parados, parecem travados.
+  const SPINNERS = [
+    '.zen-spinner-svg',
+    '.zen-spinner-fill',
+    '.zen-dot',
+    '.animate-spin',
+    '[data-progress]',
+  ];
 
   it('zera animações e transições com prefers-reduced-motion: reduce', () => {
     const media = css().match(
@@ -325,7 +331,9 @@ describe('theme.css: medidas', () => {
     );
     expect(media, 'bloco prefers-reduced-motion').not.toBeNull();
 
-    const rule = readRule(media?.[1] ?? '', [
+    // O formatador quebra a linha dentro do `:not()`.
+    const block = (media?.[1] ?? '').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')');
+    const rule = readRule(block, [
       `*${SPINNERS.map(s => `:not(${s})`).join('')}`,
       '*::before',
       '*::after',

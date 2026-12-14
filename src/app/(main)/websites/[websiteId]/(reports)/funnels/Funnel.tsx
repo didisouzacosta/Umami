@@ -81,8 +81,7 @@ export function Funnel({
               name={name}
               type={type}
               title={t(labels.funnel)}
-              width="700px"
-              height="600px"
+              size="G"
             >
               {({ close }) => <FunnelEditForm id={id} websiteId={websiteId} onClose={close} />}
             </SavedDefinitionEditButton>

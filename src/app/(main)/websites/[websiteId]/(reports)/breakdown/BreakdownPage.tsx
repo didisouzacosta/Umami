@@ -47,13 +47,7 @@ const FieldsButton = ({ value, onChange }) => {
   const { t, labels } = useMessages();
 
   return (
-    <DialogButton
-      icon={<ListCheck />}
-      label={t(labels.fields)}
-      width="400px"
-      minHeight="300px"
-      variant="outline"
-    >
+    <DialogButton icon={<ListCheck />} label={t(labels.fields)} size="P" variant="outline">
       {({ close }) => {
         return <FieldSelectForm selectedFields={value} onChange={onChange} onClose={close} />;
       }}

@@ -7,7 +7,7 @@ export function BoardShareButton({ boardId }: { boardId: string }) {
   const { t, labels } = useMessages();
 
   return (
-    <DialogButton icon={<Share />} label={t(labels.share)} title={null} width="900px">
+    <DialogButton icon={<Share />} label={t(labels.share)} size="G">
       <BoardShareDialog boardId={boardId} />
     </DialogButton>
   );

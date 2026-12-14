@@ -8,13 +8,7 @@ export function AnnotationsButton({ websiteId }: { websiteId: string }) {
   const { startAt, endAt } = useDateParameters();
 
   return (
-    <DialogButton
-      icon={<MessageSquareText />}
-      label={t(labels.notes)}
-      title={null}
-      variant="quiet"
-      width="800px"
-    >
+    <DialogButton icon={<MessageSquareText />} label={t(labels.notes)} variant="quiet" size="G">
       {({ close }) => (
         <AnnotationsModal websiteId={websiteId} range={{ startAt, endAt }} onClose={close} />
       )}
