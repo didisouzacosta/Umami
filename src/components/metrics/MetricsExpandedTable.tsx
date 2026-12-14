@@ -1,4 +1,4 @@
-import { Button, Column, DataColumn, Icon, Row, SearchField } from '@umami/react-zen';
+import { Column, DataColumn, Row, SearchField } from '@umami/react-zen';
 import { type ReactNode, useEffect, useState } from 'react';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { OverlayScrollArea } from '@/components/common/OverlayScrollArea';
@@ -6,7 +6,6 @@ import { Pager } from '@/components/common/Pager';
 import { DataTable } from '@/components/ds/DataTable';
 import { TableSkeleton } from '@/components/ds/Skeleton';
 import { useMessages, useMobile, useWebsiteExpandedMetricsQuery } from '@/components/hooks';
-import { X } from '@/components/icons';
 import { DownloadButton } from '@/components/input/DownloadButton';
 import { MetricLabel } from '@/components/metrics/MetricLabel';
 import { DEFAULT_PAGE_SIZE, SESSION_COLUMNS } from '@/lib/constants';
@@ -22,7 +21,6 @@ export interface MetricsExpandedTableProps {
   allowSearch?: boolean;
   allowDownload?: boolean;
   renderLabel?: (row: any, index: number) => ReactNode;
-  onClose?: () => void;
   children?: ReactNode;
 }
 
@@ -33,7 +31,6 @@ export function MetricsExpandedTable({
   params,
   allowSearch = true,
   allowDownload = true,
-  onClose,
   children,
 }: MetricsExpandedTableProps) {
   const [search, setSearch] = useState('');
@@ -70,13 +67,6 @@ export function MetricsExpandedTable({
         <Row justifyContent="flex-end" flexGrow={1} gap>
           {children}
           {allowDownload && <DownloadButton filename={type} data={data} />}
-          {onClose && (
-            <Button onPress={onClose} variant="quiet">
-              <Icon>
-                <X />
-              </Icon>
-            </Button>
-          )}
         </Row>
       </Row>
       <LoadingPanel

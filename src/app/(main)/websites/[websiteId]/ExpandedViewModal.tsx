@@ -1,7 +1,6 @@
-import { Dialog, Modal } from '@umami/react-zen';
 import { WebsiteExpandedView } from '@/app/(main)/websites/[websiteId]/WebsiteExpandedView';
-import { ControlledDialog } from '@/components/common/ControlledDialog';
-import { useMobile, useNavigation } from '@/components/hooks';
+import { Modal } from '@/components/ds/Modal';
+import { useMessages, useNavigation } from '@/components/hooks';
 import styles from './ExpandedViewModal.module.css';
 
 export function ExpandedViewModal({
@@ -16,43 +15,29 @@ export function ExpandedViewModal({
     query: { view },
     updateParams,
   } = useNavigation();
-  const { isMobile } = useMobile();
-
-  const handleClose = (close: () => void) => {
-    router.push(updateParams({ view: undefined }));
-    close();
-  };
+  const { t, labels } = useMessages();
+  const title = view && (view === 'fullPath' ? t(labels.url) : t(labels[view]));
 
   const handleOpenChange = (isOpen: boolean) => {
     if (!isOpen) {
-      router.push(updateParams({ view: undefined }));
+      router.push(updateParams({ view: undefined }), { scroll: false });
     }
   };
 
   return (
-    <ControlledDialog>
-      <Modal isOpen={!!view} onOpenChange={handleOpenChange}>
-        <Dialog
-          className={styles.dialog}
-          style={{
-            maxWidth: 1320,
-            width: '100vw',
-            height: isMobile ? '100dvh' : undefined,
-            maxHeight: isMobile ? undefined : 'calc(100dvh - 40px)',
-            overflow: 'hidden',
-          }}
-        >
-          {({ close }) => {
-            return (
-              <WebsiteExpandedView
-                websiteId={websiteId}
-                excludedIds={excludedIds}
-                onClose={() => handleClose(close)}
-              />
-            );
-          }}
-        </Dialog>
-      </Modal>
-    </ControlledDialog>
+    <Modal
+      title={title}
+      size="full"
+      isOpen={!!view}
+      onOpenChange={handleOpenChange}
+      bodyClassName={styles.body}
+    >
+      <WebsiteExpandedView
+        websiteId={websiteId}
+        view={view}
+        title={title}
+        excludedIds={excludedIds}
+      />
+    </Modal>
   );
 }

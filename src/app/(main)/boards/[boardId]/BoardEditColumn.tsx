@@ -1,18 +1,8 @@
-import {
-  Box,
-  Button,
-  Column,
-  Dialog,
-  Icon,
-  Modal,
-  Row,
-  Tooltip,
-  TooltipTrigger,
-} from '@umami/react-zen';
+import { Box, Button, Column, Icon, Row, Tooltip, TooltipTrigger } from '@umami/react-zen';
 import { useMemo, useState } from 'react';
-import { ControlledDialog } from '@/components/common/ControlledDialog';
 import { Empty } from '@/components/common/Empty';
 import { Panel } from '@/components/common/Panel';
+import { Modal } from '@/components/ds/Modal';
 import { useBoard, useMessages, useNavigation } from '@/components/hooks';
 import { Pencil, Plus, X } from '@/components/icons';
 import { getBoardEntity, getBoardType, getResolvedComponentEntity } from '@/lib/boards';
@@ -133,31 +123,22 @@ export function BoardEditColumn({
       {!isLoading && component && entityId && isUnavailable && (
         <Empty message="Selected item is no longer available." />
       )}
-      <ControlledDialog>
-        <Modal isOpen={showSelect} onOpenChange={setShowSelect}>
-          <Dialog
-            title={t(labels.selectComponent)}
-            style={{
-              width: '1200px',
-              maxWidth: 'calc(100vw - 40px)',
-              maxHeight: 'calc(100dvh - 40px)',
-              padding: '32px',
-            }}
-          >
-            {() => (
-              <BoardComponentSelect
-                teamId={teamId}
-                boardType={boardType}
-                boardEntityType={boardEntityType}
-                boardEntityId={boardEntityId}
-                initialConfig={component}
-                onSelect={handleSelect}
-                onClose={() => setShowSelect(false)}
-              />
-            )}
-          </Dialog>
-        </Modal>
-      </ControlledDialog>
+      <Modal
+        title={t(labels.selectComponent)}
+        size="full"
+        isOpen={showSelect}
+        onOpenChange={setShowSelect}
+      >
+        <BoardComponentSelect
+          teamId={teamId}
+          boardType={boardType}
+          boardEntityType={boardEntityType}
+          boardEntityId={boardEntityId}
+          initialConfig={component}
+          onSelect={handleSelect}
+          onClose={() => setShowSelect(false)}
+        />
+      </Modal>
     </Panel>
   );
 }

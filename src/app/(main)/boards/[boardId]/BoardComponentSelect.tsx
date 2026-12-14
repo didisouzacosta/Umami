@@ -1,5 +1,6 @@
 import { Button, Column, ListItem, Loading, Row, Select, Text, TextField } from '@umami/react-zen';
 import { useEffect, useMemo, useState } from 'react';
+import { ModalFooter } from '@/components/ds/Modal';
 import { useApi, useEventDataPropertiesQuery, useMessages } from '@/components/hooks';
 import { useModified } from '@/components/hooks/useModified';
 import { LinkSelect } from '@/components/input/LinkSelect';
@@ -22,6 +23,7 @@ import {
 } from '../boardComponentRegistry';
 import { resetEventPropertyValues } from '../eventPropertyConfig';
 import { BoardComponentRenderer } from './BoardComponentRenderer';
+import styles from './BoardComponentSelect.module.css';
 
 const COMPONENT_GROUP_ORDER: string[] = [
   'Traffic',
@@ -315,8 +317,8 @@ export function BoardComponentSelect({
 
   return (
     <Column gap="4">
-      <Row gap="6" style={{ height: 600 }}>
-        <Column gap="3" style={{ width: 280, flexShrink: 0, overflowY: 'auto' }}>
+      <div className={styles.columns}>
+        <Column gap="3" className={styles.properties}>
           <Text weight="bold">{t(labels.properties)}</Text>
 
           {needsWebsite && isOpenType && (
@@ -475,11 +477,11 @@ export function BoardComponentSelect({
           )}
         </Column>
 
-        <Column gap="3" height="100%" style={{ width: 280, flexShrink: 0, minWidth: 0 }}>
+        <Column gap="3">
           <Text weight="bold">Components</Text>
-          <Column border="left" paddingLeft="4" height="100%" style={{ minHeight: 0 }}>
+          <Column className={styles.content}>
             {hasSelectedEntity ? (
-              <Column gap="1" height="100%" style={{ overflowY: 'auto', minHeight: 0 }}>
+              <Column gap="1">
                 {groupedDefinitions.map(({ group, definitions }) => (
                   <Column key={group} gap="1" paddingBottom="2">
                     <Text size="sm" color="muted" weight="bold">
@@ -530,14 +532,9 @@ export function BoardComponentSelect({
           </Column>
         </Column>
 
-        <Column gap="3" flexGrow={1} height="100%" style={{ minWidth: 0 }}>
+        <Column gap="3">
           <Text weight="bold">Preview</Text>
-          <Column
-            border="left"
-            paddingLeft="4"
-            height="100%"
-            style={{ minWidth: 0, minHeight: 0, overflowY: 'auto' }}
-          >
+          <Column className={styles.content}>
             {hasSelectedEntity && previewConfig && (!needsWebsite || resolvedEntityId) ? (
               <BoardComponentRenderer
                 config={previewConfig}
@@ -558,16 +555,16 @@ export function BoardComponentSelect({
             )}
           </Column>
         </Column>
-      </Row>
+      </div>
 
-      <Row justifyContent="flex-end" gap="2" paddingTop="4">
+      <ModalFooter>
         <Button variant="quiet" onPress={onClose}>
           {t(labels.cancel)}
         </Button>
         <Button variant="primary" onPress={handleAdd} isDisabled={!canSave}>
           {t(labels.save)}
         </Button>
-      </Row>
+      </ModalFooter>
     </Column>
   );
 }

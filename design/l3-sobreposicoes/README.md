@@ -92,6 +92,14 @@ Todas são `raised`, com a sombra `shadow-overlay`.
   de cada largura em `lib/modal.ts`. A opção `fillPhone` abre qualquer tamanho na tela cheia da L4.2, com 16 de
   margem. Os modais ainda montados à mão ganham só a moldura, em `src/app/modals.css`. A confirmação fica para a
   UMR-150 e o estado de erro, para a UMR-151.
+- **No código (E0.5.6, UMR-152):**
+  - **Tela cheia** (`size="full"`): sessão, perfil da sessão, replay, visão expandida, funil e meta expandidos, páginas
+    do mapa de calor e o seletor de componente do quadro. O × é só o do cabeçalho.
+  - O seletor de componente é o único com botões: eles ficam no rodapé preso. No celular, as três colunas dele ficam uma
+    embaixo da outra.
+  - O replay de celular também abre em 1320, com o player no centro (antes, o modal encolhia para 900).
+  - **2FA:** configurar G, códigos de backup M e desativar P. O exigido e os códigos são obrigatórios: sem × e sem saída.
+    No opcional, Esc, × e clique fora fazem o mesmo que Cancelar.
 
 ## L3.3 · Menu, tooltip, popover e gaveta (aprovada)
 
