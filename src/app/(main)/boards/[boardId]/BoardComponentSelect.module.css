@@ -1,0 +1,45 @@
+/* Propriedades, componentes e prévia: cada coluna rola por dentro; no celular, uma embaixo da outra. */
+.columns {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+}
+
+.columns > * {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .columns {
+    flex: 1 1 calc(var(--spacing) * 100);
+    flex-direction: row;
+    min-height: 0;
+  }
+
+  .columns > * {
+    flex: 0 1 calc(var(--spacing) * 70);
+    min-height: 0;
+  }
+
+  .columns > :last-child {
+    flex: 1 1 calc(var(--spacing) * 80);
+  }
+
+  .properties,
+  .content {
+    overflow-y: auto;
+  }
+
+  /* Espaço para o anel de foco dos campos, que a rolagem cortaria. */
+  .properties {
+    margin-inline: calc(var(--spacing) * -1);
+    padding-inline: var(--spacing);
+  }
+
+  .content {
+    flex: 1 1 0;
+    min-height: 0;
+    padding-inline-start: calc(var(--spacing) * 4);
+    border-inline-start: 1px solid var(--zen-border);
+  }
+}

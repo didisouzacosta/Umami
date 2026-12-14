@@ -1,7 +1,7 @@
 'use client';
 import { Button, Column, Dialog, DialogTrigger, Icon, Popover, Row, Text } from '@umami/react-zen';
 import { Bookmark, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SessionInfo } from '@/app/(main)/websites/[websiteId]/sessions/SessionInfo';
 import { Avatar } from '@/components/common/Avatar';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
@@ -16,11 +16,8 @@ import {
 } from '@/components/hooks';
 import { type ReplaySource, useReplays } from '@/store/replays';
 import { touch } from '@/components/hooks/useModified';
-import { getReplayViewport } from '@/lib/replay';
 import { ReplayPlayer } from './ReplayPlayer';
 import { ReplaySaveForm } from './ReplaySaveForm';
-
-type ReplayOrientation = 'portrait' | 'landscape';
 
 export function ReplayPlayback({
   websiteId,
@@ -28,14 +25,13 @@ export function ReplayPlayback({
   showSessionInfo = true,
   replaySource,
   onClose,
-  onReplayStateChange,
 }: {
   websiteId: string;
   replayId: string;
   showSessionInfo?: boolean;
   replaySource?: ReplaySource;
+  /** Só no player dentro da lista da sessão: fecha o player, não o modal. */
   onClose?: () => void;
-  onReplayStateChange?: (orientation: ReplayOrientation | null) => void;
 }) {
   const { data: replay, isLoading, error } = useReplayQuery(websiteId, replayId);
   const { data: replaySaved } = useReplaySavedQuery(websiteId, replayId);
@@ -61,20 +57,8 @@ export function ReplayPlayback({
   const navigateToReplay = (id: string) => {
     router.push(updateParams({ replay: id }));
   };
-  const replayViewport = useMemo(() => getReplayViewport(replay?.events), [replay?.events]);
-  const replayOrientation: ReplayOrientation | null = replayViewport
-    ? replayViewport.height > replayViewport.width
-      ? 'portrait'
-      : 'landscape'
-    : replay
-      ? 'landscape'
-      : null;
 
   const saved = savedState?.replayId === replayId ? savedState.isSaved : (replaySaved?.isSaved ?? false);
-
-  useEffect(() => {
-    onReplayStateChange?.(replayOrientation);
-  }, [replayOrientation, onReplayStateChange]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -188,7 +172,7 @@ export function ReplayPlayback({
                   </DialogTrigger>
                 )}
                 {onClose && (
-                  <Button onPress={onClose} variant="quiet">
+                  <Button onPress={onClose} variant="quiet" aria-label={t(labels.close)}>
                     <Icon>
                       <X />
                     </Icon>

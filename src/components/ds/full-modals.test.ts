@@ -1,0 +1,126 @@
+// Modais de tela cheia e de 2FA sobre o `ds/Modal` (E0.5.6), conferidos contra a L3.2. Lê o código
+// das telas: o projeto não tem teste de interface.
+import { describe, expect, it } from 'vitest';
+import { parseCssRules, readSource, stripCssComments } from '@/test/css-rules';
+
+const SITE = 'src/app/(main)/websites/[websiteId]';
+const FULL = [
+  `${SITE}/sessions/SessionModal.tsx`,
+  `${SITE}/sessions/SessionProfileModal.tsx`,
+  `${SITE}/replays/ReplayModal.tsx`,
+  `${SITE}/ExpandedViewModal.tsx`,
+  `${SITE}/(reports)/funnels/FunnelExpandedView.tsx`,
+  `${SITE}/(reports)/goals/GoalExpandedView.tsx`,
+  `${SITE}/(reports)/heatmaps/Heatmap.tsx`,
+  'src/app/(main)/boards/[boardId]/BoardEditColumn.tsx',
+];
+const SETUP = 'src/components/modals/TwoFactorSetupModal.tsx';
+const SUCCESS = 'src/components/modals/TwoFactorSuccessModal.tsx';
+const DISABLE = 'src/components/modals/TwoFactorDisableModal.tsx';
+
+/** A tag de abertura do `Modal`, sem quebras de linha. Os `=>` não fecham a tag. */
+const modalTag = (path: string) =>
+  readSource(path)
+    .match(/<Modal\b(?:=>|[^>])*>/)?.[0]
+    .replace(/\s+/g, ' ') ?? '';
+
+const zenImports = (path: string) =>
+  [...readSource(path).matchAll(/import \{([^}]*)\} from '@umami\/react-zen'/g)].flatMap(
+    ([, names]) => names.split(',').map(name => name.trim()),
+  );
+
+describe('moldura', () => {
+  it('todos usam o Modal do design system, e nenhum o do zen', () => {
+    for (const path of [...FULL, SETUP, SUCCESS, DISABLE]) {
+      expect(readSource(path), path).toContain("from '@/components/ds/Modal'");
+      expect(readSource(path), path).not.toContain('ControlledDialog');
+      for (const name of ['Modal', 'Dialog', 'type ModalProps']) {
+        expect(zenImports(path), path).not.toContain(name);
+      }
+    }
+  });
+
+  it('os de tela cheia usam o tamanho full, e todos têm título', () => {
+    for (const path of FULL) {
+      expect(modalTag(path), path).toContain('size="full"');
+      expect(modalTag(path), path).toMatch(/\btitle=\{/);
+    }
+  });
+
+  it('um × só: o conteúdo não tem o dele', () => {
+    for (const path of [
+      `${SITE}/sessions/SessionProfile.tsx`,
+      `${SITE}/(reports)/funnels/FunnelExpandedView.tsx`,
+      `${SITE}/(reports)/goals/GoalExpandedView.tsx`,
+    ]) {
+      expect(readSource(path), path).not.toMatch(/<X \/>/);
+    }
+    expect(readSource(`${SITE}/WebsiteExpandedView.tsx`)).not.toContain('onClose');
+    // O player também abre dentro da lista da sessão, e lá o × dele fecha só o player.
+    expect(readSource(`${SITE}/replays/ReplayModal.tsx`)).not.toContain('onClose');
+  });
+});
+
+describe('pela URL', () => {
+  it('fechar não rola a página', () => {
+    for (const path of FULL.slice(0, 4)) {
+      for (const [call] of readSource(path).matchAll(/router\.(?:push|replace)\(.*\);/g)) {
+        expect(call, path).toContain('{ scroll: false }');
+      }
+    }
+  });
+
+  it('a sessão só abre quando o compartilhamento libera a seção', () => {
+    const source = readSource(`${SITE}/sessions/SessionModal.tsx`);
+    expect(source).toContain('canViewSharedSession(shareParameters)');
+    expect(modalTag(`${SITE}/sessions/SessionModal.tsx`)).toContain(
+      'isOpen={!!session && canViewSession}',
+    );
+  });
+});
+
+describe('2FA', () => {
+  it('configurar G, códigos de backup M e desativar P', () => {
+    expect(modalTag(SETUP)).toContain('size="G"');
+    expect(modalTag(SUCCESS)).toContain('size="M"');
+    expect(modalTag(DISABLE)).toContain('size="P"');
+  });
+
+  it('o exigido e os códigos de backup são obrigatórios: sem × e sem saída', () => {
+    expect(modalTag(SETUP)).toContain('isRequired={required}');
+    expect(modalTag(SUCCESS)).toMatch(/ isRequired(?: |>)/);
+    expect(modalTag(SUCCESS)).not.toContain('onOpenChange');
+  });
+
+  // O status do 2FA é buscado de novo quando a pessoa volta à aba, e já vem ligado: sem isto, os
+  // códigos sumiriam enquanto ela os guarda em outro lugar.
+  it('os códigos de backup ficam na tela até a pessoa fechar, mesmo com o 2FA já ligado', () => {
+    const app = readSource('src/app/(main)/App.tsx').replace(/\s+/g, ' ');
+    expect(app).toContain('{(needsTwoFactorSetup || isShowingBackupCodes) && (');
+    expect(app).toContain('onBackupCodes={() => setIsShowingBackupCodes(true)}');
+    expect(app).toContain('onClose={() => setIsShowingBackupCodes(false)}');
+    expect(readSource(SETUP)).toMatch(/onBackupCodes\?\.\(\);\s+setBackupCodes\(/);
+  });
+
+  it('enviando, não fecha', () => {
+    expect(modalTag(SETUP)).toContain('isSending={isConfirming}');
+    expect(modalTag(DISABLE)).toContain('isSending={isPending}');
+  });
+
+  it('o erro aparece no alerta do design system', () => {
+    expect(readSource(SETUP)).toContain('<Alert variant="error"');
+    expect(zenImports(SETUP)).not.toContain('Alert');
+  });
+
+  it('só tokens, e no celular o QR code fica em cima da chave', () => {
+    for (const name of ['TwoFactorSetupModal', 'TwoFactorSuccessModal']) {
+      const css = stripCssComments(readSource(`src/components/modals/${name}.module.css`));
+      expect(css, name).not.toMatch(/#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|oklch)a?\(/i);
+      expect(css, name).not.toMatch(/\b\d+(?:\.\d+)?(?:px|rem|vw)\b(?! solid|\))/);
+    }
+    const rules = parseCssRules(readSource('src/components/modals/TwoFactorSetupModal.module.css'));
+    expect(rules.find(rule => rule.selector === '.manualKey')?.declarations).toMatchObject({
+      'overflow-wrap': 'anywhere',
+    });
+  });
+});
