@@ -1,0 +1,19 @@
+/* 2FA na moldura de autenticação: título, textos e caixas do código centralizados, como na L6.3. */
+.content {
+  text-align: center;
+}
+
+/* O rótulo do zen é flex: o text-align não o move. */
+.content :global([data-slot="label"]) {
+  justify-content: center;
+}
+
+.code {
+  display: flex;
+  justify-content: center;
+}
+
+/* O que se digita também fica no centro: nas seis caixas e no campo do código de reserva. */
+.content :global(input) {
+  text-align: center;
+}
