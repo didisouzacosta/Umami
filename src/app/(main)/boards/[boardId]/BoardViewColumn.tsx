@@ -1,4 +1,4 @@
-import { Column, Heading, Row, Text } from '@umami/react-zen';
+import { Box, Column, Heading, Row, Text } from '@umami/react-zen';
 import { Empty } from '@/components/common/Empty';
 import { Panel } from '@/components/common/Panel';
 import { useBoard } from '@/components/hooks';
@@ -36,9 +36,12 @@ export function BoardViewColumn({
   return (
     <Panel height="100%">
       {showBadge ? (
-        <Row justifyContent={title ? 'space-between' : 'flex-end'} alignItems="center">
-          {title && <Heading>{title}</Heading>}
-          <BoardEntityBadge {...entityBadge} />
+        <Row justifyContent={title ? 'space-between' : 'flex-end'} alignItems="center" gap="4">
+          {title && <Heading style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{title}</Heading>}
+          {/* O selo fica numa linha só e quem quebra é o título, que guarda ao menos 112 px. */}
+          <Box flexShrink="0" maxWidth="calc(100% - var(--spacing) * 32)">
+            <BoardEntityBadge {...entityBadge} />
+          </Box>
         </Row>
       ) : (
         title && <Heading>{title}</Heading>

@@ -82,6 +82,8 @@ Rotas, API, queries e estado na URL ficam iguais. Os quadros usam só sites, cam
 - **Registro de atividades:** tabela em 1440. Em 768 a lista abre em cartões, em duas colunas, para caber com todos os
   campos, e a troca de visão continua disponível. Em 375, só cartões.
 - **Propriedades:** "Atividade por propriedade" empilha visitantes, visitas, visualizações e eventos de até 10 valores.
+  - **No código (E0.6.11, UMR-165):** em 375, o nome comprido da propriedade, no cabeçalho da tabela de valores, ganha
+    reticências, com o nome inteiro no título. A regra vale para qualquer nome de coluna com `Text truncate`.
 
 ## Perfil da sessão (L8.5)
 

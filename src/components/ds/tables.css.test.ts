@@ -66,6 +66,21 @@ describe('tabela', () => {
     });
   });
 
+  // E0.6.11: em 375, o nome comprido da propriedade de sessão era cortado sem reticências.
+  it('o nome da coluna também pode ganhar reticências, com o nome inteiro no título', () => {
+    expect(table('.table th > :global(.truncate)')).toMatchObject({
+      flex: '1 1 0',
+      'min-width': '0',
+      contain: 'inline-size',
+    });
+    const chart = readSource(
+      'src/app/(main)/websites/[websiteId]/session-data/SessionPropertyChart.tsx',
+    ).replace(/\s+/g, ' ');
+    expect(chart).toMatch(
+      /label=\{ ?<Text truncate title=\{propertyName\}> ?\{propertyName\} ?<\/Text> ?\}/,
+    );
+  });
+
   it('12 px de recuo em todas as células, para o hover não encostar no texto', () => {
     expect(table('.table td')).toMatchObject({ 'padding-inline': 'calc(var(--spacing) * 3)' });
     expect(table('.table th')).toMatchObject({ 'padding-inline': 'calc(var(--spacing) * 3)' });

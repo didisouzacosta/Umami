@@ -18,6 +18,7 @@ import { ComboBox } from '@/components/common/ComboBox';
 import { DateDisplay } from '@/components/common/DateDisplay';
 import { Empty } from '@/components/common/Empty';
 import { MultiSelect, MultiSelectItem } from '@/components/common/MultiSelect';
+import { useCalendarLocale } from '@/components/ds/Calendar';
 import { FilterRow } from '@/components/ds/FilterFields';
 import { useMessages, usePropertyValuesQuery } from '@/components/hooks';
 import type { PropertyDataSource } from '@/components/hooks/queries/usePropertyFieldsQuery';
@@ -244,6 +245,7 @@ function DateValuePicker({
   onChange: (value: string) => void;
 }) {
   const { t, labels } = useMessages();
+  const calendarLocale = useCalendarLocale();
   const [showPicker, setShowPicker] = useState(false);
   const selectedDate = getSelectedDate(value);
   const [draftDate, setDraftDate] = useState<Date>(selectedDate);
@@ -263,6 +265,7 @@ function DateValuePicker({
         <Dialog>
           <Column gap>
             <Calendar
+              {...calendarLocale}
               value={draftDate}
               minValue={new Date(2000, 0, 1)}
               maxValue={getMaxSelectableDate()}

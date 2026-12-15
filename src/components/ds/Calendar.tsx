@@ -1,8 +1,7 @@
 import { Calendar as ZenCalendar } from '@umami/react-zen';
 import type { ComponentProps } from 'react';
 import { useLocale, useMessages } from '@/components/hooks';
-import { getMonthLabel, getWeekdayLabel } from '@/lib/custom-period';
-import { formatDate } from '@/lib/date';
+import { getCalendarLocaleProps } from '@/lib/calendar-locale';
 
 export type CalendarProps = Omit<
   ComponentProps<typeof ZenCalendar>,
@@ -12,32 +11,31 @@ export type CalendarProps = Omit<
   today: Date;
 };
 
+/**
+ * O idioma do painel para qualquer calendário do zen: espalhe no `Calendar` ou passe no
+ * `calendarProps` do `DatePicker`.
+ */
+export function useCalendarLocale() {
+  const { locale } = useLocale();
+  const { t, labels } = useMessages();
+
+  return getCalendarLocaleProps(locale, {
+    previous: t(labels.previousPeriod),
+    next: t(labels.nextPeriod),
+    today: t(labels.today),
+  });
+}
+
 /** O calendário do zen no idioma e no sentido do painel. O visual está em `app/controls.css`. */
 export function Calendar({ today, ...props }: CalendarProps) {
-  const { locale, dateLocale, dir } = useLocale();
-  const { t, labels } = useMessages();
-  const monthLabel = (month: Date) => getMonthLabel(month, locale);
+  const calendarLocale = useCalendarLocale();
 
   return (
     <ZenCalendar
       showOutsideDays={false}
       {...props}
       today={today}
-      locale={dateLocale}
-      dir={dir}
-      formatters={{
-        formatCaption: monthLabel,
-        formatWeekdayName: date => getWeekdayLabel(date, locale),
-      }}
-      labels={{
-        labelGrid: monthLabel,
-        labelPrevious: () => t(labels.previousPeriod),
-        labelNext: () => t(labels.nextPeriod),
-        labelDayButton: (date, { today }) => {
-          const label = formatDate(date, 'PPPP', locale);
-          return today ? `${t(labels.today)}, ${label}` : label;
-        },
-      }}
+      {...calendarLocale}
       modifiers={{ future: { after: today } }}
       modifiersClassNames={{ future: 'rdp-future' }}
     />

@@ -51,6 +51,8 @@ sem resultado é a mesma da lista de sites (L7.1), e a visão expandida dos pain
 - **Cabeçalho:** ícone, nome, descrição e, quando o quadro é de uma fonte só, o site, link ou pixel dele. Em 375,
   configurações e duplicar ficam no menu de reticências.
 - **Selo da fonte** em cada componente: só no quadro misto e no painel pessoal.
+  - **No código (E0.6.11, UMR-165):** 16 entre o título e o selo. O selo fica numa linha só e quem quebra é o título; um
+    nome que não cabe na largura ganha reticências, com o nome inteiro no título.
 - **Item que não existe mais:** o componente avisa e diz o que fazer.
 
 ## Painel pessoal (L10.3)
