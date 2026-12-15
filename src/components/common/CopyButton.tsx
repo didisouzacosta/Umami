@@ -1,8 +1,16 @@
-import { Button, Icon } from '@umami/react-zen';
+import { Button, type ButtonProps, Icon } from '@umami/react-zen';
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy } from '@/components/icons';
 
-export function CopyButton({ value, label = 'Copy' }: { value: string; label?: string }) {
+export function CopyButton({
+  value,
+  label = 'Copy',
+  size,
+}: {
+  value: string;
+  label?: string;
+  size?: ButtonProps['size'];
+}) {
   const [copied, setCopied] = useState(false);
   const timeoutRef = useRef<number | null>(null);
 
@@ -19,7 +27,13 @@ export function CopyButton({ value, label = 'Copy' }: { value: string; label?: s
       return;
     }
 
-    await navigator.clipboard.writeText(value);
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      // Sem permissão ou fora de HTTPS: o texto continua selecionável na tela.
+      return;
+    }
+
     setCopied(true);
 
     if (timeoutRef.current) {
@@ -32,7 +46,7 @@ export function CopyButton({ value, label = 'Copy' }: { value: string; label?: s
   };
 
   return (
-    <Button variant="quiet" onPress={handleCopy} aria-label={label}>
+    <Button variant="quiet" size={size} onPress={handleCopy} aria-label={label}>
       <Icon size="sm">{copied ? <Check /> : <Copy />}</Icon>
     </Button>
   );

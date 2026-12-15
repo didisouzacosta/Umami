@@ -1,0 +1,46 @@
+/* Cartões "Dados do site" e "Código de rastreamento" (E3.2.2), conforme a L7.2. */
+
+/* Conta a largura do cartão, não a da tela. */
+.form {
+  container-type: inline-size;
+}
+
+/* Uma coluna no celular, com 16 entre os campos. */
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--spacing) * 4);
+}
+
+/* Nome e Domínio lado a lado quando cabem (2 × 232 + 16; a consulta não aceita token); o ID ocupa a
+ * linha toda. */
+@container (min-width: 480px) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .full {
+    grid-column: 1 / -1;
+  }
+}
+
+/* O ID em mono 12, como o código; em 375 termina em reticências em vez de cortar. */
+.siteId {
+  min-width: 0;
+  font-family: var(--zen-font-family-mono);
+  font-size: var(--ds-text-caption);
+  text-overflow: ellipsis;
+}
+
+/* "Salvar" à direita, 16 abaixo do ID: aos 12 do `Form` do zen somam-se 4. */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--spacing);
+}
+
+/* O copiar do código alinhado ao do ID: 8 mais perto da borda que o recuo do cabeçalho do bloco. */
+.codeAction {
+  display: flex;
+  margin-inline-end: calc(var(--spacing) * -2);
+}
