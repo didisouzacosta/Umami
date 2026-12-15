@@ -5,6 +5,7 @@ export const labels: Record<string, string> = {
   save: 'label.save',
   saving: 'label.saving',
   cancel: 'label.cancel',
+  cloud: 'label.cloud',
   close: 'label.close',
   continue: 'label.continue',
   delete: 'label.delete',
