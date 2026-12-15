@@ -13,6 +13,7 @@
 - Replays, heatmaps, segments, cohorts, errors e integrações **não são compartilháveis**. Em share não aparecem Add goal/funnel, excluir sessão nem replays no perfil, e o filtro some se `allowFilter === false`.
 - Board, link e pixel usam o share simples (`components/share/Simple*`). O footer de marca branca só aparece com `whiteLabel`.
 - Listar e criar shares exige acesso próprio do usuário logado.
+- Em `/api/realtime/[websiteId]`, `city` e `region` só voltam para quem está logado e tem acesso próprio ao site (`canViewAuthenticatedWebsite`). Em link de site, os eventos voltam sem esses campos; em link de quadro, não voltam eventos (`canViewWebsiteSectionRows`). Quem está logado e usa um link sem ter acesso próprio também não recebe esses campos.
 - **No fork, `/share/*` está atrás do Cloudflare Access**: só funciona para quem passa no Access, a menos que um caminho seja liberado (ver `CLOUDFLARE.md`).
 
 ## Mudança aprovada no redesign (L11.4, ainda não implementada)

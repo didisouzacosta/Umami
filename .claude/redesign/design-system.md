@@ -586,6 +586,37 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   abas da L2 no desktop e um Select de largura toda no celular, que some com uma aba só. No desktop cada coluna rola
   sozinha, até 416 px; no celular rola o corpo, e cabeçalho e rodapé ficam parados. As mesmas peças servem ao filtro de
   propriedade e aos formulários de segmento e de coorte. "Salvar segmento" usa o `Modal` do ds.
+- **Online agora (E0.6.10, UMR-162):** `OnlineMap` (em `WorldMap.tsx`) põe sobre o `DotMap` neutro um marcador
+  `success` no centro de cada país, em três tamanhos: P para 1 pessoa, M para 2 a 4 e G para 5 ou mais.
+  - **Marcador:** o halo pulsa só com `prefers-reduced-motion: no-preference`. No hover, no foco ou com o país escolhido,
+    o halo fica mais forte e o ponto ganha anel `--zen-fg`.
+  - **Balão:** usa o `ChartTooltipCard` e vira para o outro lado depois de 75% da largura.
+  - **Legenda:** "1 / 2 a 4 / 5 ou mais".
+  - **Painel:** o `OnlinePanel` agrupa os visitantes por cidade ("Cidade · N", com "Desconhecido" quando não há cidade).
+    A linha de visitante tem avatar 28, página, "navegador · sistema · aparelho", "há N s/min" e um chevron; aberta,
+    mostra a linha do tempo e "Ver sessão". O marcador filtra o país, e "Todos os países" volta. Sem ninguém online,
+    aparece "Ninguém online agora".
+  - **Abaixo de 400 px:** a linha do tempo esconde a hora e o caminho quebra a palavra.
+  - **Galeria:** mapa-online, painel-online, marcador-online, linha-de-visitante-online, evento-na-linha-do-tempo,
+    versões no celular e online-ao-vivo; de 96,4% a 99,9% contra a L4.3. A ligação nas telas fica para a E4.3 e a E4.4.
+- **Acertos da quinta leva (E0.6.11, UMR-165):**
+  - **Idioma dos calendários:** `useCalendarLocale`, de `components/ds/Calendar`, dá a qualquer calendário do zen o
+    idioma do painel (nome do mês, dias da semana, primeiro dia, sentido da escrita e os rótulos do leitor de tela);
+    regras em `lib/calendar-locale.ts`. O `ds/Calendar` usa; o `DatePicker` das notas recebe pelo `calendarProps`; o
+    filtro de propriedade por data espalha no `Calendar`. Limites de data e dias de fora do mês não mudam.
+  - **Modal:** o cabeçalho usa lados lógicos (`padding-inline`), e o espaço do × vai junto com ele nos idiomas da
+    direita para a esquerda. Na tela cheia com `fillPhone`, o ícone do × fica a 2 px da margem de 16, como na L4.2; o
+    botão continua com 32 px de toque.
+  - **Nome de coluna com reticências:** `Text truncate` no `label` de uma coluna da `ds/DataTable` encolhe com
+    reticências, como nas células; ponha `title` com o nome inteiro. Usado no nome da propriedade de sessão em 375.
+  - **Selo da fonte no quadro:** 16 entre o título do componente e o selo; o selo fica numa linha só e quem quebra é o
+    título, que guarda ao menos 112 px.
+- **Painel de autenticação (E2.1.1, UMR-115):** `components/ds/AuthPanel.tsx` e `AuthPanel.module.css`, com as regras em
+  `src/lib/auth-panel.ts`. Fundo `accent-subtle` com recuo de 40 e raio `--ds-radius-panel` (24); marca de 24 × 22 com
+  "umami" em heading-l; a frase usa `message.auth-panel-understand` e `message.auth-panel-respect`. As ondas giram e as
+  bolinhas correm nas ondas 2, 3 e 4 (2, 3 e 5 bolinhas), só com `@keyframes` em `transform`, e param com movimento
+  reduzido. As medidas são frações da largura (`cqw`), e o painel ocupa a altura do pai. Por enquanto só na galeria: a
+  ligação no login, no link mágico e no 2FA, escondido abaixo de 1024 px e com a altura da coluna, é da E2.1 (UMR-12).
 - **Cabeçalho de página (E0.3.5):** com `inlineActions`, o `PageHeader` põe a ação na linha do título em qualquer
   largura, com o `label` (o "online" do site) acima dele. Vale para o site e para as listas com um botão só. Sem a
   prop, as ações descem para a linha de baixo no celular (Link, Pixel, Quadro e Equipes, que têm mais de uma).
