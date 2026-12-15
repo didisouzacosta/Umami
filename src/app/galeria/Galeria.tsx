@@ -46,7 +46,7 @@ import {
   TrafegoSemanalNoCelularSection,
   TrafegoSemanalSection,
 } from './distribuicao';
-import { ErroSection, EstadosVaziosSection, SkeletonSection } from './estados';
+import { ErroNaPaginaSection, ErroSection, EstadosVaziosSection, SkeletonSection } from './estados';
 import {
   ChipsLongosSection,
   ChipsNoCelularSection,
@@ -264,6 +264,9 @@ export function Galeria() {
       </Section>
       <Section id="erro" title="Erro ao carregar e skeleton em cartões">
         <ErroSection />
+      </Section>
+      <Section id="erro-na-pagina" title="Erro numa página">
+        <ErroNaPaginaSection />
       </Section>
       <Section id="modal" title="Modal">
         <ModalSection />

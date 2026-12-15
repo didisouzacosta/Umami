@@ -487,6 +487,7 @@
     "delete-website-warning": "تمام متعلقہ ڈیٹا بھی حذف کر دیا جائے گا۔",
     "error": "کچھ غلط ہو گیا.",
     "empty-dashboard": "آپ کا ڈیش بورڈ خالی ہے۔ اپنا پہلا جزو شامل کرنے کے لیے ڈیزائن پر کلک کریں۔",
+    "error-code": "کوڈ {code}",
     "event-log": "<a>{url}</a> پر <b>{event}</b>",
     "forbidden": "ممنوع",
     "go-to-settings": "ترتیبات پر جائیں",

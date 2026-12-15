@@ -487,6 +487,7 @@
     "delete-website-warning": "सभी संबद्ध डेटा को भी हटा दिया जाएगा।",
     "error": "कुछ गलत हो गया।",
     "empty-dashboard": "आपका डैशबोर्ड खाली है। अपना पहला घटक जोड़ने के लिए डिज़ाइन पर क्लिक करें।",
+    "error-code": "कोड {code}",
     "event-log": "<a>{url}</a> पर <b>{event}</b>",
     "forbidden": "प्रतिबंधित",
     "go-to-settings": "समायोजन में जाइए",

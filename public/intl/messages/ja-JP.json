@@ -487,6 +487,7 @@
     "delete-website-warning": "Webサイトのデータがすべて削除されます。",
     "error": "未知のエラーが発生しました。",
     "empty-dashboard": "ダッシュボードは空です。デザインをクリックして最初のコンポーネントを追加してください。",
+    "error-code": "コード {code}",
     "event-log": "<a>{url}</a>の<b>{event}</b>",
     "forbidden": "アクセス禁止",
     "go-to-settings": "設定に移動する",

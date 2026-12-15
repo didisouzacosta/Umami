@@ -487,6 +487,7 @@
     "delete-website-warning": "Barcha veb-sayt ma'lumotlari oʻchiriladi.",
     "error": "Nimadir xato ketdi.",
     "empty-dashboard": "Sizning boshqaruv panelingiz bo'sh. Birinchi komponentni qo'shish uchun Dizayn tugmasini bosing.",
+    "error-code": "Kod {code}",
     "event-log": "**<a>{url}</a>** da **<b>{event}</b>** hodisasi",
     "forbidden": "Taqiqlangan",
     "go-to-settings": "Sozlamalarga oʻtish",

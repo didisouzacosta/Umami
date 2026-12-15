@@ -487,6 +487,7 @@
     "delete-website-warning": "Visi susiję duomenys taip pat bus ištrinti.",
     "error": "Kažkas įvyko ne taip.",
     "empty-dashboard": "Jūsų prietaisų skydelis tuščias. Spustelėkite Dizainas, kad pridėtumėte pirmąjį komponentą.",
+    "error-code": "Kodas {code}",
     "event-log": "<b>{event}</b> puslapyje <a>{url}</a>",
     "forbidden": "Draudžiama",
     "go-to-settings": "Eiti į nustatymus",

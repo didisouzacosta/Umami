@@ -2,6 +2,7 @@ import { Button, Icon } from '@umami/react-zen';
 import { Empty } from '@/components/common/Empty';
 import { EmptyPlaceholder } from '@/components/common/EmptyPlaceholder';
 import { ErrorMessage } from '@/components/common/ErrorMessage';
+import { ErrorState } from '@/components/common/ErrorState';
 import { Panel } from '@/components/common/Panel';
 import {
   ChartSkeleton,
@@ -69,6 +70,15 @@ export function ErroSection() {
       <Panel title="Sites">
         <TableSkeleton displayMode="cards" />
       </Panel>
+    </div>
+  );
+}
+
+// L5.3 "Erro numa página": no app, src/app/(main)/error.tsx, dentro do shell.
+export function ErroNaPaginaSection() {
+  return (
+    <div className={styles.globalState}>
+      <ErrorState code="4f2a9c1e" onRetry={() => {}} />
     </div>
   );
 }

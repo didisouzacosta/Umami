@@ -487,6 +487,7 @@
     "delete-website-warning": "所有網站資料都將被刪除。",
     "error": "發生錯誤。",
     "empty-dashboard": "您的儀表板為空。點擊設計以新增您的第一個元件。",
+    "error-code": "代碼 {code}",
     "event-log": "在 <a>{url}</a> 上的 <b>{event}</b>",
     "forbidden": "禁止存取",
     "go-to-settings": "前往設定",

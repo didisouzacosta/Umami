@@ -487,6 +487,7 @@
     "delete-website-warning": "Semua data terkait juga akan dihapus.",
     "error": "Ada yang salah.",
     "empty-dashboard": "Dasbor Anda kosong. Klik Desain untuk menambahkan komponen pertama Anda.",
+    "error-code": "Kode {code}",
     "event-log": "<b>{event}</b> di <a>{url}</a>",
     "forbidden": "Dilarang",
     "go-to-settings": "Pergi ke pengaturan",
