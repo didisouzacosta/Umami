@@ -1,0 +1,167 @@
+/*
+ * Sidebar do app (L5.2 e L5.3): 240 px na altura toda, com a marca e o botão de recolher em cima, a lista
+ * rolando por dentro e o usuário fixo embaixo. Recolhida, 64 px só com ícones.
+ */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+  box-sizing: border-box;
+  width: var(--ds-layout-sidebar);
+  height: 100%;
+  min-height: 0;
+  padding: calc(var(--spacing) * 4);
+  background: var(--ds-sidebar);
+  border-inline-end: 1px solid var(--zen-border);
+}
+
+.sidebar[data-collapsed] {
+  width: var(--ds-layout-sidebar-collapsed);
+  padding: calc(var(--spacing) * 3);
+  align-items: center;
+}
+
+.top {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(var(--spacing) * 9);
+  padding-inline-start: calc(var(--spacing) * 2);
+}
+
+.sidebar[data-collapsed] .top {
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+  height: auto;
+  padding-inline-start: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-m);
+  line-height: var(--ds-text-heading-m--line-height);
+  font-weight: var(--ds-text-heading-m--font-weight);
+}
+
+.nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  align-self: stretch;
+}
+
+/* A área de rolagem ocupa a lista toda; as sombras de rolagem usam o fundo da sidebar. */
+.sidebar .nav > * {
+  --overlay-scroll-indicator-background: var(--ds-sidebar);
+  flex: 1;
+  min-height: 0;
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 0.5);
+}
+
+.sidebar[data-collapsed] .group {
+  align-items: center;
+}
+
+.footer {
+  display: flex;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+.sidebar[data-collapsed] .footer {
+  justify-content: center;
+}
+
+/* Item de navegação: Padrão, Hover e Ativo (aria-current). */
+.item {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  box-sizing: border-box;
+  height: calc(var(--spacing) * 9);
+  padding-inline: calc(var(--spacing) * 3);
+  border-radius: var(--zen-radius);
+  corner-shape: var(--ds-corner-shape);
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body--line-height);
+  text-decoration: none;
+  outline: none;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+
+.item:hover {
+  background: var(--zen-interactive-bg);
+  color: var(--zen-fg);
+}
+
+.item[aria-current="page"] {
+  background: var(--ds-accent-subtle);
+  color: var(--ds-accent-text);
+  font-weight: var(--ds-text-heading-s--font-weight);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--zen-focus-ring);
+  outline-offset: -2px;
+}
+
+.sidebar[data-collapsed] .item {
+  width: calc(var(--spacing) * 10);
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Cabeçalho de grupo em overline. */
+.groupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(var(--spacing) * 7);
+  padding-inline: calc(var(--spacing) * 3) calc(var(--spacing) * 2);
+  color: var(--ds-fg-subtle);
+  font-size: var(--ds-text-overline);
+  line-height: var(--ds-text-overline--line-height);
+  font-weight: var(--ds-text-overline--font-weight);
+  letter-spacing: var(--ds-text-overline--letter-spacing);
+  text-transform: uppercase;
+}
+
+/* Recolhida: no lugar do cabeçalho, uma divisória de 24. */
+.divider {
+  width: calc(var(--spacing) * 6);
+  height: 1px;
+  margin-block-end: calc(var(--spacing) * 0.5);
+  background: var(--zen-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}

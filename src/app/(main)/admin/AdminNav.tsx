@@ -1,72 +1,37 @@
-import { Column, Row, Tooltip, TooltipTrigger } from '@umami/react-zen';
-import { IconLabel } from '@/components/common/IconLabel';
-import Link from '@/components/common/Link';
-import { NavMenu } from '@/components/common/NavMenu';
 import { useMessages, useNavigation } from '@/components/hooks';
-import { ArrowLeft, Globe, ShieldCheck, User, Users } from '@/components/icons';
+import { BackNavItem } from '@/components/shell/BackNavItem';
+import { NavItem, NavSection } from '@/components/shell/NavItem';
+import { getActiveId, getAdminNav } from '@/components/shell/nav';
+import styles from '@/components/shell/Sidebar.module.css';
 
-export function AdminNav({ onItemClick }: { onItemClick?: () => void }) {
-  const { t, labels } = useMessages();
-  const { pathname, renderUrl } = useNavigation();
-
-  const items = [
-    {
-      label: t(labels.manage),
-      items: [
-        {
-          id: 'users',
-          label: t(labels.users),
-          path: '/admin/users',
-          icon: <User />,
-        },
-        {
-          id: 'websites',
-          label: t(labels.websites),
-          path: '/admin/websites',
-          icon: <Globe />,
-        },
-        {
-          id: 'teams',
-          label: t(labels.teams),
-          path: '/admin/teams',
-          icon: <Users />,
-        },
-        {
-          id: 'security',
-          label: t(labels.security),
-          path: '/admin/security',
-          icon: <ShieldCheck />,
-        },
-      ],
-    },
-  ];
-
-  const selectedKey = items
-    .flatMap(e => e.items)
-    ?.find(({ path }) => path && pathname.startsWith(path))?.id;
+export function AdminNav({
+  isCollapsed,
+  onItemClick,
+}: {
+  isCollapsed?: boolean;
+  onItemClick?: () => void;
+}) {
+  const { t } = useMessages();
+  const { renderUrl, pathname, teamId } = useNavigation();
+  const group = getAdminNav({ t, renderUrl, teamId });
+  const activeId = getActiveId(group.items, pathname, 'prefix');
 
   return (
-    <Column gap="2">
-      <Link href={renderUrl('/websites', false)} role="button" onClick={onItemClick}>
-        <TooltipTrigger delay={0}>
-          <Row
-            tabIndex={0}
-            alignItems="center"
-            hover={{ backgroundColor: 'surface-sunken' }}
-            borderRadius
-            minHeight="9"
-          >
-            <IconLabel icon={<ArrowLeft />} label={t(labels.back)} padding />
-          </Row>
-          <Tooltip placement="right">{t(labels.back)}</Tooltip>
-        </TooltipTrigger>
-      </Link>
-      <NavMenu
-        items={items}
-        selectedKey={selectedKey}
-        allowMinimize={false}
-        onItemClick={onItemClick}
-      />
-    </Column>
+    <div className={styles.groups}>
+      <BackNavItem isCollapsed={isCollapsed} onClick={onItemClick} />
+      <NavSection label={group.label} isCollapsed={isCollapsed}>
+        {group.items.map(({ id, label, path, icon }) => (
+          <NavItem
+            key={id}
+            href={path}
+            label={label}
+            icon={icon}
+            isActive={id === activeId}
+            isCollapsed={isCollapsed}
+            onClick={onItemClick}
+          />
+        ))}
+      </NavSection>
+    </div>
   );
 }

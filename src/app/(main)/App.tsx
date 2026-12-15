@@ -3,7 +3,6 @@ import { Column, Grid, Loading, Row, Text } from '@umami/react-zen';
 import Script from 'next/script';
 import { useEffect, useState } from 'react';
 import { MobileNav } from '@/app/(main)/MobileNav';
-import { SideNav } from '@/app/(main)/SideNav';
 import { TopNav } from '@/app/(main)/TopNav';
 import {
   useConfig,
@@ -14,6 +13,7 @@ import {
   useTwoFactorStatusQuery,
 } from '@/components/hooks';
 import { TwoFactorSetupModal } from '@/components/modals/TwoFactorSetupModal';
+import { Sidebar } from '@/components/shell/Sidebar';
 import { LAST_TEAM_CONFIG } from '@/lib/constants';
 import { removeItem, setItem } from '@/lib/storage';
 import { UpdateNotice } from './UpdateNotice';
@@ -84,15 +84,16 @@ export function App({ children }) {
         <Row display={{ base: 'flex', lg: 'none' }} alignItems="center" gap padding="3">
           <MobileNav />
         </Row>
-        <Column display={{ base: 'none', lg: 'flex' }} minHeight="0" style={{ overflow: 'hidden' }}>
-          <SideNav />
+        <Column display={{ base: 'none', lg: 'flex' }} minHeight="0">
+          <Sidebar />
         </Column>
         <Column alignItems="center" justifyContent="center" padding="6" textAlign="center" gap="2">
           <Text size="lg" weight="bold">
             This team is temporarily unavailable.
           </Text>
           <Text color="muted">
-            This team&apos;s subscription payment is overdue. Please contact the team owner to restore access.
+            This team&apos;s subscription payment is overdue. Please contact the team owner to
+            restore access.
           </Text>
         </Column>
       </Grid>
@@ -108,8 +109,8 @@ export function App({ children }) {
       <Row display={{ base: 'flex', lg: 'none' }} alignItems="center" gap padding="3">
         <MobileNav />
       </Row>
-      <Column display={{ base: 'none', lg: 'flex' }} minHeight="0" style={{ overflow: 'hidden' }}>
-        <SideNav />
+      <Column display={{ base: 'none', lg: 'flex' }} minHeight="0">
+        <Sidebar />
       </Column>
       <Column overflowX="hidden" minHeight="0" position="relative">
         <TopNav />

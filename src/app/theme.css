@@ -211,6 +211,9 @@
   /* Layout (L5.1): conteúdo de até 1152 px e formulário de 768 px, sem as margens */
   --ds-layout-content: 72rem;
   --ds-layout-form: 48rem;
+  /* Sidebar de 240 px (64 px recolhida) a partir de 1024 px */
+  --ds-layout-sidebar: 15rem;
+  --ds-layout-sidebar-collapsed: 4rem;
 
   /* Fonte mono: JetBrains Mono, carregada em layout.tsx na variável --font-mono */
   --zen-font-family-mono:
