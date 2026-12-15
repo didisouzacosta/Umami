@@ -551,7 +551,9 @@
     "sign-out-everywhere-description": "Ukončí reláciu vo všetkých prehliadačoch a zariadeniach vrátane tohto. Ak sa chcete vrátiť, požiadajte o nový odkaz.",
     "sign-out-everywhere-confirm": "Všetky vaše relácie sa ukončia vrátane tejto. Na prihlásenie budete potrebovať nový odkaz.",
     "user-cannot-sign-in": "Bez e-mailu: nemôže sa prihlásiť",
-    "email-already-in-use": "Tento e-mail už používa iný používateľ."
+    "email-already-in-use": "Tento e-mail už používa iný používateľ.",
+    "auth-panel-understand": "Pochopte svoje návštevy.",
+    "auth-panel-respect": "Rešpektujte tých, ktorí vás navštevujú."
   },
   "errorTracking": {
     "title": "Chyby",

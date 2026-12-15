@@ -551,7 +551,9 @@
     "sign-out-everywhere-description": "Konča sejo v vseh brskalnikih in napravah, vključno s to. Za vrnitev zahtevajte novo povezavo.",
     "sign-out-everywhere-confirm": "Vse vaše seje bodo končane, vključno s to. Za prijavo boste potrebovali novo povezavo.",
     "user-cannot-sign-in": "Brez e-pošte: se ne more prijaviti",
-    "email-already-in-use": "Ta e-poštni naslov že uporablja drug uporabnik."
+    "email-already-in-use": "Ta e-poštni naslov že uporablja drug uporabnik.",
+    "auth-panel-understand": "Razumite svoje obiske.",
+    "auth-panel-respect": "Spoštujte tiste, ki vas obiščejo."
   },
   "errorTracking": {
     "title": "Napake",

@@ -551,7 +551,9 @@
     "sign-out-everywhere-description": "Tanca la sessió a tots els navegadors i dispositius, inclòs aquest. Per tornar, demaneu un enllaç nou.",
     "sign-out-everywhere-confirm": "Totes les vostres sessions es tancaran, inclosa aquesta. Necessitareu un enllaç nou per entrar.",
     "user-cannot-sign-in": "Sense correu: no pot entrar",
-    "email-already-in-use": "Aquest correu electrònic ja l'utilitza un altre usuari."
+    "email-already-in-use": "Aquest correu electrònic ja l'utilitza un altre usuari.",
+    "auth-panel-understand": "Entén les teves visites.",
+    "auth-panel-respect": "Respecta qui et visita."
   },
   "errorTracking": {
     "title": "Errors",

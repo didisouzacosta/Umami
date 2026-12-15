@@ -551,7 +551,9 @@
     "sign-out-everywhere-description": "Päättää istuntosi kaikissa selaimissa ja laitteissa, myös tässä. Palataksesi pyydä uusi linkki.",
     "sign-out-everywhere-confirm": "Kaikki istuntosi päättyvät, myös tämä. Tarvitset uuden linkin kirjautuaksesi.",
     "user-cannot-sign-in": "Ei sähköpostia: ei voi kirjautua",
-    "email-already-in-use": "Tämä sähköpostiosoite on jo toisen käyttäjän käytössä."
+    "email-already-in-use": "Tämä sähköpostiosoite on jo toisen käyttäjän käytössä.",
+    "auth-panel-understand": "Ymmärrä käyntejäsi.",
+    "auth-panel-respect": "Kunnioita kävijöitä."
   },
   "errorTracking": {
     "title": "Virheet",

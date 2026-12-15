@@ -551,7 +551,9 @@
     "sign-out-everywhere-description": "Avslutter økten din i alle nettlesere og på alle enheter, også denne. Be om en ny lenke for å komme tilbake.",
     "sign-out-everywhere-confirm": "Alle øktene dine avsluttes, også denne. Du trenger en ny lenke for å logge inn.",
     "user-cannot-sign-in": "Ingen e-post: kan ikke logge inn",
-    "email-already-in-use": "Denne e-postadressen brukes allerede av en annen bruker."
+    "email-already-in-use": "Denne e-postadressen brukes allerede av en annen bruker.",
+    "auth-panel-understand": "Forstå besøkene dine.",
+    "auth-panel-respect": "Respekter dem som besøker."
   },
   "errorTracking": {
     "title": "Feil",

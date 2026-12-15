@@ -555,7 +555,9 @@
     "sign-out-everywhere-description": "Ends your session on every browser and device, including this one. To come back, request a new link.",
     "sign-out-everywhere-confirm": "All of your sessions will end, including this one. You will need a new link to sign in.",
     "user-cannot-sign-in": "No email: can't sign in",
-    "email-already-in-use": "This email is already in use by another user."
+    "email-already-in-use": "This email is already in use by another user.",
+    "auth-panel-understand": "Understand your visits.",
+    "auth-panel-respect": "Respect those who visit."
   },
   "errorTracking": {
     "title": "Errors",

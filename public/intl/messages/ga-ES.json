@@ -551,7 +551,9 @@
     "sign-out-everywhere-description": "Pecha a túa sesión en todos os navegadores e dispositivos, incluído este. Para volver, pide unha ligazón nova.",
     "sign-out-everywhere-confirm": "Pecharanse todas as túas sesións, incluída esta. Precisarás unha ligazón nova para entrar.",
     "user-cannot-sign-in": "Sen correo: non pode entrar",
-    "email-already-in-use": "Este correo electrónico xa o usa outro usuario."
+    "email-already-in-use": "Este correo electrónico xa o usa outro usuario.",
+    "auth-panel-understand": "Tuig do chuairteanna.",
+    "auth-panel-respect": "Bíodh meas agat ar do chuairteoirí."
   },
   "errorTracking": {
     "title": "Erros",

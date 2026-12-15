@@ -551,7 +551,9 @@
     "sign-out-everywhere-description": "Bu cihaz da daxil olmaqla bütün brauzer və cihazlarda sessiyanızı bitirir. Geri qayıtmaq üçün yeni link istəyin.",
     "sign-out-everywhere-confirm": "Bu sessiya da daxil olmaqla bütün sessiyalarınız bitəcək. Daxil olmaq üçün yeni link lazım olacaq.",
     "user-cannot-sign-in": "E-poçt yoxdur: daxil ola bilməz",
-    "email-already-in-use": "Bu e-poçt artıq başqa istifadəçi tərəfindən istifadə olunur."
+    "email-already-in-use": "Bu e-poçt artıq başqa istifadəçi tərəfindən istifadə olunur.",
+    "auth-panel-understand": "Ziyarətlərinizi anlayın.",
+    "auth-panel-respect": "Ziyarətçilərinizə hörmət edin."
   },
   "errorTracking": {
     "title": "Xətalar",

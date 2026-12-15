@@ -551,7 +551,9 @@
     "sign-out-everywhere-description": "מסיים את ההפעלה שלך בכל הדפדפנים והמכשירים, כולל זה. כדי לחזור, בקש קישור חדש.",
     "sign-out-everywhere-confirm": "כל ההפעלות שלך יסתיימו, כולל זו. תצטרך קישור חדש כדי להתחבר.",
     "user-cannot-sign-in": "אין אימייל: לא יכול להתחבר",
-    "email-already-in-use": "כתובת האימייל הזו כבר בשימוש של משתמש אחר."
+    "email-already-in-use": "כתובת האימייל הזו כבר בשימוש של משתמש אחר.",
+    "auth-panel-understand": "הבינו את הביקורים שלכם.",
+    "auth-panel-respect": "כבדו את מי שמבקר."
   },
   "errorTracking": {
     "title": "שגיאות",
