@@ -33,3 +33,16 @@
   width: calc(var(--spacing) * 5);
   height: calc(var(--spacing) * 5);
 }
+
+/* No cabeçalho das configurações do site (E3.2.1, L7.2): 40 px, raio 8, inicial em heading-m. */
+.xlarge {
+  width: calc(var(--spacing) * 10);
+  height: calc(var(--spacing) * 10);
+  border-radius: var(--radius-lg);
+  font-size: var(--ds-text-heading-m);
+}
+
+.xlarge > img {
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+}

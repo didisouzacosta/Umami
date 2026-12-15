@@ -1,6 +1,6 @@
 // Breadcrumb da barra (E1.1.4): Time ▾ / Entidade ▾ / Página.
 import { describe, expect, it } from 'vitest';
-import { getEntityHref, getEntityKind, getPageCrumb } from './breadcrumb';
+import { getEntityHref, getEntityKind, getPageCrumb, isWebsiteSettingsPath } from './breadcrumb';
 
 const renderUrl = (teamId?: string) => (path: string, params?: unknown) =>
   `${teamId ? `/teams/${teamId}` : ''}${path}${params === false ? '' : '?x=1'}`;
@@ -51,6 +51,76 @@ describe('último nível', () => {
     expect(getPageCrumb({ context: 'main', entity: 'link', activeLabel: 'Links' })).toBeUndefined();
     expect(
       getPageCrumb({ context: 'main', entity: 'board', activeLabel: 'Quadros' }),
+    ).toBeUndefined();
+  });
+});
+
+// Configurações do site (E3.2.1, L7.2): as três rotas abrem a mesma página, sem item ativo na sidebar.
+const ID = '00000000-0000-0000-0000-000000000000';
+const SETTINGS_PATHS = [
+  `/websites/${ID}/settings`,
+  `/settings/websites/${ID}`,
+  `/admin/websites/${ID}`,
+  `/teams/t1/websites/${ID}/settings`,
+  `/teams/t1/settings/websites/${ID}`,
+];
+
+describe('rota de configurações do site', () => {
+  it('as três rotas, com ou sem time e com a barra no fim', () => {
+    for (const path of SETTINGS_PATHS) {
+      expect(isWebsiteSettingsPath(path)).toBe(true);
+      expect(isWebsiteSettingsPath(`${path}/`)).toBe(true);
+    }
+  });
+
+  it('as outras rotas de site e as listas não são', () => {
+    for (const path of [
+      `/websites/${ID}`,
+      `/websites/${ID}/events`,
+      `/websites/${ID}/settings/extra`,
+      '/settings/websites',
+      '/admin/websites',
+      '/settings/preferences',
+      `/admin/users/${ID}`,
+      '/websites',
+    ]) {
+      expect(isWebsiteSettingsPath(path)).toBe(false);
+    }
+  });
+});
+
+describe('último nível em configurações do site', () => {
+  it('termina em "Configurações" nas três rotas', () => {
+    for (const pathname of SETTINGS_PATHS) {
+      expect(
+        getPageCrumb({
+          context: 'website',
+          entity: 'website',
+          pathname,
+          settingsLabel: 'Configurações',
+        }),
+      ).toBe('Configurações');
+    }
+  });
+
+  it('as outras rotas de site continuam no item ativo ou na entidade', () => {
+    const settingsLabel = 'Configurações';
+    expect(
+      getPageCrumb({
+        context: 'website',
+        entity: 'website',
+        activeLabel: 'Eventos',
+        pathname: `/websites/${ID}/events`,
+        settingsLabel,
+      }),
+    ).toBe('Eventos');
+    expect(
+      getPageCrumb({
+        context: 'website',
+        entity: 'website',
+        pathname: `/websites/${ID}`,
+        settingsLabel,
+      }),
     ).toBeUndefined();
   });
 });

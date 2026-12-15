@@ -1,5 +1,6 @@
 import { Button, Column } from '@umami/react-zen';
 import { ActionForm } from '@/components/common/ActionForm';
+import { Panel } from '@/components/common/Panel';
 import { Confirmation } from '@/components/ds/Confirmation';
 import { Modal } from '@/components/ds/Modal';
 import {
@@ -49,48 +50,50 @@ export function WebsiteData({ websiteId, onSave }: { websiteId: string; onSave?:
   };
 
   return (
-    <Column gap="6">
-      {!isAdmin && (
-        <ActionForm label={t(labels.transferWebsite)} description={t(messages.transferWebsite)}>
-          <Modal
-            title={t(labels.transferWebsite)}
-            size="P"
-            trigger={<Button isDisabled={!canTransferWebsite}>{t(labels.transfer)}</Button>}
+    <Panel>
+      <Column gap="6">
+        {!isAdmin && (
+          <ActionForm label={t(labels.transferWebsite)} description={t(messages.transferWebsite)}>
+            <Modal
+              title={t(labels.transferWebsite)}
+              size="P"
+              trigger={<Button isDisabled={!canTransferWebsite}>{t(labels.transfer)}</Button>}
+            >
+              {({ close }) => (
+                <WebsiteTransferForm websiteId={websiteId} onSave={handleSave} onClose={close} />
+              )}
+            </Modal>
+          </ActionForm>
+        )}
+
+        <ActionForm label={t(labels.resetWebsite)} description={t(messages.resetWebsiteWarning)}>
+          <Confirmation
+            isDanger
+            title={t(labels.resetWebsite)}
+            trigger={<Button>{t(labels.reset)}</Button>}
           >
             {({ close }) => (
-              <WebsiteTransferForm websiteId={websiteId} onSave={handleSave} onClose={close} />
+              <WebsiteResetForm websiteId={websiteId} onSave={handleReset} onClose={close} />
             )}
-          </Modal>
+          </Confirmation>
         </ActionForm>
-      )}
 
-      <ActionForm label={t(labels.resetWebsite)} description={t(messages.resetWebsiteWarning)}>
-        <Confirmation
-          isDanger
-          title={t(labels.resetWebsite)}
-          trigger={<Button>{t(labels.reset)}</Button>}
-        >
-          {({ close }) => (
-            <WebsiteResetForm websiteId={websiteId} onSave={handleReset} onClose={close} />
-          )}
-        </Confirmation>
-      </ActionForm>
-
-      <ActionForm label={t(labels.deleteWebsite)} description={t(messages.deleteWebsiteWarning)}>
-        <Confirmation
-          isDanger
-          title={t(labels.deleteWebsite)}
-          trigger={
-            <Button data-test="button-delete" variant="danger">
-              {t(labels.delete)}
-            </Button>
-          }
-        >
-          {({ close }) => (
-            <WebsiteDeleteForm websiteId={websiteId} onSave={handleSave} onClose={close} />
-          )}
-        </Confirmation>
-      </ActionForm>
-    </Column>
+        <ActionForm label={t(labels.deleteWebsite)} description={t(messages.deleteWebsiteWarning)}>
+          <Confirmation
+            isDanger
+            title={t(labels.deleteWebsite)}
+            trigger={
+              <Button data-test="button-delete" variant="danger">
+                {t(labels.delete)}
+              </Button>
+            }
+          >
+            {({ close }) => (
+              <WebsiteDeleteForm websiteId={websiteId} onSave={handleSave} onClose={close} />
+            )}
+          </Confirmation>
+        </ActionForm>
+      </Column>
+    </Panel>
   );
 }

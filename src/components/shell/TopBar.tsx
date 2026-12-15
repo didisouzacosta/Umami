@@ -51,10 +51,17 @@ function useActiveLabel() {
  * a gaveta; abaixo de 768, o breadcrumb mostra só o último nível.
  */
 export function TopBar() {
-  const { websiteId, linkId, pixelId, boardId } = useNavigation();
+  const { t, labels } = useMessages();
+  const { pathname, websiteId, linkId, pixelId, boardId } = useNavigation();
   const entity = getEntityKind({ websiteId, linkId, pixelId, boardId });
   const { context, label } = useActiveLabel();
-  const page = getPageCrumb({ context, entity, activeLabel: label });
+  const page = getPageCrumb({
+    context,
+    entity,
+    activeLabel: label,
+    pathname,
+    settingsLabel: t(labels.settings),
+  });
 
   const crumbs: { key: string; node: ReactNode }[] = [{ key: 'team', node: <TeamsButton /> }];
 

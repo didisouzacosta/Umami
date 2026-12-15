@@ -1,0 +1,55 @@
+/*
+ * Configurações do site (E3.2.1, L7.2): coluna de 768 px à esquerda, com o cabeçalho e os cartões das
+ * seções 24 abaixo dele. As margens e o topo vêm do PageBody do layout.
+ */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+  width: 100%;
+  max-width: var(--ds-layout-form);
+  min-width: 0;
+}
+
+/* Cabeçalho: ícone de 40, 12 até o nome (link para o painel) e o domínio embaixo. */
+.header {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  min-width: 0;
+}
+
+.identity {
+  display: grid;
+  min-width: 0;
+}
+
+/* Nome e domínio compridos quebram a linha: nada é cortado no celular. */
+.name {
+  margin: 0;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-xl);
+  line-height: var(--ds-text-heading-xl--line-height);
+  font-weight: var(--ds-text-heading-xl--font-weight);
+  letter-spacing: var(--ds-text-heading-xl--letter-spacing);
+  overflow-wrap: anywhere;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: color 150ms;
+}
+
+.link:hover {
+  color: var(--ds-accent-text);
+}
+
+.domain {
+  margin: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body--line-height);
+  overflow-wrap: anywhere;
+}
