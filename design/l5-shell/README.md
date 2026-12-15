@@ -132,6 +132,25 @@ pelo dono são os grupos recolhíveis da navegação do site, com o estado guard
 - **Tokens:** `--ds-layout-content`, `--ds-layout-form`, `--ds-layout-sidebar`, `--ds-layout-sidebar-collapsed`,
   `--ds-layout-drawer`, `--ds-layout-topbar` e `--ds-text-heading-xl`.
 
+## No código (E1.2, UMR-9)
+
+- **E1.2.1 · Textos:** `label.light`, `label.dark`, `label.system` e `label.manage-teams` nos 54 idiomas. Em pt-BR,
+  "Gerenciar equipes", para combinar com o "Equipes" do mesmo menu. O `ThemeModeSelector` passou pelo i18n.
+- **E1.2.2 · Cartão e menu do usuário:**
+  - **Cartão:** `UserButton` com `shell/UserCard` (avatar de iniciais, nome em heading-s, função em caption e ⇅). Ele
+    tem 54 de altura, recuo 8, raio de cartão, e fica com o fundo subtle no hover e aberto. Recolhido, só o avatar,
+    num quadrado de 40.
+  - **Menu:** tem a largura do cartão e abre para cima.
+  - **Itens:** vêm de `shell/userMenu.ts`. "Sair" fica sem a cor de perigo e "Administrador" segue `label.admin`.
+  - **Galeria:** `cartao-do-usuario` e `menu-do-usuario`, comparados com a L5.2.
+- **E1.2.3 · Menu do time:**
+  - **Itens:** "Minha conta" com ✓ fora de time; o cabeçalho "Equipes" (`label.teams`) com os times; e "Gerenciar
+    equipes" com o ícone de ajustes.
+  - **Medidas:** 280 de largura.
+  - **Time com pagamento em atraso:** fica em `fg-subtle`, sem o texto "pagamento pendente".
+  - **Onde está a lógica:** `shell/teamMenu.ts`.
+  - **Galeria:** `menu-do-time`.
+
 ## No código (E1.3, UMR-10)
 
 - **E1.3.1 · Configurar o 2FA:** `TwoFactorSetupModal` em M (600), tudo no centro: o número do passo num círculo

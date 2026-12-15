@@ -44,6 +44,7 @@
     "campaigns": "Campagnes",
     "cancel": "Annuler",
     "cloud": "cloud",
+    "go-home": "Aller à l'accueil",
     "skip-to-content": "Aller au contenu",
     "close": "Fermer",
     "channel": "Canal",
@@ -468,7 +469,11 @@
     "try-again": "Réessayer",
     "loading": "Chargement",
     "vs-previous-period": "vs période précédente",
-    "vs-previous-year": "vs année précédente"
+    "vs-previous-year": "vs année précédente",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système",
+    "manage-teams": "Gérer les équipes"
   },
   "message": {
     "action-confirmation": "Taper {confirmation} ci-dessous pour confirmer.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Toutes les données associées seront supprimées.",
     "error": "Un problème est survenu.",
     "empty-dashboard": "Votre tableau de bord est vide. Cliquez sur Conception pour ajouter votre premier composant.",
+    "error-code": "Code {code}",
     "event-log": "<b>{event}</b> sur <a>{url}</a>",
     "forbidden": "Interdit",
     "go-to-settings": "Aller aux paramètres",

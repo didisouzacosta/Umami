@@ -46,7 +46,7 @@ import {
   TrafegoSemanalNoCelularSection,
   TrafegoSemanalSection,
 } from './distribuicao';
-import { ErroSection, EstadosVaziosSection, SkeletonSection } from './estados';
+import { ErroNaPaginaSection, ErroSection, EstadosVaziosSection, SkeletonSection } from './estados';
 import {
   ChipsLongosSection,
   ChipsNoCelularSection,
@@ -125,6 +125,7 @@ import {
   TabelaSection,
   TrocaDeVisaoSection,
 } from './tabelas';
+import { CartaoDoUsuarioSection, MenuDoTimeSection, MenuDoUsuarioSection } from './usuario';
 
 export function Section({
   id,
@@ -264,6 +265,9 @@ export function Galeria() {
       <Section id="erro" title="Erro ao carregar e skeleton em cartões">
         <ErroSection />
       </Section>
+      <Section id="erro-na-pagina" title="Erro numa página">
+        <ErroNaPaginaSection />
+      </Section>
       <Section id="modal" title="Modal">
         <ModalSection />
       </Section>
@@ -356,6 +360,15 @@ export function Galeria() {
       </Section>
       <Section id="menus-na-tela" title="Menus, tooltip, popover e gaveta na tela">
         <MenusNaTelaSection />
+      </Section>
+      <Section id="cartao-do-usuario" title="Cartão do usuário">
+        <CartaoDoUsuarioSection />
+      </Section>
+      <Section id="menu-do-usuario" title="Menu do usuário">
+        <MenuDoUsuarioSection />
+      </Section>
+      <Section id="menu-do-time" title="Menu do time">
+        <MenuDoTimeSection />
       </Section>
       <Section id="paleta-dos-graficos" title="Paleta dos gráficos">
         <PaletaSection />

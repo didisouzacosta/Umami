@@ -44,6 +44,7 @@
     "campaigns": "캠페인",
     "cancel": "취소",
     "cloud": "클라우드",
+    "go-home": "홈으로 이동",
     "skip-to-content": "본문으로 건너뛰기",
     "close": "닫기",
     "channel": "채널",
@@ -468,7 +469,11 @@
     "try-again": "다시 시도",
     "loading": "불러오는 중",
     "vs-previous-period": "이전 기간 대비",
-    "vs-previous-year": "전년 대비"
+    "vs-previous-year": "전년 대비",
+    "light": "라이트",
+    "dark": "다크",
+    "system": "시스템",
+    "manage-teams": "팀 관리"
   },
   "message": {
     "action-confirmation": "확인을 위해 아래 상자에 {confirmation}을(를) 입력하세요.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "관련된 모든 데이터가 삭제됩니다.",
     "error": "문제가 발생했습니다.",
     "empty-dashboard": "대시보드가 비어 있습니다. 디자인을 클릭하여 첫 번째 구성 요소를 추가하세요.",
+    "error-code": "코드 {code}",
     "event-log": "<b>{event}</b> - <a>{url}</a>",
     "forbidden": "접근 금지",
     "go-to-settings": "설정으로 이동",

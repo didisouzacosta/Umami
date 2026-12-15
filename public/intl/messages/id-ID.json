@@ -44,6 +44,7 @@
     "campaigns": "Kampanye",
     "cancel": "Batal",
     "cloud": "cloud",
+    "go-home": "Ke beranda",
     "skip-to-content": "Lompat ke konten",
     "close": "Tutup",
     "channel": "Saluran",
@@ -468,7 +469,11 @@
     "try-again": "Coba lagi",
     "loading": "Memuat",
     "vs-previous-period": "vs. periode sebelumnya",
-    "vs-previous-year": "vs. tahun lalu"
+    "vs-previous-year": "vs. tahun lalu",
+    "light": "Terang",
+    "dark": "Gelap",
+    "system": "Sistem",
+    "manage-teams": "Kelola tim"
   },
   "message": {
     "action-confirmation": "Ketik {confirmation} pada kotak di bawah untuk mengonfirmasi.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Semua data terkait juga akan dihapus.",
     "error": "Ada yang salah.",
     "empty-dashboard": "Dasbor Anda kosong. Klik Desain untuk menambahkan komponen pertama Anda.",
+    "error-code": "Kode {code}",
     "event-log": "<b>{event}</b> di <a>{url}</a>",
     "forbidden": "Dilarang",
     "go-to-settings": "Pergi ke pengaturan",

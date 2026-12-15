@@ -44,6 +44,7 @@
     "campaigns": "Kempen",
     "cancel": "Batal",
     "cloud": "awan",
+    "go-home": "Pergi ke laman utama",
     "skip-to-content": "Langkau ke kandungan",
     "close": "Tutup",
     "channel": "Saluran",
@@ -468,7 +469,11 @@
     "try-again": "Cuba lagi",
     "loading": "Memuatkan",
     "vs-previous-period": "vs. tempoh sebelumnya",
-    "vs-previous-year": "vs. tahun sebelumnya"
+    "vs-previous-year": "vs. tahun sebelumnya",
+    "light": "Cerah",
+    "dark": "Gelap",
+    "system": "Sistem",
+    "manage-teams": "Urus pasukan"
   },
   "message": {
     "action-confirmation": "Taip {confirmation} dalam kotak di bawah untuk mengesahkan.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Semua data yang berkaitan juga akan dihapuskan.",
     "error": "Ada yang tidak kena.",
     "empty-dashboard": "Papan pemuka anda kosong. Klik Reka Bentuk untuk menambah komponen pertama anda.",
+    "error-code": "Kod {code}",
     "event-log": "<b>{event}</b> di <a>{url}</a>",
     "forbidden": "Dilarang",
     "go-to-settings": "Pergi ke tetapan",

@@ -44,6 +44,7 @@
     "campaigns": "প্রচারণা",
     "cancel": "বাতিল",
     "cloud": "ক্লাউড",
+    "go-home": "হোমে যান",
     "skip-to-content": "বিষয়বস্তুতে যান",
     "close": "বন্ধ করুন",
     "channel": "চ্যানেল",
@@ -468,7 +469,11 @@
     "try-again": "আবার চেষ্টা করুন",
     "loading": "লোড হচ্ছে",
     "vs-previous-period": "আগের সময়কালের তুলনায়",
-    "vs-previous-year": "গত বছরের তুলনায়"
+    "vs-previous-year": "গত বছরের তুলনায়",
+    "light": "লাইট",
+    "dark": "ডার্ক",
+    "system": "সিস্টেম",
+    "manage-teams": "টিম পরিচালনা করুন"
   },
   "message": {
     "action-confirmation": "নিশ্চিত করতে নিচের বক্সে {confirmation} টাইপ করুন।",
@@ -483,6 +488,7 @@
     "delete-website-warning": "সমস্ত সম্পর্কিত ডেটা পাশাপাশি মুছে ফেলা হবে।",
     "error": "কিছু ভুল হয়েছে।",
     "empty-dashboard": "আপনার ড্যাশবোর্ড খালি। আপনার প্রথম উপাদান যোগ করতে ডিজাইন ক্লিক করুন.",
+    "error-code": "কোড {code}",
     "event-log": "<a>{url}</a>-এ <b>{event}</b>",
     "forbidden": "নিষিদ্ধ",
     "go-to-settings": "সেটিংস এ যান",

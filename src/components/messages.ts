@@ -78,6 +78,9 @@ export const labels: Record<string, string> = {
   format12Hour: 'label.12-hour',
   format24Hour: 'label.24-hour',
   theme: 'label.theme',
+  light: 'label.light',
+  dark: 'label.dark',
+  system: 'label.system',
   timeFormat: 'label.time-format',
   profile: 'label.profile',
   profiles: 'label.profiles',
@@ -294,6 +297,7 @@ export const labels: Record<string, string> = {
   numberOfRecords: 'label.number-of-records',
   select: 'label.select',
   myAccount: 'label.my-account',
+  manageTeams: 'label.manage-teams',
   transfer: 'label.transfer',
   transactions: 'label.transactions',
   aov: 'label.aov',
@@ -476,11 +480,13 @@ export const labels: Record<string, string> = {
   never: 'label.never',
   copy: 'label.copy',
   tryAgain: 'label.try-again',
+  goHome: 'label.go-home',
   loading: 'label.loading',
 };
 
 export const messages: Record<string, string> = {
   error: 'message.error',
+  errorCode: 'message.error-code',
   saved: 'message.saved',
   noUsers: 'message.no-users',
   userDeleted: 'message.user-deleted',

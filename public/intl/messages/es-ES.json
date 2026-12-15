@@ -44,6 +44,7 @@
     "campaigns": "Campañas",
     "cancel": "Cancelar",
     "cloud": "nube",
+    "go-home": "Ir al inicio",
     "skip-to-content": "Saltar al contenido",
     "close": "Cerrar",
     "channel": "Canal",
@@ -468,7 +469,11 @@
     "try-again": "Intentar de nuevo",
     "loading": "Cargando",
     "vs-previous-period": "vs. periodo anterior",
-    "vs-previous-year": "vs. año anterior"
+    "vs-previous-year": "vs. año anterior",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema",
+    "manage-teams": "Administrar equipos"
   },
   "message": {
     "action-confirmation": "Escriba {confirmation} en el cuadro a continuación para confirmar.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Toda la información relacionada será eliminada.",
     "error": "Algo falló.",
     "empty-dashboard": "Tu panel está vacío. Haz clic en Diseño para añadir tu primer componente.",
+    "error-code": "Código {code}",
     "event-log": "<b>{event}</b> en <a>{url}</a>",
     "forbidden": "Prohibido",
     "go-to-settings": "Ir a la configuración",

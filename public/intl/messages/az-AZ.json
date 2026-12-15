@@ -44,6 +44,7 @@
     "campaigns": "Kampaniyalar",
     "cancel": "Ləğv et",
     "cloud": "bulud",
+    "go-home": "Ana səhifəyə keç",
     "skip-to-content": "Məzmuna keç",
     "close": "Bağla",
     "channel": "Kanal",
@@ -468,7 +469,11 @@
     "try-again": "Yenidən cəhd et",
     "loading": "Yüklənir",
     "vs-previous-period": "əvvəlki dövrlə müqayisədə",
-    "vs-previous-year": "əvvəlki illə müqayisədə"
+    "vs-previous-year": "əvvəlki illə müqayisədə",
+    "light": "Açıq",
+    "dark": "Tünd",
+    "system": "Sistem",
+    "manage-teams": "Komandaları idarə et"
   },
   "message": {
     "action-confirmation": "Təsdiqləmək üçün aşağıdakı xanaya {confirmation} yazın.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Veb saytın bütün məlumatları silinəcək.",
     "error": "Nəsə səhv getdi.",
     "empty-dashboard": "İdarə paneliniz boşdur. İlk komponentinizi əlavə etmək üçün Dizayn üzərinə klikləyin.",
+    "error-code": "Kod {code}",
     "event-log": "<a>{url}</a> ünvanında <b>{event}</b>",
     "forbidden": "Qadağandır",
     "go-to-settings": "Parametrlərə keç",

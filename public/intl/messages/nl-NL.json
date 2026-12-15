@@ -44,6 +44,7 @@
     "campaigns": "Campagnes",
     "cancel": "Annuleren",
     "cloud": "cloud",
+    "go-home": "Naar de startpagina",
     "skip-to-content": "Naar inhoud",
     "close": "Sluiten",
     "channel": "Kanaal",
@@ -468,7 +469,11 @@
     "try-again": "Opnieuw proberen",
     "loading": "Laden",
     "vs-previous-period": "t.o.v. vorige periode",
-    "vs-previous-year": "t.o.v. vorig jaar"
+    "vs-previous-year": "t.o.v. vorig jaar",
+    "light": "Licht",
+    "dark": "Donker",
+    "system": "Systeem",
+    "manage-teams": "Teams beheren"
   },
   "message": {
     "action-confirmation": "Typ {confirmation} in het veld hieronder om te bevestigen.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Alle verwante gegevens zullen ook verwijderd worden.",
     "error": "Er is iets misgegaan.",
     "empty-dashboard": "Uw dashboard is leeg. Klik op Ontwerp om uw eerste component toe te voegen.",
+    "error-code": "Code {code}",
     "event-log": "<b>{event}</b> op <a>{url}</a>",
     "forbidden": "Verboden",
     "go-to-settings": "Naar instellingen",

@@ -44,6 +44,7 @@
     "campaigns": "Kampagne",
     "cancel": "Abbreche",
     "cloud": "Cloud",
+    "go-home": "Zur Startseite",
     "skip-to-content": "Zum Inhalt springen",
     "close": "Schliessen",
     "channel": "Kanal",
@@ -468,7 +469,11 @@
     "try-again": "Nomal probiere",
     "loading": "Wird glade",
     "vs-previous-period": "vs. vorherigi Periode",
-    "vs-previous-year": "vs. vorherigs Jahr"
+    "vs-previous-year": "vs. vorherigs Jahr",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "System",
+    "manage-teams": "Teams verwalten"
   },
   "message": {
     "action-confirmation": "Typed Sie {confirmation} is Feld underhalb um z bestätige.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Alli dezueghörige Date werded ebefalls glöscht.",
     "error": "Es isch en Fehler ufträte.",
     "empty-dashboard": "Ihr Dashboard ist leer. Klicken Sie auf Design, um Ihre erste Komponente hinzuzufügen.",
+    "error-code": "Code {code}",
     "event-log": "<b>{event}</b> uf <a>{url}</a>",
     "forbidden": "Verboten",
     "go-to-settings": "Zu de Istellige",

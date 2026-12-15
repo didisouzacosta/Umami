@@ -44,6 +44,7 @@
     "campaigns": "Kampanjer",
     "cancel": "Avvis",
     "cloud": "sky",
+    "go-home": "Gå til forsiden",
     "skip-to-content": "Gå til innhold",
     "close": "Lukk",
     "channel": "Kanal",
@@ -468,7 +469,11 @@
     "try-again": "Prøv igjen",
     "loading": "Laster inn",
     "vs-previous-period": "mot forrige periode",
-    "vs-previous-year": "mot forrige år"
+    "vs-previous-year": "mot forrige år",
+    "light": "Lys",
+    "dark": "Mørk",
+    "system": "System",
+    "manage-teams": "Administrer team"
   },
   "message": {
     "action-confirmation": "Skriv {confirmation} i feltet nedenfor for å bekrefte.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Alle tilknyttede data vil også bli slettet.",
     "error": "Noe gikk galt.",
     "empty-dashboard": "Dashbordet ditt er tomt. Klikk Design for å legge til din første komponent.",
+    "error-code": "Kode {code}",
     "event-log": "<b>{event}</b> på <a>{url}</a>",
     "forbidden": "Forbudt",
     "go-to-settings": "Gå til innstillinger",

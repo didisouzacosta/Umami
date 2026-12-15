@@ -44,6 +44,7 @@
     "campaigns": "Kampanyalar",
     "cancel": "İptal",
     "cloud": "bulut",
+    "go-home": "Ana sayfaya git",
     "skip-to-content": "İçeriğe geç",
     "close": "Kapat",
     "channel": "Kanal",
@@ -468,7 +469,11 @@
     "try-again": "Tekrar dene",
     "loading": "Yükleniyor",
     "vs-previous-period": "önceki döneme göre",
-    "vs-previous-year": "önceki yıla göre"
+    "vs-previous-year": "önceki yıla göre",
+    "light": "Açık",
+    "dark": "Koyu",
+    "system": "Sistem",
+    "manage-teams": "Takımları yönet"
   },
   "message": {
     "action-confirmation": "Onaylamak için aşağıdaki kutuya {confirmation} yazın.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "İlişkili tüm veriler de silinecektir.",
     "error": "Bir şeyler ters gitti!",
     "empty-dashboard": "Gösterge paneliniz boş. İlk bileşeninizi eklemek için Tasarım'a tıklayın.",
+    "error-code": "Kod {code}",
     "event-log": "<b>{event}</b> sayfasında <a>{url}</a>",
     "forbidden": "Yasaklandı",
     "go-to-settings": "Ayarlara git",

@@ -1,0 +1,9 @@
+/* Menu de troca de time (L5.2): Minha conta, os times e Gerenciar equipes, em 280 de largura. */
+.menu {
+  width: calc(var(--spacing) * 70);
+}
+
+/* Time com pagamento em atraso (só no Cloud): ícone e texto em fg-subtle. */
+.dimmed {
+  color: var(--ds-fg-subtle);
+}

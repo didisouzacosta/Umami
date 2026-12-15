@@ -44,6 +44,7 @@
     "campaigns": "Các chiến dịch",
     "cancel": "Hủy bỏ",
     "cloud": "đám mây",
+    "go-home": "Về trang chủ",
     "skip-to-content": "Chuyển đến nội dung",
     "close": "Đóng",
     "channel": "Kênh",
@@ -468,7 +469,11 @@
     "try-again": "Thử lại",
     "loading": "Đang tải",
     "vs-previous-period": "so với kỳ trước",
-    "vs-previous-year": "so với năm trước"
+    "vs-previous-year": "so với năm trước",
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Hệ thống",
+    "manage-teams": "Quản lý nhóm"
   },
   "message": {
     "action-confirmation": "Nhập {confirmation} vào ô bên dưới để xác nhận.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Tất cả dữ liệu liên quan cũng sẽ bị xóa.",
     "error": "Đã xảy ra lỗi.",
     "empty-dashboard": "Bảng điều khiển của bạn đang trống. Nhấp Thiết kế để thêm thành phần đầu tiên.",
+    "error-code": "Mã {code}",
     "event-log": "<b>{event}</b> trên <a>{url}</a>",
     "forbidden": "Bị cấm",
     "go-to-settings": "Chuyển đến cài đặt",

@@ -44,6 +44,7 @@
     "campaigns": "Kampanjer",
     "cancel": "Avbryt",
     "cloud": "moln",
+    "go-home": "Gå till startsidan",
     "skip-to-content": "Hoppa till innehåll",
     "close": "Stäng",
     "channel": "Kanal",
@@ -468,7 +469,11 @@
     "try-again": "Försök igen",
     "loading": "Läser in",
     "vs-previous-period": "jämfört med föregående period",
-    "vs-previous-year": "jämfört med föregående år"
+    "vs-previous-year": "jämfört med föregående år",
+    "light": "Ljust",
+    "dark": "Mörkt",
+    "system": "System",
+    "manage-teams": "Hantera team"
   },
   "message": {
     "action-confirmation": "Skriv {confirmation} i rutan nedan för att bekräfta.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "All tillhörande data kommer också att raderas.",
     "error": "Något gick fel.",
     "empty-dashboard": "Din instrumentpanel är tom. Klicka på Design för att lägga till din första komponent.",
+    "error-code": "Kod {code}",
     "event-log": "<b>{event}</b> på <a>{url}</a>",
     "forbidden": "Förbjudet",
     "go-to-settings": "Gå till inställningar",

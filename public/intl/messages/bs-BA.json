@@ -44,6 +44,7 @@
     "campaigns": "Kampanje",
     "cancel": "Otkaži",
     "cloud": "oblak",
+    "go-home": "Idi na početnu",
     "skip-to-content": "Preskoči na sadržaj",
     "close": "Zatvori",
     "channel": "Kanal",
@@ -468,7 +469,11 @@
     "try-again": "Pokušaj ponovo",
     "loading": "Učitavanje",
     "vs-previous-period": "u odnosu na prethodni period",
-    "vs-previous-year": "u odnosu na prethodnu godinu"
+    "vs-previous-year": "u odnosu na prethodnu godinu",
+    "light": "Svijetla",
+    "dark": "Tamna",
+    "system": "Sistemska",
+    "manage-teams": "Upravljaj timovima"
   },
   "message": {
     "action-confirmation": "Unesite {confirmation} ispod da potvrdite.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Svi podaci web stranice biće obrisani.",
     "error": "Nešto je pošlo po zlu.",
     "empty-dashboard": "Vaša kontrolna tabla je prazna. Kliknite Dizajn da dodate prvu komponentu.",
+    "error-code": "Kod {code}",
     "event-log": "<b>{event}</b> na <a>{url}</a>",
     "forbidden": "Zabranjeno",
     "go-to-settings": "Idi na postavke",

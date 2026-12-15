@@ -44,6 +44,7 @@
     "campaigns": "Campaigns",
     "cancel": "Cancel",
     "cloud": "cloud",
+    "go-home": "Go to home",
     "skip-to-content": "Skip to content",
     "close": "Close",
     "channel": "Channel",
@@ -472,7 +473,11 @@
     "try-again": "Try again",
     "loading": "Loading",
     "vs-previous-period": "vs. previous period",
-    "vs-previous-year": "vs. previous year"
+    "vs-previous-year": "vs. previous year",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "manage-teams": "Manage teams"
   },
   "message": {
     "action-confirmation": "Type {confirmation} in the box below to confirm.",
@@ -487,6 +492,7 @@
     "delete-website-warning": "All website data will be deleted.",
     "error": "Something went wrong.",
     "empty-dashboard": "Your dashboard is empty. Click Design to add your first component.",
+    "error-code": "Code {code}",
     "event-log": "<b>{event}</b> on <a>{url}</a>",
     "forbidden": "Forbidden",
     "go-to-settings": "Go to settings",

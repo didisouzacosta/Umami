@@ -44,6 +44,7 @@
     "campaigns": "活動",
     "cancel": "取消",
     "cloud": "雲",
+    "go-home": "前往首頁",
     "skip-to-content": "跳至內容",
     "close": "關閉",
     "channel": "頻道",
@@ -468,7 +469,11 @@
     "try-again": "重試",
     "loading": "載入中",
     "vs-previous-period": "較上一期間",
-    "vs-previous-year": "較去年"
+    "vs-previous-year": "較去年",
+    "light": "淺色",
+    "dark": "深色",
+    "system": "跟隨系統",
+    "manage-teams": "管理團隊"
   },
   "message": {
     "action-confirmation": "請在下方欄位輸入 {confirmation} 以確認。",
@@ -483,6 +488,7 @@
     "delete-website-warning": "所有網站資料都將被刪除。",
     "error": "發生錯誤。",
     "empty-dashboard": "您的儀表板為空。點擊設計以新增您的第一個元件。",
+    "error-code": "代碼 {code}",
     "event-log": "在 <a>{url}</a> 上的 <b>{event}</b>",
     "forbidden": "禁止存取",
     "go-to-settings": "前往設定",

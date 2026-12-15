@@ -44,6 +44,7 @@
     "campaigns": "مہمات",
     "cancel": "منسوخ",
     "cloud": "کلاؤڈ",
+    "go-home": "ہوم پر جائیں",
     "skip-to-content": "مواد پر جائیں",
     "close": "بند کریں",
     "channel": "چینل",
@@ -468,7 +469,11 @@
     "try-again": "دوبارہ کوشش کریں",
     "loading": "لوڈ ہو رہا ہے",
     "vs-previous-period": "پچھلے عرصے کے مقابلے میں",
-    "vs-previous-year": "پچھلے سال کے مقابلے میں"
+    "vs-previous-year": "پچھلے سال کے مقابلے میں",
+    "light": "روشن",
+    "dark": "تاریک",
+    "system": "سسٹم",
+    "manage-teams": "ٹیموں کا انتظام کریں"
   },
   "message": {
     "action-confirmation": "تصدیق کے لیے نیچے دیے گئے خانے میں {confirmation} ٹائپ کریں۔",
@@ -483,6 +488,7 @@
     "delete-website-warning": "تمام متعلقہ ڈیٹا بھی حذف کر دیا جائے گا۔",
     "error": "کچھ غلط ہو گیا.",
     "empty-dashboard": "آپ کا ڈیش بورڈ خالی ہے۔ اپنا پہلا جزو شامل کرنے کے لیے ڈیزائن پر کلک کریں۔",
+    "error-code": "کوڈ {code}",
     "event-log": "<a>{url}</a> پر <b>{event}</b>",
     "forbidden": "ممنوع",
     "go-to-settings": "ترتیبات پر جائیں",

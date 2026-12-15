@@ -44,6 +44,7 @@
     "campaigns": "Кампании",
     "cancel": "Отмени",
     "cloud": "облак",
+    "go-home": "Към началото",
     "skip-to-content": "Към съдържанието",
     "close": "Затвори",
     "channel": "Канал",
@@ -468,7 +469,11 @@
     "try-again": "Опитайте отново",
     "loading": "Зареждане",
     "vs-previous-period": "спрямо предишния период",
-    "vs-previous-year": "спрямо предишната година"
+    "vs-previous-year": "спрямо предишната година",
+    "light": "Светла",
+    "dark": "Тъмна",
+    "system": "Системна",
+    "manage-teams": "Управление на екипи"
   },
   "message": {
     "action-confirmation": "Въведете {confirmation} в полето по-долу, за да потвърдите.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Всички данни за уебсайта ще бъдат изтрити.",
     "error": "Възникна грешка.",
     "empty-dashboard": "Вашето табло е празно. Щракнете Дизайн, за да добавите първия си компонент.",
+    "error-code": "Код {code}",
     "event-log": "<b>{event}</b> на <a>{url}</a>",
     "forbidden": "Забранено",
     "go-to-settings": "Отидете в настройките",

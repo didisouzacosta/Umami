@@ -44,6 +44,7 @@
     "campaigns": "अभियान",
     "cancel": "रद्द करें",
     "cloud": "क्लाउड",
+    "go-home": "होम पर जाएँ",
     "skip-to-content": "सामग्री पर जाएं",
     "close": "बंद करें",
     "channel": "चैनल",
@@ -468,7 +469,11 @@
     "try-again": "फिर से कोशिश करें",
     "loading": "लोड हो रहा है",
     "vs-previous-period": "पिछली अवधि की तुलना में",
-    "vs-previous-year": "पिछले वर्ष की तुलना में"
+    "vs-previous-year": "पिछले वर्ष की तुलना में",
+    "light": "लाइट",
+    "dark": "डार्क",
+    "system": "सिस्टम",
+    "manage-teams": "टीमें प्रबंधित करें"
   },
   "message": {
     "action-confirmation": "पुष्टि करने के लिए नीचे बॉक्स में {confirmation} टाइप करें।",
@@ -483,6 +488,7 @@
     "delete-website-warning": "सभी संबद्ध डेटा को भी हटा दिया जाएगा।",
     "error": "कुछ गलत हो गया।",
     "empty-dashboard": "आपका डैशबोर्ड खाली है। अपना पहला घटक जोड़ने के लिए डिज़ाइन पर क्लिक करें।",
+    "error-code": "कोड {code}",
     "event-log": "<a>{url}</a> पर <b>{event}</b>",
     "forbidden": "प्रतिबंधित",
     "go-to-settings": "समायोजन में जाइए",

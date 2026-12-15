@@ -44,6 +44,7 @@
     "campaigns": "แคมเปญ",
     "cancel": "ยกเลิก",
     "cloud": "คลาวด์",
+    "go-home": "ไปที่หน้าแรก",
     "skip-to-content": "ข้ามไปยังเนื้อหา",
     "close": "ปิด",
     "channel": "ช่องทาง",
@@ -468,7 +469,11 @@
     "try-again": "ลองอีกครั้ง",
     "loading": "กำลังโหลด",
     "vs-previous-period": "เทียบกับช่วงก่อนหน้า",
-    "vs-previous-year": "เทียบกับปีก่อนหน้า"
+    "vs-previous-year": "เทียบกับปีก่อนหน้า",
+    "light": "สว่าง",
+    "dark": "มืด",
+    "system": "ระบบ",
+    "manage-teams": "จัดการทีม"
   },
   "message": {
     "action-confirmation": "พิมพ์ {confirmation} ในช่องด้านล่างเพื่อยืนยัน",
@@ -483,6 +488,7 @@
     "delete-website-warning": "ข้อมูลที่เกี่ยวข้องทั้งหมดจะถูกลบ.",
     "error": "เกิดข้อผิดพลาด.",
     "empty-dashboard": "แดชบอร์ดของคุณว่างเปล่า คลิก ออกแบบ เพื่อเพิ่มส่วนประกอบแรก",
+    "error-code": "รหัส {code}",
     "event-log": "<b>{event}</b> บน <a>{url}</a>",
     "forbidden": "ไม่ได้รับอนุญาต",
     "go-to-settings": "ไปที่การตั้งค่า",

@@ -44,6 +44,7 @@
     "campaigns": "Kampányok",
     "cancel": "Mégsem",
     "cloud": "felhő",
+    "go-home": "Ugrás a kezdőlapra",
     "skip-to-content": "Ugrás a tartalomhoz",
     "close": "Bezár",
     "channel": "Csatorna",
@@ -468,7 +469,11 @@
     "try-again": "Próbálja újra",
     "loading": "Betöltés",
     "vs-previous-period": "az előző időszakhoz képest",
-    "vs-previous-year": "az előző évhez képest"
+    "vs-previous-year": "az előző évhez képest",
+    "light": "Világos",
+    "dark": "Sötét",
+    "system": "Rendszer",
+    "manage-teams": "Csapatok kezelése"
   },
   "message": {
     "action-confirmation": "Írja be a(z) {confirmation} szót az alábbi mezőbe a megerősítéshez.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Minden társított adat törlésre kerül.",
     "error": "Valami baj történt.",
     "empty-dashboard": "Az irányítópult üres. Kattintson a Tervezés gombra az első komponens hozzáadásához.",
+    "error-code": "Kód: {code}",
     "event-log": "<b>{event}</b> itt: <a>{url}</a>",
     "forbidden": "Tiltott",
     "go-to-settings": "Tovább a beállításokhoz",

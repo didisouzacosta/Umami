@@ -44,6 +44,7 @@
     "campaigns": "Herferðir",
     "cancel": "Strika",
     "cloud": "skýggj",
+    "go-home": "Far til forsíðuna",
     "skip-to-content": "Far til innihald",
     "close": "Lat aftur",
     "channel": "Rás",
@@ -468,7 +469,11 @@
     "try-again": "Royn aftur",
     "loading": "Lesur inn",
     "vs-previous-period": "mótvegis fyrra tíðarskeiði",
-    "vs-previous-year": "mótvegis fyrra ári"
+    "vs-previous-year": "mótvegis fyrra ári",
+    "light": "Ljóst",
+    "dark": "Myrkt",
+    "system": "Kervi",
+    "manage-teams": "Stýr lið"
   },
   "message": {
     "action-confirmation": "Skriva {confirmation} í teigin niðanfyri at vátta.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Øll data ið er knýtt at verður eisini strika.",
     "error": "Okkurt bleiv gali.",
     "empty-dashboard": "Stjórnarborðið títt er tómt. Trýst á Design fyri at leggja afturat fyrstu íhlut.",
+    "error-code": "Kota {code}",
     "event-log": "<b>{event}</b> á <a>{url}</a>",
     "forbidden": "Forboðið",
     "go-to-settings": "Far til stillingar",

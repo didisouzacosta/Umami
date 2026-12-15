@@ -44,6 +44,7 @@
     "campaigns": "Kampanie",
     "cancel": "Anuluj",
     "cloud": "chmura",
+    "go-home": "Przejdź do strony głównej",
     "skip-to-content": "Przejdź do treści",
     "close": "Zamknij",
     "channel": "Kanał",
@@ -468,7 +469,11 @@
     "try-again": "Spróbuj ponownie",
     "loading": "Ładowanie",
     "vs-previous-period": "wzgl. poprzedniego okresu",
-    "vs-previous-year": "wzgl. poprzedniego roku"
+    "vs-previous-year": "wzgl. poprzedniego roku",
+    "light": "Jasny",
+    "dark": "Ciemny",
+    "system": "Systemowy",
+    "manage-teams": "Zarządzaj zespołami"
   },
   "message": {
     "action-confirmation": "Wpisz {confirmation}, aby potwierdzić.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Wszystkie powiązane dane również zostaną usunięte.",
     "error": "Coś poszło nie tak.",
     "empty-dashboard": "Twój pulpit jest pusty. Kliknij Projekt, aby dodać pierwszy komponent.",
+    "error-code": "Kod {code}",
     "event-log": "<b>{event}</b> na <a>{url}</a>",
     "forbidden": "Zabronione",
     "go-to-settings": "Przejdź do ustawień",

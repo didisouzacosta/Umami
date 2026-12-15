@@ -6,17 +6,17 @@ import {
   MenuSection,
   MenuSeparator,
   MenuTrigger,
-  Row,
-  Text,
 } from '@umami/react-zen';
-import { ArrowRight } from 'lucide-react';
-import type { Key } from 'react';
-import { IconLabel } from '@/components/common/IconLabel';
 import { useLoginQuery, useMessages, useNavigation } from '@/components/hooks';
-import { ChevronDown, User, Users } from '@/components/icons';
+import { ChevronDown, Settings2, User, Users } from '@/components/icons';
+import menuStyles from '@/components/shell/TeamMenu.module.css';
 import styles from '@/components/shell/TopBar.module.css';
-import { LAST_TEAM_CONFIG } from '@/lib/constants';
-import { removeItem } from '@/lib/storage';
+import {
+  ACCOUNT_KEY,
+  getTeamItems,
+  getTeamMenuSelection,
+  leaveTeam,
+} from '@/components/shell/teamMenu';
 
 /** Primeiro nível do breadcrumb da barra: o time atual (ou a conta) e o menu para trocar. */
 export function TeamsButton() {
@@ -24,7 +24,6 @@ export function TeamsButton() {
   const { t, labels } = useMessages();
   const { teamId, router } = useNavigation();
   const team = user?.teams?.find(({ id }) => id === teamId);
-  const selectedKeys = new Set([teamId || 'user']);
   const label = teamId ? team?.name : user.username;
 
   const cloudMode = !!process.env.cloudMode;
@@ -41,16 +40,14 @@ export function TeamsButton() {
     }
   };
 
-  const handleAction = async (key: Key) => {
-    if (key === 'user') {
-      removeItem(LAST_TEAM_CONFIG);
-      if (cloudMode) {
-        window.location.href = '/';
-      } else {
-        router.push('/');
-      }
-    }
-  };
+  const handleAccount = () =>
+    leaveTeam({
+      cloudMode,
+      push: url => router.push(url),
+      assign: url => {
+        window.location.href = url;
+      },
+    });
 
   return (
     <MenuTrigger>
@@ -61,34 +58,37 @@ export function TeamsButton() {
           <ChevronDown />
         </Icon>
       </Button>
-      <Menu selectionMode="single" selectedKeys={selectedKeys}>
-        <MenuSection title={t(labels.myAccount)}>
-          <MenuItem id="user" onAction={handleAction}>
-            <IconLabel icon={<User />} label={user.username} />
-          </MenuItem>
-        </MenuSection>
+      <Menu
+        selectionMode="single"
+        selectedKeys={getTeamMenuSelection(teamId)}
+        className={menuStyles.menu}
+      >
+        <MenuItem
+          id={ACCOUNT_KEY}
+          icon={<User />}
+          label={t(labels.myAccount)}
+          onAction={handleAccount}
+        />
         <MenuSeparator />
         <MenuSection title={t(labels.teams)}>
-          {user?.teams?.map(({ id, name, billingStatus }) => (
+          {getTeamItems(user?.teams, getUrl).map(({ id, name, href, isDimmed }) => (
             <MenuItem
               key={id}
               id={id}
-              onAction={() => handleNavigate(getUrl(`/teams/${id}`))}
-              style={billingStatus === 'past_due' ? { opacity: 0.5 } : undefined}
-            >
-              <IconLabel icon={<Users />} label={name} />
-            </MenuItem>
+              icon={<Users />}
+              label={name}
+              className={isDimmed ? menuStyles.dimmed : undefined}
+              onAction={() => handleNavigate(href)}
+            />
           ))}
-          <MenuSeparator />
-          <MenuItem id="manage-teams" onAction={() => handleNavigate(getUrl('/settings/teams'))}>
-            <Row alignItems="center" justifyContent="space-between" gap width="100%">
-              <Text align="center">Manage teams</Text>
-              <Icon>
-                <ArrowRight />
-              </Icon>
-            </Row>
-          </MenuItem>
         </MenuSection>
+        <MenuSeparator />
+        <MenuItem
+          id="manage-teams"
+          icon={<Settings2 />}
+          label={t(labels.manageTeams)}
+          onAction={() => handleNavigate(getUrl('/settings/teams'))}
+        />
       </Menu>
     </MenuTrigger>
   );

@@ -44,6 +44,7 @@
     "campaigns": "Kampanijos",
     "cancel": "Atšaukti",
     "cloud": "debesis",
+    "go-home": "Eiti į pradžią",
     "skip-to-content": "Pereiti prie turinio",
     "close": "Uždaryti",
     "channel": "Kanalas",
@@ -468,7 +469,11 @@
     "try-again": "Bandyti dar kartą",
     "loading": "Įkeliama",
     "vs-previous-period": "palyginti su ankstesniu laikotarpiu",
-    "vs-previous-year": "palyginti su ankstesniais metais"
+    "vs-previous-year": "palyginti su ankstesniais metais",
+    "light": "Šviesi",
+    "dark": "Tamsi",
+    "system": "Sistemos",
+    "manage-teams": "Tvarkyti komandas"
   },
   "message": {
     "action-confirmation": "Įrašykite {confirmation} žemiau, kad patvirtintumėte.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Visi susiję duomenys taip pat bus ištrinti.",
     "error": "Kažkas įvyko ne taip.",
     "empty-dashboard": "Jūsų prietaisų skydelis tuščias. Spustelėkite Dizainas, kad pridėtumėte pirmąjį komponentą.",
+    "error-code": "Kodas {code}",
     "event-log": "<b>{event}</b> puslapyje <a>{url}</a>",
     "forbidden": "Draudžiama",
     "go-to-settings": "Eiti į nustatymus",

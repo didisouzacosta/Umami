@@ -44,6 +44,7 @@
     "campaigns": "حملات",
     "cancel": "إلغاء",
     "cloud": "سحابة",
+    "go-home": "الانتقال إلى الصفحة الرئيسية",
     "skip-to-content": "انتقل إلى المحتوى",
     "close": "إغلاق",
     "channel": "قناة",
@@ -468,7 +469,11 @@
     "try-again": "حاول مرة أخرى",
     "loading": "جارٍ التحميل",
     "vs-previous-period": "مقارنة بالفترة السابقة",
-    "vs-previous-year": "مقارنة بالعام السابق"
+    "vs-previous-year": "مقارنة بالعام السابق",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "النظام",
+    "manage-teams": "إدارة الفرق"
   },
   "message": {
     "action-confirmation": "اكتب {confirmation} في المربع أدناه للتأكيد.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "سيتم حذف كافة بيانات الموقع.",
     "error": "حدث خطأ ما.",
     "empty-dashboard": "لوحة التحكم الخاصة بك فارغة. انقر فوق تصميم لإضافة مكونك الأول.",
+    "error-code": "الرمز {code}",
     "event-log": "<b>{event}</b> في <a>{url}</a>",
     "forbidden": "محظور",
     "go-to-settings": "الذهاب إلى الإعدادات",

@@ -44,6 +44,7 @@
     "campaigns": "Kampaniyalar",
     "cancel": "Bekor qilish",
     "cloud": "bulut",
+    "go-home": "Bosh sahifaga o‘tish",
     "skip-to-content": "Kontentga oʻtish",
     "close": "Yopish",
     "channel": "Kanal",
@@ -468,7 +469,11 @@
     "try-again": "Qayta urinish",
     "loading": "Yuklanmoqda",
     "vs-previous-period": "oldingi davrga nisbatan",
-    "vs-previous-year": "oldingi yilga nisbatan"
+    "vs-previous-year": "oldingi yilga nisbatan",
+    "light": "Yorug‘",
+    "dark": "Qorong‘i",
+    "system": "Tizim",
+    "manage-teams": "Jamoalarni boshqarish"
   },
   "message": {
     "action-confirmation": "Tasdiqlash uchun pastdagi qutiga **{confirmation}** yozing.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Barcha veb-sayt ma'lumotlari oʻchiriladi.",
     "error": "Nimadir xato ketdi.",
     "empty-dashboard": "Sizning boshqaruv panelingiz bo'sh. Birinchi komponentni qo'shish uchun Dizayn tugmasini bosing.",
+    "error-code": "Kod {code}",
     "event-log": "**<a>{url}</a>** da **<b>{event}</b>** hodisasi",
     "forbidden": "Taqiqlangan",
     "go-to-settings": "Sozlamalarga oʻtish",

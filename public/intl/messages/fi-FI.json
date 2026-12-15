@@ -44,6 +44,7 @@
     "campaigns": "Kampanjat",
     "cancel": "Peruuta",
     "cloud": "pilvi",
+    "go-home": "Siirry etusivulle",
     "skip-to-content": "Siirry sisältöön",
     "close": "Sulje",
     "channel": "Kanava",
@@ -468,7 +469,11 @@
     "try-again": "Yritä uudelleen",
     "loading": "Ladataan",
     "vs-previous-period": "vs. edellinen ajanjakso",
-    "vs-previous-year": "vs. edellinen vuosi"
+    "vs-previous-year": "vs. edellinen vuosi",
+    "light": "Vaalea",
+    "dark": "Tumma",
+    "system": "Järjestelmä",
+    "manage-teams": "Hallinnoi tiimejä"
   },
   "message": {
     "action-confirmation": "Kirjoita {confirmation} alla olevaan kenttään vahvistaaksesi.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Kaikki siihen liittyvät tiedot poistetaan.",
     "error": "Jotain meni pieleen.",
     "empty-dashboard": "Koontinäyttösi on tyhjä. Napsauta Suunnittelu lisätäksesi ensimmäisen komponentin.",
+    "error-code": "Koodi {code}",
     "event-log": "<b>{event}</b> sivulla <a>{url}</a>",
     "forbidden": "Kielletty",
     "go-to-settings": "Mene asetuksiin",

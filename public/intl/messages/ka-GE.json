@@ -44,6 +44,7 @@
     "campaigns": "კამპანიები",
     "cancel": "გაუქმება",
     "cloud": "ღრუბელი",
+    "go-home": "მთავარზე გადასვლა",
     "skip-to-content": "კონტენტზე გადასვლა",
     "close": "დახურვა",
     "channel": "არხი",
@@ -468,7 +469,11 @@
     "try-again": "სცადეთ თავიდან",
     "loading": "იტვირთება",
     "vs-previous-period": "წინა პერიოდთან შედარებით",
-    "vs-previous-year": "წინა წელთან შედარებით"
+    "vs-previous-year": "წინა წელთან შედარებით",
+    "light": "ღია",
+    "dark": "მუქი",
+    "system": "სისტემური",
+    "manage-teams": "გუნდების მართვა"
   },
   "message": {
     "action-confirmation": "დასადასტურებლად ქვემოთ მოცემულ ველში ჩაწერეთ {confirmation}.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "ვებსაიტის ყველა მონაცემი წაიშლება.",
     "error": "დაფიქსირდა შეცდომა.",
     "empty-dashboard": "თქვენი დაფა ცარიელია. პირველი კომპონენტის დასამატებლად დააწკაპუნეთ „დიზაინზე“.",
+    "error-code": "კოდი {code}",
     "event-log": "<b>{event}</b> — <a>{url}</a>",
     "forbidden": "აკრძალულია",
     "go-to-settings": "პარამეტრებზე გადასვლა",

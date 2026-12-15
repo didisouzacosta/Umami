@@ -44,6 +44,7 @@
     "campaigns": "Campanii",
     "cancel": "Anulează",
     "cloud": "cloud",
+    "go-home": "Mergi la pagina principală",
     "skip-to-content": "Salt la conținut",
     "close": "Închide",
     "channel": "Canal",
@@ -468,7 +469,11 @@
     "try-again": "Încearcă din nou",
     "loading": "Se încarcă",
     "vs-previous-period": "față de perioada anterioară",
-    "vs-previous-year": "față de anul anterior"
+    "vs-previous-year": "față de anul anterior",
+    "light": "Luminos",
+    "dark": "Întunecat",
+    "system": "Sistem",
+    "manage-teams": "Administrează echipele"
   },
   "message": {
     "action-confirmation": "Scrie {confirmation} în câmpul de mai jos pentru a confirma.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Toate datele asociate vor fi șterse, de asemenea.",
     "error": "Ceva n-a mers bine.",
     "empty-dashboard": "Tabloul de bord este gol. Faceți clic pe Design pentru a adăuga primul component.",
+    "error-code": "Cod {code}",
     "event-log": "<b>{event}</b> la <a>{url}</a>",
     "forbidden": "Interzis",
     "go-to-settings": "Mergi la Setări",

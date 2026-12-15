@@ -44,6 +44,7 @@
     "campaigns": "קמפיינים",
     "cancel": "ביטול",
     "cloud": "ענן",
+    "go-home": "מעבר לדף הבית",
     "skip-to-content": "דלג לתוכן",
     "close": "סגור",
     "channel": "ערוץ",
@@ -468,7 +469,11 @@
     "try-again": "נסו שוב",
     "loading": "טוען",
     "vs-previous-period": "לעומת התקופה הקודמת",
-    "vs-previous-year": "לעומת השנה הקודמת"
+    "vs-previous-year": "לעומת השנה הקודמת",
+    "light": "בהיר",
+    "dark": "כהה",
+    "system": "מערכת",
+    "manage-teams": "ניהול צוותות"
   },
   "message": {
     "action-confirmation": "הקלידו {confirmation} בתיבה למטה לאישור.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "כל המידע המקושר יימחק",
     "error": "משהו השתבש",
     "empty-dashboard": "לוח המחוונים שלך ריק. לחץ על עיצוב כדי להוסיף את הרכיב הראשון שלך.",
+    "error-code": "קוד {code}",
     "event-log": "<b>{event}</b> ב-<a>{url}</a>",
     "forbidden": "אסור",
     "go-to-settings": "להדרותג",

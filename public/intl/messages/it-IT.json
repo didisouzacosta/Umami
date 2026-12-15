@@ -44,6 +44,7 @@
     "campaigns": "Campagne",
     "cancel": "Annulla",
     "cloud": "cloud",
+    "go-home": "Vai alla home",
     "skip-to-content": "Vai al contenuto",
     "close": "Chiudi",
     "channel": "Canale",
@@ -468,7 +469,11 @@
     "try-again": "Riprova",
     "loading": "Caricamento",
     "vs-previous-period": "vs. periodo precedente",
-    "vs-previous-year": "vs. anno precedente"
+    "vs-previous-year": "vs. anno precedente",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "system": "Sistema",
+    "manage-teams": "Gestisci team"
   },
   "message": {
     "action-confirmation": "Digita {confirmation} nella casella sottostante per confermare.",
@@ -483,6 +488,7 @@
     "delete-website-warning": "Saranno eliminati anche tutti i dati associati.",
     "error": "Si è verificato un errore.",
     "empty-dashboard": "La tua dashboard è vuota. Fai clic su Design per aggiungere il tuo primo componente.",
+    "error-code": "Codice {code}",
     "event-log": "<b>{event}</b> su <a>{url}</a>",
     "forbidden": "Vietato",
     "go-to-settings": "Vai alle impostazioni",
