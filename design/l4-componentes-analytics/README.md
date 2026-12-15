@@ -122,7 +122,10 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
     `src/components/metrics/DatePickerForm.tsx`;
   - o calendário continua o do zen. `src/components/ds/Calendar.tsx` passa a ele o idioma, o sentido da escrita e o
     dia de hoje no fuso da preferência; o visual está no fim do `src/app/controls.css` e vale também para os
-    calendários das notas e do filtro de propriedade, que ainda abrem em inglês;
+    calendários das notas e do filtro de propriedade;
+  - **E0.6.11 (UMR-165):** esses dois também seguem o idioma do painel, pelo `useCalendarLocale` do `ds/Calendar`
+    (regras em `src/lib/calendar-locale.ts`). O das notas recebe pelo `calendarProps` do `DatePicker`; o do filtro, pelo
+    próprio `Calendar`. Os limites de data e os dias de fora do mês continuam como eram;
   - a seleção, a validação do Aplicar, o valor gravado e os textos são funções de `src/lib/custom-period.ts`;
   - os dias futuros ficam apagados, mas ainda podem ser escolhidos: o limite de datas não mudou;
   - em "Apenas um dia", o mês fica no lugar do primeiro dos dois;

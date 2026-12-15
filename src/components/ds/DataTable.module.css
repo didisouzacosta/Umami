@@ -63,8 +63,9 @@ td.fixed {
   overflow-wrap: anywhere;
 }
 
-/* Texto com reticências ocupa o espaço da coluna, sem pedir mais. */
-.table td > :global(.truncate) {
+/* Texto com reticências ocupa o espaço da coluna, sem pedir mais; no nome da coluna também. */
+.table td > :global(.truncate),
+.table th > :global(.truncate) {
   flex: 1 1 0;
   min-width: 0;
   contain: inline-size;

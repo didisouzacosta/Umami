@@ -110,6 +110,11 @@ Todas são `raised`, com a sombra `shadow-overlay`.
   - O replay de celular também abre em 1320, com o player no centro (antes, o modal encolhia para 900).
   - **2FA:** configurar G, códigos de backup M e desativar P. O exigido e os códigos são obrigatórios: sem × e sem saída.
     No opcional, Esc, × e clique fora fazem o mesmo que Cancelar.
+- **No código (E0.6.11, UMR-165):**
+  - o cabeçalho usa lados lógicos: nos idiomas da direita para a esquerda, o título fica na margem de sempre (24, ou 16
+    com `fillPhone`) e o espaço do × passa para a esquerda, junto com ele;
+  - na tela cheia com margem de 16 (`fillPhone`, da L4.2), o ícone do × fica a 2 px da margem, como no quadro: o botão
+    continua com 32 px de área de toque.
 
 ## L3.3 · Menu, tooltip, popover e gaveta (aprovada)
 

@@ -91,8 +91,28 @@ describe('modal do período', () => {
 
   it('o calendário recebe o idioma e o sentido do painel', () => {
     const calendar = readSource('src/components/ds/Calendar.tsx');
-    expect(calendar).toContain('locale={dateLocale}');
-    expect(calendar).toContain('dir={dir}');
+    expect(calendar).toMatch(/\{\.\.\.useCalendarLocale\(\)\}|\{\.\.\.calendarLocale\}/);
+    expect(calendar).toContain('getCalendarLocaleProps(');
     expect(readSource(`${FORM}.tsx`)).toContain("from '@/components/ds/Calendar'");
+  });
+});
+
+// E0.6.11: os outros calendários também seguem o idioma do painel.
+describe('calendários fora do período', () => {
+  it('o das notas do gráfico recebe o idioma pelo calendarProps', () => {
+    const form = readSource(
+      'src/app/(main)/websites/[websiteId]/annotations/AnnotationEditForm.tsx',
+    ).replace(/\s+/g, ' ');
+    expect(form).toContain('useCalendarLocale()');
+    expect(form).toMatch(/<DatePicker [^>]*calendarProps=\{calendarLocale\}/);
+  });
+
+  it('o do filtro de propriedade por data recebe o idioma', () => {
+    const record = readSource('src/components/property-data/PropertyFilterRecord.tsx').replace(
+      /\s+/g,
+      ' ',
+    );
+    expect(record).toContain('useCalendarLocale()');
+    expect(record).toMatch(/<Calendar \{\.\.\.calendarLocale\}/);
   });
 });
