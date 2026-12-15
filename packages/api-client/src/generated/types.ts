@@ -9096,6 +9096,8 @@ export interface operations {
               __type: 'event' | 'session' | 'pageview';
               /** @description Browser used by the visitor. */
               browser: string;
+              /** @description City of the visitor. */
+              city?: string;
               /** @description Country code of the visitor. */
               country: string;
               /** @description Date and time the record was created. */
@@ -9110,6 +9112,8 @@ export interface operations {
               os: string;
               /** @description Domain of the referring page. */
               referrerDomain: string;
+              /** @description Region or subdivision of the visitor. */
+              region?: string;
               /** @description ID of the visitor session. */
               sessionId: string;
               /** @description Path portion of the page URL. */

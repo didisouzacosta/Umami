@@ -101,6 +101,16 @@ import {
   PainelInferiorSection,
 } from './modais';
 import {
+  EventosDaLinhaDoTempoSection,
+  LinhaDeVisitanteSection,
+  MapaOnlineNoCelularSection,
+  MapaOnlineSection,
+  MarcadorOnlineSection,
+  OnlineAoVivoSection,
+  PainelOnlineNoCelularSection,
+  PainelOnlineSection,
+} from './online';
+import {
   CalendarioSection,
   PeriodoCompactoSection,
   PeriodoNaTelaSection,
@@ -421,6 +431,36 @@ export function Galeria() {
       </Section>
       <Section id="mapa-ao-vivo" title="Mapa com ponteiro, toque e sem dados">
         <MapaAoVivoSection />
+      </Section>
+      <Section id="mapa-online" title="Mapa no modo Online agora">
+        <MapaOnlineSection />
+      </Section>
+      <Section id="painel-online" title="Painel Online agora">
+        <PainelOnlineSection />
+      </Section>
+      <Section id="marcador-online" title="Marcador online: P, M, G e hover">
+        <MarcadorOnlineSection />
+      </Section>
+      <Section
+        id="linha-de-visitante-online"
+        title="Linha de visitante online: padrão, hover e aberta"
+      >
+        <LinhaDeVisitanteSection />
+      </Section>
+      <Section id="evento-na-linha-do-tempo" title="Evento na linha do tempo">
+        <EventosDaLinhaDoTempoSection />
+      </Section>
+      <Section id="mapa-online-no-celular" title="Mapa no modo Online agora no celular">
+        <MapaOnlineNoCelularSection />
+      </Section>
+      <Section id="painel-online-no-celular" title="Painel Online agora no celular">
+        <PainelOnlineNoCelularSection />
+      </Section>
+      <Section
+        id="online-ao-vivo"
+        title="Online agora: marcador filtra, visitante abre, ninguém online"
+      >
+        <OnlineAoVivoSection />
       </Section>
       <Section id="periodo" title="Seletor de período">
         <PeriodoSection />

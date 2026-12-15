@@ -64,3 +64,171 @@
   border-radius: 50%;
   background-color: color-mix(in srgb, var(--zen-primary) var(--map-share, 0%), var(--map-dot));
 }
+
+/* Online agora (E0.6.10): marcadores em HTML por cima do mapa, no tamanho de tela, e não da grade. */
+.canvas {
+  position: relative;
+  min-height: 0;
+  flex: 0 1 auto;
+}
+
+.markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* A área de toque tem 28 px; o desenho fica no centro. */
+.marker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: calc(var(--spacing) * 7);
+  height: calc(var(--spacing) * 7);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  translate: -50% -50%;
+}
+
+.marker:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}
+
+.markerShape {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--marker-halo);
+  height: var(--marker-halo);
+}
+
+.markerShape[data-size="small"] {
+  --marker-halo: calc(var(--spacing) * 4);
+  --marker-dot: var(--spacing);
+  --marker-ring: 1px;
+}
+
+.markerShape[data-size="medium"] {
+  --marker-halo: calc(var(--spacing) * 5);
+  --marker-dot: calc(var(--spacing) * 1.5);
+  --marker-ring: 1px;
+}
+
+.markerShape[data-size="large"] {
+  --marker-halo: calc(var(--spacing) * 7);
+  --marker-dot: calc(var(--spacing) * 2);
+  --marker-ring: 2px;
+}
+
+.halo,
+.pulse,
+.dot {
+  grid-area: 1 / 1;
+  border-radius: 50%;
+}
+
+.halo,
+.pulse {
+  width: 100%;
+  height: 100%;
+}
+
+.halo {
+  background-color: color-mix(in srgb, var(--zen-status-success) 24%, transparent);
+  transition: background-color 0.15s ease;
+}
+
+/* A onda que sai do halo: só existe sem redução de movimento. */
+.pulse {
+  background-color: var(--zen-status-success);
+  opacity: 0;
+}
+
+.dot {
+  width: var(--marker-dot);
+  height: var(--marker-dot);
+  background-color: var(--zen-status-success);
+  box-shadow: 0 0 0 var(--marker-ring) var(--zen-surface);
+}
+
+.marker:hover .halo,
+.markerShape[data-active] .halo {
+  background-color: color-mix(in srgb, var(--zen-status-success) 36%, transparent);
+}
+
+.marker:hover .dot,
+.markerShape[data-active] .dot {
+  box-shadow: 0 0 0 var(--marker-ring) var(--zen-fg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse {
+    animation: marker-pulse 2s ease-out infinite;
+  }
+}
+
+@keyframes marker-pulse {
+  from {
+    opacity: 0.24;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* O tooltip do marcador: 22 px à direita do centro, ou à esquerda perto da borda. */
+.markerTooltip {
+  position: absolute;
+  z-index: 1;
+  translate: calc(var(--spacing) * 5.5) calc(var(--spacing) * -11);
+  pointer-events: none;
+}
+
+.markerTooltip[data-side="start"] {
+  translate: calc(-100% - var(--spacing) * 5.5) calc(var(--spacing) * -11);
+}
+
+/* No mapa pequeno (celular) o tooltip desce, como no quadro de 375. */
+@container (max-width: 480px) {
+  .markerTooltip {
+    translate: calc(var(--spacing) * 5.5) calc(var(--spacing) * -8);
+  }
+
+  .markerTooltip[data-side="start"] {
+    translate: calc(-100% - var(--spacing) * 5.5) calc(var(--spacing) * -8);
+  }
+}
+
+/* Ninguém online: o vazio compacto por cima do mapa neutro. */
+.mapEmpty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+
+.onlineLegend {
+  display: flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  color: var(--ds-fg-subtle);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+}
+
+.onlineLegendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+}

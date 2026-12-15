@@ -4,8 +4,18 @@ import { REALTIME_RANGE } from '@/lib/constants';
 import { getQueryFilters, parseRequest } from '@/lib/request';
 import { json, unauthorized } from '@/lib/response';
 import { filterParams, timezoneParam, unitParam } from '@/lib/schema';
-import { canViewWebsiteSection, canViewWebsiteSectionRows } from '@/permissions';
+import {
+  canViewAuthenticatedWebsite,
+  canViewWebsiteSection,
+  canViewWebsiteSectionRows,
+} from '@/permissions';
+import type { RealtimeEvent } from '@/lib/types';
 import { getRealtimeData } from '@/queries/sql';
+
+// Cidade e região só para quem tem acesso próprio ao site, nunca por link de compartilhamento.
+function withoutLocation({ city: _city, region: _region, ...event }: RealtimeEvent) {
+  return event;
+}
 
 export async function GET(
   request: Request,
@@ -43,5 +53,13 @@ export async function GET(
 
   const data = await getRealtimeData(websiteId, filters);
 
-  return json(canViewRows ? data : { ...data, events: [] });
+  let events: RealtimeEvent[] = [];
+
+  if (canViewRows) {
+    events = (await canViewAuthenticatedWebsite(auth, websiteId))
+      ? data.events
+      : data.events.map(withoutLocation);
+  }
+
+  return json({ ...data, events });
 }

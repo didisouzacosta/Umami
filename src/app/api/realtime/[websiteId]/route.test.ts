@@ -25,7 +25,16 @@ const realtimeData = {
   countries: { US: 1 },
   urls: { '/': 1 },
   referrers: {},
-  events: [{ __type: 'pageview', sessionId: 'session-1', urlPath: '/', country: 'US' }],
+  events: [
+    {
+      __type: 'pageview',
+      sessionId: 'session-1',
+      urlPath: '/',
+      country: 'US',
+      region: 'US-CA',
+      city: 'San Francisco',
+    },
+  ],
   series: { views: [{ x: '2026-10-26T00:00:00Z', y: 1 }], visitors: [] },
   totals: { views: 1, visitors: 1, events: 0, countries: 1 },
   timestamp: 0,
@@ -76,16 +85,65 @@ test('website shares with realtime enabled keep the visitor event log', async ()
 
   const body = await (await getRealtime()).json();
 
-  expect(body.events).toEqual(realtimeData.events);
+  expect(body.events).toEqual([
+    { __type: 'pageview', sessionId: 'session-1', urlPath: '/', country: 'US' },
+  ]);
 });
 
-test('logged-in users with website access keep the visitor event log', async () => {
+// Cidade e região (E0.6.10, Online agora) só para quem tem acesso próprio ao site.
+test('website shares never get the city or region of a visitor', async () => {
+  mockAuth({
+    shareToken: { shareType: ENTITY_TYPE.website, websiteId: 'website-1', parameters: {} },
+  });
+
+  const body = await (await getRealtime()).json();
+
+  expect(body.events).toHaveLength(1);
+  for (const event of body.events) {
+    expect(event).not.toHaveProperty('city');
+    expect(event).not.toHaveProperty('region');
+    expect(event.country).toBe('US');
+  }
+});
+
+test('board shares get no city or region anywhere in the response', async () => {
+  mockAuth({
+    shareToken: { shareType: ENTITY_TYPE.board, websiteIds: ['website-1'], parameters: {} },
+  });
+
+  const text = await (await getRealtime()).text();
+
+  expect(text).not.toContain('San Francisco');
+  expect(text).not.toContain('US-CA');
+});
+
+test('logged-in users with website access keep the visitor event log, with city and region', async () => {
   vi.mocked(canViewWebsite).mockResolvedValue(true);
   mockAuth({ user: { id: 'user-1' } });
 
   const body = await (await getRealtime()).json();
 
   expect(body.events).toEqual(realtimeData.events);
+  expect(body.events[0]).toMatchObject({ city: 'San Francisco', region: 'US-CA' });
+});
+
+// A share link sent alongside a session only grants the share's scope.
+test('logged-in users reading through a share link without their own access get no city', async () => {
+  vi.mocked(canViewWebsite).mockResolvedValue(false);
+  mockAuth({
+    user: { id: 'user-2' },
+    shareToken: {
+      shareType: ENTITY_TYPE.website,
+      websiteId: 'website-1',
+      parameters: { realtime: true },
+    },
+  });
+
+  const body = await (await getRealtime()).json();
+
+  expect(body.events).toHaveLength(1);
+  expect(body.events[0]).not.toHaveProperty('city');
+  expect(body.events[0]).not.toHaveProperty('region');
 });
 
 test('shares without realtime access are still rejected', async () => {

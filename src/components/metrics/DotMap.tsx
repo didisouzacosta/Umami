@@ -21,9 +21,21 @@ export interface DotMapProps {
   onActiveChange?: (code?: string) => void;
   /** Desenho por cima dos pontos, nas medidas do mapa. */
   children?: ReactNode;
+  /** Camada em HTML por cima do mapa, do mesmo tamanho dele (os marcadores online). */
+  overlay?: ReactNode;
+  /** Troca a legenda "Menos / Mais". */
+  legend?: ReactNode;
 }
 
-export function DotMap({ values, label, active, onActiveChange, children }: DotMapProps) {
+export function DotMap({
+  values,
+  label,
+  active,
+  onActiveChange,
+  children,
+  overlay,
+  legend,
+}: DotMapProps) {
   const { t, labels } = useMessages();
   const max = Math.max(0, ...Object.keys(WORLD_MAP).map(code => values[code] ?? 0));
 
@@ -36,41 +48,54 @@ export function DotMap({ values, label, active, onActiveChange, children }: DotM
     onActiveChange?.(findCountryAt(point.x, point.y, Math.max(MAP_GRID, radius)));
   };
 
+  const svg = (
+    <svg
+      className={styles.svg}
+      viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
+      role="img"
+      aria-label={label}
+      onPointerDown={handlePoint}
+      onPointerMove={event => event.pointerType === 'mouse' && handlePoint(event)}
+      // O dedo sai da tela no fim do toque, e o tooltip fica.
+      onPointerLeave={event => event.pointerType === 'mouse' && onActiveChange?.()}
+      onPointerCancel={() => onActiveChange?.()}
+    >
+      <g transform={`translate(${MAP_ORIGIN}) scale(${MAP_GRID})`}>
+        {Object.entries(WORLD_MAP).map(([code, { d }]) => (
+          <path
+            key={code}
+            d={d}
+            className={styles.country}
+            data-active={code === active || undefined}
+            style={values[code] ? share(getMapOpacity(values[code], max)) : undefined}
+          />
+        ))}
+      </g>
+      {children}
+    </svg>
+  );
+
   return (
     <div className={styles.map}>
-      <svg
-        className={styles.svg}
-        viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
-        role="img"
-        aria-label={label}
-        onPointerDown={handlePoint}
-        onPointerMove={event => event.pointerType === 'mouse' && handlePoint(event)}
-        // O dedo sai da tela no fim do toque, e o tooltip fica.
-        onPointerLeave={event => event.pointerType === 'mouse' && onActiveChange?.()}
-        onPointerCancel={() => onActiveChange?.()}
-      >
-        <g transform={`translate(${MAP_ORIGIN}) scale(${MAP_GRID})`}>
-          {Object.entries(WORLD_MAP).map(([code, { d }]) => (
-            <path
-              key={code}
-              d={d}
-              className={styles.country}
-              data-active={code === active || undefined}
-              style={values[code] ? share(getMapOpacity(values[code], max)) : undefined}
-            />
-          ))}
-        </g>
-        {children}
-      </svg>
-      <div className={styles.legend} aria-hidden="true">
-        {t(labels.scaleLess)}
-        <div className={styles.scale}>
-          {SCALE.map(opacity => (
-            <span key={opacity} style={share(opacity)} />
-          ))}
+      {overlay ? (
+        <div className={styles.canvas}>
+          {svg}
+          {overlay}
         </div>
-        {t(labels.scaleMore)}
-      </div>
+      ) : (
+        svg
+      )}
+      {legend ?? (
+        <div className={styles.legend} aria-hidden="true">
+          {t(labels.scaleLess)}
+          <div className={styles.scale}>
+            {SCALE.map(opacity => (
+              <span key={opacity} style={share(opacity)} />
+            ))}
+          </div>
+          {t(labels.scaleMore)}
+        </div>
+      )}
     </div>
   );
 }
