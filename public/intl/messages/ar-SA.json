@@ -468,7 +468,11 @@
     "try-again": "حاول مرة أخرى",
     "loading": "جارٍ التحميل",
     "vs-previous-period": "مقارنة بالفترة السابقة",
-    "vs-previous-year": "مقارنة بالعام السابق"
+    "vs-previous-year": "مقارنة بالعام السابق",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "النظام",
+    "manage-teams": "إدارة الفرق"
   },
   "message": {
     "action-confirmation": "اكتب {confirmation} في المربع أدناه للتأكيد.",

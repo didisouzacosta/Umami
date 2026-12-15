@@ -468,7 +468,11 @@
     "try-again": "Cuba lagi",
     "loading": "Memuatkan",
     "vs-previous-period": "vs. tempoh sebelumnya",
-    "vs-previous-year": "vs. tahun sebelumnya"
+    "vs-previous-year": "vs. tahun sebelumnya",
+    "light": "Cerah",
+    "dark": "Gelap",
+    "system": "Sistem",
+    "manage-teams": "Urus pasukan"
   },
   "message": {
     "action-confirmation": "Taip {confirmation} dalam kotak di bawah untuk mengesahkan.",

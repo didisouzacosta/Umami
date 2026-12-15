@@ -468,7 +468,11 @@
     "try-again": "Tentar de novo",
     "loading": "Carregando",
     "vs-previous-period": "vs. período anterior",
-    "vs-previous-year": "vs. ano anterior"
+    "vs-previous-year": "vs. ano anterior",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema",
+    "manage-teams": "Gerenciar equipes"
   },
   "message": {
     "action-confirmation": "Digite {confirmation} na caixa abaixo para confirmar.",

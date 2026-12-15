@@ -468,7 +468,11 @@
     "try-again": "دوباره تلاش کنید",
     "loading": "در حال بارگذاری",
     "vs-previous-period": "نسبت به دوره‌ی قبل",
-    "vs-previous-year": "نسبت به سال قبل"
+    "vs-previous-year": "نسبت به سال قبل",
+    "light": "روشن",
+    "dark": "تیره",
+    "system": "سیستم",
+    "manage-teams": "مدیریت تیم‌ها"
   },
   "message": {
     "action-confirmation": "برای تأیید این عملیات، لطفاً {confirmation} را تایپ کنید.",

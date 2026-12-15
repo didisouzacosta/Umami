@@ -468,7 +468,11 @@
     "try-again": "Nomal probiere",
     "loading": "Wird glade",
     "vs-previous-period": "vs. vorherigi Periode",
-    "vs-previous-year": "vs. vorherigs Jahr"
+    "vs-previous-year": "vs. vorherigs Jahr",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "System",
+    "manage-teams": "Teams verwalten"
   },
   "message": {
     "action-confirmation": "Typed Sie {confirmation} is Feld underhalb um z bestätige.",

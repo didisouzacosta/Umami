@@ -468,7 +468,11 @@
     "try-again": "Паспрабаваць зноў",
     "loading": "Загрузка",
     "vs-previous-period": "у параўнанні з папярэднім перыядам",
-    "vs-previous-year": "у параўнанні з папярэднім годам"
+    "vs-previous-year": "у параўнанні з папярэднім годам",
+    "light": "Светлая",
+    "dark": "Цёмная",
+    "system": "Сістэмная",
+    "manage-teams": "Кіраваць камандамі"
   },
   "message": {
     "action-confirmation": "Увядзіце {confirmation} у поле ніжэй, каб пацвердзіць.",

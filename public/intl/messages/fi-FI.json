@@ -468,7 +468,11 @@
     "try-again": "Yritä uudelleen",
     "loading": "Ladataan",
     "vs-previous-period": "vs. edellinen ajanjakso",
-    "vs-previous-year": "vs. edellinen vuosi"
+    "vs-previous-year": "vs. edellinen vuosi",
+    "light": "Vaalea",
+    "dark": "Tumma",
+    "system": "Järjestelmä",
+    "manage-teams": "Hallinnoi tiimejä"
   },
   "message": {
     "action-confirmation": "Kirjoita {confirmation} alla olevaan kenttään vahvistaaksesi.",

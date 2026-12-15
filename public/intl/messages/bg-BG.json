@@ -468,7 +468,11 @@
     "try-again": "Опитайте отново",
     "loading": "Зареждане",
     "vs-previous-period": "спрямо предишния период",
-    "vs-previous-year": "спрямо предишната година"
+    "vs-previous-year": "спрямо предишната година",
+    "light": "Светла",
+    "dark": "Тъмна",
+    "system": "Системна",
+    "manage-teams": "Управление на екипи"
   },
   "message": {
     "action-confirmation": "Въведете {confirmation} в полето по-долу, за да потвърдите.",

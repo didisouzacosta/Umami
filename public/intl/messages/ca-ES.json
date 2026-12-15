@@ -468,7 +468,11 @@
     "try-again": "Torna-ho a provar",
     "loading": "S'està carregant",
     "vs-previous-period": "vs. període anterior",
-    "vs-previous-year": "vs. any anterior"
+    "vs-previous-year": "vs. any anterior",
+    "light": "Clar",
+    "dark": "Fosc",
+    "system": "Sistema",
+    "manage-teams": "Administrar equips"
   },
   "message": {
     "action-confirmation": "Escrigui {confirmation} al cuadre inferior per confirmar.",

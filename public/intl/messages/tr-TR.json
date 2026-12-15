@@ -468,7 +468,11 @@
     "try-again": "Tekrar dene",
     "loading": "Yükleniyor",
     "vs-previous-period": "önceki döneme göre",
-    "vs-previous-year": "önceki yıla göre"
+    "vs-previous-year": "önceki yıla göre",
+    "light": "Açık",
+    "dark": "Koyu",
+    "system": "Sistem",
+    "manage-teams": "Takımları yönet"
   },
   "message": {
     "action-confirmation": "Onaylamak için aşağıdaki kutuya {confirmation} yazın.",

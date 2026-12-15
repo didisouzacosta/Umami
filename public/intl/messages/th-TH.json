@@ -468,7 +468,11 @@
     "try-again": "ลองอีกครั้ง",
     "loading": "กำลังโหลด",
     "vs-previous-period": "เทียบกับช่วงก่อนหน้า",
-    "vs-previous-year": "เทียบกับปีก่อนหน้า"
+    "vs-previous-year": "เทียบกับปีก่อนหน้า",
+    "light": "สว่าง",
+    "dark": "มืด",
+    "system": "ระบบ",
+    "manage-teams": "จัดการทีม"
   },
   "message": {
     "action-confirmation": "พิมพ์ {confirmation} ในช่องด้านล่างเพื่อยืนยัน",

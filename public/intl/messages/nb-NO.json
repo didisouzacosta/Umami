@@ -468,7 +468,11 @@
     "try-again": "Prøv igjen",
     "loading": "Laster inn",
     "vs-previous-period": "mot forrige periode",
-    "vs-previous-year": "mot forrige år"
+    "vs-previous-year": "mot forrige år",
+    "light": "Lys",
+    "dark": "Mørk",
+    "system": "System",
+    "manage-teams": "Administrer team"
   },
   "message": {
     "action-confirmation": "Skriv {confirmation} i feltet nedenfor for å bekrefte.",

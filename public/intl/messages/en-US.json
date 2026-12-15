@@ -472,7 +472,11 @@
     "try-again": "Try again",
     "loading": "Loading",
     "vs-previous-period": "vs. previous period",
-    "vs-previous-year": "vs. previous year"
+    "vs-previous-year": "vs. previous year",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "manage-teams": "Manage teams"
   },
   "message": {
     "action-confirmation": "Type {confirmation} in the box below to confirm.",

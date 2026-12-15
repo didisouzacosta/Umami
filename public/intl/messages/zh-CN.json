@@ -468,7 +468,11 @@
     "try-again": "重试",
     "loading": "加载中",
     "vs-previous-period": "较上一时期",
-    "vs-previous-year": "较上一年"
+    "vs-previous-year": "较上一年",
+    "light": "浅色",
+    "dark": "深色",
+    "system": "跟随系统",
+    "manage-teams": "管理团队"
   },
   "message": {
     "action-confirmation": "请在下方输入框中输入 {confirmation} 以确认操作。",

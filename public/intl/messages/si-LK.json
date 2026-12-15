@@ -468,7 +468,11 @@
     "try-again": "නැවත උත්සාහ කරන්න",
     "loading": "පූරණය වෙමින්",
     "vs-previous-period": "පෙර කාලයට සාපේක්ෂව",
-    "vs-previous-year": "පෙර වසරට සාපේක්ෂව"
+    "vs-previous-year": "පෙර වසරට සාපේක්ෂව",
+    "light": "ආලෝකමත්",
+    "dark": "අඳුරු",
+    "system": "පද්ධතිය",
+    "manage-teams": "කණ්ඩායම් කළමනාකරණය"
   },
   "message": {
     "action-confirmation": "තහවුරු කිරීමට පහත කොටුවේ {confirmation} ටයිප් කරන්න.",

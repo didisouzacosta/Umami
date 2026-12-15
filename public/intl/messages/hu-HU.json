@@ -468,7 +468,11 @@
     "try-again": "Próbálja újra",
     "loading": "Betöltés",
     "vs-previous-period": "az előző időszakhoz képest",
-    "vs-previous-year": "az előző évhez képest"
+    "vs-previous-year": "az előző évhez képest",
+    "light": "Világos",
+    "dark": "Sötét",
+    "system": "Rendszer",
+    "manage-teams": "Csapatok kezelése"
   },
   "message": {
     "action-confirmation": "Írja be a(z) {confirmation} szót az alábbi mezőbe a megerősítéshez.",

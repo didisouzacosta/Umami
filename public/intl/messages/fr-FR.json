@@ -468,7 +468,11 @@
     "try-again": "Réessayer",
     "loading": "Chargement",
     "vs-previous-period": "vs période précédente",
-    "vs-previous-year": "vs année précédente"
+    "vs-previous-year": "vs année précédente",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système",
+    "manage-teams": "Gérer les équipes"
   },
   "message": {
     "action-confirmation": "Taper {confirmation} ci-dessous pour confirmer.",

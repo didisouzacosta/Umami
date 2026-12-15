@@ -468,7 +468,11 @@
     "try-again": "ព្យាយាមម្តងទៀត",
     "loading": "កំពុងផ្ទុក",
     "vs-previous-period": "ធៀបនឹងរយៈពេលមុន",
-    "vs-previous-year": "ធៀបនឹងឆ្នាំមុន"
+    "vs-previous-year": "ធៀបនឹងឆ្នាំមុន",
+    "light": "ភ្លឺ",
+    "dark": "ងងឹត",
+    "system": "ប្រព័ន្ធ",
+    "manage-teams": "គ្រប់គ្រងក្រុម"
   },
   "message": {
     "action-confirmation": "សសេរ {confirmation} នៅក្នុងប្រអប់ខាងក្រោមដើម្បីបញ្ជាក់។",

@@ -468,7 +468,11 @@
     "try-again": "Coba lagi",
     "loading": "Memuat",
     "vs-previous-period": "vs. periode sebelumnya",
-    "vs-previous-year": "vs. tahun lalu"
+    "vs-previous-year": "vs. tahun lalu",
+    "light": "Terang",
+    "dark": "Gelap",
+    "system": "Sistem",
+    "manage-teams": "Kelola tim"
   },
   "message": {
     "action-confirmation": "Ketik {confirmation} pada kotak di bawah untuk mengonfirmasi.",
