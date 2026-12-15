@@ -489,6 +489,7 @@
     "error": "Okkurt bleiv gali.",
     "empty-dashboard": "Stjórnarborðið títt er tómt. Trýst á Design fyri at leggja afturat fyrstu íhlut.",
     "error-code": "Kota {code}",
+    "error-guidance": "Tað bar ikki til at innlesa júst nú. Royn aftur; um tað heldur fram, set teg í samband við umsitaran.",
     "event-log": "<b>{event}</b> á <a>{url}</a>",
     "forbidden": "Forboðið",
     "go-to-settings": "Far til stillingar",

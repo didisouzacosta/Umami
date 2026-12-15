@@ -489,6 +489,7 @@
     "error": "Ada yang salah.",
     "empty-dashboard": "Dasbor Anda kosong. Klik Desain untuk menambahkan komponen pertama Anda.",
     "error-code": "Kode {code}",
+    "error-guidance": "Tidak dapat memuat saat ini. Coba lagi; jika terus terjadi, hubungi administrator.",
     "event-log": "<b>{event}</b> di <a>{url}</a>",
     "forbidden": "Dilarang",
     "go-to-settings": "Pergi ke pengaturan",

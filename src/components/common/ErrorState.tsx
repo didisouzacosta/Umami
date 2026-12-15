@@ -4,8 +4,8 @@ import { AlertTriangle, RefreshCw } from '@/components/icons';
 import styles from './ErrorState.module.css';
 
 /**
- * Erro no lugar do conteúdo (L5.3): ícone de alerta, "Ocorreu um erro.", o código quando existir e
- * "Tentar de novo" quando há o que tentar. Nunca mostra a mensagem nem a pilha do erro.
+ * Erro no lugar do conteúdo (L5.3): ícone de alerta, "Ocorreu um erro.", a orientação padrão, o código
+ * quando existir e "Tentar de novo". Nunca mostra a mensagem nem a pilha do erro.
  */
 export function ErrorState({
   code,
@@ -31,6 +31,7 @@ export function ErrorState({
       </div>
       <div className={styles.text}>
         <Heading className={styles.title}>{t(messages.error)}</Heading>
+        <p className={styles.guidance}>{t(messages.errorGuidance)}</p>
         {code && <p className={styles.code}>{t(messages.errorCode, { code })}</p>}
       </div>
       {onRetry && (

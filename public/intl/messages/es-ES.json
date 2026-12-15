@@ -489,6 +489,7 @@
     "error": "Algo falló.",
     "empty-dashboard": "Tu panel está vacío. Haz clic en Diseño para añadir tu primer componente.",
     "error-code": "Código {code}",
+    "error-guidance": "No se pudo cargar ahora. Inténtalo de nuevo; si continúa, contacta con el administrador.",
     "event-log": "<b>{event}</b> en <a>{url}</a>",
     "forbidden": "Prohibido",
     "go-to-settings": "Ir a la configuración",

@@ -82,3 +82,12 @@ export function ErroNaPaginaSection() {
     </div>
   );
 }
+
+// L5.3 "Erro inesperado (ErrorBoundary)" e "Erro no conteúdo (PageBody)": o mesmo estado, sem código.
+export function ErroSemCodigoSection() {
+  return (
+    <div className={styles.globalState}>
+      <ErrorState onRetry={() => {}} />
+    </div>
+  );
+}

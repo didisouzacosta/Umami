@@ -489,6 +489,7 @@
     "error": "Något gick fel.",
     "empty-dashboard": "Din instrumentpanel är tom. Klicka på Design för att lägga till din första komponent.",
     "error-code": "Kod {code}",
+    "error-guidance": "Det gick inte att läsa in just nu. Försök igen; om det fortsätter, kontakta administratören.",
     "event-log": "<b>{event}</b> på <a>{url}</a>",
     "forbidden": "Förbjudet",
     "go-to-settings": "Gå till inställningar",

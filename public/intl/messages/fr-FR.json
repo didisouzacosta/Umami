@@ -489,6 +489,7 @@
     "error": "Un problème est survenu.",
     "empty-dashboard": "Votre tableau de bord est vide. Cliquez sur Conception pour ajouter votre premier composant.",
     "error-code": "Code {code}",
+    "error-guidance": "Impossible de charger pour le moment. Réessayez ; si le problème persiste, contactez l'administrateur.",
     "event-log": "<b>{event}</b> sur <a>{url}</a>",
     "forbidden": "Interdit",
     "go-to-settings": "Aller aux paramètres",

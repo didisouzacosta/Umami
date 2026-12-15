@@ -36,7 +36,7 @@
 .text {
   display: grid;
   gap: var(--spacing);
-  max-width: calc(var(--spacing) * 80);
+  max-width: calc(var(--spacing) * 100);
   overflow-wrap: anywhere;
 }
 
@@ -47,6 +47,14 @@
   font-weight: var(--ds-text-heading-m--font-weight);
   letter-spacing: var(--ds-text-heading-m--letter-spacing);
   line-height: var(--ds-text-heading-m--line-height);
+}
+
+/* A mesma orientação em todos os erros, sem nada do servidor. */
+.guidance {
+  margin: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body--line-height);
 }
 
 .code {

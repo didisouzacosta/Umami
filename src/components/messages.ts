@@ -487,6 +487,7 @@ export const labels: Record<string, string> = {
 export const messages: Record<string, string> = {
   error: 'message.error',
   errorCode: 'message.error-code',
+  errorGuidance: 'message.error-guidance',
   saved: 'message.saved',
   noUsers: 'message.no-users',
   userDeleted: 'message.user-deleted',

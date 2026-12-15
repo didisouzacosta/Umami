@@ -501,6 +501,7 @@ const L4_FILTERS_PHONE = { ...L4_FILTERS, image: 'l4-2-periodo-filtros-375', sca
 // o FigCraft desenha em volta do conjunto. `darkY`: quando o quadro escuro tem outra altura.
 const COMPONENTS = {
   'erro-na-pagina': { ...L5_STATES, x: 73, y: 177 },
+  'erro-sem-codigo': { ...L5_STATES, x: 73, y: 755 },
   'aviso-de-versao': { ...L5_STATES, x: 73, y: 1333, width: 1296, height: 160 },
   botao: { image: 'l1-1-botao', x: 25, y: 79, width: 1056, height: 536 },
   'botao-de-icone': { image: 'l1-1-botao', x: 25, y: 743, width: 300, height: 352 },

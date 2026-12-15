@@ -489,6 +489,7 @@
     "error": "Kažkas įvyko ne taip.",
     "empty-dashboard": "Jūsų prietaisų skydelis tuščias. Spustelėkite Dizainas, kad pridėtumėte pirmąjį komponentą.",
     "error-code": "Kodas {code}",
+    "error-guidance": "Šiuo metu nepavyko įkelti. Bandykite dar kartą; jei kartosis, kreipkitės į administratorių.",
     "event-log": "<b>{event}</b> puslapyje <a>{url}</a>",
     "forbidden": "Draudžiama",
     "go-to-settings": "Eiti į nustatymus",

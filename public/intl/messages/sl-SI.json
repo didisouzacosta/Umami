@@ -489,6 +489,7 @@
     "error": "Nekaj je šlo narobe.",
     "empty-dashboard": "Vaša nadzorna plošča je prazna. Kliknite Oblikovanje, da dodate svojo prvo komponento.",
     "error-code": "Koda {code}",
+    "error-guidance": "Trenutno ni bilo mogoče naložiti. Poskusite znova; če se ponavlja, se obrnite na skrbnika.",
     "event-log": "<b>{event}</b> na <a>{url}</a>",
     "forbidden": "Prepovedano",
     "go-to-settings": "Pojdi v nastavitve",

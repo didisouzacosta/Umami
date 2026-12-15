@@ -489,6 +489,7 @@
     "error": "Something went wrong.",
     "empty-dashboard": "Your dashboard is empty. Click Design to add your first component.",
     "error-code": "Code {code}",
+    "error-guidance": "Couldn't load right now. Try again; if it keeps happening, contact your administrator.",
     "event-log": "<b>{event}</b> on <a>{url}</a>",
     "forbidden": "Forbidden",
     "go-to-settings": "Go to settings",

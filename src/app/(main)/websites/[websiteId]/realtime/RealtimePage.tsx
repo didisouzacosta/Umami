@@ -15,11 +15,11 @@ import { RealtimePaths } from './RealtimePaths';
 import { RealtimeReferrers } from './RealtimeReferrers';
 
 export function RealtimePage({ websiteId }: { websiteId: string }) {
-  const { data, isLoading, error } = useRealtimeQuery(websiteId);
+  const { data, isLoading, error, refetch } = useRealtimeQuery(websiteId);
   const { isMobile } = useMobile();
 
   if (isLoading || error) {
-    return <PageBody isLoading={isLoading} error={error} />;
+    return <PageBody isLoading={isLoading} error={error} onRetry={() => refetch()} />;
   }
 
   const countries = percentFilter(

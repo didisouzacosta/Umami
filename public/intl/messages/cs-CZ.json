@@ -489,6 +489,7 @@
     "error": "Něco se pokazilo.",
     "empty-dashboard": "Váš řídicí panel je prázdný. Klikněte na Návrh a přidejte první komponentu.",
     "error-code": "Kód {code}",
+    "error-guidance": "Teď se to nepodařilo načíst. Zkuste to znovu; pokud to přetrvá, obraťte se na správce.",
     "event-log": "<b>{event}</b> na <a>{url}</a>",
     "forbidden": "Zakázáno",
     "go-to-settings": "Jít do nastavení",

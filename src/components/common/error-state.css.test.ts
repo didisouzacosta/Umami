@@ -53,8 +53,12 @@ describe('estado de erro', () => {
     });
   });
 
-  it('título em heading M, com o código 4 abaixo', () => {
-    expect(rule('.text')).toMatchObject({ display: 'grid', gap: 'var(--spacing)' });
+  it('título em heading M, com a orientação e o código 4 abaixo, até 400 de largura', () => {
+    expect(rule('.text')).toMatchObject({
+      display: 'grid',
+      gap: 'var(--spacing)',
+      'max-width': S(100),
+    });
     expect(rule('.title')).toMatchObject({
       color: 'var(--zen-fg)',
       'font-size': 'var(--ds-text-heading-m)',
@@ -71,8 +75,25 @@ describe('estado de erro', () => {
       'line-height': 'var(--ds-text-caption--line-height)',
     });
   });
+
+  it('orientação em corpo, fg-muted', () => {
+    expect(rule('.guidance')).toMatchObject({
+      margin: '0',
+      color: 'var(--zen-fg-muted)',
+      'font-size': 'var(--ds-text-body)',
+      'line-height': 'var(--ds-text-body--line-height)',
+    });
+  });
 });
 
-it('i18n: o código do erro tem chave própria', () => {
+it('i18n: o código do erro e a orientação têm chave própria', () => {
   expect(messages.errorCode).toBe('message.error-code');
+  expect(messages.errorGuidance).toBe('message.error-guidance');
+});
+
+it('a orientação é sempre a mesma, só do i18n, e fica entre o título e o código', () => {
+  const source = readSource('src/components/common/ErrorState.tsx');
+  expect(source).toMatch(
+    /<Heading[\s\S]*<p className=\{styles\.guidance\}>\{t\(messages\.errorGuidance\)\}<\/p>[\s\S]*styles\.code/,
+  );
 });

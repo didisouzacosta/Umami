@@ -489,6 +489,7 @@
     "error": "Noe gikk galt.",
     "empty-dashboard": "Dashbordet ditt er tomt. Klikk Design for å legge til din første komponent.",
     "error-code": "Kode {code}",
+    "error-guidance": "Kunne ikke lastes inn nå. Prøv igjen; hvis det fortsetter, kontakt administratoren.",
     "event-log": "<b>{event}</b> på <a>{url}</a>",
     "forbidden": "Forbudt",
     "go-to-settings": "Gå til innstillinger",

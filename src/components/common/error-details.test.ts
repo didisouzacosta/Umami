@@ -19,14 +19,18 @@ describe.each(Object.entries(SCREENS))('%s', (_, path) => {
   });
 });
 
-it('o ErrorBoundary e o PageBody usam o estado de erro, e o PageBody sem botão', () => {
+it('o ErrorBoundary e o PageBody usam o estado de erro, os dois com Tentar de novo', () => {
   const boundary = readSource(SCREENS.boundary);
   const pageBody = readSource(SCREENS.pageBody);
 
   expect(boundary).toMatch(/<ErrorState\b[^>]*onRetry=\{resetErrorBoundary\}/);
-  expect(pageBody).toMatch(/<ErrorState\b/);
-  expect(pageBody).not.toMatch(/onRetry/);
+  expect(pageBody).toMatch(/<ErrorState\b[^>]*onRetry=\{onRetry\}/);
   expect(pageBody).not.toMatch(/<Alert\b/);
+});
+
+it('quem passa erro ao PageBody passa também como tentar de novo', () => {
+  const realtime = readSource('src/app/(main)/websites/[websiteId]/realtime/RealtimePage.tsx');
+  expect(realtime).toMatch(/<PageBody\b[^>]*error=\{error\}[^>]*onRetry=\{\(\) => refetch\(\)\}/);
 });
 
 it('dentro do PageBody o título é h2: o h1 é do cabeçalho da página', () => {
