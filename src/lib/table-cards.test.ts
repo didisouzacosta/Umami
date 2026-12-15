@@ -43,16 +43,26 @@ test('sem colunas não quebra', () => {
   expect(splitCardColumns([])).toEqual({ title: undefined, fields: [], actions: [] });
 });
 
-test('no celular a lista é sempre de cartões, mesmo com a tabela escolhida antes', () => {
-  expect(getDisplayMode({ isPhone: true, isMobile: true, chosen: 'table' })).toBe('cards');
+// Larguras do useBreakpoint do zen: 375 é base, 640 é sm, 768 é md e 1024 é lg.
+test('abaixo de 768 a lista é sempre de cartões, mesmo com a tabela escolhida antes', () => {
+  for (const breakpoint of ['base', 'sm']) {
+    expect(getDisplayMode({ breakpoint, chosen: null })).toBe('cards');
+    expect(getDisplayMode({ breakpoint, chosen: 'table' })).toBe('cards');
+  }
 });
 
-test('no tablet abre em cartões, mas a escolha da pessoa vale', () => {
-  expect(getDisplayMode({ isPhone: false, isMobile: true, chosen: null })).toBe('cards');
-  expect(getDisplayMode({ isPhone: false, isMobile: true, chosen: 'table' })).toBe('table');
+test('a partir de 768 abre em tabela', () => {
+  for (const breakpoint of ['md', 'lg', 'xl', '2xl']) {
+    expect(getDisplayMode({ breakpoint, chosen: null })).toBe('table');
+  }
 });
 
-test('no computador abre em tabela, mas a escolha da pessoa vale', () => {
-  expect(getDisplayMode({ isPhone: false, isMobile: false, chosen: null })).toBe('table');
-  expect(getDisplayMode({ isPhone: false, isMobile: false, chosen: 'cards' })).toBe('cards');
+test('a partir de 768 a escolha da pessoa vale', () => {
+  expect(getDisplayMode({ breakpoint: 'md', chosen: 'cards' })).toBe('cards');
+  expect(getDisplayMode({ breakpoint: 'lg', chosen: 'cards' })).toBe('cards');
+  expect(getDisplayMode({ breakpoint: 'lg', chosen: 'table' })).toBe('table');
+});
+
+test('antes de medir a tela, vale a tabela', () => {
+  expect(getDisplayMode({ breakpoint: null, chosen: null })).toBe('table');
 });

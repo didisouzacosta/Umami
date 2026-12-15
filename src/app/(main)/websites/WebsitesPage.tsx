@@ -1,35 +1,67 @@
 'use client';
-import { Column } from '@umami/react-zen';
+import { EmptyPlaceholder } from '@/components/common/EmptyPlaceholder';
 import { PageBody } from '@/components/common/PageBody';
 import { PageHeader } from '@/components/common/PageHeader';
-import { Panel } from '@/components/common/Panel';
-import { useLoginQuery, useMessages, useNavigation, useTeamMembersQuery } from '@/components/hooks';
-import { ROLES } from '@/lib/constants';
+import {
+  useLoginQuery,
+  useMessages,
+  useNavigation,
+  useTeamMembersQuery,
+  useUserWebsitesQuery,
+} from '@/components/hooks';
+import { ChartColumnBig } from '@/components/icons';
+import {
+  canAddWebsite,
+  canEditWebsites,
+  getWebsiteListState,
+  showListAddButton,
+} from '@/lib/websites';
 import { WebsiteAddButton } from './WebsiteAddButton';
 import { WebsitesDataTable } from './WebsitesDataTable';
+import styles from './WebsitesPage.module.css';
 
 export function WebsitesPage() {
   const { user } = useLoginQuery();
-  const { teamId } = useNavigation();
-  const { t, labels } = useMessages();
-  const { data } = useTeamMembersQuery(teamId);
+  const { teamId, query } = useNavigation();
+  const { t, labels, messages } = useMessages();
+  const { data: members } = useTeamMembersQuery(teamId);
+  // A mesma consulta da tabela (mesma chave, um pedido só), para saber se a lista está vazia.
+  const websites = useUserWebsitesQuery({ userId: user?.id, teamId });
 
-  const showActions =
-    (teamId &&
-      data?.data.filter(team => team.userId === user.id && team.role !== ROLES.teamViewOnly)
-        .length > 0) ||
-    (!teamId && user.role !== ROLES.viewOnly);
+  const permission = { user, teamId, members: members?.data };
+  const showActions = canEditWebsites(permission);
+  const allowAdd = canAddWebsite(permission);
+  const state = getWebsiteListState({ ...websites, search: query?.search });
 
   return (
     <PageBody>
-      <Column gap="6" margin="2">
-        <PageHeader title={t(labels.websites)} inlineActions>
-          {showActions && user.role !== ROLES.viewOnly && <WebsiteAddButton teamId={teamId} />}
-        </PageHeader>
-        <Panel>
-          <WebsitesDataTable teamId={teamId} showActions={showActions} />
-        </Panel>
-      </Column>
+      <PageHeader title={t(labels.websites)} inlineActions>
+        {allowAdd && showListAddButton(state) && <WebsiteAddButton teamId={teamId} />}
+      </PageHeader>
+      {state === 'empty' ? (
+        <div className={styles.empty}>
+          <EmptyPlaceholder
+            icon={<ChartColumnBig />}
+            title={t(messages.addFirstWebsite)}
+            description={t(messages.addFirstWebsiteDescription)}
+          >
+            {allowAdd && <WebsiteAddButton teamId={teamId} />}
+          </EmptyPlaceholder>
+        </div>
+      ) : (
+        <WebsitesDataTable
+          teamId={teamId}
+          showActions={showActions}
+          renderEmpty={() => <NoResults />}
+        />
+      )}
     </PageBody>
   );
+}
+
+// Busca sem resultado: só a mensagem, na caixa da lista.
+function NoResults() {
+  const { t, messages } = useMessages();
+
+  return <div className={styles.noResults}>{t(messages.noResultsFound)}</div>;
 }

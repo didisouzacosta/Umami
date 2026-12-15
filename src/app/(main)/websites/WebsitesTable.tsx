@@ -1,13 +1,15 @@
-import { DataColumn, type DataTableProps, Icon, Text } from '@umami/react-zen';
+import { DataColumn, type DataTableProps, Icon, Row, Text } from '@umami/react-zen';
 import { type ReactNode, useMemo } from 'react';
 import { DateDistance } from '@/components/common/DateDistance';
 import { LinkButton } from '@/components/common/LinkButton';
 import { SortableLabel } from '@/components/common/SortableLabel';
 import { DataTable } from '@/components/ds/DataTable';
+import { SiteIcon } from '@/components/ds/SiteIcon';
 import { useMessages, useNavigation, useWebsiteListChartsQuery } from '@/components/hooks';
-import { SquarePen } from '@/components/icons';
+import { Pencil } from '@/components/icons';
 import { decodePunycodeDomain } from '@/lib/format';
 import { WebsiteSparkline } from './WebsiteSparkline';
+import styles from './WebsitesTable.module.css';
 
 export interface WebsitesTableProps extends DataTableProps {
   showActions?: boolean;
@@ -18,6 +20,7 @@ export function WebsitesTable({
   showActions,
   renderLink,
   data = [],
+  className,
   ...props
 }: WebsitesTableProps & { data?: any[] }) {
   const { t, labels } = useMessages();
@@ -28,13 +31,25 @@ export function WebsitesTable({
   const isChartLoading = chartsQuery.isLoading && !chartsQuery.data;
 
   return (
-    <DataTable {...props} data={data}>
+    <DataTable
+      {...props}
+      data={data}
+      className={[styles.table, className].filter(Boolean).join(' ')}
+    >
       <DataColumn
         id="name"
         label={<SortableLabel label={t(labels.name)} sortKey="name" />}
+        width="var(--websites-name-track)"
         style={{ minWidth: 0 }}
       >
-        {renderLink}
+        {(row: any) => (
+          <Row alignItems="center" gap="3" minWidth="0" width="100%">
+            <SiteIcon name={row.name} domain={row.domain} />
+            <Text truncate title={row.name} weight="semibold" style={{ maxWidth: '100%' }}>
+              {renderLink ? renderLink(row) : row.name}
+            </Text>
+          </Row>
+        )}
       </DataColumn>
       <DataColumn
         id="domain"
@@ -53,8 +68,8 @@ export function WebsitesTable({
       </DataColumn>
       <DataColumn
         id="chart"
-        label={<span style={{ whiteSpace: 'normal' }}>{`${t(labels.visitors)} (7d)`}</span>}
-        style={{ minWidth: 0 }}
+        label={<span style={{ whiteSpace: 'normal' }}>{t(labels.visitors7Days)}</span>}
+        width="176px"
       >
         {(row: any) => {
           const chart = charts[row.id];
@@ -64,6 +79,7 @@ export function WebsitesTable({
               values={chart?.values}
               total={chart?.total}
               isLoading={isChartLoading}
+              showTotal
             />
           );
         }}
@@ -73,7 +89,7 @@ export function WebsitesTable({
         label={
           <SortableLabel label={t(labels.created)} sortKey="createdAt" defaultDirection="desc" />
         }
-        width="180px"
+        width="136px"
       >
         {(row: any) => <DateDistance date={new Date(row.createdAt)} />}
       </DataColumn>
@@ -89,7 +105,7 @@ export function WebsitesTable({
                 data-test="link-button-edit"
               >
                 <Icon>
-                  <SquarePen />
+                  <Pencil />
                 </Icon>
               </LinkButton>
             );

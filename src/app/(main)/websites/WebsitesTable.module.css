@@ -1,0 +1,11 @@
+/* Colunas da lista de sites (E3.1.1), conforme a L7.1: até 1024 px o nome e o domínio dividem o espaço;
+ * a partir daí, o nome fica com o dobro. */
+.table {
+  --websites-name-track: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .table {
+    --websites-name-track: 2fr;
+  }
+}
