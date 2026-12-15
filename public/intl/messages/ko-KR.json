@@ -468,7 +468,11 @@
     "try-again": "다시 시도",
     "loading": "불러오는 중",
     "vs-previous-period": "이전 기간 대비",
-    "vs-previous-year": "전년 대비"
+    "vs-previous-year": "전년 대비",
+    "light": "라이트",
+    "dark": "다크",
+    "system": "시스템",
+    "manage-teams": "팀 관리"
   },
   "message": {
     "action-confirmation": "확인을 위해 아래 상자에 {confirmation}을(를) 입력하세요.",

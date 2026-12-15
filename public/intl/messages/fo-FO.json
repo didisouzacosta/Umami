@@ -468,7 +468,11 @@
     "try-again": "Royn aftur",
     "loading": "Lesur inn",
     "vs-previous-period": "mótvegis fyrra tíðarskeiði",
-    "vs-previous-year": "mótvegis fyrra ári"
+    "vs-previous-year": "mótvegis fyrra ári",
+    "light": "Ljóst",
+    "dark": "Myrkt",
+    "system": "Kervi",
+    "manage-teams": "Stýr lið"
   },
   "message": {
     "action-confirmation": "Skriva {confirmation} í teigin niðanfyri at vátta.",

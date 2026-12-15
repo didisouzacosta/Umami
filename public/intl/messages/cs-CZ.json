@@ -468,7 +468,11 @@
     "try-again": "Zkusit znovu",
     "loading": "Načítání",
     "vs-previous-period": "oproti předchozímu období",
-    "vs-previous-year": "oproti předchozímu roku"
+    "vs-previous-year": "oproti předchozímu roku",
+    "light": "Světlé",
+    "dark": "Tmavé",
+    "system": "Systémové",
+    "manage-teams": "Spravovat týmy"
   },
   "message": {
     "action-confirmation": "Zadejte {confirmation} do pole níže pro potvrzení.",

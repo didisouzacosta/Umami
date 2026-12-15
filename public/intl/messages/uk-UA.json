@@ -468,7 +468,11 @@
     "try-again": "Спробувати ще раз",
     "loading": "Завантаження",
     "vs-previous-period": "до попереднього періоду",
-    "vs-previous-year": "до попереднього року"
+    "vs-previous-year": "до попереднього року",
+    "light": "Світла",
+    "dark": "Темна",
+    "system": "Системна",
+    "manage-teams": "Керувати командами"
   },
   "message": {
     "action-confirmation": "Введіть {confirmation} у полі нижче, щоб підтвердити.",

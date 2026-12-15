@@ -468,7 +468,11 @@
     "try-again": "Pokušaj ponovno",
     "loading": "Učitavanje",
     "vs-previous-period": "u odnosu na prethodno razdoblje",
-    "vs-previous-year": "u odnosu na prethodnu godinu"
+    "vs-previous-year": "u odnosu na prethodnu godinu",
+    "light": "Svijetla",
+    "dark": "Tamna",
+    "system": "Sustav",
+    "manage-teams": "Upravljaj timovima"
   },
   "message": {
     "action-confirmation": "Upišite {confirmation} u polje ispod za potvrdu.",

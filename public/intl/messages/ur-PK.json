@@ -468,7 +468,11 @@
     "try-again": "دوبارہ کوشش کریں",
     "loading": "لوڈ ہو رہا ہے",
     "vs-previous-period": "پچھلے عرصے کے مقابلے میں",
-    "vs-previous-year": "پچھلے سال کے مقابلے میں"
+    "vs-previous-year": "پچھلے سال کے مقابلے میں",
+    "light": "روشن",
+    "dark": "تاریک",
+    "system": "سسٹم",
+    "manage-teams": "ٹیموں کا انتظام کریں"
   },
   "message": {
     "action-confirmation": "تصدیق کے لیے نیچے دیے گئے خانے میں {confirmation} ٹائپ کریں۔",

@@ -468,7 +468,11 @@
     "try-again": "Opnieuw proberen",
     "loading": "Laden",
     "vs-previous-period": "t.o.v. vorige periode",
-    "vs-previous-year": "t.o.v. vorig jaar"
+    "vs-previous-year": "t.o.v. vorig jaar",
+    "light": "Licht",
+    "dark": "Donker",
+    "system": "Systeem",
+    "manage-teams": "Teams beheren"
   },
   "message": {
     "action-confirmation": "Typ {confirmation} in het veld hieronder om te bevestigen.",

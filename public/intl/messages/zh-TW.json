@@ -468,7 +468,11 @@
     "try-again": "重試",
     "loading": "載入中",
     "vs-previous-period": "較上一期間",
-    "vs-previous-year": "較去年"
+    "vs-previous-year": "較去年",
+    "light": "淺色",
+    "dark": "深色",
+    "system": "跟隨系統",
+    "manage-teams": "管理團隊"
   },
   "message": {
     "action-confirmation": "請在下方欄位輸入 {confirmation} 以確認。",

@@ -468,7 +468,11 @@
     "try-again": "Poskusi znova",
     "loading": "Nalaganje",
     "vs-previous-period": "glede na prejšnje obdobje",
-    "vs-previous-year": "glede na prejšnje leto"
+    "vs-previous-year": "glede na prejšnje leto",
+    "light": "Svetla",
+    "dark": "Temna",
+    "system": "Sistemska",
+    "manage-teams": "Upravljaj ekipe"
   },
   "message": {
     "action-confirmation": "Za potrditev v spodnje polje vnesite {confirmation}.",

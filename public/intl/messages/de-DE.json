@@ -468,7 +468,11 @@
     "try-again": "Erneut versuchen",
     "loading": "Wird geladen",
     "vs-previous-period": "vs. vorherige Periode",
-    "vs-previous-year": "vs. vorheriges Jahr"
+    "vs-previous-year": "vs. vorheriges Jahr",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "System",
+    "manage-teams": "Teams verwalten"
   },
   "message": {
     "action-confirmation": "Schreibe {confirmation} in die Box zur bestätigung.",

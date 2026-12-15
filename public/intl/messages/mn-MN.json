@@ -468,7 +468,11 @@
     "try-again": "Дахин оролдох",
     "loading": "Ачаалж байна",
     "vs-previous-period": "өмнөх үетэй харьцуулахад",
-    "vs-previous-year": "өмнөх жилтэй харьцуулахад"
+    "vs-previous-year": "өмнөх жилтэй харьцуулахад",
+    "light": "Цайвар",
+    "dark": "Бараан",
+    "system": "Систем",
+    "manage-teams": "Багуудыг удирдах"
   },
   "message": {
     "action-confirmation": "Доорх хэсэгт {confirmation} гэж бичин баталгаажуулна уу.",
