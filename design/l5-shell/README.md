@@ -167,3 +167,23 @@ pelo dono são os grupos recolhíveis da navegação do site, com o estado guard
     também para o login com 2FA e para desativar o 2FA.
   - **Comparação:** suíte `dois-fatores` do `scripts/visual-compare.mjs`, com a API simulada e o recorte do painel. O
     "Confirmar" do exigido fica fora da conta: a prancha o desenha habilitado com 2 dígitos.
+
+## No código (E1.4, UMR-11)
+
+- **E1.4.1 · Erro numa página:** `components/common/ErrorState` (ícone de 48 em `error`, título em heading M, orientação
+  padrão, código em mono `fg-subtle` e "Tentar de novo"). Ele é usado no `app/(main)/error.tsx`. O código é o `digest` do
+  Next, conferido por `error-digest.ts`: só aparece se for curto e sem caracteres estranhos. Galeria: `erro-na-pagina`.
+- **E1.4.2 · ErrorBoundary e PageBody:** o mesmo `ErrorState`, sem código: em tela inteira no `ErrorBoundary`, e em h2
+  no `PageBody`, porque o h1 é do cabeçalho da página. Nenhum erro mostra mensagem do servidor nem pilha; o
+  `ErrorBoundary` continua mandando os dois para o console. Galeria: `erro-sem-codigo`.
+- **E1.4.3 · 404:** `app/not-found.tsx`, em tela inteira, fora do shell e sem dados do usuário, com a marca, "404",
+  "Página não encontrada." em heading L e "Ir para o início" (ícone de casa, leva a `/`). A coleta (`script.js`,
+  `/api/send` e `/api/batch`) não muda.
+- **E1.4.4 · Aviso de nova versão:** a regra de exibição está em `app/(main)/update-notice.ts`
+  (`shouldShowUpdateNotice`). O alerta ganhou a sombra `--ds-shadow-overlay`. Ele continua centralizado na janela e
+  avisa das versões do Umami original: não é atualização de PWA, porque o app não tem service worker. Galeria:
+  `aviso-de-versao`.
+- **E1.4.5 e E1.4.6 · Orientação e "Tentar de novo" em todos:** a linha `message.error-guidance` aparece em todo erro.
+  O `PageBody` recebe `onRetry`, e o Tempo real passa o `refetch`.
+- **Textos novos:** `message.error-code`, `message.error-guidance` e `label.go-home`, nos 54 idiomas. Ícone novo:
+  `House`.
