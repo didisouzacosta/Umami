@@ -1,5 +1,5 @@
 'use client';
-import { Button, Column, Row, Text } from '@umami/react-zen';
+import { Button, Checkbox } from '@umami/react-zen';
 import { useState } from 'react';
 import { Modal, ModalFooter } from '@/components/ds/Modal';
 import { useMessages } from '@/components/hooks';
@@ -31,20 +31,12 @@ export function TwoFactorSuccessModal({ backupCodes, onClose }: TwoFactorSuccess
   };
 
   return (
-    <Modal
-      title={t(labels.twoFactorSuccessTitle)}
-      size="M"
-      isOpen
-      isRequired
-      bodyClassName={styles.body}
-    >
-      <Text>{t(messages.twoFactorEnabledDescription)}</Text>
+    <Modal title={t(labels.twoFactorSuccessTitle)} size="M" isOpen isRequired fillPhone>
+      <div className={styles.content}>
+        <h3 className={styles.heading}>{t(labels.twoFactorSaveBackupCodes)}</h3>
+        <p className={styles.description}>{t(messages.twoFactorBackupDescription)}</p>
 
-      <Column gap="2">
-        <Text weight="bold">{t(labels.twoFactorSaveBackupCodes)}</Text>
-        <Text>{t(messages.twoFactorBackupDescription)}</Text>
-
-        <div className={styles.codesGrid}>
+        <div className={styles.codes}>
           {backupCodes.map((code, i) => (
             <code key={i} className={styles.code}>
               {code}
@@ -52,24 +44,14 @@ export function TwoFactorSuccessModal({ backupCodes, onClose }: TwoFactorSuccess
           ))}
         </div>
 
-        <Row>
-          <Button variant="outline" onPress={handleDownload}>
-            {t(labels.twoFactorDownloadCodes)}
-          </Button>
-        </Row>
-      </Column>
+        <Button variant="outline" className={styles.download} onPress={handleDownload}>
+          {t(labels.twoFactorDownloadCodes)}
+        </Button>
 
-      <Row gap="2" alignItems="center">
-        <input
-          type="checkbox"
-          id="saved-codes"
-          checked={saved}
-          onChange={e => setSaved(e.target.checked)}
-        />
-        <label htmlFor="saved-codes">
-          <Text>{t(labels.twoFactorSavedCodes)}</Text>
-        </label>
-      </Row>
+        <Checkbox isSelected={saved} onChange={setSaved}>
+          {t(labels.twoFactorSavedCodes)}
+        </Checkbox>
+      </div>
 
       <ModalFooter>
         <Button variant="primary" onPress={onClose} isDisabled={!saved}>

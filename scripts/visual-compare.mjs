@@ -324,6 +324,22 @@ const TWO_FACTOR_SCREENS = {
     },
     image: { dir: 'l11-configuracoes-admin-compartilhamento', image: 'l11-1-ativar-2fa' },
   },
+  // Os 6 dígitos confirmam e trazem os códigos de reserva (E1.3.2).
+  codigos: {
+    status: OPTIONAL_STATUS,
+    path: '/settings/security',
+    texts: L11_TWO_FACTOR_TEXTS,
+    act: async page => {
+      await page.getByRole('switch').first().click();
+      await typeTwoDigits(page);
+      await page.keyboard.type('1234');
+      // O sexto dígito já envia o código. O foco cai em "Baixar códigos", com o anel do teclado; o
+      // quadro desenha o modal parado.
+      await page.getByText(BACKUP_CODES[0]).waitFor();
+      await page.evaluate(() => document.activeElement?.blur());
+    },
+    image: { dir: 'l11-configuracoes-admin-compartilhamento', image: 'l11-1-codigos-de-reserva' },
+  },
 };
 
 async function compareTwoFactor(browser) {
@@ -378,7 +394,7 @@ async function compareTwoFactor(browser) {
 
         const file = join(outDir, `dois-fatores-${key}.png`);
         await page.screenshot({ path: file, animations: 'disabled', caret: 'hide' });
-        const box = await page.locator('[data-slot="modal-panel"]').boundingBox();
+        const box = await page.locator('[data-slot="modal-panel"]').last().boundingBox();
         const masks = [];
         for (const selector of screen.mask ?? []) {
           masks.push(await page.locator(selector).boundingBox());
