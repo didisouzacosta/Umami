@@ -203,17 +203,6 @@ describe('layout.tsx', () => {
   });
 });
 
-describe('TopNav', () => {
-  const topNav = readFileSync(join(process.cwd(), 'src/app/(main)/TopNav.tsx'), 'utf8');
-
-  // O fundo da página passou a ser o canvas; a barra e o degradê acompanham.
-  it('pinta a barra e o degradê com o canvas', () => {
-    expect(topNav).not.toMatch(/surface-raised/);
-    expect(topNav).toMatch(/backgroundColor: 'var\(--ds-canvas\)'/);
-    expect(topNav).toMatch(/linear-gradient\(to bottom, var\(--ds-canvas\), transparent\)/);
-  });
-});
-
 // Medidas do redesign (UMR-76): seções 1.2, 1.4 e 1.8 do sentinel-reference.md e a Fundação do
 // FigCraft. Valem para os dois temas, então ficam num bloco `:root` próprio.
 describe('theme.css: medidas', () => {

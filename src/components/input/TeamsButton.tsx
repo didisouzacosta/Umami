@@ -12,16 +12,17 @@ import {
 import { ArrowRight } from 'lucide-react';
 import type { Key } from 'react';
 import { IconLabel } from '@/components/common/IconLabel';
-import { useLoginQuery, useMessages, useMobile, useNavigation } from '@/components/hooks';
-import { ChevronRight, User, Users } from '@/components/icons';
+import { useLoginQuery, useMessages, useNavigation } from '@/components/hooks';
+import { ChevronDown, User, Users } from '@/components/icons';
+import styles from '@/components/shell/TopBar.module.css';
 import { LAST_TEAM_CONFIG } from '@/lib/constants';
 import { removeItem } from '@/lib/storage';
 
+/** Primeiro nível do breadcrumb da barra: o time atual (ou a conta) e o menu para trocar. */
 export function TeamsButton() {
   const { user } = useLoginQuery();
   const { t, labels } = useMessages();
   const { teamId, router } = useNavigation();
-  const { isPhone } = useMobile();
   const team = user?.teams?.find(({ id }) => id === teamId);
   const selectedKeys = new Set([teamId || 'user']);
   const label = teamId ? team?.name : user.username;
@@ -53,20 +54,11 @@ export function TeamsButton() {
 
   return (
     <MenuTrigger>
-      <Button variant="quiet">
-        <Row
-          alignItems="center"
-          position="relative"
-          gap
-          maxHeight="40px"
-          minWidth={isPhone ? '100px' : '200px'}
-          maxWidth="200px"
-        >
-          <Icon>{teamId ? <Users /> : <User />}</Icon>
-          <Text truncate>{label}</Text>
-        </Row>
-        <Icon rotate={90} size="sm">
-          <ChevronRight />
+      <Button variant="quiet" className={styles.segment}>
+        <Icon size="sm">{teamId ? <Users /> : <User />}</Icon>
+        <span className={styles.label}>{label}</span>
+        <Icon size="sm" className={styles.chevron}>
+          <ChevronDown />
         </Icon>
       </Button>
       <Menu selectionMode="single" selectedKeys={selectedKeys}>

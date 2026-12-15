@@ -195,6 +195,10 @@
   --ds-text-heading-l--line-height: 1.75rem;
   --ds-text-heading-l--font-weight: 600;
   --ds-text-heading-l--letter-spacing: -0.01em;
+  --ds-text-heading-xl: 1.5rem;
+  --ds-text-heading-xl--line-height: 2rem;
+  --ds-text-heading-xl--font-weight: 600;
+  --ds-text-heading-xl--letter-spacing: -0.01em;
   --ds-text-display: 1.75rem;
   --ds-text-display--line-height: 2.125rem;
   --ds-text-display--font-weight: 600;
@@ -204,13 +208,24 @@
   --ds-text-metric--font-weight: 600;
   --ds-text-metric--letter-spacing: -0.02em;
 
+  /* Layout (L5.1): conteúdo de até 1152 px e formulário de 768 px, sem as margens */
+  --ds-layout-content: 72rem;
+  --ds-layout-form: 48rem;
+  /* Sidebar de 240 px (64 px recolhida) a partir de 1024 px */
+  --ds-layout-sidebar: 15rem;
+  --ds-layout-sidebar-collapsed: 4rem;
+  /* Gaveta de 288 px abaixo de 1024 px */
+  --ds-layout-drawer: 18rem;
+  /* Barra superior de 56 px */
+  --ds-layout-topbar: 3.5rem;
+
   /* Fonte mono: JetBrains Mono, carregada em layout.tsx na variável --font-mono */
   --zen-font-family-mono:
     var(--font-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /*
-   * Raios: controles do zen 8 px, cartões 10 px, modal 14 px, painel inferior e gaveta 18 px, painel
-   * grande (o da autenticação) 24 px
+   * Raios: controles do zen 8 px, cartões 10 px, modal 14 px, cartão da autenticação 16 px, painel
+   * inferior e gaveta 18 px, painel grande (o da autenticação) 24 px
    */
   --zen-radius: 0.5rem;
   --radius-sm: 0.25rem;
@@ -219,6 +234,7 @@
   --radius-xl: 0.75rem;
   --ds-radius-card: 0.625rem;
   --ds-radius-modal: 0.875rem;
+  --ds-radius-auth-card: 1rem;
   --ds-radius-sheet: 1.125rem;
   --ds-radius-panel: 1.5rem;
   /* Curva contínua: a mais próxima da suavização 0,6 do FigCraft. Sem suporte, fica o canto comum. */

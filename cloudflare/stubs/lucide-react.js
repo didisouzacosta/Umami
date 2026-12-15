@@ -79,6 +79,7 @@ export {
   LogIn,
   LogOut,
   LucideCopy,
+  Mail,
   Map,
   MapPin,
   Maximize,

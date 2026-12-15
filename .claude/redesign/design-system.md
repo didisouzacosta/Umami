@@ -620,6 +620,49 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
 - **Cabeçalho de página (E0.3.5):** com `inlineActions`, o `PageHeader` põe a ação na linha do título em qualquer
   largura, com o `label` (o "online" do site) acima dele. Vale para o site e para as listas com um botão só. Sem a
   prop, as ações descem para a linha de baixo no celular (Link, Pixel, Quadro e Equipes, que têm mais de uma).
+- **Contêiner de página (E1.1.1):** `PageBody` vai até 1.152 px (`--ds-layout-content`), centralizado, com recuo de 16
+  (24 a partir de 768). O conteúdo começa 24 abaixo da barra (32 a partir de 1024) e termina com 48. A variante
+  `variant="form"` vai até 768 px (`--ds-layout-form`). Cada tela de formulário adota na sua tarefa. Um `PageBody`
+  dentro de outro não soma recuos.
+- **Cabeçalho de página (E1.1.1):** `PageHeader` com título em heading-xl (24/32 SemiBold, `--ds-text-heading-xl`),
+  descrição em `fg-muted` numa linha com reticências, ações à direita a partir de 768 (embaixo no celular), sem borda
+  e com 24 até o conteúdo. A API não mudou; só saiu `showBorder`, que ninguém usava.
+- **Sidebar (E1.1.2):** `src/components/shell/Sidebar`. Tem 240 px (`--ds-layout-sidebar`) na altura toda, fundo
+  `--ds-sidebar`, borda à direita e recuo de 16, com 24 entre o topo, a lista e o rodapé. A lista rola por dentro.
+  Recolhida, tem 64 px (`--ds-layout-sidebar-collapsed`), mostra só ícones com tooltip e não é lembrada. Os itens de
+  cada contexto vêm de funções puras em `shell/nav.tsx`, nunca de listas soltas no componente.
+- **Item de navegação (E1.1.2):** `NavItem`, com 36 de altura, recuo de 12, 12 entre o ícone de 16 e o rótulo, e raio
+  8. No padrão, o texto é body em `fg-muted`. No hover, o fundo é `subtle` e o texto `fg`. Ativo, marcado por
+  `aria-current="page"` (nunca por classe), o fundo é `accent-subtle` e o texto `accent-text` em SemiBold. Recolhido,
+  o item tem 40 × 36. O selo "nuvem" vem depois do rótulo, no mesmo estilo.
+- **Cabeçalho de grupo (E1.1.2/E1.1.3):** `NavSection`, em overline `fg-subtle` com 28 de altura e recuo de 12 e 8.
+  Com `onToggle`, o cabeçalho é um botão (`aria-expanded`) com chevron: para baixo quando aberto, para a direita quando
+  fechado. No hover, vai para `fg-muted`. Na sidebar recolhida, uma divisória de 24 × 1 toma o lugar do cabeçalho.
+- **Barra superior (E1.1.4):** `TopBar`, com 56 px (`--ds-layout-topbar`), presa no topo, fundo canvas opaco e borda
+  embaixo, sem degradê. O recuo é de 8/16 no celular, 16/24 em 768 e 24 a partir de 1024.
+- **Segmento do breadcrumb (E1.1.4):** tem 32 px, recuo de 8, 8 entre os elementos e raio 6 (`--radius-md`). No
+  padrão, o texto é body `fg-muted` e o chevron `fg-subtle`. No hover, o fundo é `subtle` e o texto `fg`. O segmento
+  atual (`.current`) é heading-s em `fg`, sem link. Os nomes param em 240 com reticências. O separador "/" é body
+  `fg-subtle`. Os seletores reaproveitados (`TeamsButton`, `WebsiteSelect` e os outros) recebem o visual pela classe
+  `segment` no `buttonProps`. Como eles forçam `gap: 0` em linha, o vão vai no `style`.
+- **Gaveta (E1.1.5):** `MobileDrawer`, abaixo de 1024. O ☰ da barra abre a mesma `Sidebar` em 288 px
+  (`--ds-layout-drawer`) pela esquerda, sem raio, com o time e a entidade empilhados no topo e uma divisória embaixo
+  deles. A gaveta fecha com Esc, no fundo, no ✕ e ao trocar de rota. Em 768, a barra mostra o breadcrumb inteiro;
+  abaixo disso, só o último nível.
+- **Skip link (E1.1.4):** "Pular para o conteúdo" é o primeiro foco da página e leva ao conteúdo
+  (`#main-content`) sem mexer na URL.
+- **Moldura de autenticação (E2.1, UMR-12, PRs 105 e 108):** `src/app/login/AuthLayout.tsx` e `.module.css`, usados
+  pelo `LoginPageWrapper` (login, link mágico e 2FA).
+  - A partir de 1024 px, a tela se divide em duas metades com 16 px entre elas: o `AuthPanel` animado à esquerda e o
+    formulário de 360 px à direita, sem cartão, sobre `surface`.
+  - No tablet, a marca fica acima de um cartão de 400 px com recuo de 32. No celular, o cartão tem 16 de margem, recuo
+    de 24, controles de 44 px e `100dvh` com rolagem.
+  - Peças: `AuthHeader` (ícone de 40 px em círculo `accent-subtle`, título e descrição; `focusOnMount` leva o foco ao
+    título), `AuthStack` (24), `AuthNote` (body-s) e `AuthActions` (8).
+  - Token novo: `--ds-radius-auth-card` (16). A borda fica dentro do recuo, como no quadro.
+  - Erros usam o `Alert` do DS com `role="alert"`. Ícone novo `Mail` no stub.
+  - A suíte `magic-link` do `visual-compare` compara com a L6 em escala 2 (menor nota 99,82%). O layout antigo
+    `design/umi-4-magic-link/` foi apagado.
 - **Galeria:** `http://localhost:3000/galeria`, com os componentes em todos os estados, na mesma grade dos quadros da L1
   (era da E0.7, foi adiantada). O arquivo é `src/app/galeria/page.dev.tsx`, e a extensão `dev.tsx` só é rota no
   `next dev` (`src/lib/page-extensions.ts`): a galeria não existe no build de produção.
@@ -627,11 +670,43 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   temas. O resultado mostra também o pior componente de cada quadro, porque o fundo vazio esconde a diferença de um só.
 - **Testes:** `src/app/controls.test.ts` lê o CSS e cobra a especificidade zero, os tokens e os estados.
 
-## O que a E0 precisa fechar aqui
+## Teste de padrões (E0.7.1)
 
-1. Tokens: cores semânticas (claro e escuro, com o contraste AA testado), tipografia, espaçamento, raios, sombras, z-index e movimento.
-2. Layout: largura máxima (1152 px; 768 px em formulários), padding, breakpoints (640/768/1024), grids, sidebar (240 px) e gaveta (288 px), top bar (56 px).
-3. Componentes: cada um com variantes, tamanhos e estados, e o nome igual ao do FigCraft.
-4. Padrões: formulários e validação, estados (carregando → erro → vazio → conteúdo), confirmações destrutivas, tabelas (que viram cartões no celular), toasts, gráficos e acessibilidade.
-5. Copy: o tom e o formato dos rótulos (verbo + objeto), sempre via i18n.
-6. FigCraft: caminho do arquivo **Umami · Redesign do painel** (`.figcraft`) e das páginas Fundação, Componentes, Telas, Interações e Celular. O design system e os layouts são feitos só no FigCraft, pelo MCP `figcraft-app`.
+`src/test/design-patterns.scan.test.ts` roda no `pnpm test`. As regras estão em `src/test/design-patterns.ts`, com casos de exemplo em `design-patterns.test.ts`.
+
+**O que ele varre:**
+- `src/components/ds` e `src/app/galeria`;
+- `src/app/controls.css`, `feedback.css`, `menus.css` e `modals.css`;
+- as pastas de `REDESIGNED_SCREENS`.
+
+Ficam fora `theme.css` (onde os tokens nascem), `global.css` (do upstream) e os `*.test.ts(x)`.
+
+**O que faz o teste falhar:**
+- **Cor solta:** hex, `rgb()`, `hsl()`, `hwb()`, `lab()`, `lch()`, `oklab()` e `oklch()`, em CSS e TS/TSX. Cor só por token.
+- **Medida em `style`:** número ou medida literal (`12`, `'12px'`, `'1rem'`) em `style={{}}`.
+  - Passam o `0`, os valores calculados (variável, `calc(var(...))`, template com `${}`) e as propriedades sem unidade (`flex`, `opacity`, `zIndex`, `lineHeight` etc.).
+  - Props de componente fora de `style` (como `height="240px"` de gráfico) não entram.
+- **Diálogo nativo:** `confirm`, `alert` e `prompt` do navegador. Use `ds/Confirmation` e os toasts.
+- **px fora da escala** (só nos CSS): a escala é 2/4/8/12/16/24/32/40/48/64.
+  - Ficam livres 0, 0,5 e 1 px (fios), 999 px (pílula) e os pontos de quebra de `@media`, `@container` e `@supports`.
+  - Nos números negativos vale o valor absoluto.
+
+**Exceções:**
+- Ficam em `EXCEPTIONS`, cada uma com arquivo, regra, texto e motivo.
+- Cada exceção vale para **uma** ocorrência: duas iguais no mesmo arquivo pedem duas entradas.
+- A lista só encolhe. Um teste falha quando uma exceção não acha mais nada, e nenhuma entrada nova entra sem o dono aprovar.
+- A única hoje é o halo de foco de 3 px em `controls.css` (o quadro da L1).
+
+**Telas redesenhadas:** `REDESIGNED_SCREENS` só cresce; hoje tem `src/components/shell` (E1.1) e `src/app/login` (E2.1). Cada tarefa `E*` que entrega uma tela acrescenta a pasta dela no mesmo PR.
+
+**Limites conhecidos** (só deixam passar, nunca falham à toa):
+- número dentro de ternário em `style` (`open ? 240 : 0`) ou objeto de `style` vindo de variável;
+- `//` em texto de JSX apaga o resto da linha para a busca;
+- um id de CSS só com letras de hex (`#add`) daria falso positivo; hoje não há nenhum.
+
+## O que fecha a E0
+
+- **E0.1 a E0.6 prontas.** A galeria (`/galeria`, só no `next dev`) cobre os 13 componentes de `src/components/ds` em 21 seções, cada um comparado com o quadro (95% ou mais, claro e escuro).
+- **Teste de padrões** no `pnpm test` (E0.7.1, PR #104).
+- **Regras de layout** aprovadas na L5.1 (`design/l5-shell/README.md`). A largura de 1152 px e o `PageContainer`/`PageHeader` são da E1.1 (UMR-8).
+- **Aprovação final:** PNGs da galeria em 1440 px, claro e escuro, enviados ao Adriano em 2026-12-15; a aprovação é a E0.7.2 (UMR-170).

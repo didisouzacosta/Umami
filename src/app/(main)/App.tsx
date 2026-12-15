@@ -2,9 +2,6 @@
 import { Column, Grid, Loading, Row, Text } from '@umami/react-zen';
 import Script from 'next/script';
 import { useEffect, useState } from 'react';
-import { MobileNav } from '@/app/(main)/MobileNav';
-import { SideNav } from '@/app/(main)/SideNav';
-import { TopNav } from '@/app/(main)/TopNav';
 import {
   useConfig,
   useLoginQuery,
@@ -14,6 +11,8 @@ import {
   useTwoFactorStatusQuery,
 } from '@/components/hooks';
 import { TwoFactorSetupModal } from '@/components/modals/TwoFactorSetupModal';
+import { Sidebar } from '@/components/shell/Sidebar';
+import { SkipLink, TopBar } from '@/components/shell/TopBar';
 import { LAST_TEAM_CONFIG } from '@/lib/constants';
 import { removeItem, setItem } from '@/lib/storage';
 import { UpdateNotice } from './UpdateNotice';
@@ -81,18 +80,19 @@ export function App({ children }) {
         rows={{ base: 'auto 1fr', lg: '1fr' }}
         height="screen"
       >
-        <Row display={{ base: 'flex', lg: 'none' }} alignItems="center" gap padding="3">
-          <MobileNav />
+        <Row display={{ base: 'flex', lg: 'none' }}>
+          <TopBar />
         </Row>
-        <Column display={{ base: 'none', lg: 'flex' }} minHeight="0" style={{ overflow: 'hidden' }}>
-          <SideNav />
+        <Column display={{ base: 'none', lg: 'flex' }} minHeight="0">
+          <Sidebar />
         </Column>
         <Column alignItems="center" justifyContent="center" padding="6" textAlign="center" gap="2">
           <Text size="lg" weight="bold">
             This team is temporarily unavailable.
           </Text>
           <Text color="muted">
-            This team&apos;s subscription payment is overdue. Please contact the team owner to restore access.
+            This team&apos;s subscription payment is overdue. Please contact the team owner to
+            restore access.
           </Text>
         </Column>
       </Grid>
@@ -100,20 +100,16 @@ export function App({ children }) {
   }
 
   return (
-    <Grid
-      columns={{ base: '1fr', lg: 'auto 1fr' }}
-      rows={{ base: 'auto 1fr', lg: '1fr' }}
-      height="screen"
-    >
-      <Row display={{ base: 'flex', lg: 'none' }} alignItems="center" gap padding="3">
-        <MobileNav />
-      </Row>
-      <Column display={{ base: 'none', lg: 'flex' }} minHeight="0" style={{ overflow: 'hidden' }}>
-        <SideNav />
+    <Grid columns={{ base: '1fr', lg: 'auto 1fr' }} rows="1fr" height="screen">
+      <SkipLink />
+      <Column display={{ base: 'none', lg: 'flex' }} minHeight="0">
+        <Sidebar />
       </Column>
       <Column overflowX="hidden" minHeight="0" position="relative">
-        <TopNav />
+        <TopBar />
         <Column
+          id="main-content"
+          tabIndex={-1}
           alignItems="center"
           aria-hidden={accessBlocked || undefined}
           style={accessBlocked ? { pointerEvents: 'none' } : undefined}

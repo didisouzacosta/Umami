@@ -55,6 +55,7 @@ export {
   LockKeyhole,
   LogIn,
   LogOut,
+  Mail,
   MapPin,
   Maximize,
   Megaphone,

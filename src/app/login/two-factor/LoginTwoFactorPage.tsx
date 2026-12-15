@@ -6,8 +6,6 @@ import {
   FormButtons,
   FormField,
   FormSubmitButton,
-  Heading,
-  Icon,
   Text,
   TextField,
 } from '@umami/react-zen';
@@ -15,10 +13,11 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { OtpInput } from '@/components/common/OtpInput';
 import { useMessages, useTwoFactorVerifyMutation } from '@/components/hooks';
-import { Logo } from '@/components/svg';
 import { setClientAuthToken } from '@/lib/client';
 import { consumeReturnUrl } from '@/lib/return-url';
 import { setUser } from '@/store/app';
+import { AuthHeader } from '../AuthLayout';
+import styles from './LoginTwoFactorPage.module.css';
 
 export function LoginTwoFactorPage() {
   const { t, labels, messages, getErrorMessage } = useMessages();
@@ -89,39 +88,36 @@ export function LoginTwoFactorPage() {
     : null;
 
   return (
-    <Column justifyContent="center" alignItems="center" gap="6">
-      <Icon size="lg">
-        <Logo />
-      </Icon>
-      <Heading>umami</Heading>
-      <Column gap="4" style={{ minWidth: 300 }}>
-        <Heading size="xl">{t(labels.twoFactorLogin)}</Heading>
-        <Text>{t(messages.twoFactorLoginDescription)}</Text>
+    // A marca e a largura vêm da moldura de autenticação (AuthLayout); tudo centralizado, como na L6.3.
+    // Os textos e o resto do visual mudam na E2.2.
+    <div className={styles.content}>
+      <Column gap="4">
+        <AuthHeader
+          title={t(labels.twoFactorLogin)}
+          description={t(messages.twoFactorLoginDescription)}
+        />
 
         {!!lockUntil && lockMessage && (
           <Text style={{ color: 'var(--zen-status-error)' }}>{lockMessage}</Text>
         )}
 
-        <Form
-          onSubmit={handleSubmit}
-          error={error ?? undefined}
-          defaultValues={{ backupCode: '' }}
-          style={{ minWidth: 300 }}
-        >
+        <Form onSubmit={handleSubmit} error={error ?? undefined} defaultValues={{ backupCode: '' }}>
           {!useBackup ? (
             <Column gap="2">
               <Text weight="bold">{t(labels.twoFactorEnterCode)}</Text>
-              <OtpInput
-                value={otpValue}
-                onChange={val => {
-                  setOtpValue(val);
-                  if (error) setError(null);
-                }}
-                onComplete={val => submitVerification(val)}
-                disabled={!!lockUntil}
-                readOnly={isPending}
-                autoFocus
-              />
+              <div className={styles.code}>
+                <OtpInput
+                  value={otpValue}
+                  onChange={val => {
+                    setOtpValue(val);
+                    if (error) setError(null);
+                  }}
+                  onComplete={val => submitVerification(val)}
+                  disabled={!!lockUntil}
+                  readOnly={isPending}
+                  autoFocus
+                />
+              </div>
             </Column>
           ) : (
             <FormField label={t(labels.twoFactorBackupCode)} name="backupCode">
@@ -146,6 +142,6 @@ export function LoginTwoFactorPage() {
           {useBackup ? t(labels.twoFactorLogin) : t(labels.twoFactorUseBackup)}
         </Button>
       </Column>
-    </Column>
+    </div>
   );
 }
