@@ -115,6 +115,14 @@ A autenticação é só por **Magic Link, sem senha**. As decisões estão na UM
   - segredos do GitHub Actions gravados em 2026-12-10: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` (token "GitHub Actions · Umami deploy", modelo "Edit Cloudflare Workers" limitado à conta e à zona `adrianosouzacosta.com.br`, **vence em 2027-12-10**) e `DIRECT_DATABASE_URL` (papel `github-actions-migrations` do PlanetScale, com o papel `postgres` para as migrações). Nesta promoção a `DIRECT_DATABASE_URL` é obrigatória: sem ela o workflow pula as migrações e o login quebra.
 - **A UMI-4.2 manda o link sempre para o e-mail gravado no banco,** nunca para o texto digitado.
 
+- **E2.1 (feita, PRs 105 e 108):** `/login` e `/login/magic-link` no visual da L6, com a função igual.
+  - A resposta é sempre 200, e a mensagem é genérica, inclusive no 429.
+  - O token sai da URL ao abrir e só é gasto no "Entrar".
+  - O 2FA continua pelo `sessionStorage`, e o `consumeReturnUrl` fica.
+  - O foco vai ao título de "Confira seu e-mail" e de "Link inválido".
+  - O 2FA já usa a moldura nova e fica todo centralizado; o resto do conteúdo dele muda na E2.2.
+  - Saíram o `LoginHeader` e o `LOGIN_CONTENT_WIDTH`.
+
 ## Regras
 
 - O login pede só o e-mail. O botão só envia com o campo preenchido. A resposta é sempre igual, exista a conta ou não; falhas de rede e o 429 do Worker aparecem como `message.error`.
