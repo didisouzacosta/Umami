@@ -1,19 +1,20 @@
 'use client';
-import { Column, type ColumnProps, Loading } from '@umami/react-zen';
+import { Column, type ColumnProps, cn, Loading } from '@umami/react-zen';
 import type { ReactNode } from 'react';
 import { Alert } from '@/components/ds/Alert';
 import { useMessages } from '@/components/hooks';
-
-const DEFAULT_WIDTH = '1320px';
+import styles from './PageBody.module.css';
 
 export function PageBody({
-  maxWidth = DEFAULT_WIDTH,
+  variant,
   error,
   isLoading,
+  className,
   children,
   ...props
 }: {
-  maxWidth?: string;
+  /** `form`: 768 px de conteúdo, para as telas que são um formulário só (L5.1). */
+  variant?: 'form';
   error?: unknown;
   isLoading?: boolean;
   children?: ReactNode;
@@ -29,15 +30,7 @@ export function PageBody({
   }
 
   return (
-    <Column
-      {...props}
-      width="100%"
-      minHeight="100vh"
-      paddingBottom="6"
-      maxWidth={maxWidth}
-      paddingX={{ base: '3', md: '6' }}
-      style={{ margin: '0 auto' }}
-    >
+    <Column {...props} className={cn(styles.body, variant === 'form' && styles.form, className)}>
       {children}
     </Column>
   );

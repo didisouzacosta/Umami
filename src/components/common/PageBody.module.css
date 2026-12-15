@@ -1,0 +1,41 @@
+/*
+ * Contêiner de página (L5.1): até 1152 px de conteúdo, centralizado, com margem de 16 no celular e 24 a
+ * partir de 768. Começa 24 abaixo da barra (32 a partir de 1024) e termina com 48.
+ */
+.body {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--ds-layout-content) + calc(var(--spacing) * 12));
+  min-height: 100vh;
+  margin-inline: auto;
+  padding-inline: calc(var(--spacing) * 4);
+  padding-top: calc(var(--spacing) * 6);
+  padding-bottom: calc(var(--spacing) * 12);
+}
+
+/* Formulário: 768 px de conteúdo. */
+.form {
+  max-width: calc(var(--ds-layout-form) + calc(var(--spacing) * 12));
+}
+
+/* Um PageBody dentro de outro (layout e página) não soma recuos. */
+.body .body {
+  min-height: 0;
+  padding: 0;
+}
+
+.body .form {
+  max-width: var(--ds-layout-form);
+}
+
+@media (min-width: 768px) {
+  .body {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .body {
+    padding-top: calc(var(--spacing) * 8);
+  }
+}

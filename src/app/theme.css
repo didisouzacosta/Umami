@@ -195,6 +195,10 @@
   --ds-text-heading-l--line-height: 1.75rem;
   --ds-text-heading-l--font-weight: 600;
   --ds-text-heading-l--letter-spacing: -0.01em;
+  --ds-text-heading-xl: 1.5rem;
+  --ds-text-heading-xl--line-height: 2rem;
+  --ds-text-heading-xl--font-weight: 600;
+  --ds-text-heading-xl--letter-spacing: -0.01em;
   --ds-text-display: 1.75rem;
   --ds-text-display--line-height: 2.125rem;
   --ds-text-display--font-weight: 600;
@@ -203,6 +207,10 @@
   --ds-text-metric--line-height: 2rem;
   --ds-text-metric--font-weight: 600;
   --ds-text-metric--letter-spacing: -0.02em;
+
+  /* Layout (L5.1): conteúdo de até 1152 px e formulário de 768 px, sem as margens */
+  --ds-layout-content: 72rem;
+  --ds-layout-form: 48rem;
 
   /* Fonte mono: JetBrains Mono, carregada em layout.tsx na variável --font-mono */
   --zen-font-family-mono:
