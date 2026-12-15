@@ -27,7 +27,7 @@ export function WebsiteCard({
   showActions,
   renderLink,
 }: WebsiteCardProps) {
-  const { t } = useMessages();
+  const { t, labels } = useMessages();
   const { renderUrl } = useNavigation();
   const domain = decodePunycodeDomain(website.domain) ?? undefined;
 
@@ -48,6 +48,7 @@ export function WebsiteCard({
             <LinkButton
               href={renderUrl(`/websites/${website.id}/settings`)}
               variant="quiet"
+              aria-label={t(labels.edit)}
               data-test="link-button-edit"
             >
               <Icon>

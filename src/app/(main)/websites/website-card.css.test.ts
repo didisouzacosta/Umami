@@ -202,3 +202,15 @@ describe('cartão carregando', () => {
     });
   });
 });
+
+// O lápis só tem ícone: o nome acessível vem do i18n, no cartão e na tabela.
+describe('lápis de editar com nome acessível', () => {
+  it.each(['src/app/(main)/websites/WebsiteCard.tsx', 'src/app/(main)/websites/WebsitesTable.tsx'])(
+    '%s',
+    path => {
+      expect(readSource(path)).toMatch(
+        /aria-label=\{t\(labels\.edit\)\}\s*data-test="link-button-edit"/,
+      );
+    },
+  );
+});
