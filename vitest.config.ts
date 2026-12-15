@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import replace from '@rollup/plugin-replace';
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
+import { FORKS_POOL_GLOBS, TEST_GLOBS } from './cloudflare/vitest-forks.mjs';
 
 export default defineConfig({
   plugins: [
@@ -18,11 +19,30 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    include: [
-      'src/**/*.test.{ts,tsx}',
-      'cloudflare/**/*.test.ts',
-      'tests/api/coverage/**/*.test.ts',
-    ],
     setupFiles: ['./src/test/setup.ts'],
+    // Desfaz todo vi.stubEnv depois de cada teste: no vmThreads o process.env é do worker.
+    unstubEnvs: true,
+    // Dois pools (UMI-50): o vmThreads cria o jsdom uma vez por worker e é ~5x mais rápido; os
+    // testes do upstream que não aguentam dividir o processo ficam no forks
+    // (lista e guarda em cloudflare/vitest-forks.mjs).
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'vmThreads',
+          pool: 'vmThreads',
+          include: TEST_GLOBS,
+          exclude: [...configDefaults.exclude, ...FORKS_POOL_GLOBS],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'forks',
+          pool: 'forks',
+          include: FORKS_POOL_GLOBS,
+        },
+      },
+    ],
   },
 });
