@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "تم تمكين 2FA العالمي",
     "two-factor-verify": "تحقق",
     "two-factor-login": "المصادقة الثنائية",
+    "two-factor-digit": "الرقم {n}",
     "api-keys": "مفاتيح API",
     "api-key": "مفتاح API",
     "create-api-key": "إنشاء مفتاح API",

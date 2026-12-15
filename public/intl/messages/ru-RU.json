@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Глобальный 2FA включен.",
     "two-factor-verify": "Проверить",
     "two-factor-login": "Двухфакторная аутентификация",
+    "two-factor-digit": "Цифра {n}",
     "api-keys": "API-ключи",
     "api-key": "API-ключ",
     "create-api-key": "Создать API-ключ",

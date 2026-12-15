@@ -473,6 +473,7 @@ export const labels: Record<string, string> = {
   twoFactorGlobalActiveTooltip: 'label.two-factor-global-active-tooltip',
   twoFactorVerify: 'label.two-factor-verify',
   twoFactorLogin: 'label.two-factor-login',
+  twoFactorDigit: 'label.two-factor-digit',
   apiKeys: 'label.api-keys',
   apiKey: 'label.api-key',
   createApiKey: 'label.create-api-key',

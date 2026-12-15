@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Global [[9001]]] está activado",
     "two-factor-verify": "Verificar",
     "two-factor-login": "Autenticación de dous factores",
+    "two-factor-digit": "Díxito {n}",
     "api-keys": "Chaves de API",
     "api-key": "Chave de API",
     "create-api-key": "Crear chave de API",

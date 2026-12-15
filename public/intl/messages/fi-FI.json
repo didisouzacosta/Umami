@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Globaali 2FA on käytössä",
     "two-factor-verify": "Vahvista",
     "two-factor-login": "Kaksivaiheinen todennus",
+    "two-factor-digit": "Numero {n}",
     "api-keys": "API-avaimet",
     "api-key": "API-avain",
     "create-api-key": "Luo API-avain",

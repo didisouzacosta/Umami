@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Alheims [[9001]]] er virkið",
     "two-factor-verify": "Staðfest",
     "two-factor-login": "Tvífaktor sannroynd",
+    "two-factor-digit": "Tal {n}",
     "api-keys": "API-lyklar",
     "api-key": "API-lykil",
     "create-api-key": "Stovna API-lykil",

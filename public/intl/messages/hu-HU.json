@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "A globális 2FA engedélyezve van",
     "two-factor-verify": "Ellenőrizze",
     "two-factor-login": "Kéttényezős hitelesítés",
+    "two-factor-digit": "{n}. számjegy",
     "api-keys": "API-kulcsok",
     "api-key": "API-kulcs",
     "create-api-key": "API-kulcs létrehozása",

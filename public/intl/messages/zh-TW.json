@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "全域 2FA 已啟用",
     "two-factor-verify": "驗證",
     "two-factor-login": "雙因素驗證",
+    "two-factor-digit": "第 {n} 位",
     "api-keys": "API 金鑰",
     "api-key": "API 金鑰",
     "create-api-key": "建立 API 金鑰",

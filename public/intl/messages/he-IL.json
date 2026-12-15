@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "גלובלי 2FA מופעל",
     "two-factor-verify": "אמת",
     "two-factor-login": "אימות דו-גורמי",
+    "two-factor-digit": "ספרה {n}",
     "api-keys": "מפתחות API",
     "api-key": "מפתח API",
     "create-api-key": "יצירת מפתח API",

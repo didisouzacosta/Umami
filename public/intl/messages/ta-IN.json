@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "குளோபல் 2FA இயக்கப்பட்டது",
     "two-factor-verify": "சரிபார்க்கவும்",
     "two-factor-login": "இரண்டு காரணி அங்கீகாரம்",
+    "two-factor-digit": "இலக்கம் {n}",
     "api-keys": "API விசைகள்",
     "api-key": "API விசை",
     "create-api-key": "API விசையை உருவாக்கு",

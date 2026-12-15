@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Toàn cầu 2FA được bật",
     "two-factor-verify": "Xác minh",
     "two-factor-login": "Xác thực hai yếu tố",
+    "two-factor-digit": "Chữ số {n}",
     "api-keys": "Các khóa API",
     "api-key": "Khóa API",
     "create-api-key": "Tạo khóa API",

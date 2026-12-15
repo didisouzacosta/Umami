@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "ගෝලීය 2FA සබල කර ඇත",
     "two-factor-verify": "තහවුරු කරන්න",
     "two-factor-login": "ද්වි-සාධක සත්‍යාපනය",
+    "two-factor-digit": "ඉලක්කම {n}",
     "api-keys": "API යතුරු",
     "api-key": "API යතුර",
     "create-api-key": "API යතුරක් සාදන්න",

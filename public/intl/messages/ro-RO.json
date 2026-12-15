@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Global [[9001]]] este activat",
     "two-factor-verify": "Verificați",
     "two-factor-login": "Autentificare cu doi factori",
+    "two-factor-digit": "Cifra {n}",
     "api-keys": "Chei API",
     "api-key": "Cheie API",
     "create-api-key": "Creează cheie API",

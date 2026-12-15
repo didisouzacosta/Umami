@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "გლობალური 2FA ჩართულია",
     "two-factor-verify": "დადასტურება",
     "two-factor-login": "ორფაქტორიანი ავთენტიფიკაცია",
+    "two-factor-digit": "ციფრი {n}",
     "api-keys": "API გასაღებები",
     "api-key": "API გასაღები",
     "create-api-key": "API გასაღების შექმნა",

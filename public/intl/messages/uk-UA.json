@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Глобальний 2FA увімкнено",
     "two-factor-verify": "Підтвердити",
     "two-factor-login": "Двофакторна аутентифікація",
+    "two-factor-digit": "Цифра {n}",
     "api-keys": "API-ключі",
     "api-key": "API-ключ",
     "create-api-key": "Створити API-ключ",

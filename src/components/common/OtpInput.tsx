@@ -1,6 +1,7 @@
 'use client';
 import { Row, TextField } from '@umami/react-zen';
 import { type ClipboardEvent, type KeyboardEvent, useEffect, useRef } from 'react';
+import { useMessages } from '@/components/hooks/useMessages';
 import styles from './OtpInput.module.css';
 
 interface OtpInputProps {
@@ -10,6 +11,8 @@ interface OtpInputProps {
   disabled?: boolean;
   readOnly?: boolean;
   autoFocus?: boolean;
+  /** Estado Erro do "Campo de código" (L6): as 6 caixas ganham aria-invalid e a borda de erro. */
+  invalid?: boolean;
 }
 
 const LENGTH = 6;
@@ -23,7 +26,9 @@ export function OtpInput({
   disabled,
   readOnly,
   autoFocus,
+  invalid,
 }: OtpInputProps) {
+  const { t, labels } = useMessages();
   const digits = Array.from({ length: LENGTH }, (_, i) => value?.[i] ?? '');
   const refs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -125,7 +130,8 @@ export function OtpInput({
             inputMode="numeric"
             maxLength={1}
             autoComplete="one-time-code"
-            aria-label={`Digit ${i + 1}`}
+            aria-label={t(labels.twoFactorDigit, { n: i + 1 })}
+            aria-invalid={invalid || undefined}
             className={styles.digit}
           />
         </div>

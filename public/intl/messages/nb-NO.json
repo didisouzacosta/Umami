@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Global 2FA er aktivert",
     "two-factor-verify": "Bekreft",
     "two-factor-login": "To-faktor autentisering",
+    "two-factor-digit": "Siffer {n}",
     "api-keys": "API-nøkler",
     "api-key": "API-nøkkel",
     "create-api-key": "Opprett API-nøkkel",
