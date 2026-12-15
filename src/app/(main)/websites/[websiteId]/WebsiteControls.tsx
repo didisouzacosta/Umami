@@ -1,5 +1,5 @@
 import { Column, Grid, Row } from '@umami/react-zen';
-import { useNavigation, useShare } from '@/components/hooks';
+import { useShare } from '@/components/hooks';
 import { ExportButton } from '@/components/input/ExportButton';
 import { FilterBar } from '@/components/input/FilterBar';
 import { MonthFilter } from '@/components/input/MonthFilter';
@@ -25,7 +25,6 @@ export function WebsiteControls({
   allowCompare?: boolean;
 }) {
   const share = useShare();
-  const { query } = useNavigation();
   const showFilter = allowFilter && allowShareFilter(share?.parameters);
 
   return (
@@ -33,13 +32,7 @@ export function WebsiteControls({
       <Grid columns={{ base: '1fr', md: 'auto 1fr' }} gap>
         <Row alignItems="center" justifyContent="flex-start" gap="4">
           {showFilter && (
-            // O botão lê "Excluir rejeição" só ao montar: sem a `key`, o editor a traria de volta
-            // depois de removida pelo chip.
-            <WebsiteFilterButton
-              key={query.excludeBounce ?? ''}
-              websiteId={websiteId}
-              allowBounceFilter={allowBounceFilter}
-            />
+            <WebsiteFilterButton websiteId={websiteId} allowBounceFilter={allowBounceFilter} />
           )}
         </Row>
         <Row alignItems="center" justifyContent={{ base: 'flex-start', md: 'flex-end' }}>

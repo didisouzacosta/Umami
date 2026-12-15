@@ -1,13 +1,11 @@
-import { Dialog, Modal } from '@umami/react-zen';
 import { useState } from 'react';
 import { SegmentEditForm } from '@/app/(main)/websites/[websiteId]/segments/SegmentEditForm';
-import { ControlledDialog } from '@/components/common/ControlledDialog';
 import { FilterChip, FilterChipAction, FilterChipBar } from '@/components/ds/FilterChip';
+import { Modal } from '@/components/ds/Modal';
 import {
   useFilters,
   useFormat,
   useMessages,
-  useMobile,
   useNavigation,
   useWebsiteSegmentQuery,
 } from '@/components/hooks';
@@ -21,7 +19,6 @@ import {
 
 export function FilterBar({ websiteId }: { websiteId?: string }) {
   const { t, labels } = useMessages();
-  const { isMobile } = useMobile();
   const { formatValue } = useFormat();
   const { router, pathname, updateParams, query } = useNavigation();
   const { segment, cohort, excludeBounce } = query;
@@ -125,37 +122,16 @@ export function FilterBar({ websiteId }: { websiteId?: string }) {
           />
         )}
       </FilterChipBar>
-      {/* Controlled rather than a DialogTrigger: TooltipTrigger does not forward the trigger's click handler. */}
-      <ControlledDialog>
-        <Modal
-          placement={isMobile ? 'fullscreen' : 'center'}
-          isOpen={showSaveSegment}
-          onOpenChange={setShowSaveSegment}
-        >
-          <Dialog
-            title={t(labels.segment)}
-            style={{
-              width: isMobile ? '100%' : '800px',
-              height: isMobile ? '100%' : undefined,
-              minHeight: 300,
-              maxHeight: isMobile ? '100%' : 'calc(100dvh - 40px)',
-              overflowY: 'auto',
-              padding: '32px',
-            }}
-          >
-            {({ close }) => {
-              return (
-                <SegmentEditForm
-                  websiteId={websiteId}
-                  onClose={close}
-                  filters={filters}
-                  sessionPropertyFilters={sessionPropertyFilters}
-                />
-              );
-            }}
-          </Dialog>
-        </Modal>
-      </ControlledDialog>
+      <Modal title={t(labels.segment)} isOpen={showSaveSegment} onOpenChange={setShowSaveSegment}>
+        {({ close }) => (
+          <SegmentEditForm
+            websiteId={websiteId}
+            onClose={close}
+            filters={filters}
+            sessionPropertyFilters={sessionPropertyFilters}
+          />
+        )}
+      </Modal>
     </>
   );
 }

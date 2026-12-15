@@ -53,6 +53,12 @@ describe('moldura', () => {
     expect(modal('.popup')['max-width']).toBe('100%');
   });
 
+  it('no celular, com controle no cabeçalho, o título fica na altura do ×', () => {
+    const title = modal('.panel:not([data-shape="center"]) .header:has(> .headerAction) > .title');
+    expect(title['align-items']).toBe('center');
+    expect(title['min-height']).toBe('calc(var(--spacing) * 8)');
+  });
+
   it('os modais ainda não trocados têm a mesma moldura e o mesmo fundo', () => {
     const frame = legacy(':where([data-slot="modal"] [data-slot="dialog"])');
     for (const name of ['background-color', 'border', 'border-radius', 'box-shadow']) {
@@ -65,13 +71,6 @@ describe('moldura', () => {
 
   it('o modal com foco não ganha o contorno do navegador', () => {
     expect(legacy(':where([data-slot="modal"])').outline).toBe('none');
-  });
-
-  it('"Excluir rejeição" não cobre as abas do filtro', () => {
-    const rule = legacy(
-      ':where([data-slot="modal-body"] > .absolute:has([data-slot="checkbox-field"]))',
-    );
-    expect(rule).toEqual({ position: 'static', 'align-self': 'flex-end' });
   });
 
   it('modals.css vem depois do tema e tem especificidade zero', () => {

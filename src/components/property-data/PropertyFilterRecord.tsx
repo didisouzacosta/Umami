@@ -5,9 +5,6 @@ import {
   Column,
   Dialog,
   DialogTrigger,
-  Grid,
-  Icon,
-  Label,
   ListItem,
   Loading,
   Popover,
@@ -21,9 +18,9 @@ import { ComboBox } from '@/components/common/ComboBox';
 import { DateDisplay } from '@/components/common/DateDisplay';
 import { Empty } from '@/components/common/Empty';
 import { MultiSelect, MultiSelectItem } from '@/components/common/MultiSelect';
+import { FilterRow } from '@/components/ds/FilterFields';
 import { useMessages, usePropertyValuesQuery } from '@/components/hooks';
 import type { PropertyDataSource } from '@/components/hooks/queries/usePropertyFieldsQuery';
-import { X } from '@/components/icons';
 import { DATA_TYPE, OPERATORS } from '@/lib/constants';
 import { getMaxSelectableDate } from '@/lib/date';
 import type { Operator, PropertyFilter } from '@/lib/types';
@@ -148,106 +145,94 @@ export function PropertyFilterRecord({
   };
 
   return (
-    <Column minWidth="0" gap="2">
-      <Label
-        title={filter.propertyName}
-        style={{
-          display: 'block',
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          whiteSpace: 'nowrap',
-        }}
-      >
-        {filter.propertyName}
-      </Label>
-      <Grid columns="1fr auto" gap>
-        <Grid columns={{ base: '1fr', md: '200px 1fr' }} gap>
+    <FilterRow
+      label={filter.propertyName}
+      onRemove={onRemove}
+      operator={
+        <Select
+          value={filter.operator}
+          onChange={value => handleOperatorChange(value as Operator)}
+          buttonProps={{ 'aria-label': filter.propertyName }}
+        >
+          {operators.map(op => (
+            <ListItem key={op} id={op}>
+              {operatorLabel(op)}
+            </ListItem>
+          ))}
+        </Select>
+      }
+      value={
+        isBoolean ? (
           <Select
-            value={filter.operator}
-            onChange={value => handleOperatorChange(value as Operator)}
+            value={filter.value || 'true'}
+            buttonProps={{ 'aria-label': filter.propertyName }}
+            onChange={value => onChange({ ...filter, value: value as string })}
           >
-            {operators.map(op => (
-              <ListItem key={op} id={op}>
-                {operatorLabel(op)}
+            <ListItem id="true">{t(labels.true)}</ListItem>
+            <ListItem id="false">{t(labels.false)}</ListItem>
+          </Select>
+        ) : isDate ? (
+          <DateValuePicker
+            value={filter.value}
+            onChange={value => onChange({ ...filter, value })}
+          />
+        ) : isArray ? (
+          <ComboBox
+            aria-label={filter.propertyName}
+            items={filteredValues}
+            inputValue={filter.value}
+            className="w-full"
+            onInputValueChange={(v: string) => {
+              setSearch(v);
+              onChange({ ...filter, value: v });
+            }}
+            renderEmptyState={() =>
+              isLoading ? (
+                <Loading placement="center" icon="dots" />
+              ) : (
+                <Empty message={t(messages.noResultsFound)} />
+              )
+            }
+          >
+            {filteredValues.map(v => (
+              <ListItem key={v} id={v}>
+                {v}
               </ListItem>
             ))}
-          </Select>
-          {isBoolean ? (
-            <Select
-              value={filter.value || 'true'}
-              onChange={value => onChange({ ...filter, value: value as string })}
-            >
-              <ListItem id="true">{t(labels.true)}</ListItem>
-              <ListItem id="false">{t(labels.false)}</ListItem>
-            </Select>
-          ) : isDate ? (
-            <DateValuePicker
-              value={filter.value}
-              onChange={value => onChange({ ...filter, value })}
-            />
-          ) : isArray ? (
-            <ComboBox
-              aria-label={filter.propertyName}
-              items={filteredValues}
-              inputValue={filter.value}
-              className="w-full"
-              onInputValueChange={(v: string) => {
-                setSearch(v);
-                onChange({ ...filter, value: v });
-              }}
-              renderEmptyState={() =>
-                isLoading ? (
-                  <Loading placement="center" icon="dots" />
-                ) : (
-                  <Empty message={t(messages.noResultsFound)} />
-                )
-              }
-            >
-              {filteredValues.map(v => (
-                <ListItem key={v} id={v}>
-                  {v}
-                </ListItem>
-              ))}
-            </ComboBox>
-          ) : isNumeric || isFreeText ? (
-            <TextField
-              value={filter.value}
-              onChange={v => onChange({ ...filter, value: v })}
-              inputMode={isNumeric ? 'numeric' : 'text'}
-            />
-          ) : (
-            <MultiSelect
-              value={selected}
-              onChange={vals => onChange({ ...filter, value: vals.join(',') })}
-              searchValue={search}
-              onSearch={setSearch}
-              allowSearch
-              renderValue={vals => (vals.length > 0 ? vals.join(', ') : undefined)}
-              renderEmptyState={() =>
-                isLoading ? (
-                  <Loading placement="center" icon="dots" />
-                ) : (
-                  <Empty message={t(messages.noResultsFound)} />
-                )
-              }
-            >
-              {filteredValues.map(v => (
-                <MultiSelectItem key={v} value={v}>
-                  {v}
-                </MultiSelectItem>
-              ))}
-            </MultiSelect>
-          )}
-        </Grid>
-        <Column justifyContent="flex-start">
-          <Button onPress={onRemove}>
-            <Icon>
-              <X />
-            </Icon>
-          </Button>
-        </Column>
-      </Grid>
-    </Column>
+          </ComboBox>
+        ) : isNumeric || isFreeText ? (
+          <TextField
+            aria-label={filter.propertyName}
+            value={filter.value}
+            onChange={v => onChange({ ...filter, value: v })}
+            inputMode={isNumeric ? 'numeric' : 'text'}
+          />
+        ) : (
+          <MultiSelect
+            value={selected}
+            onChange={vals => onChange({ ...filter, value: vals.join(',') })}
+            searchValue={search}
+            onSearch={setSearch}
+            allowSearch
+            placeholder={t(labels.select)}
+            renderValue={vals => (vals.length > 0 ? vals.join(', ') : undefined)}
+            renderEmptyState={() =>
+              isLoading ? (
+                <Loading placement="center" icon="dots" />
+              ) : (
+                <Empty message={t(messages.noResultsFound)} />
+              )
+            }
+          >
+            {filteredValues.map(v => (
+              <MultiSelectItem key={v} value={v}>
+                {v}
+              </MultiSelectItem>
+            ))}
+          </MultiSelect>
+        )
+      }
+    />
   );
 }
 

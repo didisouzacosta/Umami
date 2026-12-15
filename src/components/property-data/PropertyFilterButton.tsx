@@ -3,6 +3,7 @@ import { useMessages } from '@/components/hooks';
 import type { PropertyDataSource } from '@/components/hooks/queries/usePropertyFieldsQuery';
 import { ListFilter } from '@/components/icons';
 import { DialogButton } from '@/components/input/DialogButton';
+import styles from '@/components/input/FilterTabs.module.css';
 import type { PropertyFilter } from '@/lib/types';
 import { PropertyFilterEditForm } from './PropertyFilterEditForm';
 
@@ -24,7 +25,13 @@ export function PropertyFilterButton({
   const { t, labels } = useMessages();
 
   return (
-    <DialogButton icon={<ListFilter />} label={t(labels.propertyFilter)} variant="outline">
+    <DialogButton
+      icon={<ListFilter />}
+      label={t(labels.propertyFilter)}
+      variant="outline"
+      fillPhone
+      dialogClassName={styles.bodyWithoutTabs}
+    >
       {({ close }) => (
         <PropertyFilterEditForm
           source={source}

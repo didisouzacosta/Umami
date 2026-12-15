@@ -4,6 +4,7 @@ import { IconLabel } from '@/components/common/IconLabel';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { useWebsiteSegmentsQuery } from '@/components/hooks';
 import { ChartPie, UserPlus } from '@/components/icons';
+import styles from './FilterTabs.module.css';
 
 export interface SegmentFiltersProps {
   websiteId?: string;
@@ -25,9 +26,14 @@ export function SegmentFilters({
   };
 
   return (
-    <LoadingPanel data={data} isLoading={isLoading} isFetching={isFetching} overflowY="auto">
+    <LoadingPanel data={data} isLoading={isLoading} isFetching={isFetching}>
       {data?.data?.length === 0 && <Empty />}
-      <List selectionMode="single" value={[segmentId]} onChange={id => handleChange(id[0])}>
+      <List
+        className={styles.list}
+        selectionMode="single"
+        value={[segmentId]}
+        onChange={id => handleChange(id[0])}
+      >
         {data?.data?.map(item => {
           return (
             <ListItem key={item.id} id={item.id}>

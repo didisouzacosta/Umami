@@ -258,6 +258,13 @@
   flex-basis: 100%;
 }
 
+/* Na altura do ×, com o controle 16 abaixo. */
+.panel:not([data-shape="center"]) .header:has(> .headerAction) > .title {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--spacing) * 8);
+}
+
 .panel:not([data-shape="center"]) .headerAction {
   margin-inline-end: calc(var(--spacing) * -12);
 }
