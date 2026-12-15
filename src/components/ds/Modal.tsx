@@ -90,6 +90,8 @@ export interface ModalPanelProps {
   isSending?: boolean;
   /** Título em cima da descrição, sem linha de cabeçalho; a barra de envio fica no rodapé. */
   isConfirmation?: boolean;
+  /** Título no centro, 16 acima do conteúdo e sem linha de cabeçalho (2FA exigido, L5.3). */
+  isCentered?: boolean;
   bodyClassName?: string;
   children?: ReactNode;
 }
@@ -103,6 +105,7 @@ export function ModalPanel({
   isCompact,
   isSending,
   isConfirmation,
+  isCentered,
   bodyClassName,
   children,
 }: ModalPanelProps) {
@@ -115,6 +118,7 @@ export function ModalPanel({
       data-shape={shape}
       data-compact={isCompact || undefined}
       data-confirmation={isConfirmation || undefined}
+      data-centered={isCentered || undefined}
       aria-busy={isSending || undefined}
     >
       {shape === 'sheet' && <span className={styles.handle} aria-hidden="true" />}
@@ -180,6 +184,8 @@ export interface ModalProps {
   isRequired?: boolean;
   /** Só do `Confirmation`: sem × nem linha de cabeçalho, mas Esc e clique fora fecham. */
   isConfirmation?: boolean;
+  /** Título no centro, sem linha de cabeçalho (2FA exigido, L5.3). */
+  isCentered?: boolean;
   /** No celular, ocupa a tela em qualquer tamanho. */
   fillPhone?: boolean;
   headerAction?: ReactNode;
@@ -196,6 +202,7 @@ export function Modal({
   isSending = false,
   isRequired = false,
   isConfirmation = false,
+  isCentered = false,
   fillPhone = false,
   headerAction,
   bodyClassName,
@@ -233,6 +240,7 @@ export function Modal({
       isCompact={fillPhone && shape === 'fullscreen'}
       isSending={sending}
       isConfirmation={isConfirmation}
+      isCentered={isCentered}
       bodyClassName={bodyClassName}
     >
       {typeof children === 'function' ? children({ close: () => changeOpen(false) }) : children}

@@ -152,3 +152,18 @@ pelo dono são os grupos recolhíveis da navegação do site, com o estado guard
   - **Time com pagamento em atraso:** fica em `fg-subtle`, sem o texto "pagamento pendente".
   - **Onde está a lógica:** `shell/teamMenu.ts`.
   - **Galeria:** `menu-do-time`.
+
+## No código (E1.3, UMR-10)
+
+- **E1.3.1 · Configurar o 2FA:** `TwoFactorSetupModal` em M (600), tudo no centro: o número do passo num círculo
+  `accent-subtle` (o leitor de tela ouve "Etapa 1"), o QR de 160, o segredo em grupos de 4 (`groupSecret`, em
+  `lib/two-factor/display.ts`; copiar usa o valor puro) com "Copiar código" sem ícone, a divisória e os dígitos.
+  - **Exigido:** `isCentered` no `ds/Modal` (título no centro, 16 em cima e embaixo, sem linha), sem × nem Cancelar,
+    "Confirmar" na largura toda.
+  - **Opcional:** o cabeçalho de sempre, com ×, e "Cancelar" e "Confirmar", como na L11.1.
+  - **375:** `fillPhone`, a tela cheia da L11.1.
+  - **Saíram**, como no quadro: as frases de cada passo e o "Etapa 1" visível.
+  - **Dígitos:** o `OtpInput` passou a caixas de 44 × 52, vazias, com o dígito em heading-l, como na L5.3 e na L6.3. Vale
+    também para o login com 2FA e para desativar o 2FA.
+  - **Comparação:** suíte `dois-fatores` do `scripts/visual-compare.mjs`, com a API simulada e o recorte do painel. O
+    "Confirmar" do exigido fica fora da conta: a prancha o desenha habilitado com 2 dígitos.

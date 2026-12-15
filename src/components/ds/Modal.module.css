@@ -168,6 +168,14 @@
   padding-block-start: calc(var(--spacing) * 7);
 }
 
+/* Título no centro (2FA exigido, L5.3): 16 do topo e 16 acima do conteúdo, sem linha. */
+.panel[data-centered] .header {
+  min-height: 0;
+  padding: calc(var(--spacing) * 4) var(--modal-inset);
+  justify-content: center;
+  text-align: center;
+}
+
 /* A barra fica na divisa, 8 px acima do conteúdo. */
 .sending {
   position: absolute;

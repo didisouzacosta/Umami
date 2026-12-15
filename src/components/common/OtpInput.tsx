@@ -1,6 +1,7 @@
 'use client';
 import { Row, TextField } from '@umami/react-zen';
 import { type ClipboardEvent, type KeyboardEvent, useEffect, useRef } from 'react';
+import styles from './OtpInput.module.css';
 
 interface OtpInputProps {
   value: string;
@@ -105,10 +106,11 @@ export function OtpInput({
   };
 
   return (
-    <Row gap="2">
+    <Row gap="2" className={styles.row}>
       {digits.map((digit, i) => (
         <div
           key={i}
+          className={styles.cell}
           ref={el => {
             refs.current[i] = el;
           }}
@@ -124,8 +126,7 @@ export function OtpInput({
             maxLength={1}
             autoComplete="one-time-code"
             aria-label={`Digit ${i + 1}`}
-            placeholder="0"
-            style={{ width: 32 }}
+            className={styles.digit}
           />
         </div>
       ))}
