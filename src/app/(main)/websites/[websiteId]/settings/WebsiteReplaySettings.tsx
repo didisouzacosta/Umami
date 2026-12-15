@@ -1,129 +1,98 @@
-import {
-  Button,
-  Column,
-  Label,
-  ListItem,
-  Loading,
-  Row,
-  Select,
-  Slider,
-  Switch,
-  Text,
-  TextField,
-} from '@umami/react-zen';
-import { useEffect, useState } from 'react';
+import { Button, Loading, Slider, Switch } from '@umami/react-zen';
+import { useEffect, useId, useState } from 'react';
+import { CopyButton } from '@/components/common/CopyButton';
 import { EmptyPlaceholder } from '@/components/common/EmptyPlaceholder';
-import { useMessages, useSubscription, useUpdateQuery, useWebsite } from '@/components/hooks';
+import { Panel } from '@/components/common/Panel';
+import { Alert } from '@/components/ds/Alert';
+import { CodeBlock } from '@/components/ds/CodeBlock';
+import {
+  useLocale,
+  useMessages,
+  useSubscription,
+  useUpdateQuery,
+  useWebsite,
+} from '@/components/hooks';
 import { Video } from '@/components/icons';
-import { getRecorderConfig, type RecorderConfig } from '@/lib/recorder';
+import {
+  formatSampleRate,
+  fromSamplePercent,
+  getHeatmapSettings,
+  getNextRecorderConfig,
+  getRecorderCode,
+  HEATMAP_SAMPLE_RATE,
+  toggleHeatmap,
+  toSamplePercent,
+} from '@/lib/heatmap-settings';
+import type { RecorderConfig } from '@/lib/recorder';
+import styles from './WebsiteReplaySettings.module.css';
 
-const RECORDER_NAME = 'recorder.js';
-
+// Cartão "Mapas de calor" (E3.3.1, L7.2). O replay saiu da tela, mas os campos dele continuam no envio
+// (UMI-43 remove o resto). A lógica está em `lib/heatmap-settings`.
 export function WebsiteReplaySettings({ websiteId }: { websiteId: string }) {
   const website = useWebsite();
-  const { t, labels, messages } = useMessages();
+  const { t, labels, messages, getErrorMessage } = useMessages();
+  const { locale } = useLocale();
   const { hasFeature, cloudMode, isLoading } = useSubscription(website?.teamId);
-  const { mutateAsync, touch, toast, isPending } = useUpdateQuery(`/websites/${websiteId}`);
-  const config = getRecorderConfig(website?.replayConfig);
+  const { mutateAsync, touch, toast, isPending, error } = useUpdateQuery(`/websites/${websiteId}`);
+  const stored = website?.replayConfig;
+  const settings = getHeatmapSettings(stored);
+  const sampleLabelId = useId();
 
-  const [replayEnabled, setReplayEnabled] = useState(config.replayEnabled === true);
-  const [heatmapEnabled, setHeatmapEnabled] = useState(config.heatmapEnabled === true);
-  const [sampleRate, setSampleRate] = useState(config.sampleRate ?? 0.15);
-  const [heatmapSampleRate, setHeatmapSampleRate] = useState(config.heatmapSampleRate ?? 0.15);
-  const [maskLevel, setMaskLevel] = useState(config.maskLevel ?? 'moderate');
-  const [maxDuration, setMaxDuration] = useState(String(config.maxDuration ?? 300000));
-  const [blockSelector, setBlockSelector] = useState(config.blockSelector ?? '');
+  const [enabled, setEnabled] = useState(settings.enabled);
+  const [sampleRate, setSampleRate] = useState(settings.sampleRate);
 
   useEffect(() => {
-    setReplayEnabled(config.replayEnabled === true);
-    setHeatmapEnabled(config.heatmapEnabled === true);
-    setSampleRate(config.sampleRate ?? 0.15);
-    setHeatmapSampleRate(config.heatmapSampleRate ?? 0.15);
-    setMaskLevel(config.maskLevel ?? 'moderate');
-    setMaxDuration(String(config.maxDuration ?? 300000));
-    setBlockSelector(config.blockSelector ?? '');
-  }, [
-    config.blockSelector,
-    config.heatmapEnabled,
-    config.heatmapSampleRate,
-    config.maskLevel,
-    config.maxDuration,
-    config.replayEnabled,
-    config.sampleRate,
-  ]);
+    setEnabled(settings.enabled);
+    setSampleRate(settings.sampleRate);
+  }, [settings.enabled, settings.sampleRate]);
 
-  const recorderUrl = cloudMode
-    ? `${process.env.cloudUrl}/${RECORDER_NAME}`
-    : `${window?.location?.origin || ''}${process.env.basePath || ''}/${RECORDER_NAME}`;
+  const recorderCode = getRecorderCode({
+    websiteId,
+    cloudMode,
+    cloudUrl: process.env.cloudUrl,
+    basePath: process.env.basePath,
+    origin: typeof window === 'undefined' ? undefined : window.location?.origin,
+  });
 
-  const recorderCode = `<script defer src="${recorderUrl}" data-website-id="${websiteId}"></script>`;
-  const sectionLabel = `${t(labels.replays)} & ${t(labels.heatmaps)}`;
+  const save = (replayConfig: RecorderConfig) =>
+    mutateAsync(
+      { replayConfig },
+      {
+        onSuccess: async () => {
+          toast(t(messages.saved));
+          touch('websites');
+          touch(`website:${websiteId}`);
+        },
+      },
+    );
 
-  const saveRecorderConfig = async (nextConfig: RecorderConfig, rollback?: () => void) => {
+  const handleToggle = (value: boolean) =>
+    toggleHeatmap({ value, previous: enabled, stored, sampleRate, setEnabled, save });
+
+  const handleSave = async () => {
     try {
-      await mutateAsync(
-        {
-          replayConfig: nextConfig,
-        },
-        {
-          onSuccess: async () => {
-            toast(t(messages.saved));
-            touch('websites');
-            touch(`website:${websiteId}`);
-          },
-        },
-      );
+      await save(getNextRecorderConfig(stored, { enabled, sampleRate }));
     } catch {
-      rollback?.();
+      // A falha aparece pelo `error`.
     }
   };
 
-  const getNextConfig = (overrides: Partial<RecorderConfig> = {}): RecorderConfig => ({
-    ...config,
-    replayEnabled,
-    heatmapEnabled,
-    sampleRate,
-    heatmapSampleRate,
-    maskLevel,
-    maxDuration: parseInt(maxDuration, 10) || 300000,
-    blockSelector,
-    ...overrides,
-  });
-
-  const handleReplayToggle = async (value: boolean) => {
-    const previous = replayEnabled;
-
-    setReplayEnabled(value);
-    await saveRecorderConfig(getNextConfig({ replayEnabled: value }), () =>
-      setReplayEnabled(previous),
-    );
-  };
-
-  const handleHeatmapToggle = async (value: boolean) => {
-    const previous = heatmapEnabled;
-
-    setHeatmapEnabled(value);
-    await saveRecorderConfig(getNextConfig({ heatmapEnabled: value }), () =>
-      setHeatmapEnabled(previous),
-    );
-  };
-
-  const handleSave = async () => {
-    await saveRecorderConfig(getNextConfig());
-  };
+  const errorMessage = !isPending ? getErrorMessage(error) : undefined;
 
   if (isLoading) {
-    return <Loading placement="absolute" />;
+    return (
+      <Panel>
+        <Loading placement="absolute" />
+      </Panel>
+    );
   }
 
   if (cloudMode && !hasFeature('replays')) {
     return (
-      <Column gap="4">
-        <Label>{sectionLabel}</Label>
+      <Panel title={t(labels.heatmaps)} description={t(labels.heatmapDescription)}>
         <EmptyPlaceholder
           icon={<Video />}
           title={t(messages.upgradeRequired, { plan: 'Business' })}
-          description="Watch real user sessions and build heatmaps from real visitor behavior."
         >
           <Button
             variant="primary"
@@ -132,89 +101,69 @@ export function WebsiteReplaySettings({ websiteId }: { websiteId: string }) {
             {t(labels.upgrade)}
           </Button>
         </EmptyPlaceholder>
-      </Column>
+      </Panel>
     );
   }
 
   return (
-    <Column gap="4">
-      <Label>{sectionLabel}</Label>
-      <Switch isSelected={replayEnabled} onChange={handleReplayToggle} isDisabled={isPending}>
-        {t(labels.replays)}
-      </Switch>
-      <Switch isSelected={heatmapEnabled} onChange={handleHeatmapToggle} isDisabled={isPending}>
-        {t(labels.heatmaps)}
-      </Switch>
-      {(replayEnabled || heatmapEnabled) && (
-        <>
-          <Label>{t(labels.recorderCode)}</Label>
-          <Text color="muted">{t(messages.trackingCode)}</Text>
-          <TextField
-            value={recorderCode}
-            isReadOnly
-            allowCopy
-            asTextArea
-            resize="none"
-            className="code-textarea"
+    <Panel
+      title={t(labels.heatmaps)}
+      description={t(labels.heatmapDescription)}
+      className={styles.card}
+      data-test="panel-heatmaps"
+      toolbar={
+        <div className={styles.toggle}>
+          <Switch
+            isSelected={enabled}
+            onChange={handleToggle}
+            isDisabled={isPending}
+            aria-label={t(labels.heatmaps)}
           />
-          {heatmapEnabled && (
+        </div>
+      }
+    >
+      {errorMessage && <Alert variant="error" title={errorMessage} />}
+      {enabled && (
+        <div className={styles.body}>
+          <div className={styles.sample}>
+            <div className={styles.sampleHeader}>
+              <span id={sampleLabelId} className={styles.sampleLabel}>
+                {t(labels.sampleRate)}
+              </span>
+              <span className={styles.sampleValue}>{formatSampleRate(sampleRate, locale)}</span>
+            </div>
             <Slider
-              label={`Heatmap ${t(labels.sampleRate).toLowerCase()}`}
-              min={0.05}
-              max={1}
-              step={0.05}
-              value={heatmapSampleRate}
-              onChange={v => setHeatmapSampleRate(Array.isArray(v) ? v[0] : v)}
-              showValue
-              style={{ maxWidth: '360px' }}
+              aria-labelledby={sampleLabelId}
+              showValue={false}
+              min={HEATMAP_SAMPLE_RATE.min}
+              max={HEATMAP_SAMPLE_RATE.max}
+              step={HEATMAP_SAMPLE_RATE.step}
+              value={toSamplePercent(sampleRate)}
+              onChange={value => setSampleRate(fromSamplePercent(value))}
+              className={styles.slider}
             />
-          )}
-          {replayEnabled && (
-            <>
-              <Slider
-                label={`Replay ${t(labels.sampleRate).toLowerCase()}`}
-                min={0.05}
-                max={1}
-                step={0.05}
-                value={sampleRate}
-                onChange={v => setSampleRate(Array.isArray(v) ? v[0] : v)}
-                showValue
-                style={{ maxWidth: '360px' }}
-              />
-              <Select
-                label={t(labels.maskLevel)}
-                value={maskLevel}
-                onChange={v => setMaskLevel(v as typeof maskLevel)}
-                buttonProps={{ style: { maxWidth: '360px' } }}
-              >
-                <ListItem id="strict">strict</ListItem>
-                <ListItem id="moderate">moderate</ListItem>
-              </Select>
-              <Select
-                label={t(labels.maxDuration)}
-                value={maxDuration}
-                onChange={v => setMaxDuration(v as string)}
-                buttonProps={{ style: { maxWidth: '360px' } }}
-              >
-                <ListItem id="300000">5 minutes</ListItem>
-                <ListItem id="600000">10 minutes</ListItem>
-                <ListItem id="900000">15 minutes</ListItem>
-                <ListItem id="1200000">20 minutes</ListItem>
-              </Select>
-              <TextField
-                label={t(labels.blockSelector)}
-                value={blockSelector}
-                onChange={setBlockSelector}
-              />
-            </>
-          )}
-          <Row justifyContent="flex-end">
+          </div>
+          <hr className={styles.divider} />
+          <div className={styles.code}>
+            <h3 className={styles.codeTitle}>{t(labels.recorderCode)}</h3>
+            <p className={styles.codeDescription}>{t(messages.recorderCode)}</p>
+            <CodeBlock
+              caption={t(labels.html)}
+              code={recorderCode}
+              action={
+                <span className={styles.copy}>
+                  <CopyButton value={recorderCode} label={t(labels.copy)} />
+                </span>
+              }
+            />
+          </div>
+          <div className={styles.actions}>
             <Button variant="primary" onPress={handleSave} isDisabled={isPending}>
               {t(labels.save)}
             </Button>
-          </Row>
-        </>
+          </div>
+        </div>
       )}
-    </Column>
+    </Panel>
   );
 }

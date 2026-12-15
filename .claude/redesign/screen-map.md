@@ -63,10 +63,10 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 | Código | Tarefa | URL | Doc |
 |---|---|---|---|
 | E3.1 · UMR-15 | Lista de sites e "Add website" | `/websites` | `websites.md` |
-| E3.2 · UMR-16 | Configurações do site: dados gerais e código de rastreio | `/websites/{id}/settings` | `websites.md` |
-| E3.3 · UMR-17 | Configurações do site: mapas de calor (o replay sai na UMI-43) | idem | `websites.md` |
-| E3.4 · UMR-18 | Configurações do site: compartilhamentos | idem | `websites.md`, `sharing.md` |
-| E3.5 · UMR-19 | Configurações do site: transferir, resetar e excluir | idem | `websites.md` |
+| E3.2 · UMR-16 | Configurações do site: dados gerais e código de rastreio (subtarefas E3.2.1 · UMR-193, feita, PR 137, moldura: coluna, cabeçalho, breadcrumb e cartões; e E3.2.2 · UMR-194, feita, PR 139, cartões Dados do site e Código. A E3.3, a E3.4 e a E3.5 dependem só da UMR-193) | `/websites/{id}/settings` | `websites.md` |
+| E3.3 · UMR-17 | Configurações do site: mapas de calor (subtarefa E3.3.1 · UMR-195, feita, PR 140; depende da E3.2.1 · UMR-193; o replay sai na UMI-43; em produção, só com a UMI-48) | idem | `websites.md` |
+| E3.4 · UMR-18 | Configurações do site: compartilhamentos (subtarefas E3.4.1 · UMR-197, feita, PR 145, cartão e linha de link; e E3.4.2 · UMR-199, feita, PR 147, formulário e exclusão; depende da UMR-193) | idem | `websites.md`, `sharing.md` |
+| E3.5 · UMR-19 | Configurações do site: transferir, resetar e excluir (subtarefas E3.5.1 · UMR-196, feita, PR 141, cartão e regra, e E3.5.2 · UMR-198, feita, PR 144, diálogos; dependem da E3.2.1 · UMR-193; os defeitos herdados estão na UMI-49) | idem | `websites.md` |
 
 **Layout aprovado (L7, UMR-87):** quadros e textos em [`design/l7-sites/`](../../design/l7-sites/README.md). A L7.1 vale para a E3.1, a L7.2 para a E3.2 e a E3.3, e a L7.3 para a E3.4 e a E3.5. Única mudança de função aprovada: o modal "Adicionar site" mostra o código de rastreamento depois de salvar (E3.1).
 
@@ -74,7 +74,7 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 
 | Código | Tarefa | URL (`/websites/{id}` + …) | Doc |
 |---|---|---|---|
-| E4.1 · UMR-20 | Cabeçalho do site e controles | todas as seções | `website-analytics.md` |
+| E4.1 · UMR-20 | Cabeçalho do site e controles (subtarefas em série: E4.1.1 · UMR-201, identidade e "Editar"; E4.1.2 · UMR-202, controles no cabeçalho num bloco só, por `getWebsiteControls`; E4.1.3 · UMR-203, "Comparar com" na linha dos filtros, bloqueia a UMR-24. As seções da E4.2 em diante só começam depois do merge da UMR-202) | todas as seções | `website-analytics.md` |
 | E4.2 · UMR-21 | Visão geral: métricas, gráfico, anotações e drill-down | (overview) | `website-analytics.md` |
 | E4.3 · UMR-22 | Visão geral: painéis, mapa, tráfego semanal e visão expandida | (overview) | `website-analytics.md` |
 | E4.4 · UMR-23 | Tempo real | `/realtime` | `website-analytics.md` |

@@ -4,7 +4,7 @@ import { useApi } from '../useApi';
 
 export function useRealtimeQuery(websiteId: string) {
   const { get, useQuery } = useApi();
-  const { data, isLoading, error } = useQuery<RealtimeData>({
+  const { data, isLoading, error, refetch } = useQuery<RealtimeData>({
     queryKey: ['realtime', { websiteId }],
     queryFn: async () => {
       return get(`/realtime/${websiteId}`);
@@ -13,5 +13,5 @@ export function useRealtimeQuery(websiteId: string) {
     refetchInterval: REALTIME_INTERVAL,
   });
 
-  return { data, isLoading, error };
+  return { data, isLoading, error, refetch };
 }

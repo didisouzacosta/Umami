@@ -1,33 +1,123 @@
-.body {
-  gap: calc(var(--spacing) * 8);
-}
+/* Configurar o 2FA (E1.3.1): tudo no centro, na ordem do processo, como na L5.3 e na L11.1. */
 
-/* QR code e chave lado a lado; no celular, um embaixo do outro. */
-.keyCard {
+/* 24 entre os blocos; até o rodapé, os 12 do corpo e os 12 dele. */
+.content {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: calc(var(--spacing) * 4);
-  padding: calc(var(--spacing) * 4);
-  border: 1px solid var(--zen-border);
-  border-radius: var(--ds-radius-card);
-  corner-shape: var(--ds-corner-shape);
+  gap: calc(var(--spacing) * 6);
+  text-align: center;
 }
 
-.qrCodeImage {
-  flex-shrink: 0;
-  width: calc(var(--spacing) * 48);
-  max-width: 100%;
-  aspect-ratio: 1;
-}
-
-.manualKey {
+.description,
+.hint {
+  margin: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body--line-height);
   overflow-wrap: anywhere;
 }
 
-@media (min-width: 768px) {
-  .keyCard {
-    flex-direction: row;
-    align-items: center;
-  }
+/* As frases de apoio dos passos são menores que a descrição. */
+.hint {
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  max-width: 100%;
+}
+
+/* No passo do código, o título, a frase e os dígitos ficam mais juntos. */
+.stepCode {
+  gap: calc(var(--spacing) * 3);
+}
+
+.stepTitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  color: var(--zen-fg);
+  font-size: var(--ds-text-body);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  line-height: var(--ds-text-body--line-height);
+}
+
+.stepNumber {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing) * 6);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--ds-accent-subtle);
+  color: var(--ds-accent-text);
+  font-size: var(--ds-text-body);
+  font-weight: var(--ds-text-heading-s--font-weight);
+}
+
+/* QR de 160, sobre o fundo de controle enquanto carrega. */
+.qrCode {
+  width: calc(var(--spacing) * 40);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-interactive-bg);
+}
+
+.qrImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A frase fica 8 acima do segredo. */
+.secretGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  max-width: 100%;
+}
+
+/* O segredo ao lado de "Copiar código"; sem espaço, um embaixo do outro. */
+.secret {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  max-width: 100%;
+}
+
+.manualKey {
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(var(--spacing) * 9);
+  padding-inline: calc(var(--spacing) * 3);
+  border-radius: var(--zen-radius);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-interactive-bg);
+  color: var(--zen-fg);
+  font-family: var(--zen-font-family-mono);
+  font-size: var(--ds-text-body-s);
+  overflow-wrap: anywhere;
+}
+
+.divider {
+  align-self: stretch;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--zen-border);
+}
+
+/* No exigido, Confirmar é o único botão e ocupa a largura toda. */
+.wide {
+  flex: 1 1 0;
 }

@@ -1,7 +1,24 @@
-import { Column, Label, Text, TextField } from '@umami/react-zen';
+import { CopyButton } from '@/components/common/CopyButton';
+import { Panel } from '@/components/common/Panel';
+import { CodeBlock } from '@/components/ds/CodeBlock';
 import { useConfig, useMessages } from '@/components/hooks';
+import { getTrackingCode } from '@/lib/tracking-code';
+import styles from './WebsiteSettingsCards.module.css';
 
-const SCRIPT_NAME = 'script.js';
+/** O script do site, igual em Configurações e no modal "Adicionar site". */
+export function useTrackingCode(websiteId: string, hostUrl?: string) {
+  const config = useConfig();
+
+  return getTrackingCode({
+    websiteId,
+    trackerScriptName: config?.trackerScriptName,
+    cloudMode: !!config?.cloudMode,
+    cloudUrl: process.env.cloudUrl,
+    basePath: process.env.basePath,
+    hostUrl,
+    origin: typeof window === 'undefined' ? undefined : window.location?.origin,
+  });
+}
 
 export function WebsiteTrackingCode({
   websiteId,
@@ -13,37 +30,22 @@ export function WebsiteTrackingCode({
   showHeader?: boolean;
 }) {
   const { t, messages, labels } = useMessages();
-  const config = useConfig();
-
-  const trackerScriptName =
-    config?.trackerScriptName?.split(',')?.map((n: string) => n.trim())?.[0] || SCRIPT_NAME;
-
-  const getUrl = (scriptName: string) => {
-    if (config?.cloudMode) {
-      return `${process.env.cloudUrl}/${scriptName}`;
-    }
-
-    return `${hostUrl || window?.location?.origin || ''}${
-      process.env.basePath || ''
-    }/${scriptName}`;
-  };
-
-  const url = trackerScriptName?.startsWith('http') ? trackerScriptName : getUrl(trackerScriptName);
-
-  const code = `<script defer src="${url}" data-website-id="${websiteId}"></script>`;
+  const code = useTrackingCode(websiteId, hostUrl);
 
   return (
-    <Column gap>
-      {showHeader && <Label>{t(labels.trackingCode)}</Label>}
-      <Text color="muted">{t(messages.trackingCode)}</Text>
-      <TextField
-        value={code}
-        isReadOnly
-        allowCopy
-        asTextArea
-        resize="none"
-        className="code-textarea"
+    <Panel
+      title={showHeader ? t(labels.trackingCode) : undefined}
+      description={t(messages.trackingCodeHead)}
+    >
+      <CodeBlock
+        caption={t(labels.html)}
+        code={code}
+        action={
+          <span className={styles.codeAction}>
+            <CopyButton value={code} label={t(labels.copy)} size="icon-xs" />
+          </span>
+        }
       />
-    </Column>
+    </Panel>
   );
 }

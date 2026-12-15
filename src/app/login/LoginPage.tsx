@@ -1,7 +1,7 @@
 'use client';
-import { Loading } from '@umami/react-zen';
 import { useRouter } from 'next/navigation';
 import { type PropsWithChildren, useEffect } from 'react';
+import { LoadingScreen } from '@/components/ds/LoadingScreen';
 import { useLoginQuery } from '@/components/hooks';
 import { AuthLayout } from './AuthLayout';
 import { LoginForm } from './LoginForm';
@@ -17,7 +17,7 @@ export function LoginPageWrapper({ children }: PropsWithChildren) {
   }, [user, router]);
 
   if (isLoading || user) {
-    return <Loading placement="absolute" />;
+    return <LoadingScreen />;
   }
 
   return <AuthLayout>{children}</AuthLayout>;

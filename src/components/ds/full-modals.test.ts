@@ -82,10 +82,132 @@ describe('pela URL', () => {
 });
 
 describe('2FA', () => {
-  it('configurar G, códigos de backup M e desativar P', () => {
-    expect(modalTag(SETUP)).toContain('size="G"');
+  it('configurar M, códigos de backup M e desativar P', () => {
+    expect(modalTag(SETUP)).toContain('size="M"');
     expect(modalTag(SUCCESS)).toContain('size="M"');
     expect(modalTag(DISABLE)).toContain('size="P"');
+  });
+
+  // E1.3.1: L5.3 (exigido) e L11.1 (opcional).
+  it('no celular, configurar ocupa a tela, como na L11.1', () => {
+    expect(modalTag(SETUP)).toContain('fillPhone');
+  });
+
+  it('o exigido tem o título no centro, sem linha de cabeçalho, como na L5.3', () => {
+    expect(modalTag(SETUP)).toContain('isCentered={required}');
+  });
+
+  it('o conteúdo fica no centro, na ordem do processo: QR, segredo, divisória e código', () => {
+    const setup = readSource(SETUP);
+    const order = ['qrCodeDataUrl &&', 'groupSecret(manualKey)', 'styles.divider', '<OtpInput'].map(
+      text => setup.indexOf(text),
+    );
+    expect(
+      order.every(index => index > -1),
+      order.join(),
+    ).toBe(true);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+
+    const rules = parseCssRules(readSource('src/components/modals/TwoFactorSetupModal.module.css'));
+    const rule = (selector: string) => rules.find(item => item.selector === selector)?.declarations;
+    expect(rule('.content')).toMatchObject({ 'text-align': 'center' });
+    expect(rule('.step')).toMatchObject({ 'align-items': 'center' });
+    // QR de 160.
+    expect(rule('.qrCode')).toMatchObject({ width: 'calc(var(--spacing) * 40)' });
+    expect(rule('.divider')).toMatchObject({
+      'align-self': 'stretch',
+      'border-top': '1px solid var(--zen-border)',
+    });
+    // O número do passo num círculo em accent suave.
+    expect(rule('.stepNumber')).toMatchObject({
+      'border-radius': '50%',
+      'background-color': 'var(--ds-accent-subtle)',
+      color: 'var(--ds-accent-text)',
+    });
+    expect(rule('.manualKey')).toMatchObject({
+      'background-color': 'var(--zen-interactive-bg)',
+      'font-family': 'var(--zen-font-family-mono)',
+    });
+  });
+
+  it('o número do passo continua dizendo "Etapa" ao leitor de tela', () => {
+    const setup = readSource(SETUP).replace(/\s+/g, ' ');
+    expect(setup).toContain('role="img" aria-label={label}');
+    expect(setup).toContain('label={t(labels.twoFactorStep1)}');
+    expect(setup).toContain('label={t(labels.twoFactorStep2)}');
+  });
+
+  it('no exigido, só Confirmar, na largura toda; no opcional, Cancelar e Confirmar', () => {
+    const setup = readSource(SETUP).replace(/\s+/g, ' ');
+    expect(setup).toContain('{!required && (');
+    expect(setup).toMatch(
+      /<LoadingButton (?:=>|[^>])*className=\{required \? styles\.wide : undefined\}/,
+    );
+    const rules = parseCssRules(readSource('src/components/modals/TwoFactorSetupModal.module.css'));
+    expect(rules.find(item => item.selector === '.wide')?.declarations).toMatchObject({
+      flex: '1 1 0',
+    });
+  });
+
+  // E1.3.2: os códigos de reserva como na L11.1.
+  describe('códigos de reserva (L11.1)', () => {
+    const CSS = 'src/components/modals/TwoFactorSuccessModal.module.css';
+    const rules = () => parseCssRules(readSource(CSS));
+    const all = (selector: string) => rules().filter(item => item.selector === selector);
+
+    it('no celular, ocupa a tela', () => {
+      expect(modalTag(SUCCESS)).toContain('fillPhone');
+    });
+
+    it('a caixa de marcar é a do design system, e Fechar só depois de marcar', () => {
+      const success = readSource(SUCCESS).replace(/\s+/g, ' ');
+      expect(zenImports(SUCCESS)).toContain('Checkbox');
+      expect(success).toContain('<Checkbox isSelected={saved} onChange={setSaved}>');
+      expect(success).not.toContain('type="checkbox"');
+      expect(success).toContain('isDisabled={!saved}');
+    });
+
+    it('o título dos códigos, a frase e os códigos, sem a frase de ativado (o título já diz)', () => {
+      const success = readSource(SUCCESS);
+      expect(success).not.toContain('twoFactorEnabledDescription');
+      const order = [
+        'twoFactorSaveBackupCodes',
+        'twoFactorBackupDescription',
+        'styles.codes',
+        'twoFactorDownloadCodes',
+        '<Checkbox',
+      ].map(text => success.indexOf(text));
+      expect(
+        order.every(index => index > -1),
+        order.join(),
+      ).toBe(true);
+      expect(order).toEqual([...order].sort((a, b) => a - b));
+    });
+
+    it('os códigos em mono, sobre o fundo de controle: uma coluna no celular, duas a partir de 768', () => {
+      const [base, wide] = all('.codes');
+      expect(base.declarations).toMatchObject({
+        'grid-template-columns': '1fr',
+        'background-color': 'var(--zen-interactive-bg)',
+        padding: 'calc(var(--spacing) * 4)',
+      });
+      // A frase de apoio é body-s, como as do configurar.
+      expect(all('.description')[0]?.declarations).toMatchObject({
+        'font-size': 'var(--ds-text-body-s)',
+      });
+      expect(wide?.declarations).toMatchObject({ 'grid-template-columns': '1fr 1fr' });
+      expect(all('.code')[0]?.declarations).toMatchObject({
+        'font-family': 'var(--zen-font-family-mono)',
+      });
+      expect(readSource(CSS).replace(/\s+/g, ' ')).toContain('@media (min-width: 768px)');
+    });
+
+    it('Baixar códigos na largura toda no celular', () => {
+      expect(readSource(SUCCESS)).toContain('className={styles.download}');
+      const [base, wide] = all('.download');
+      expect(base.declarations).toMatchObject({ width: '100%' });
+      expect(wide?.declarations).toMatchObject({ width: 'auto' });
+    });
   });
 
   it('o exigido e os códigos de backup são obrigatórios: sem × e sem saída', () => {

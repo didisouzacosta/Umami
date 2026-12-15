@@ -1,0 +1,66 @@
+/* Estado de erro (E1.4.1), conforme a L5.3: centrado no lugar do conteúdo. */
+.state {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 4);
+  width: 100%;
+  height: 100%;
+  padding: calc(var(--spacing) * 6);
+  text-align: center;
+}
+
+/* No lugar de uma página: o centro da janela abaixo da barra superior. */
+.page {
+  min-height: calc(100dvh - var(--ds-layout-topbar));
+}
+
+/* No lugar do app inteiro (ErrorBoundary): a janela toda. */
+.screen {
+  min-height: 100dvh;
+}
+
+.icon {
+  display: grid;
+  place-content: center;
+  width: calc(var(--spacing) * 12);
+  height: calc(var(--spacing) * 12);
+  border-radius: var(--ds-radius-modal);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-status-error-bg);
+  color: var(--zen-status-error);
+}
+
+.text {
+  display: grid;
+  gap: var(--spacing);
+  max-width: calc(var(--spacing) * 100);
+  overflow-wrap: anywhere;
+}
+
+.title {
+  margin: 0;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-m);
+  font-weight: var(--ds-text-heading-m--font-weight);
+  letter-spacing: var(--ds-text-heading-m--letter-spacing);
+  line-height: var(--ds-text-heading-m--line-height);
+}
+
+/* A mesma orientação em todos os erros, sem nada do servidor. */
+.guidance {
+  margin: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body--line-height);
+}
+
+.code {
+  margin: 0;
+  color: var(--ds-fg-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+}

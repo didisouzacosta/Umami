@@ -1,0 +1,100 @@
+/* Cartão "Mapas de calor" (E3.3.1), conforme a L7.2. */
+
+/* A chave fica no meio da altura do título e da descrição (o `toolbar` do Panel). */
+.card div:has(> .toggle) {
+  align-self: center;
+}
+
+/* Amostragem, divisor, código e "Salvar", 24 entre eles. */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+  min-width: 0;
+}
+
+/* 6 entre o rótulo e o slider, como no quadro. */
+.sample {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1.5);
+}
+
+.sampleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 4);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+.sampleLabel {
+  color: var(--zen-fg);
+}
+
+.sampleValue {
+  color: var(--zen-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Estica com a coluna; o trilho fino do quadro. */
+.slider {
+  width: 100%;
+}
+
+.slider [data-slot="slider-track"] {
+  height: var(--spacing);
+  background-color: var(--zen-border-strong);
+}
+
+.divider {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--zen-border);
+}
+
+.code {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  min-width: 0;
+}
+
+.codeTitle {
+  margin: 0;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-s);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  line-height: var(--ds-text-heading-s--line-height);
+}
+
+.codeDescription {
+  margin: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+/* O copiar do cabeçalho do bloco: 24, como no quadro (cabeçalho de 40), sem caixa de linha em volta. */
+.copy {
+  display: flex;
+}
+
+.copy button {
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  min-width: 0;
+  padding: 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* O código quebra em qualquer ponto, como no quadro (4 linhas em 375). Só neste cartão: o `CodeBlock`
+   (E3.1.3) fica como está. */
+.card [data-slot="code-block"] code {
+  word-break: break-all;
+}

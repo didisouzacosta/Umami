@@ -23,22 +23,23 @@ export function splitCardColumns<T extends CardColumn>(columns: T[]) {
 
 export type DisplayMode = 'table' | 'cards';
 
+// Larguras do `useBreakpoint` do zen abaixo de 768 px.
+const PHONE_BREAKPOINTS = ['base', 'sm'];
+
 /**
- * Como uma lista abre: só cartões no celular; cartões no tablet e tabela no computador, até a
- * pessoa escolher.
+ * Como uma lista abre: abaixo de 768 px, só cartões; a partir de 768, tabela, até a pessoa escolher.
+ * Antes de medir a tela (`null`), vale a tabela.
  */
 export function getDisplayMode({
-  isPhone,
-  isMobile,
+  breakpoint,
   chosen,
 }: {
-  isPhone: boolean;
-  isMobile: boolean;
+  breakpoint: string | null;
   chosen: DisplayMode | null;
 }): DisplayMode {
-  if (isPhone) {
+  if (breakpoint && PHONE_BREAKPOINTS.includes(breakpoint)) {
     return 'cards';
   }
 
-  return chosen ?? (isMobile ? 'cards' : 'table');
+  return chosen ?? 'table';
 }

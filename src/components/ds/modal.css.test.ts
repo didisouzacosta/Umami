@@ -142,6 +142,30 @@ describe('cabeçalho, corpo e rodapé', () => {
     }
   });
 
+  // E1.3.2: sem ×, o cabeçalho não guarda os 64 do botão: 16 em cima e embaixo (L5.3 e L11.1).
+  it('obrigatório, sem ×, o cabeçalho fica justo ao título', () => {
+    const source = readSource('src/components/ds/Modal.tsx');
+    expect(source).toContain('data-required={isRequired || undefined}');
+    expect(source.replace(/\s+/g, ' ')).toContain('isRequired={isRequired}');
+    expect(modal('.panel[data-required] .header')).toMatchObject({
+      'min-height': '0',
+      'padding-block': 'calc(var(--spacing) * 4)',
+    });
+  });
+
+  // E1.3.1: o 2FA exigido (L5.3) tem o título no centro, 16 do topo e 16 acima do texto, sem linha.
+  it('título no centro, sem linha de cabeçalho, quando o modal pede', () => {
+    expect(readSource('src/components/ds/Modal.tsx')).toContain(
+      'data-centered={isCentered || undefined}',
+    );
+    expect(modal('.panel[data-centered] .header')).toMatchObject({
+      'min-height': '0',
+      padding: 'calc(var(--spacing) * 4) var(--modal-inset)',
+      'justify-content': 'center',
+      'text-align': 'center',
+    });
+  });
+
   it('o botão à esquerda empurra os outros para a direita', () => {
     expect(modal('.footerStart')['margin-inline-end']).toBe('auto');
   });

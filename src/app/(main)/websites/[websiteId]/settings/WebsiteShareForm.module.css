@@ -1,0 +1,42 @@
+/* Cabeçalho do cartão "Compartilhar" (E3.4.1), conforme a L7.2. O `Panel` põe a descrição sempre ao
+ * lado das ferramentas; aqui, abaixo de 768, ela desce para a largura toda, como no quadro. */
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'title tools' 'description description';
+  align-items: center;
+  gap: var(--spacing) calc(var(--spacing) * 4);
+}
+
+/* O mesmo título do `Panel` (heading-s). */
+.title {
+  grid-area: title;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--ds-text-heading-s);
+  font-weight: 600;
+  letter-spacing: var(--ds-text-heading-s--letter-spacing);
+  line-height: var(--ds-text-heading-s--line-height);
+}
+
+.description {
+  grid-area: description;
+  margin: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+.tools {
+  grid-area: tools;
+  display: flex;
+  align-items: center;
+}
+
+/* A partir de 768, a descrição fica embaixo do título, ao lado do botão. */
+@media (min-width: 768px) {
+  .header {
+    grid-template-areas: 'title tools' 'description tools';
+    align-items: start;
+  }
+}

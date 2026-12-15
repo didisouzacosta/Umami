@@ -1,0 +1,11 @@
+/* Seletor de tema (E3.4.2): o segmentado do ds (`controls.css`) na largura toda, como na L7.3 e na
+ * L11.1, com as opções do mesmo tamanho. Uma palavra mais longa cresce, em vez de ser cortada. */
+.selector {
+  display: flex;
+  width: 100%;
+}
+
+.option {
+  flex: 1 1 0;
+  min-width: max-content;
+}

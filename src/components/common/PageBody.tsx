@@ -1,14 +1,14 @@
 'use client';
 import { Column, type ColumnProps, cn, Loading } from '@umami/react-zen';
 import type { ReactNode } from 'react';
-import { Alert } from '@/components/ds/Alert';
-import { useMessages } from '@/components/hooks';
+import { ErrorState } from './ErrorState';
 import styles from './PageBody.module.css';
 
 export function PageBody({
   variant,
   error,
   isLoading,
+  onRetry,
   className,
   children,
   ...props
@@ -17,12 +17,12 @@ export function PageBody({
   variant?: 'form';
   error?: unknown;
   isLoading?: boolean;
+  /** Refaz o que falhou (por exemplo, o `refetch` da consulta), para o botão "Tentar de novo". */
+  onRetry?: () => void;
   children?: ReactNode;
 } & ColumnProps) {
-  const { t, messages } = useMessages();
-
   if (error) {
-    return <Alert variant="error" title={t(messages.error)} />;
+    return <ErrorState fill="page" heading="h2" onRetry={onRetry} />;
   }
 
   if (isLoading) {

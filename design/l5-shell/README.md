@@ -84,12 +84,14 @@ pelo dono são os grupos recolhíveis da navegação do site, com o estado guard
   - No celular, Editar fica na linha do nome e o seletor de período ocupa a largura toda na linha de baixo.
 - **Erro numa página:** dentro do shell, centralizado, com:
   - o ícone de alerta em `error`;
-  - "Ocorreu um erro." e o código do erro, quando existir;
+  - "Ocorreu um erro.";
+  - a orientação padrão, igual em todos os erros: "Não foi possível carregar agora. Tente de novo; se continuar, fale
+    com o administrador.";
+  - o código do erro, quando existir;
   - o botão "Tentar de novo".
 - **404:** tela inteira, fora do shell, com a marca, "Página não encontrada." e "Ir para o início".
-- **ErrorBoundary:**
-  - o mesmo padrão, com a mensagem do erro;
-  - "Detalhes técnicos" recolhido por padrão, que abre a pilha numa caixa mono.
+- **ErrorBoundary e erro do conteúdo (PageBody):** o mesmo padrão, com a orientação padrão e "Tentar de novo", sem
+  código. Nenhum erro mostra mensagem do servidor nem pilha (decisão do dono, 2026-12-15, UMR-184).
 - **Aviso de nova versão:** o Alerta Info da L3.1, com 600 px de largura, no topo, com a sombra de sobreposição e os
   botões "Ver mais" e "Fechar".
 - **2FA obrigatório:** modal M sem o X e sem Cancelar, com o conteúdo centralizado na ordem do processo:
@@ -131,3 +133,57 @@ pelo dono são os grupos recolhíveis da navegação do site, com o estado guard
   `MobileNav`.
 - **Tokens:** `--ds-layout-content`, `--ds-layout-form`, `--ds-layout-sidebar`, `--ds-layout-sidebar-collapsed`,
   `--ds-layout-drawer`, `--ds-layout-topbar` e `--ds-text-heading-xl`.
+
+## No código (E1.2, UMR-9)
+
+- **E1.2.1 · Textos:** `label.light`, `label.dark`, `label.system` e `label.manage-teams` nos 54 idiomas. Em pt-BR,
+  "Gerenciar equipes", para combinar com o "Equipes" do mesmo menu. O `ThemeModeSelector` passou pelo i18n.
+- **E1.2.2 · Cartão e menu do usuário:**
+  - **Cartão:** `UserButton` com `shell/UserCard` (avatar de iniciais, nome em heading-s, função em caption e ⇅). Ele
+    tem 54 de altura, recuo 8, raio de cartão, e fica com o fundo subtle no hover e aberto. Recolhido, só o avatar,
+    num quadrado de 40.
+  - **Menu:** tem a largura do cartão e abre para cima.
+  - **Itens:** vêm de `shell/userMenu.ts`. "Sair" fica sem a cor de perigo e "Administrador" segue `label.admin`.
+  - **Galeria:** `cartao-do-usuario` e `menu-do-usuario`, comparados com a L5.2.
+- **E1.2.3 · Menu do time:**
+  - **Itens:** "Minha conta" com ✓ fora de time; o cabeçalho "Equipes" (`label.teams`) com os times; e "Gerenciar
+    equipes" com o ícone de ajustes.
+  - **Medidas:** 280 de largura.
+  - **Time com pagamento em atraso:** fica em `fg-subtle`, sem o texto "pagamento pendente".
+  - **Onde está a lógica:** `shell/teamMenu.ts`.
+  - **Galeria:** `menu-do-time`.
+
+## No código (E1.3, UMR-10)
+
+- **E1.3.1 · Configurar o 2FA:** `TwoFactorSetupModal` em M (600), tudo no centro: o número do passo num círculo
+  `accent-subtle` (o leitor de tela ouve "Etapa 1"), o QR de 160, o segredo em grupos de 4 (`groupSecret`, em
+  `lib/two-factor/display.ts`; copiar usa o valor puro) com "Copiar código" sem ícone, a divisória e os dígitos.
+  - **Exigido:** `isCentered` no `ds/Modal` (título no centro, 16 em cima e embaixo, sem linha), sem × nem Cancelar,
+    "Confirmar" na largura toda.
+  - **Opcional:** o cabeçalho de sempre, com ×, e "Cancelar" e "Confirmar", como na L11.1.
+  - **375:** `fillPhone`, a tela cheia da L11.1.
+  - **Saíram**, como no quadro: as frases de cada passo e o "Etapa 1" visível.
+  - **Dígitos:** o `OtpInput` passou a caixas de 44 × 52, vazias, com o dígito em heading-l, como na L5.3 e na L6.3. Vale
+    também para o login com 2FA e para desativar o 2FA.
+  - **Comparação:** suíte `dois-fatores` do `scripts/visual-compare.mjs`, com a API simulada e o recorte do painel. O
+    "Confirmar" do exigido fica fora da conta: a prancha o desenha habilitado com 2 dígitos.
+
+## No código (E1.4, UMR-11)
+
+- **E1.4.1 · Erro numa página:** `components/common/ErrorState` (ícone de 48 em `error`, título em heading M, orientação
+  padrão, código em mono `fg-subtle` e "Tentar de novo"). Ele é usado no `app/(main)/error.tsx`. O código é o `digest` do
+  Next, conferido por `error-digest.ts`: só aparece se for curto e sem caracteres estranhos. Galeria: `erro-na-pagina`.
+- **E1.4.2 · ErrorBoundary e PageBody:** o mesmo `ErrorState`, sem código: em tela inteira no `ErrorBoundary`, e em h2
+  no `PageBody`, porque o h1 é do cabeçalho da página. Nenhum erro mostra mensagem do servidor nem pilha; o
+  `ErrorBoundary` continua mandando os dois para o console. Galeria: `erro-sem-codigo`.
+- **E1.4.3 · 404:** `app/not-found.tsx`, em tela inteira, fora do shell e sem dados do usuário, com a marca, "404",
+  "Página não encontrada." em heading L e "Ir para o início" (ícone de casa, leva a `/`). A coleta (`script.js`,
+  `/api/send` e `/api/batch`) não muda.
+- **E1.4.4 · Aviso de nova versão:** a regra de exibição está em `app/(main)/update-notice.ts`
+  (`shouldShowUpdateNotice`). O alerta ganhou a sombra `--ds-shadow-overlay`. Ele continua centralizado na janela e
+  avisa das versões do Umami original: não é atualização de PWA, porque o app não tem service worker. Galeria:
+  `aviso-de-versao`.
+- **E1.4.5 e E1.4.6 · Orientação e "Tentar de novo" em todos:** a linha `message.error-guidance` aparece em todo erro.
+  O `PageBody` recebe `onRetry`, e o Tempo real passa o `refetch`.
+- **Textos novos:** `message.error-code`, `message.error-guidance` e `label.go-home`, nos 54 idiomas. Ícone novo:
+  `House`.

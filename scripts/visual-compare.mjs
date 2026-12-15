@@ -1,8 +1,18 @@
 #!/usr/bin/env node
 // Comparação visual local (fora do CI) das telas com o layout aprovado em design/. Cada tela ×
 // largura × tema precisa de 95% ou mais de pixels iguais. Suítes:
-//   - magic-link: login e Magic Link (E2.1), contra a L6 em design/l6-autenticacao/ (escala 2);
+//   - magic-link: login, Magic Link (E2.1), 2FA (E2.2) e a tela de carregamento (E2.3), contra a L6
+//     em design/l6-autenticacao/ (escala 2);
 //   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/;
+//   - dois-fatores: configurar o 2FA e os códigos de reserva (E1.3), recortando o painel do modal: o
+//     exigido contra a prancha da L5.3 e o opcional contra a L11.1;
+//   - sites: a lista de sites, em tabela (E3.1.1) e em cartões (E3.1.2), e o modal "Adicionar site"
+//     (E3.1.3), contra a L7.1, e a moldura das configurações do site (E3.2.1), os cartões "Dados do
+//     site" e "Código de rastreamento" (E3.2.2), o cartão "Mapas de calor" (E3.3.1), o cartão "Zona
+//     de perigo" (E3.5.1) e o cartão "Compartilhar" com a linha de link (E3.4.1), contra a L7.2 e a
+//     L7.3, os diálogos de transferir, redefinir e excluir (E3.5.2) e os do link, formulário e
+//     exclusão (E3.4.2), contra a L7.3,
+//     em design/l7-sites/ (escala 2);
 //   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
 //     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
@@ -62,6 +72,20 @@ async function submitEmail(page) {
 async function clickSignIn(page) {
   await page.getByRole('button', { name: 'Entrar' }).click();
 }
+
+// 2FA (E2.2.2): o partial token plantado no sessionStorage antes de abrir a página, como o link mágico
+// deixa. Os códigos digitados são os dos quadros.
+const TWO_FACTOR_PATH = '/login/two-factor';
+const TWO_FACTOR_SESSION = { 'umami.partial-token': 'visual-compare-partial-token' };
+const VERIFY_2FA = '/api/2fa/verify';
+
+async function typeCode(page, code) {
+  await page.getByLabel('Dígito 1').click();
+  await page.keyboard.type(code);
+}
+
+// O bloqueio termina às 14:32 do fuso do navegador, como no quadro, num dia que nunca chega.
+const LOCKED_UNTIL = '2099-01-01T14:32:00';
 
 // Cada tela: a rota, a resposta simulada da API e como chegar ao estado.
 const MAGIC_LINK_SCREENS = {
@@ -139,6 +163,74 @@ const MAGIC_LINK_SCREENS = {
     act: clickSignIn,
     ready: page => page.getByText('Ocorreu um erro.').waitFor(),
     blur: true,
+  },
+  // Dois dígitos, com o foco no terceiro.
+  '2fa-code': {
+    image: 'l6-3-2fa-codigo',
+    path: TWO_FACTOR_PATH,
+    session: TWO_FACTOR_SESSION,
+    act: page => typeCode(page, '48'),
+    ready: page => page.getByLabel('Dígito 3').and(page.locator(':focus')).waitFor(),
+  },
+  '2fa-backup': {
+    image: 'l6-3-2fa-reserva',
+    path: TWO_FACTOR_PATH,
+    session: TWO_FACTOR_SESSION,
+    act: page => page.getByRole('button', { name: 'Usar código de reserva' }).click(),
+    ready: page => page.getByLabel('Código de reserva').and(page.locator(':focus')).waitFor(),
+  },
+  '2fa-verifying': {
+    image: 'l6-3-2fa-verificando',
+    path: TWO_FACTOR_PATH,
+    session: TWO_FACTOR_SESSION,
+    api: { [VERIFY_2FA]: never },
+    act: page => typeCode(page, '482913'),
+    ready: page => page.locator('[aria-busy="true"]').waitFor(),
+    blur: true,
+  },
+  '2fa-error': {
+    image: 'l6-3-2fa-erro',
+    path: TWO_FACTOR_PATH,
+    session: TWO_FACTOR_SESSION,
+    api: {
+      [VERIFY_2FA]: json(400, {
+        error: {
+          message: 'Invalid verification code',
+          code: 'two-factor-error-invalid-code',
+          status: 400,
+        },
+      }),
+    },
+    act: page => typeCode(page, '482913'),
+    // O texto de erro da tela; o anunciador de rotas do Next também tem role="alert".
+    ready: page => page.locator('p[role="alert"]').waitFor(),
+    blur: true,
+  },
+  '2fa-locked': {
+    image: 'l6-3-2fa-bloqueado',
+    path: TWO_FACTOR_PATH,
+    session: TWO_FACTOR_SESSION,
+    api: {
+      [VERIFY_2FA]: json(429, {
+        error: {
+          message: 'Too many failed attempts',
+          code: 'two-factor-error-too-many-attempts',
+          lockedUntil: LOCKED_UNTIL,
+        },
+      }),
+    },
+    act: page => typeCode(page, '482913'),
+    ready: page => page.getByText('Tente de novo às 14:32.').waitFor(),
+    blur: true,
+  },
+  // Tela de carregamento (E2.3.2): o login conferindo a sessão, que não responde. A raiz, o logout,
+  // o SSO e o app usam a mesma tela.
+  carregando: {
+    image: 'l6-3-carregando',
+    path: '/login',
+    api: { '/api/auth/verify': never },
+    waitUntil: 'domcontentloaded',
+    ready: page => page.getByRole('status', { name: 'Carregando' }).waitFor(),
   },
 };
 
@@ -239,7 +331,796 @@ const USERS_SCREENS = {
   },
 };
 
+// E3.1.1: a lista de sites, com os oito sites do quadro da L7.1. A data de criação conta a partir de
+// agora, para "há 3 meses" sair igual ao quadro em qualquer dia.
+const MONTH = 30 * 24 * 60 * 60 * 1000;
+const ago = months => new Date(Date.now() - months * MONTH).toISOString();
+const RISING = [1, 3, 2, 5, 4, 7, 10];
+const FALLING = [7, 5, 10, 4, 6, 2, 1];
+const SITES = [
+  ['Loja Exemplo', 'loja.exemplo.com.br', 3, RISING, 2418],
+  ['Blog pessoal', 'blog.exemplo.com.br', 5, FALLING, 731],
+  ['Documentação', 'docs.exemplo.com.br', 6, RISING, 1204],
+  ['Portfólio', 'portfolio.exemplo.com', 8, FALLING, 96],
+  ['Curso de fotografia', 'curso.exemplo.com.br', 10, RISING, 318],
+  ['Newsletter', 'news.exemplo.com', 13, [0, 0, 0, 0, 0, 0, 0], 0],
+  ['Site institucional', 'exemplo.com.br', 14, RISING, 5872],
+  ['Central de ajuda', 'ajuda.exemplo.com.br', 26, FALLING, 640],
+].map(([name, domain, months, values, total], index) => ({
+  id: `00000000-0000-4000-8000-00000000010${index}`,
+  name,
+  domain,
+  createdAt: ago(months),
+  values,
+  total,
+}));
+
+function sitesApi({ websites = SITES, role = 'admin', replayConfig, shares = [], teams = [] }) {
+  const login = { ...LOGIN, username: 'Adriano', role, isAdmin: role === 'admin' };
+
+  return (path, method) => {
+    if (path === '/api/auth/verify') return login;
+    if (path === '/api/me') return { user: login, authType: 'session' };
+    if (path === `/api/users/${LOGIN.id}/websites`) {
+      return paged(websites.map(({ values, total, ...site }) => site));
+    }
+    // Configurações do site (E3.2.1): o site da lista, sem time.
+    const site = websites?.find(({ id }) => path === `/api/websites/${id}`);
+    if (site) {
+      const { values, total, ...website } = site;
+      return { ...website, userId: LOGIN.id, teamId: null, replayConfig: replayConfig ?? null };
+    }
+    // Links de compartilhamento do site (E3.4.1) e o link aberto na edição (E3.4.2).
+    if (websites?.some(({ id }) => path === `/api/websites/${id}/shares`)) return paged(shares);
+    const share = shares.find(({ id }) => path === `/api/share/id/${id}`);
+    if (share) return share;
+    // As equipes da pessoa (E3.5.2): com uma em que ela é proprietária, o Transferir libera.
+    if (path === `/api/users/${LOGIN.id}/teams`) return paged(teams);
+    if (path === '/api/websites/charts') {
+      return {
+        data: Object.fromEntries(websites.map(({ id, values, total }) => [id, { values, total }])),
+      };
+    }
+    if (method === 'GET') return paged([]);
+    return { ok: true };
+  };
+}
+
+// O site salvo no quadro do código.
+const NEW_SITE = {
+  id: '00000000-0000-0000-0000-000000000000',
+  name: 'Estúdio de ioga',
+  domain: 'ioga.exemplo.com.br',
+};
+
+const SITES_SCREENS = {
+  tabela: {
+    image: 'l7-1-tabela',
+    // O quadro mostra a lista ordenada pelo nome.
+    path: '/websites?orderBy=name',
+    // Em 375 só há cartões (E3.1.2).
+    viewports: VIEWPORTS.filter(({ width }) => width >= 768),
+    ready: page => page.getByText('2.418').waitFor(),
+  },
+  carregando: {
+    image: 'l7-1-carregando',
+    path: '/websites',
+    sites: { websites: null },
+    waitUntil: 'load',
+    ready: page => page.getByRole('status').first().waitFor(),
+  },
+  vazio: {
+    image: 'l7-1-vazio',
+    path: '/websites',
+    sites: { websites: [] },
+    ready: page => page.getByText('Adicione seu primeiro site').waitFor(),
+  },
+  'vazio-sem-permissao': {
+    image: 'l7-1-vazio-sem-permissao',
+    path: '/websites',
+    sites: { websites: [], role: 'view-only' },
+    ready: page => page.getByText('Adicione seu primeiro site').waitFor(),
+  },
+  // E3.1.2: a lista em cartões. Em 375 é o que abre; em 768 e 1440, a escolha salva na troca de visão.
+  // O quadro de 375 tem a lista inteira (1350 px de altura).
+  cartoes: {
+    image: 'l7-1-cartoes',
+    path: '/websites?orderBy=name',
+    storage: { 'umami.datagrid.displayMode': 'cards' },
+    // A ordenação acima dos cartões fica fora: os quadros não a mostram (design-system.md, E0.4.2).
+    hide: ['[data-card-sort]'],
+    viewports: VIEWPORTS.map(viewport =>
+      viewport.width === 375 ? { ...viewport, height: 1350 } : viewport,
+    ),
+    ready: page => page.getByText('2.418 visitantes em 7 dias').first().waitFor(),
+  },
+  'busca-sem-resultado': {
+    image: 'l7-1-busca-sem-resultado',
+    path: '/websites?search=padaria',
+    sites: { websites: [] },
+    ready: page => page.getByText('Nenhum resultado encontrado.').waitFor(),
+  },
+  // E3.1.3: o modal "Adicionar site" sobre a lista, do preenchimento ao código.
+  adicionar: {
+    image: 'l7-1-adicionar',
+    path: '/websites?orderBy=name',
+    act: page => fillWebsite(page, 'ioga.exemplo.com.br'),
+    ready: page => page.getByRole('dialog').getByRole('button', { name: 'Salvar' }).waitFor(),
+    blur: true,
+  },
+  'dominio-invalido': {
+    image: 'l7-1-adicionar-dominio-invalido',
+    path: '/websites?orderBy=name',
+    act: async page => {
+      await fillWebsite(page, 'estúdio de ioga');
+      await page.getByRole('dialog').getByRole('button', { name: 'Salvar' }).click();
+    },
+    ready: page => page.getByRole('dialog').getByText('Domínio inválido').waitFor(),
+    blur: true,
+  },
+  salvando: {
+    image: 'l7-1-adicionar-salvando',
+    path: '/websites?orderBy=name',
+    api: { '/api/websites': never },
+    act: async page => {
+      await fillWebsite(page, 'ioga.exemplo.com.br');
+      await page.getByRole('dialog').getByRole('button', { name: 'Salvar' }).click();
+    },
+    ready: page => page.getByRole('dialog').getByRole('button', { name: 'Salvando' }).waitFor(),
+    blur: true,
+  },
+  codigo: {
+    image: 'l7-1-adicionar-codigo',
+    path: '/websites?orderBy=name',
+    api: { '/api/websites': json(200, NEW_SITE) },
+    act: async page => {
+      await fillWebsite(page, 'ioga.exemplo.com.br');
+      await page.getByRole('dialog').getByRole('button', { name: 'Salvar' }).click();
+      await showExampleHost(page, page.getByRole('dialog').locator('pre code'));
+    },
+    ready: page => page.getByRole('dialog').getByRole('button', { name: 'Copiar' }).waitFor(),
+    blur: true,
+  },
+};
+
+// E3.2.1: a moldura das configurações do site. A comparação vai do topo até a borda de cima do
+// primeiro cartão (barra, breadcrumb, cabeçalho e a largura da coluna): os cartões são da E3.2.2,
+// E3.3, E3.4 e E3.5.
+SITES_SCREENS.configuracoes = {
+  image: 'l7-2-configuracoes-desligado',
+  // A mesma página de `/websites/{id}/settings`, cujo layout busca o site no banco (no servidor).
+  path: `/settings/websites/${SITES[0].id}`,
+  ready: async page => {
+    await page.getByRole('heading', { name: 'Loja Exemplo' }).waitFor();
+    await page.locator('[data-slot="panel"]').first().waitFor();
+  },
+  crop: async page => {
+    const box = await page.locator('[data-slot="panel"]').first().boundingBox();
+    return { height: Math.ceil(box.y) + 2 };
+  },
+};
+
+// E3.2.2: os cartões "Dados do site" e "Código de rastreamento". A comparação vai do topo até a borda
+// de baixo do segundo cartão (moldura e os dois cartões); os outros são da E3.3, E3.4 e E3.5. O site
+// tem o ID do quadro, e a tela tem a altura do quadro, para os dois cartões caberem em 375. O par de
+// 375 escuro fica em 94,97%, aceito pelo dono: o quadro usa heading-m no título do cartão, e o `Panel`
+// segue o heading-s da L2. A diferença de 4 px desce o resto do cartão.
+const SETTINGS_SITE = { ...SITES[0], id: NEW_SITE.id };
+
+SITES_SCREENS['configuracoes-cartoes'] = {
+  image: 'l7-2-configuracoes-desligado',
+  path: `/settings/websites/${SETTINGS_SITE.id}`,
+  sites: { websites: [SETTINGS_SITE, ...SITES.slice(1)] },
+  viewports: [
+    { width: 375, height: 1661 },
+    { width: 768, height: 1393 },
+    { width: 1440, height: 1526 },
+  ],
+  act: page => showExampleHost(page, page.locator('[data-slot="code-block"] pre code')),
+  ready: async page => {
+    await page.getByRole('heading', { name: 'Loja Exemplo' }).waitFor();
+    await page.locator('[data-test="text-field-websiteId"]').waitFor();
+  },
+  crop: async page => {
+    const box = await page.locator('[data-slot="panel"]').nth(1).boundingBox();
+    return { height: Math.ceil(box.y + box.height) + 2 };
+  },
+};
+
+// O script aponta para o servidor local; o quadro, para o endereço de exemplo. Só o texto na tela
+// muda, para a quebra de linha ser a mesma.
+async function showExampleHost(page, code) {
+  await code.waitFor();
+  await code.evaluate((element, origin) => {
+    element.textContent = element.textContent.replace(origin, 'https://analytics.exemplo.com.br');
+  }, new URL(baseUrl).origin);
+}
+// E3.3.1: o cartão "Mapas de calor", desligado e ligado. Os cartões de cima são de outras tarefas
+// (E3.2.2), então a comparação recorta só o cartão: na captura, onde ele está; no quadro, a mesma
+// caixa a partir do topo do cartão no quadro (797 em 375, 709 em 768 e 1440).
+const HEATMAP_CARD = '[data-test="panel-heatmaps"]';
+const HEATMAP_FRAME_TOP = { 375: 797, 768: 709, 1440: 709 };
+const heatmapScreen = (image, replayConfig) => ({
+  image,
+  path: `/settings/websites/${SITES[0].id}`,
+  // Janela alta: o cartão fica abaixo da primeira dobra, e a captura é só da janela.
+  viewports: VIEWPORTS.map(({ width }) => ({ width, height: 2400 })),
+  sites: { replayConfig },
+  ready: async page => {
+    await page.locator(HEATMAP_CARD).waitFor();
+    if (!replayConfig) return;
+    // O código leva o endereço do `next dev` e o id do site de teste; o quadro usa o domínio e o id de
+    // exemplo. Só esse texto é trocado, para a comparação medir o layout e não o dado.
+    const code = page.locator(`${HEATMAP_CARD} [data-slot="code-block"] code`);
+    await code.waitFor();
+    await code.evaluate(
+      (node, [id, origin]) => {
+        node.textContent = node.textContent
+          .replace(window.location.origin, origin)
+          .replace(id, '00000000-0000-0000-0000-000000000000');
+      },
+      [SITES[0].id, 'https://analytics.exemplo.com.br'],
+    );
+  },
+  crop: async page => {
+    const box = await page.locator(HEATMAP_CARD).boundingBox();
+    const width = page.viewportSize().width;
+    const area = {
+      x: Math.round(box.x),
+      width: Math.round(box.width),
+      height: Math.round(box.height),
+    };
+    return {
+      actual: { ...area, y: Math.round(box.y) },
+      expected: { ...area, y: HEATMAP_FRAME_TOP[width] },
+    };
+  },
+});
+SITES_SCREENS['mapas-desligado'] = heatmapScreen('l7-2-configuracoes-desligado', null);
+SITES_SCREENS['mapas-ligado'] = heatmapScreen('l7-2-configuracoes-mapas', {
+  heatmapEnabled: true,
+  heatmapSampleRate: 0.15,
+});
+
+// E3.5.1: o cartão "Zona de perigo", recortado da captura e do quadro. Os cartões de cima são de
+// outras tarefas e mudam a altura da página, então o recorte segue o cartão na captura e fica no
+// lugar dele no quadro (`board`, em px do quadro). O quadro mostra o Transferir desabilitado
+// (`disabled-user`): a pessoa não é proprietária nem gerente de equipe nenhuma.
+// O quadro desenha o título do cartão em 16 px (heading-m); o `Panel` fica em 14 px, como a L2
+// aprovou (decisão do Adriano em 2026-12-15). Isso sobe as linhas 4 px: o recorte compensa só esse
+// deslocamento (`shift`), e a faixa do título continua comparada como está.
+const DANGER_ZONE_BOARD = {
+  375: { x: 32, y: 2346, width: 686, height: 880 },
+  768: { x: 48, y: 2138, width: 1440, height: 552 },
+  1440: { x: 528, y: 2138, width: 1536, height: 552 },
+};
+
+SITES_SCREENS['zona-de-perigo'] = {
+  image: 'l7-2-configuracoes-desligado',
+  path: `/settings/websites/${SITES[0].id}`,
+  ready: page => page.getByText('Zona de perigo').waitFor(),
+  crop: async page => {
+    const card = page.locator('[data-slot="panel"]').last();
+    await card.evaluate(element => element.scrollIntoView({ block: 'center' }));
+    const box = await card.boundingBox();
+    const inset = page.viewportSize().width < 768 ? 16 : 24;
+    // Da borda e do recuo até o fim do título de 16 do quadro; daí para baixo, a captura vem 4 acima.
+    return {
+      card: box,
+      board: DANGER_ZONE_BOARD[page.viewportSize().width],
+      shift: { at: 1 + inset + 24, by: 4 },
+    };
+  },
+};
+
+// E3.4.1: o cartão "Compartilhar" e a linha de link. Como na zona de perigo, o recorte segue o
+// cartão na captura e fica no lugar dele no quadro (`board`, em px do quadro), e o título de 14 px do
+// `Panel` contra o de 16 do quadro é compensado (`shift`). Os links levam o endereço do quadro.
+const SHARES = [
+  {
+    id: '00000000-0000-4000-8000-000000000201',
+    name: 'Relatório do cliente',
+    slug: 'cliente-exemplo',
+    // As seções marcadas no quadro de editar (E3.4.2).
+    parameters: { overview: true, events: true, goals: true, utm: true, revenue: true },
+  },
+  { id: '00000000-0000-4000-8000-000000000202', name: 'Painel da equipe', slug: 'equipe-exemplo' },
+];
+const SHARE_CARD = '[data-test="panel-share"]';
+const SHARE_ROW = '[data-test="share-row"]';
+
+// O link mostra o `next dev`; o quadro, o endereço de exemplo. Só o texto na tela muda.
+async function showExampleShareHost(page) {
+  await page.locator(SHARE_ROW).first().waitFor();
+  await page.evaluate(selector => {
+    for (const row of document.querySelectorAll(`${selector} > span:nth-child(2)`)) {
+      row.textContent = row.textContent.replace(window.location.host, 'analytics.exemplo.com.br');
+    }
+  }, SHARE_ROW);
+}
+
+// Vazio, contra `l7-2-configuracoes-desligado`.
+const SHARE_EMPTY_BOARD = {
+  375: { x: 32, y: 1834, width: 686, height: 464 },
+  768: { x: 48, y: 1654, width: 1440, height: 436 },
+  1440: { x: 528, y: 1654, width: 1536, height: 436 },
+};
+
+SITES_SCREENS['compartilhar-vazio'] = {
+  image: 'l7-2-configuracoes-desligado',
+  path: `/settings/websites/${SITES[0].id}`,
+  ready: page => page.getByText('Nenhum link criado ainda.').waitFor(),
+  crop: async page => {
+    const card = page.locator(SHARE_CARD);
+    await card.evaluate(element => element.scrollIntoView({ block: 'center' }));
+    const box = await card.boundingBox();
+    const phone = page.viewportSize().width < 768;
+    const inset = phone ? 16 : 24;
+    return {
+      card: box,
+      board: SHARE_EMPTY_BOARD[page.viewportSize().width],
+      // Em 375 a linha do título tem a altura de "Adicionar" (36) no quadro e aqui: nada a compensar.
+      shift: { at: 1 + inset + 24, by: phone ? 0 : 4 },
+    };
+  },
+};
+
+// A lista atrás do diálogo de excluir, contra `l7-3-compartilhar-excluir` (só 768 e 1440: em 375 o
+// painel inferior cobre a lista). O diálogo é da E3.4.2: a captura põe o cartão no pé da tela, longe
+// dele, e compara só o cartão, com o fundo escurecido dos dois lados. Em 768 o diálogo do quadro cobre
+// o topo do cartão, e a comparação começa 30 px abaixo da borda (`skip`).
+const SHARE_LIST_BOARD = {
+  768: { x: 48, y: 1212, width: 1440, height: 502, skip: 30 },
+  1440: { x: 528, y: 1212, width: 1536, height: 502, skip: 0 },
+};
+
+SITES_SCREENS['compartilhar-lista'] = {
+  image: 'l7-3-compartilhar-excluir',
+  path: `/settings/websites/${SITES[0].id}`,
+  sites: { shares: SHARES },
+  viewports: VIEWPORTS.filter(({ width }) => width >= 768),
+  act: async page => {
+    await showExampleShareHost(page);
+    const card = page.locator(SHARE_CARD);
+    await card.evaluate(element => element.scrollIntoView({ block: 'end' }));
+    await card.locator(SHARE_ROW).first().getByRole('button', { name: 'Excluir' }).click();
+  },
+  ready: page => page.getByRole('dialog').waitFor(),
+  crop: async page => {
+    const box = await page.locator(SHARE_CARD).boundingBox();
+    const { skip, ...board } = SHARE_LIST_BOARD[page.viewportSize().width];
+    const inset = 24;
+    return {
+      card: { x: box.x, y: box.y + skip },
+      board: { ...board, y: board.y + skip * 2, height: board.height - skip * 2 },
+      shift: { at: 1 + inset + 24 - skip, by: 4 },
+    };
+  },
+};
+
+// O "Cartão de compartilhamento" de 375 e a "Linha de compartilhamento" (Padrão e Hover) contra
+// `l7-2-componentes`. O cartão do quadro tem 293 de largura: a captura usa a mesma, e a linha tem os
+// 718 do cartão em 768 e 1440.
+const shareComponentScreen = ({ viewport, width, expected, hover, themes }) => ({
+  themes,
+  image: (_viewport, theme) => `l7-2-componentes-${THEME_SUFFIX[theme]}`,
+  path: `/settings/websites/${SITES[0].id}`,
+  sites: { shares: SHARES },
+  viewports: [viewport],
+  act: async page => {
+    await showExampleShareHost(page);
+    const row = page.locator(SHARE_ROW).first();
+    if (width) await row.evaluate((element, value) => (element.style.width = value), `${width}px`);
+    await row.evaluate(element => element.scrollIntoView({ block: 'center' }));
+  },
+  ready: page => page.locator(SHARE_ROW).first().waitFor(),
+  crop: async page => {
+    const row = page.locator(SHARE_ROW).first();
+    if (hover) await row.hover({ position: { x: 4, y: 4 } });
+    // No quadro escuro o cartão fica mais acima: não há a linha de hover.
+    const dark = await page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches);
+    const box = await row.boundingBox();
+    const { darkY = expected.y, ...frame } = expected;
+    return {
+      actual: {
+        x: Math.round(box.x),
+        y: Math.round(box.y),
+        width: expected.width,
+        height: expected.height,
+      },
+      expected: { ...frame, y: dark ? darkY : frame.y },
+    };
+  },
+});
+
+// E3.5.2: os diálogos de transferir, redefinir e excluir o site, abertos pela zona de perigo. Compara
+// só o diálogo: na captura, onde ele está; no quadro, a caixa dele (`DIALOG_BOARD`, em px de tela,
+// com a borda). Em 768 e 1440 o diálogo fica no centro, então as caixas se alinham pelo centro; em
+// 375 ele vira painel inferior, e as caixas se alinham por baixo.
+const DIALOG_BOARD = {
+  transferir: {
+    375: { x: 0, y: 536, width: 375, height: 276 },
+    768: { x: 184, y: 380, width: 400, height: 264 },
+    1440: { x: 520, y: 318, width: 400, height: 264 },
+  },
+  confirmacao: {
+    375: { x: 0, y: 488, width: 375, height: 324 },
+    768: { x: 184, y: 356, width: 400, height: 312 },
+    1440: { x: 520, y: 294, width: 400, height: 312 },
+  },
+};
+const TRANSFER_TEAM = {
+  id: '00000000-0000-4000-8000-000000000201',
+  name: 'Marketing',
+  members: [{ userId: LOGIN.id, role: 'team-owner' }],
+};
+
+const dangerDialogScreen = (image, board, open) => ({
+  image,
+  path: `/settings/websites/${SITES[0].id}`,
+  sites: { teams: [TRANSFER_TEAM] },
+  act: async page => {
+    await page.getByText('Zona de perigo').waitFor();
+    await open(page);
+  },
+  ready: page => page.getByRole('dialog').waitFor(),
+  blur: true,
+  crop: async page => {
+    const box = await page.locator('[data-slot="modal-panel"]').boundingBox();
+    const { width, height } = page.viewportSize();
+    const frame = DIALOG_BOARD[board][width];
+    const y =
+      width < 768 ? height - frame.height : Math.round(box.y + box.height / 2 - frame.height / 2);
+    return {
+      actual: { x: Math.round(box.x), y, width: frame.width, height: frame.height },
+      expected: frame,
+    };
+  },
+});
+
+SITES_SCREENS['compartilhar-cartao'] = shareComponentScreen({
+  viewport: { width: 375, height: 812 },
+  width: 293,
+  expected: { x: 48, y: 184, darkY: 128, width: 293, height: 86 },
+});
+SITES_SCREENS['compartilhar-linha'] = shareComponentScreen({
+  viewport: { width: 1440, height: 900 },
+  expected: { x: 48, y: 48, width: 718, height: 48 },
+});
+SITES_SCREENS['compartilhar-linha-hover'] = shareComponentScreen({
+  viewport: { width: 1440, height: 900 },
+  expected: { x: 48, y: 104, width: 718, height: 48 },
+  hover: true,
+  // O quadro escuro não tem a linha de hover.
+  themes: ['light'],
+});
+SITES_SCREENS.transferir = dangerDialogScreen('l7-3-transferir', 'transferir', async page => {
+  await page.getByRole('button', { name: 'Transferir', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('combobox', { name: 'Equipe' }).click();
+  await page.getByRole('option', { name: TRANSFER_TEAM.name }).click();
+});
+SITES_SCREENS.redefinir = dangerDialogScreen('l7-3-redefinir', 'confirmacao', page =>
+  page.getByRole('button', { name: 'Redefinir', exact: true }).click(),
+);
+SITES_SCREENS.excluir = dangerDialogScreen('l7-3-excluir', 'confirmacao', async page => {
+  await page.locator('[data-test="button-delete"]').click();
+  await page.getByRole('dialog').getByRole('textbox').fill('DELETE');
+});
+
+// E3.4.2: o formulário do link (novo e editar) e a exclusão, abertos pelo cartão "Compartilhar".
+// Compara só o diálogo, como na E3.5.2: no quadro, a caixa dele com a borda (`SHARE_DIALOG_BOARD`, em
+// px de tela). Em 768 e 1440 as caixas se alinham pelo centro; em 375 o formulário ocupa a tela toda,
+// e a exclusão vira painel inferior, alinhada por baixo.
+const SHARE_DIALOG_BOARD = {
+  novo: {
+    375: { x: 0, y: 0, width: 375, height: 812 },
+    768: { x: 84, y: 217, width: 600, height: 590 },
+    1440: { x: 420, y: 155, width: 600, height: 590 },
+  },
+  editar: {
+    375: { x: 0, y: 0, width: 375, height: 812 },
+    768: { x: 84, y: 178, width: 600, height: 668 },
+    1440: { x: 420, y: 116, width: 600, height: 668 },
+  },
+  excluir: {
+    375: { x: 0, y: 566, width: 375, height: 246 },
+    768: { x: 184, y: 395, width: 400, height: 234 },
+    1440: { x: 520, y: 333, width: 400, height: 234 },
+  },
+};
+
+const shareDialogScreen = (board, open, ready) => ({
+  image: `l7-3-compartilhar-${board}`,
+  path: `/settings/websites/${SITES[0].id}`,
+  sites: { shares: SHARES },
+  act: async page => {
+    await page.locator(SHARE_ROW).first().waitFor();
+    await open(page);
+  },
+  ready: async page => {
+    await page.getByRole('dialog').waitFor();
+    await ready?.(page);
+  },
+  blur: true,
+  crop: async page => {
+    const box = await page.locator('[data-slot="modal-panel"]').boundingBox();
+    const { width, height } = page.viewportSize();
+    const frame = SHARE_DIALOG_BOARD[board][width];
+    const y =
+      width < 768 ? height - frame.height : Math.round(box.y + box.height / 2 - frame.height / 2);
+    return {
+      actual: { x: Math.round(box.x), y, width: frame.width, height: frame.height },
+      expected: frame,
+    };
+  },
+});
+
+SITES_SCREENS['compartilhar-novo'] = shareDialogScreen('novo', page =>
+  page.locator(SHARE_CARD).getByRole('button', { name: 'Adicionar' }).click(),
+);
+SITES_SCREENS['compartilhar-editar'] = shareDialogScreen(
+  'editar',
+  page => page.locator(SHARE_ROW).first().getByRole('button', { name: 'Editar' }).click(),
+  async page => {
+    const dialog = page.getByRole('dialog');
+    await dialog.locator('input[value="Relatório do cliente"]').waitFor();
+    // O link mostra o `next dev`; o quadro, o endereço de exemplo.
+    await dialog.locator('textarea[readonly]').evaluate(input => {
+      input.value = input.value.replace(window.location.origin, 'https://analytics.exemplo.com.br');
+    });
+  },
+);
+SITES_SCREENS['compartilhar-excluir'] = shareDialogScreen('excluir', page =>
+  page.locator(SHARE_ROW).first().getByRole('button', { name: 'Excluir' }).click(),
+);
+
+async function fillWebsite(page, domain) {
+  await page.getByText('Loja Exemplo').first().waitFor();
+  await page.getByRole('button', { name: 'Adicionar site' }).first().click();
+  const dialog = page.getByRole('dialog');
+  await dialog.locator('[data-test="input-name"] input').fill(NEW_SITE.name);
+  await dialog.locator('[data-test="input-domain"] input').fill(domain);
+}
+
+// E1.3: o modal de configurar o 2FA e o dos códigos de reserva. Compara só o painel do modal, porque
+// a página por baixo é de outras tarefas: o exigido contra a prancha da L5.3 (escala 1, painel em
+// 421 × 1735) e o opcional contra a L11.1 (escala 2; em 375 o modal ocupa a tela, e vale a tela toda).
+// Os quadros da L11 já têm os textos novos da E7.3: a suíte troca só essas chaves no pt-BR.
+// PNG transparente de 1 × 1: o fundo rebaixado do QR aparece, como no quadro.
+const TWO_FACTOR_QR =
+  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+const TWO_FACTOR_SECRET = 'JBSWY3DPEHPK3PXP';
+const BACKUP_CODES = Array.from({ length: 10 }, (_, index) => {
+  const part = String(index + 1).padStart(16, '0');
+  return `${part}-${part}`;
+});
+const L11_TWO_FACTOR_TEXTS = {
+  label: {
+    'two-factor-success-title': 'Autenticação de dois fatores ativada',
+    'two-factor-save-backup-codes': 'Guarde os códigos de reserva',
+    'two-factor-saved-codes': 'Guardei os meus códigos de reserva',
+  },
+  message: {
+    'two-factor-setup-description':
+      'Cada vez que você entrar, além do link de acesso, use um aplicativo autenticador para gerar um código único.',
+    'two-factor-backup-description':
+      'Se você perder o acesso ao aplicativo autenticador, use um destes códigos para entrar. Cada um funciona uma vez, e eles não aparecem de novo.',
+  },
+};
+
+function twoFactorApi(status) {
+  return (path, method) => {
+    if (path === '/api/auth/verify') return LOGIN;
+    if (path === '/api/me') return { user: LOGIN, authType: 'session' };
+    if (path === '/api/2fa/status') return status;
+    if (path === '/api/2fa/setup/initiate') {
+      return { qrCodeDataUrl: TWO_FACTOR_QR, manualKey: TWO_FACTOR_SECRET };
+    }
+    if (path === '/api/2fa/setup/confirm') return { backupCodes: BACKUP_CODES };
+    if (method === 'GET') return paged([]);
+    return { ok: true };
+  };
+}
+
+const REQUIRED_STATUS = {
+  isEnabled: false,
+  isRequired: true,
+  isConfigured: true,
+  requiredReason: 'global',
+};
+const OPTIONAL_STATUS = {
+  isEnabled: false,
+  isRequired: false,
+  isConfigured: true,
+  requiredReason: null,
+};
+
+// Dois dígitos, com o foco no terceiro, como nos quadros.
+async function typeTwoDigits(page) {
+  const dialog = page.getByRole('dialog');
+  await dialog.getByText(TWO_FACTOR_SECRET.slice(0, 4)).waitFor();
+  await dialog.locator('input').first().click();
+  await page.keyboard.type('48');
+}
+
+const TWO_FACTOR_SCREENS = {
+  exigido: {
+    status: REQUIRED_STATUS,
+    path: '/websites',
+    act: typeTwoDigits,
+    // A prancha desenha "Confirmar" habilitado com 2 dígitos, mas a regra dela mesma (e o código)
+    // só o habilita com os 6: o botão fica fora da conta.
+    mask: ['[data-slot="modal-footer"] button'],
+    board: { dir: 'l5-shell', image: 'l5-3-estados', x: 421, y: 1735 },
+    viewports: [{ width: 1440, height: 900 }],
+    scale: 1,
+  },
+  opcional: {
+    status: OPTIONAL_STATUS,
+    path: '/settings/security',
+    texts: L11_TWO_FACTOR_TEXTS,
+    act: async page => {
+      await page.getByRole('switch').first().click();
+      await typeTwoDigits(page);
+    },
+    image: { dir: 'l11-configuracoes-admin-compartilhamento', image: 'l11-1-ativar-2fa' },
+  },
+  // Os 6 dígitos confirmam e trazem os códigos de reserva (E1.3.2).
+  codigos: {
+    status: OPTIONAL_STATUS,
+    path: '/settings/security',
+    texts: L11_TWO_FACTOR_TEXTS,
+    act: async page => {
+      await page.getByRole('switch').first().click();
+      await typeTwoDigits(page);
+      await page.keyboard.type('1234');
+      // O sexto dígito já envia o código. O foco cai em "Baixar códigos", com o anel do teclado; o
+      // quadro desenha o modal parado.
+      await page.getByText(BACKUP_CODES[0]).waitFor();
+      await page.evaluate(() => document.activeElement?.blur());
+    },
+    image: { dir: 'l11-configuracoes-admin-compartilhamento', image: 'l11-1-codigos-de-reserva' },
+  },
+};
+
+async function compareTwoFactor(browser) {
+  const rows = [];
+
+  for (const [name, screen] of Object.entries(TWO_FACTOR_SCREENS)) {
+    if (only && !only.includes(name)) continue;
+    const scale = screen.scale ?? 2;
+
+    for (const viewport of screen.viewports ?? VIEWPORTS) {
+      for (const theme of THEMES) {
+        const key = `${name}-${viewport.width}-${theme}`;
+        const context = await browser.newContext({
+          viewport,
+          deviceScaleFactor: scale,
+          colorScheme: theme,
+          locale: 'pt-BR',
+          reducedMotion: 'reduce',
+        });
+        await context.addInitScript(themeValue => {
+          localStorage.setItem('umami.theme', JSON.stringify(themeValue));
+          localStorage.setItem('umami.locale', JSON.stringify('pt-BR'));
+          localStorage.setItem('umami.auth', JSON.stringify('visual-compare-token'));
+        }, theme);
+
+        const page = await context.newPage();
+        const api = twoFactorApi(screen.status);
+        await page.route('**/api/**', route => {
+          const request = route.request();
+          return json(200, api(new URL(request.url()).pathname, request.method()))(route);
+        });
+        if (screen.texts) {
+          await page.route('**/intl/messages/pt-BR.json', async route => {
+            const response = await route.fetch();
+            const messages = await response.json();
+            const body = Object.fromEntries(
+              Object.entries(messages).map(([group, values]) => [
+                group,
+                { ...values, ...screen.texts[group] },
+              ]),
+            );
+            await route.fulfill({ response, body: JSON.stringify(body) });
+          });
+        }
+
+        await page.goto(`${baseUrl}${screen.path}`, { waitUntil: 'networkidle' });
+        await page.addStyleTag({ content: 'nextjs-portal { display: none !important; }' });
+        await page.evaluate(() => document.fonts.ready);
+        await screen.act(page);
+        await page.mouse.move(0, 0);
+        await page.waitForTimeout(400);
+
+        const file = join(outDir, `dois-fatores-${key}.png`);
+        await page.screenshot({ path: file, animations: 'disabled', caret: 'hide' });
+        const box = await page.locator('[data-slot="modal-panel"]').last().boundingBox();
+        const masks = [];
+        for (const selector of screen.mask ?? []) {
+          masks.push(await page.locator(selector).boundingBox());
+        }
+        await context.close();
+
+        const actual = PNG.sync.read(readFileSync(file));
+        const frame = screen.board ?? screen.image;
+        const expected = PNG.sync.read(
+          readFileSync(
+            join(
+              root,
+              'design',
+              frame.dir,
+              screen.board
+                ? `${frame.image}-${THEME_SUFFIX[theme]}.png`
+                : `${frame.image}-${viewport.width}-${THEME_SUFFIX[theme]}.png`,
+            ),
+          ),
+        );
+
+        // O painel, com a borda; em 375 ele é a tela.
+        const panel = {
+          x: Math.round(box.x * scale),
+          y: Math.round(box.y * scale),
+          width: Math.round(box.width * scale),
+          height: Math.round(box.height * scale),
+        };
+        const fullScreen = viewport.width < 768;
+        const actualArea = fullScreen
+          ? { x: 0, y: 0, width: actual.width, height: actual.height }
+          : panel;
+        const expectedArea = screen.board
+          ? { ...panel, x: screen.board.x * scale, y: screen.board.y * scale }
+          : actualArea;
+        // Recorta a menor altura dos dois: o que sobra de um lado conta como diferença.
+        const height = Math.min(actualArea.height, expected.height - expectedArea.y);
+        const crop = area => ({ ...area, height });
+        const actualCrop = cropPng(actual, crop(actualArea));
+        const expectedCrop = cropPng(expected, crop(expectedArea));
+        // A máscara copia o quadro por cima da captura, no mesmo lugar do painel.
+        for (const mask of masks) {
+          const x = Math.round(mask.x * scale) - actualArea.x;
+          const y = Math.round(mask.y * scale) - actualArea.y;
+          const width = Math.min(Math.round(mask.width * scale), actualCrop.width - x);
+          const maskHeight = Math.min(Math.round(mask.height * scale), height - y);
+          PNG.bitblt(expectedCrop, actualCrop, x, y, width, maskHeight, x, y);
+        }
+        const diff = new PNG({ width: actualArea.width, height });
+        const score = similarity(actualCrop, expectedCrop, diff) * (height / actualArea.height);
+        writeFileSync(join(outDir, `dois-fatores-${key}-diff.png`), PNG.sync.write(diff));
+        writeFileSync(join(outDir, `dois-fatores-${key}-layout.png`), PNG.sync.write(expectedCrop));
+
+        rows.push({ key: `dois-fatores/${key}`, score });
+        console.log(
+          `${score >= THRESHOLD ? 'ok  ' : 'FAIL'} dois-fatores/${key} ${score.toFixed(2)}%`,
+        );
+      }
+    }
+  }
+
+  return rows;
+}
+
 const SUITES = {
+  sites: {
+    designDir: join(root, 'design', 'l7-sites'),
+    scale: 2,
+    screens: SITES_SCREENS,
+    auth: 'visual-compare-token',
+    routes: (page, screen) =>
+      Promise.all([
+        // O favicon dos domínios de exemplo não existe: vale a inicial, como no quadro.
+        page.route('**/icons.duckduckgo.com/**', route => route.abort()),
+        page.route('**/api/**', route => {
+          const request = route.request();
+          const path = new URL(request.url()).pathname;
+          // Carregando: a lista de sites não responde.
+          if (screen.sites?.websites === null && path.endsWith('/websites')) return never();
+          const body = sitesApi(screen.sites ?? {})(path, request.method());
+          return json(200, body)(route);
+        }),
+      ]),
+  },
   'magic-link': {
     designDir: join(root, 'design', 'l6-autenticacao'),
     scale: 2,
@@ -271,11 +1152,18 @@ const L3_MENU = { dir: 'l3-sobreposicoes', image: 'l3-3-menu-tooltip-gaveta' };
 const L4_FILTERS = { dir: 'l4-componentes-analytics', image: 'l4-2-periodo-filtros' };
 const L4_MAP = { dir: 'l4-componentes-analytics', image: 'l4-3-mapa-metricas-online' };
 const L4_CHARTS = { dir: 'l4-componentes-analytics', image: 'l4-1-paleta-graficos' };
+const L5_PARTS = { dir: 'l5-shell', image: 'l5-2-componentes' };
+const L5_MENUS = { dir: 'l5-shell', image: 'l5-2-barra-e-menus' };
+// Estados globais da L5.3: cada painel de 636 × 400.
+const L5_STATES = { dir: 'l5-shell', image: 'l5-3-estados', width: 636, height: 400 };
 const L4_FILTERS_PHONE = { ...L4_FILTERS, image: 'l4-2-periodo-filtros-375', scale: 2 };
 
 // Cada bloco da galeria (`data-gallery`) e onde ele fica no quadro do layout, sem a borda tracejada que
 // o FigCraft desenha em volta do conjunto. `darkY`: quando o quadro escuro tem outra altura.
 const COMPONENTS = {
+  'erro-na-pagina': { ...L5_STATES, x: 73, y: 177 },
+  'erro-sem-codigo': { ...L5_STATES, x: 73, y: 755 },
+  'aviso-de-versao': { ...L5_STATES, x: 73, y: 1333, width: 1296, height: 160 },
   botao: { image: 'l1-1-botao', x: 25, y: 79, width: 1056, height: 536 },
   'botao-de-icone': { image: 'l1-1-botao', x: 25, y: 743, width: 300, height: 352 },
   campo: { image: 'l1-2-campos', x: 25, y: 97, width: 1272, height: 416 },
@@ -421,6 +1309,9 @@ const COMPONENTS = {
   'tooltip-e-popover': { ...L3_MENU, x: 73, y: 706, width: 888, height: 188 },
   gaveta: { ...L3_MENU, x: 73, y: 1046, width: 375, height: 560 },
   'icones-de-menu': { ...L3_MENU, x: 73, y: 1734, width: 304, height: 16 },
+  'cartao-do-usuario': { ...L5_PARTS, x: 685, y: 191, width: 208, height: 210 },
+  'menu-do-usuario': { ...L5_MENUS, x: 729, y: 865, width: 424, height: 304 },
+  'menu-do-time': { ...L5_MENUS, x: 73, y: 863, width: 280, height: 184 },
   'paleta-dos-graficos': {
     dir: 'l4-componentes-analytics',
     image: 'l4-1-paleta-graficos',
@@ -809,9 +1700,32 @@ async function compareComponents(browser, theme, scale, isPhone = false) {
   return rows;
 }
 
-function compare(actualPath, expectedPath, diffPath) {
-  const actual = PNG.sync.read(readFileSync(actualPath));
-  const expected = PNG.sync.read(readFileSync(expectedPath));
+// `crop`: compara só a faixa de cima, com essa altura (em px da imagem), da captura e do quadro. Com
+// `actual` e `expected`, compara uma caixa de cada um (o mesmo cartão em lugares diferentes); com
+// `board`, só o cartão (`card`, na captura) contra o mesmo retângulo do quadro.
+function compare(actualPath, expectedPath, diffPath, crop) {
+  const top = image => cropPng(image, { x: 0, y: 0, width: image.width, height: crop.height });
+  let actual = PNG.sync.read(readFileSync(actualPath));
+  let expected = PNG.sync.read(readFileSync(expectedPath));
+
+  if (crop?.board) {
+    // O cartão: o tamanho do quadro, a partir do canto do cartão na captura. Com `shift`, a captura
+    // abaixo de `at` vem `by` px acima (em px da imagem).
+    const { at = crop.board.height, by = 0 } = crop.shift ?? {};
+    const area = { ...crop.board, x: crop.card.x, y: crop.card.y };
+    const cropped = cropPng(actual, { ...area, height: at });
+    const rest = cropPng(actual, { ...area, y: area.y + at - by, height: area.height - at });
+    actual = new PNG({ width: area.width, height: area.height });
+    PNG.bitblt(cropped, actual, 0, 0, area.width, at, 0, 0);
+    PNG.bitblt(rest, actual, 0, 0, area.width, area.height - at, 0, at);
+    expected = cropPng(expected, crop.board);
+  } else if (crop?.actual) {
+    actual = cropPng(actual, crop.actual);
+    expected = cropPng(expected, crop.expected);
+  } else if (crop) {
+    actual = top(actual);
+    expected = top(expected);
+  }
 
   if (actual.width !== expected.width || actual.height !== expected.height) {
     throw new Error(
@@ -841,7 +1755,10 @@ async function capture(browser, suite, name, screen, viewport, theme) {
 
   // O app lê o tema e o idioma do localStorage, como depois de escolher nas configurações.
   await context.addInitScript(
-    ([themeValue, authValue]) => {
+    ([themeValue, authValue, storage]) => {
+      for (const [key, value] of Object.entries(storage)) {
+        localStorage.setItem(key, JSON.stringify(value));
+      }
       localStorage.setItem('umami.theme', JSON.stringify(themeValue));
       localStorage.setItem('umami.locale', JSON.stringify('pt-BR'));
       if (authValue) {
@@ -850,19 +1767,30 @@ async function capture(browser, suite, name, screen, viewport, theme) {
         localStorage.removeItem('umami.auth');
       }
     },
-    [theme, suite.auth],
+    [theme, suite.auth, screen.storage ?? {}],
   );
+
+  // O que a tela anterior deixou no sessionStorage, como o partial token do 2FA.
+  if (screen.session) {
+    await context.addInitScript(values => {
+      for (const [key, value] of Object.entries(values)) sessionStorage.setItem(key, value);
+    }, screen.session);
+  }
 
   const page = await context.newPage();
 
-  await suite.routes(page);
+  await suite.routes(page, screen);
   for (const [path, handler] of Object.entries(screen.api ?? {})) {
     await page.route(`**${path}`, handler);
   }
 
-  await page.goto(`${baseUrl}${screen.path}`, { waitUntil: 'networkidle' });
+  // Uma tela com pedido pendente (carregando) nunca chega a networkidle.
+  await page.goto(`${baseUrl}${screen.path}`, { waitUntil: screen.waitUntil ?? 'networkidle' });
   // O indicador do `next dev` não existe em produção nem no layout.
   await page.addStyleTag({ content: 'nextjs-portal { display: none !important; }' });
+  for (const selector of screen.hide ?? []) {
+    await page.addStyleTag({ content: `${selector} { display: none !important; }` });
+  }
   await page.evaluate(() => document.fonts.ready);
   await screen.act?.(page);
   await screen.ready(page);
@@ -876,10 +1804,24 @@ async function capture(browser, suite, name, screen, viewport, theme) {
   await page.waitForTimeout(400);
 
   const file = join(outDir, `${name}-${viewport.width}-${theme}.png`);
+  const crop = await screen.crop?.(page);
   await page.screenshot({ path: file, animations: 'disabled', caret: 'hide' });
   await context.close();
 
-  return file;
+  const scale = suite.scale ?? 1;
+  if (crop?.board) {
+    const card = { x: Math.round(crop.card.x * scale), y: Math.round(crop.card.y * scale) };
+    const shift = crop.shift && { at: crop.shift.at * scale, by: crop.shift.by * scale };
+    return { file, crop: { ...crop, card, shift } };
+  }
+
+  const scaleBox = box => Object.fromEntries(Object.entries(box).map(([k, v]) => [k, v * scale]));
+
+  if (crop?.actual) {
+    return { file, crop: { actual: scaleBox(crop.actual), expected: scaleBox(crop.expected) } };
+  }
+
+  return { file, crop: crop && { ...crop, height: crop.height * scale } };
 }
 
 async function main() {
@@ -896,24 +1838,33 @@ async function main() {
       }
     }
 
+    if (!onlySuite || onlySuite === 'dois-fatores') {
+      rows.push(...(await compareTwoFactor(browser)));
+    }
+
     for (const [suiteName, suite] of Object.entries(SUITES)) {
       if (onlySuite && onlySuite !== suiteName) continue;
 
       for (const [name, screen] of Object.entries(suite.screens)) {
         if (only && !only.includes(name)) continue;
 
-        for (const viewport of VIEWPORTS) {
-          for (const theme of THEMES) {
+        for (const viewport of screen.viewports ?? VIEWPORTS) {
+          for (const theme of screen.themes ?? THEMES) {
             const key = `${name}-${viewport.width}-${theme}`;
             // Os quadros da L6 se chamam l6-{n}-{estado}-{largura}-{claro,escuro}.png.
-            const image = screen.image
-              ? `${screen.image}-${viewport.width}-${THEME_SUFFIX[theme]}`
-              : key;
+            // Ou o nome vem da tela, como o do quadro de componentes, que não tem largura.
+            const image =
+              typeof screen.image === 'function'
+                ? screen.image(viewport, theme)
+                : screen.image
+                  ? `${screen.image}-${viewport.width}-${THEME_SUFFIX[theme]}`
+                  : key;
             const actual = await capture(browser, suite, name, screen, viewport, theme);
             const score = compare(
-              actual,
+              actual.file,
               join(suite.designDir, `${image}.png`),
               join(outDir, `${key}-diff.png`),
+              actual.crop,
             );
 
             rows.push({ key: `${suiteName}/${key}`, score });

@@ -188,9 +188,10 @@ describe('componentes', () => {
     expect(layout).toContain('tabIndex={-1}');
   });
 
-  it('o wrapper do login (login, link mágico e 2FA) usa a moldura e mantém o carregando', () => {
+  it('o wrapper do login (login, link mágico e 2FA) usa a moldura e a tela de carregamento da L6.3', () => {
     expect(page).toContain('<AuthLayout>');
-    expect(page).toContain('<Loading placement="absolute" />');
+    expect(page).toContain('<LoadingScreen />');
+    expect(page).not.toContain('<Loading placement="absolute" />');
   });
 
   it('login: título "Entrar no Umami", erro do DS anunciado e os data-test de sempre', () => {

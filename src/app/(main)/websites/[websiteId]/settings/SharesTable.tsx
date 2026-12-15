@@ -1,5 +1,5 @@
 import { Button, Icon, Row } from '@umami/react-zen';
-import { Edit, Trash } from 'lucide-react';
+import { Pencil, Trash } from 'lucide-react';
 import { useState } from 'react';
 import { Confirmation, ConfirmationForm } from '@/components/ds/Confirmation';
 import { Modal } from '@/components/ds/Modal';
@@ -10,23 +10,23 @@ import { ShareEditForm } from './ShareEditForm';
 export function SharesTable({ data = [] }: { data?: any[] }) {
   const { t, labels } = useMessages();
   const [editShareId, setEditShareId] = useState<string | null>(null);
-  const [deleteShare, setDeleteShare] = useState<{ id: string; slug: string } | null>(null);
+  const [deleteShare, setDeleteShare] = useState<{ id: string; name: string } | null>(null);
 
   return (
     <>
       <SharedSharesTable
         data={data}
-        renderActions={({ id, slug }) => (
+        renderActions={({ id, name }) => (
           <Row>
             <Button variant="quiet" aria-label={t(labels.edit)} onPress={() => setEditShareId(id)}>
               <Icon>
-                <Edit />
+                <Pencil />
               </Icon>
             </Button>
             <Button
               variant="quiet"
               aria-label={t(labels.delete)}
-              onPress={() => setDeleteShare({ id, slug })}
+              onPress={() => setDeleteShare({ id, name })}
             >
               <Icon>
                 <Trash />
@@ -48,7 +48,7 @@ export function SharesTable({ data = [] }: { data?: any[] }) {
       </Modal>
       <Confirmation
         isDanger
-        title={t(labels.confirm)}
+        title={t(labels.deleteShareQuestion)}
         isOpen={!!deleteShare}
         onOpenChange={open => !open && setDeleteShare(null)}
       >
@@ -58,7 +58,7 @@ export function SharesTable({ data = [] }: { data?: any[] }) {
   );
 }
 
-function ShareDeleteForm({ id, slug, onClose }: { id: string; slug: string; onClose: () => void }) {
+function ShareDeleteForm({ id, name, onClose }: { id: string; name: string; onClose: () => void }) {
   const { t, labels, messages } = useMessages();
   const { mutateAsync, isPending, error } = useDeleteQuery(`/share/id/${id}`);
   const { touch } = useModified();
@@ -74,10 +74,7 @@ function ShareDeleteForm({ id, slug, onClose }: { id: string; slug: string; onCl
 
   return (
     <ConfirmationForm
-      message={t.rich(messages.confirmRemove, {
-        target: slug,
-        b: chunks => <b>{chunks}</b>,
-      })}
+      message={t(messages.deleteShareConfirm, { name })}
       isLoading={isPending}
       error={error}
       onConfirm={handleConfirm}

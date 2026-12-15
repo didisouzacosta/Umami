@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { useMobile } from '@/components/hooks/useMobile';
 import { MetricsBar } from '@/components/metrics/MetricsBar';
 import type { DisplayMode } from '@/lib/table-cards';
+import grid from './CardGrid.module.css';
 import styles from './Skeleton.module.css';
 
 const BARS = [46, 62, 54, 77, 69, 92, 85, 100, 77, 62, 69, 54];
@@ -118,17 +119,60 @@ export function ListSkeleton({ rows = 10 }: { rows?: number }) {
   );
 }
 
-/** Tabela ou, no celular, cartões: a mesma regra do `DataTable`. */
+/** Cartão de site carregando (L7.1): ícone, nome e domínio em cima; total, criação e minigráfico embaixo. */
+export function SiteCardSkeleton() {
+  return (
+    <div className={styles.siteCard}>
+      <div className={styles.siteRow}>
+        <div className={styles.siteHeader}>
+          <Block className={styles.siteIcon} />
+          <div className={styles.lines}>
+            <Block width={30} />
+            <Block width={24} className={styles.thin} />
+          </div>
+        </div>
+      </div>
+      <div className={styles.siteRow}>
+        <div className={styles.lines}>
+          <Block width={36} />
+          <Block width={22} className={styles.thin} />
+        </div>
+        <Block className={styles.pill} />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Tabela ou, no celular, cartões: a mesma regra do `DataTable`. `card` é o cartão carregando de uma
+ * lista com cartão próprio (`renderCard`), na mesma grade dele.
+ */
 export function TableSkeleton({
   rows = 8,
   displayMode,
+  card,
 }: {
   rows?: number;
   displayMode?: DisplayMode;
+  card?: ReactNode;
 }) {
   const { isPhone } = useMobile();
 
   if ((displayMode ?? (isPhone ? 'cards' : 'table')) === 'cards') {
+    if (card) {
+      return (
+        <Skeleton>
+          <div className={grid.root}>
+            <div className={grid.grid}>
+              {range(4).map(index => (
+                <div key={index}>{card}</div>
+              ))}
+            </div>
+          </div>
+        </Skeleton>
+      );
+    }
+
     return (
       <Skeleton>
         <div className={styles.cards}>

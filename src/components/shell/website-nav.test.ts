@@ -34,6 +34,12 @@ describe('item ativo', () => {
   it('nenhum quando a página não está na lista', () => {
     expect(getWebsiteNavSelectedKey(items, '/websites/abc/settings')).toBeUndefined();
   });
+
+  it('nenhum nas configurações do site, também em /settings e /admin (E3.2.1)', () => {
+    expect(getWebsiteNavSelectedKey(items, '/settings/websites/abc')).toBeUndefined();
+    expect(getWebsiteNavSelectedKey(items, '/admin/websites/abc')).toBeUndefined();
+    expect(getWebsiteNavSelectedKey(items, '/teams/t1/settings/websites/abc')).toBeUndefined();
+  });
 });
 
 describe('grupos recolhíveis', () => {

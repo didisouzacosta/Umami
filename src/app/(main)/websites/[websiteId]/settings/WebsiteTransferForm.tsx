@@ -7,7 +7,7 @@ import {
   useUserTeamsQuery,
   useWebsite,
 } from '@/components/hooks';
-import { ROLES } from '@/lib/constants';
+import { getTransferTarget, getTransferTeams, type TransferTeam } from '@/lib/website-transfer';
 
 export function WebsiteTransferForm({
   websiteId,
@@ -23,15 +23,12 @@ export function WebsiteTransferForm({
   const { t, labels, messages, getErrorMessage } = useMessages();
   const { mutateAsync, error } = useUpdateQuery(`/websites/${websiteId}/transfer`);
   const { data: teams, isLoading } = useUserTeamsQuery(user.id);
-  const isTeamWebsite = !!website?.teamId;
+  const isTeamWebsite = getTransferTarget(website) === 'user';
 
-  const items =
-    teams?.data?.filter(({ members }) =>
-      members.some(
-        ({ role, userId }) =>
-          [ROLES.teamOwner, ROLES.teamManager].includes(role) && userId === user.id,
-      ),
-    ) || [];
+  const items = getTransferTeams<TransferTeam & { name: string }>({
+    teams: teams?.data,
+    userId: user.id,
+  });
 
   const handleSubmit = async (data: { teamId?: string }) => {
     await mutateAsync(
@@ -61,10 +58,12 @@ export function WebsiteTransferForm({
       isSubmitDisabled={form => !isTeamWebsite && !form.watch('teamId')}
       defaultValues={{ teamId: '' }}
     >
-      <Text>
-        {t(isTeamWebsite ? messages.transferTeamWebsiteToUser : messages.transferUserWebsiteToTeam)}
+      <Text color="muted">
+        {isTeamWebsite
+          ? t(messages.transferTeamWebsiteToUser)
+          : t(messages.transferWebsiteToTeam, { name: website?.name })}
       </Text>
-      <FormField name="teamId">
+      <FormField name="teamId" label={isTeamWebsite ? undefined : t(labels.team)}>
         {!isTeamWebsite && (
           <Select>
             {items.map(({ id, name }) => {

@@ -33,6 +33,8 @@ export interface DataGridProps {
   autoFocus?: boolean;
   renderActions?: () => ReactNode;
   renderEmpty?: () => ReactNode;
+  /** O cartão carregando de uma lista com cartão próprio (`renderCard` da `DataTable`). */
+  cardSkeleton?: ReactNode;
   children: ReactNode | ((data: any) => ReactNode);
 }
 
@@ -44,6 +46,7 @@ export function DataGrid({
   autoFocus,
   renderActions,
   renderEmpty = () => <Empty />,
+  cardSkeleton,
   children,
 }: DataGridProps) {
   const { t, labels } = useMessages();
@@ -52,13 +55,13 @@ export function DataGrid({
   const [search, setSearch] = useState(queryParams?.search || data?.search || '');
   const pushedSearch = useRef<string | null>(null);
   const showPager = allowPaging && data && data.count > 0;
-  const { isMobile, isPhone } = useMobile();
+  const { breakpoint, isPhone } = useMobile();
   const [userDisplayMode, setUserDisplayMode] = useState<DisplayMode | null>(() => {
     const stored = getItem(DISPLAY_MODE_STORAGE_KEY);
     return stored === 'table' || stored === 'cards' ? stored : null;
   });
 
-  const displayMode = getDisplayMode({ isPhone, isMobile, chosen: userDisplayMode });
+  const displayMode = getDisplayMode({ breakpoint, chosen: userDisplayMode });
 
   const handleDisplayModeChange = (next: DisplayMode) => {
     setItem(DISPLAY_MODE_STORAGE_KEY, next);
@@ -115,7 +118,7 @@ export function DataGrid({
   const showBar = allowSearch || renderActions || !isPhone;
 
   return (
-    <Column gap="4" minHeight="300px">
+    <Column gap="6" minHeight="300px">
       {showBar && (
         <div className={styles.bar}>
           {allowSearch && (
@@ -151,7 +154,7 @@ export function DataGrid({
             isLoading={isLoading}
             isFetching={isFetching}
             error={error}
-            skeleton={<TableSkeleton displayMode={displayMode} />}
+            skeleton={<TableSkeleton displayMode={displayMode} card={cardSkeleton} />}
             onRetry={refetch && (() => refetch())}
             renderEmpty={renderEmpty}
           >

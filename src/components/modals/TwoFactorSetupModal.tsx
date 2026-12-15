@@ -1,50 +1,24 @@
 'use client';
 import { useQueryClient } from '@tanstack/react-query';
-import {
-  Button,
-  Code,
-  Column,
-  Icon,
-  Image,
-  LoadingButton,
-  Row,
-  Tag,
-  TagGroup,
-  Text,
-} from '@umami/react-zen';
-import { LucideCopy } from 'lucide-react';
+import { Button, Image, LoadingButton } from '@umami/react-zen';
 import { type ReactNode, useEffect, useState } from 'react';
 import { OtpInput } from '@/components/common/OtpInput';
 import { Alert } from '@/components/ds/Alert';
 import { Modal, ModalFooter } from '@/components/ds/Modal';
 import { useMessages, useUpdateQuery } from '@/components/hooks';
+import { groupSecret } from '@/lib/two-factor/display';
 import styles from './TwoFactorSetupModal.module.css';
 import { TwoFactorSuccessModal } from './TwoFactorSuccessModal';
 
-function Step({
-  tag,
-  title,
-  details,
-  children,
-}: {
-  tag: string;
-  title: string;
-  details: string;
-  children: ReactNode;
-}) {
+/** O passo, com o número num círculo; o leitor de tela ouve "Etapa 1". */
+function Step({ number, label, title }: { number: number; label: string; title: ReactNode }) {
   return (
-    <Column gap="5">
-      <Column gap="3">
-        <Row gap="3" alignItems="center">
-          <TagGroup>
-            <Tag variant="primary">{tag}</Tag>
-          </TagGroup>
-          <Text weight="bold">{title}</Text>
-        </Row>
-        <Text>{details}</Text>
-      </Column>
-      {children}
-    </Column>
+    <div className={styles.stepTitle}>
+      <span className={styles.stepNumber} role="img" aria-label={label}>
+        {number}
+      </span>
+      {title}
+    </div>
   );
 }
 
@@ -125,59 +99,45 @@ export function TwoFactorSetupModal({ required, onHoldChange, onClose }: TwoFact
   return (
     <Modal
       title={t(labels.twoFactorSetupTitle)}
-      size="G"
+      size="M"
       isOpen
       onOpenChange={isOpen => !isOpen && handleCancel()}
       isRequired={required}
+      isCentered={required}
       isSending={isConfirming}
-      bodyClassName={styles.body}
+      fillPhone
     >
-      <Text>
-        {required && `${t(messages.twoFactorSetupRequiredDescription)} `}
-        {t(messages.twoFactorSetupDescription)}
-      </Text>
+      <div className={styles.content}>
+        <p className={styles.description}>
+          {required && `${t(messages.twoFactorSetupRequiredDescription)} `}
+          {t(messages.twoFactorSetupDescription)}
+        </p>
 
-      {/* Step 1 - Scan QR Code */}
-      <Step
-        tag={t(labels.twoFactorStep1)}
-        title={t(labels.twoFactorScanQr)}
-        details={t(messages.twoFactorStep1Description)}
-      >
-        <div className={styles.keyCard}>
-          {qrCodeDataUrl && (
-            <Image
-              src={qrCodeDataUrl}
-              alt="QR code"
-              className={styles.qrCodeImage}
-              borderRadius="lg"
-            />
-          )}
-          <Column gap="2" minWidth="0">
-            <Text weight="bold">{t(labels.twoFactorCantScan)}</Text>
-            <Text size="sm">{t(labels.twoFactorManualEntry)}</Text>
-            <Code className={styles.manualKey}>{manualKey}</Code>
-            <div>
+        <section className={styles.step}>
+          <Step number={1} label={t(labels.twoFactorStep1)} title={t(labels.twoFactorScanQr)} />
+          <div className={styles.qrCode}>
+            {qrCodeDataUrl && (
+              <Image src={qrCodeDataUrl} alt="QR code" className={styles.qrImage} />
+            )}
+          </div>
+          <div className={styles.secretGroup}>
+            <p className={styles.hint}>
+              {t(labels.twoFactorCantScan)} {t(labels.twoFactorManualEntry)}
+            </p>
+            <div className={styles.secret}>
+              <code className={styles.manualKey}>{groupSecret(manualKey)}</code>
               <Button variant="outline" onPress={handleCopy}>
-                <Icon size="sm">
-                  <LucideCopy />
-                </Icon>
                 {copied ? t(labels.twoFactorCodeCopied) : t(labels.twoFactorCopyCode)}
               </Button>
             </div>
-          </Column>
-        </div>
-      </Step>
+          </div>
+        </section>
 
-      {/* Step 2 - Enter Verification Code */}
-      <Step
-        tag={t(labels.twoFactorStep2)}
-        title={t(labels.twoFactorGetCode)}
-        details={t(messages.twoFactorStep2Description)}
-      >
-        <Column gap="3.5">
-          <Text size="sm" weight="bold">
-            {t(labels.twoFactorEnterCode)}
-          </Text>
+        <hr className={styles.divider} />
+
+        <section className={`${styles.step} ${styles.stepCode}`}>
+          <Step number={2} label={t(labels.twoFactorStep2)} title={t(labels.twoFactorGetCode)} />
+          <p className={styles.hint}>{t(labels.twoFactorEnterCode)}</p>
           <OtpInput
             value={otpValue}
             onChange={val => {
@@ -187,10 +147,10 @@ export function TwoFactorSetupModal({ required, onHoldChange, onClose }: TwoFact
             onComplete={handleConfirm}
             readOnly={isConfirming}
           />
-        </Column>
-      </Step>
+        </section>
 
-      {error && <Alert variant="error" title={error} />}
+        {error && <Alert variant="error" title={error} />}
+      </div>
 
       <ModalFooter>
         {!required && (
@@ -203,6 +163,7 @@ export function TwoFactorSetupModal({ required, onHoldChange, onClose }: TwoFact
           onPress={() => handleConfirm()}
           isLoading={isConfirming}
           isDisabled={otpValue.length !== 6 || isConfirming || !!error}
+          className={required ? styles.wide : undefined}
         >
           {t(labels.confirm)}
         </LoadingButton>

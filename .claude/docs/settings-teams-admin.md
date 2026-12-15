@@ -28,6 +28,7 @@
 ## Regras
 
 - **Preferências** (período, fuso, formato de hora, idioma, tema) são **locais ao navegador** (localStorage).
+- O tema é escolhido no segmentado com texto Sistema, Claro e Escuro (`ThemeModeSelector`, E3.4.2), o mesmo do formulário de link e do compartilhar do quadro; nas Preferências fica com 250 px até a E7.1. O dono quer trocá-lo por três cartões com miniatura, o que pede grooming e layout no FigCraft antes do código.
 - **Chave de API:** aparece **uma única vez**, logo depois de criada, com copiar.
 - **Sem senha (UMI-4.6):** criar usuário pede nome, e-mail e papel; a coluna `password` recebe um valor aleatório. Ninguém troca senha, nem o admin. "Sair de todos os aparelhos" grava um valor aleatório novo e derruba todas as sessões do usuário.
 - **Times:** entra-se por código de acesso. Criar exige não ser view-only (o admin escolhe o dono). Editar: admin, dono ou manager (não view-only). O código de acesso só aparece para quem edita. "Add member" só no admin. Papéis atribuíveis: manager, member, view-only. Leave para quem não é dono (fora do admin). Excluir: só o dono, digitando a confirmação.
@@ -39,7 +40,7 @@
   - **Quem devolve o e-mail:** `GET /api/admin/users`, `GET /api/users/{id}`, a criação e a edição devolvem o `email`, nunca o hash. Ele também aparece no `auth.user` (`/api/me`, `/api/auth/verify`), só para o próprio usuário.
   - **Exclusão (UMI-44):** só o admin, e nunca a si mesmo. Fora do modo Cloud, apaga também as equipes de que a pessoa é dona e todos os sites (os pessoais e os dessas equipes), com os dados. Sites de equipes em que ela é só membro continuam. Cada site é apagado na própria transação (`deleteWebsite`, até 2 minutos); se um falhar, o usuário continua existindo e a exclusão pode ser repetida.
 - **2FA obrigatório:** global (`/admin/security`), por time (no admin do time) ou por usuário. Sem `TWO_FACTOR_ENCRYPTION_KEY`, mostra o erro de configuração e desabilita o switch.
-- Código morto ou duplicado: `SettingsButton`, `ProfileButton`, `AdminWebsitePage`, `TeamWebsitesDataTable`, `WebsiteMenu`, `/settings/websites` (órfã) e `/teams` (repete `/settings/teams`). O redesign não precisa redesenhá-los; a limpeza deles é decidida na etapa final.
+- Código morto ou duplicado: `SettingsButton`, `ProfileButton`, `TeamWebsitesDataTable`, `WebsiteMenu`, `/settings/websites` (órfã) e `/teams` (repete `/settings/teams`). O redesign não precisa redesenhá-los; a limpeza deles é decidida na etapa final.
 
 ## Mudanças aprovadas no redesign (L11, ainda não implementadas)
 

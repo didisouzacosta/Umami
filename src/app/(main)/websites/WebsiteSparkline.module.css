@@ -34,3 +34,23 @@
   border-radius: 999px;
   background-color: var(--zen-interactive-bg);
 }
+
+/* Lista de sites (E3.1.1): o total de visitantes 12 px depois do gráfico, conforme a L7.1. */
+.withTotal {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  min-width: 0;
+}
+
+.withTotal > .sparkline {
+  flex-shrink: 0;
+}
+
+.total {
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
