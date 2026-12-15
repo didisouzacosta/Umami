@@ -235,6 +235,7 @@ const L3_MODAL = { dir: 'l3-sobreposicoes', image: 'l3-2-modal-confirmacao', sca
 const L3_MENU = { dir: 'l3-sobreposicoes', image: 'l3-3-menu-tooltip-gaveta' };
 const L4_FILTERS = { dir: 'l4-componentes-analytics', image: 'l4-2-periodo-filtros' };
 const L4_MAP = { dir: 'l4-componentes-analytics', image: 'l4-3-mapa-metricas-online' };
+const L4_CHARTS = { dir: 'l4-componentes-analytics', image: 'l4-1-paleta-graficos' };
 const L4_FILTERS_PHONE = { ...L4_FILTERS, image: 'l4-2-periodo-filtros-375', scale: 2 };
 
 // Cada bloco da galeria (`data-gallery`) e onde ele fica no quadro do layout, sem a borda tracejada que
@@ -455,6 +456,30 @@ const COMPONENTS = {
     height: 24,
   },
   'mapa-carregando': { ...L4_MAP, x: 849, y: 1637, darkY: 1635, width: 408, height: 170 },
+  rosca: { ...L4_CHARTS, x: 73, y: 1542, width: 382, height: 140 },
+  'barras-horizontais': { ...L4_CHARTS, x: 529, y: 1556, width: 300, height: 144 },
+  minigrafico: { ...L4_CHARTS, x: 1229, y: 1553, width: 88, height: 24 },
+  'minigrafico-em-queda': { ...L4_CHARTS, x: 1242, y: 1601, width: 88, height: 24 },
+  'minigrafico-carregando': { ...L4_CHARTS, x: 1223, y: 1650, width: 88, height: 24 },
+  'trafego-semanal': { ...L4_MAP, x: 73, y: 3431, darkY: 3423, width: 416, height: 128 },
+  // No celular vale a L8.1: os sete dias e a largura toda do cartão.
+  'trafego-semanal-no-celular': {
+    dir: 'l8-painel-do-site',
+    image: 'l8-1-visao-geral-dados-375',
+    scale: 2,
+    x: 33,
+    y: 3610,
+    width: 309,
+    height: 142,
+  },
+  'trafego-semanal-carregando': {
+    ...L4_MAP,
+    x: 513,
+    y: 3431,
+    darkY: 3423,
+    width: 416,
+    height: 128,
+  },
   'grafico-principal': {
     dir: 'l4-componentes-analytics',
     image: 'l4-1-paleta-graficos',
@@ -545,6 +570,7 @@ const FORCED_FIELD_STATES = [
   ['[data-state="hover"] > button[aria-pressed]', 'hover'],
   ['[data-state="hover"][data-list-row] > * > :last-child > *', 'hover'],
   ['[data-list] > * > :last-child > :nth-child(2)', 'hover'],
+  ['[data-gallery="trafego-semanal"] [aria-label^="Terça-feira · 14h"]', 'hover'],
   ['[data-state="hover"] [data-day="2026-12-08"] > button', 'hover'],
   ['[data-state="hover"] [data-slot="tabs-trigger"]', 'hover'],
   ['[data-state="focus"] [data-slot="tabs-trigger"]', 'focus-visible'],

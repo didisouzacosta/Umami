@@ -48,8 +48,7 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
   - a paleta está no `theme.css` (`--ds-chart-1…12`) e em `CHART_COLORS.light` e `.dark` (`src/lib/constants.ts`); quem
     desenha pega a cor com `getChartColor(theme, índice)` (`src/lib/colors.ts`);
   - da 13ª série em diante a cor é `border-strong`, o cinza de "Outros" na rosca;
-  - o tooltip é o `src/components/charts/ChartTooltip.tsx`. O mapa e o tráfego semanal passam a usá-lo nas tarefas deles;
-  - a rosca e as barras horizontais ainda têm a forma antiga: só a paleta mudou.
+  - o tooltip é o `src/components/charts/ChartTooltip.tsx`. O mapa e o tráfego semanal usam o mesmo cartão.
 - **No código (E0.6.2, UMR-154):**
   - a forma das barras, da grade e dos eixos está em `src/components/charts/BarChart.tsx`, e vale para todos os gráficos
     de barras do app;
@@ -60,6 +59,15 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
   - a unidade é o `src/components/input/UnitFilter.tsx`, com as opções de `getUnitConfig`;
   - carregando e vazio mantêm o cabeçalho e entram no lugar das barras (`placeholder`);
   - nova busca (período, filtro ou moeda) mostra o skeleton, e não o gráfico anterior (E0.6.4, UMR-156).
+- **No código (E0.6.3, UMR-155):**
+  - a rosca é o `src/components/charts/PieChart.tsx`, com os itens em `data`. Depois do limite (12, e 8 no UTM) os itens
+    viram uma fatia só, "Outros", em `border-strong`. A soma é do `groupSlices` (`src/lib/slices.ts`);
+  - a lista da rosca esconde a fatia no clique. Onde a tela já tem uma lista com os mesmos itens, a rosca usa
+    `showLegend={false}` e a lista (`ListTable`) ganha o ponto da cor. Nesse caso, o valor de "Outros" fica embaixo da
+    rosca, como na L9.3;
+  - as barras horizontais são o `src/components/charts/DistributionBarChart.tsx`: 16 px de barra e 8 px de vão. A altura
+    vem da quantidade de linhas (`src/lib/horizontal-bars.ts`), e o nome que não cabe ganha reticências;
+  - o minigráfico é o `src/app/(main)/websites/WebsiteSparkline.tsx`, com os pontos de `src/lib/sparkline.ts`.
 
 ## L4.2 · Período e filtros
 
@@ -172,7 +180,13 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
 - **Tráfego semanal:**
   - grade de 24 × 7 com quadrados de 12 px, raio 4 e vão de 4;
   - 6 níveis, de `border` até o accent (componente "Célula semanal");
-  - no celular, a grade ocupa a largura toda do cartão, com os sete dias e vão de 2 (ajuste da L8.1).
+  - no celular, a grade ocupa a largura toda do cartão, com os sete dias e vão de 2 (ajuste da L8.1);
+  - **No código (E0.6.3, UMR-155):**
+    - a grade é a `WeeklyGrid` (`src/components/metrics/WeeklyTraffic.tsx`); o nível, a ordem dos dias e os rótulos são
+      de `src/lib/weekly-traffic.ts`;
+    - quem manda é a largura do cartão, e não a da janela: até 415 px, as colunas ficam fluidas e o vão cai para 2;
+    - a primeira cor é só de quem não teve visita; a partir da primeira, a célula já sobe um nível;
+    - a célula sem visita não abre tooltip, como antes.
 
 ## Para a implementação (E0.6 e telas)
 

@@ -517,6 +517,41 @@
   gap: calc(var(--spacing) * 4);
 }
 
+/* Rosca, barras, minigráfico e tráfego semanal: a L4.1, a L4.3 e, no celular, a L8.1. */
+.donut {
+  width: calc(var(--spacing) * 95.5);
+}
+
+.donutLimits {
+  display: grid;
+  max-width: calc(var(--spacing) * 160);
+  gap: calc(var(--spacing) * 6);
+}
+
+.narrow {
+  width: calc(var(--spacing) * 70);
+}
+
+.bars {
+  width: calc(var(--spacing) * 75);
+}
+
+.weekly {
+  position: relative;
+  width: calc(var(--spacing) * 104);
+}
+
+.weeklyPhone {
+  width: calc(var(--spacing) * 77.25);
+}
+
+.weeklyTooltip {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--spacing) * 8.5);
+  left: calc(var(--spacing) * 70.5);
+}
+
 /* Quadro da L3.3: três colunas de itens, sem o painel em volta. */
 .menuItems {
   display: grid;

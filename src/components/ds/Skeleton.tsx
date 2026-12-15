@@ -89,6 +89,17 @@ export function MapSkeleton() {
   );
 }
 
+/** Grade do tráfego semanal, no tamanho dela em cada largura. */
+export function WeeklySkeleton() {
+  return (
+    <Skeleton>
+      <div className={styles.weeklyRoot}>
+        <Block className={styles.weekly} />
+      </div>
+    </Skeleton>
+  );
+}
+
 export function ListSkeleton({ rows = 10 }: { rows?: number }) {
   return (
     <Skeleton>

@@ -4,7 +4,7 @@ import { PieChart } from '@/components/charts/PieChart';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { useDateRange, useMessages, useTimezone, useUTMMetricsQuery } from '@/components/hooks';
 import { ListTable } from '@/components/metrics/ListTable';
-import { getChartColor } from '@/lib/colors';
+import { getSliceColor, MAX_UTM_SLICES } from '@/lib/slices';
 
 const STACKED_LAYOUT_WIDTH = 900;
 
@@ -37,16 +37,12 @@ export function BoardUTM({
   const total = items.reduce((sum, { views }) => {
     return +sum + +views;
   }, 0);
-  const chartData = {
-    labels: items.map(({ utm }) => utm),
-    datasets: [
-      {
-        data: items.map(({ views }) => views),
-        backgroundColor: items.map((_, index) => getChartColor(theme, index)),
-        borderWidth: 0,
-      },
-    ],
-  };
+  const rows = items.map(({ utm, views }, index) => ({
+    label: utm,
+    count: views,
+    percent: total ? (views / total) * 100 : 0,
+    color: getSliceColor(theme, index, MAX_UTM_SLICES),
+  }));
 
   useEffect(() => {
     const updateLayout = () => {
@@ -90,19 +86,13 @@ export function BoardUTM({
             <Heading>
               <Text transform="capitalize">{param.replace(/^utm_/, '')}</Text>
             </Heading>
-            <ListTable
-              metric={t(labels.views)}
-              data={items.map(({ utm, views }) => ({
-                label: utm,
-                count: views,
-                percent: total ? (views / total) * 100 : 0,
-              }))}
-            />
+            <ListTable metric={t(labels.views)} data={rows} />
           </Column>
           <Column style={{ minWidth: 0, overflow: 'hidden' }}>
             <PieChart
-              type="doughnut"
-              chartData={chartData}
+              data={rows}
+              limit={MAX_UTM_SLICES}
+              showLegend={false}
               height={isStacked ? '240px' : '300px'}
             />
           </Column>
