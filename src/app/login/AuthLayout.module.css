@@ -1,0 +1,168 @@
+/*
+ * Moldura de autenticação (E2.1.2), conforme a L6 (design/l6-autenticacao/ e o README). Do celular para
+ * cima: marca e cartão centralizados (16 px de margem, recuo 24); no tablet o cartão tem 400 px e recuo
+ * 32; a partir de 1024 px a tela se divide, com o painel animado à esquerda e o formulário de 360 px,
+ * sem cartão, à direita.
+ */
+.page {
+  display: flex;
+  min-height: 100dvh;
+  padding: calc(var(--spacing) * 4);
+  background-color: var(--ds-canvas);
+}
+
+/* Margem automática, e não `justify-content: center`: quando não cabe, a tela rola sem cortar o topo. */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+  margin: auto;
+  width: 100%;
+}
+
+.panel {
+  display: none;
+}
+
+/* A marca não passa por tradução: o logo de 24 × 22 e "umami". */
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-l);
+  line-height: var(--ds-text-heading-l--line-height);
+  font-weight: var(--ds-text-heading-l--font-weight);
+  letter-spacing: var(--ds-text-heading-l--letter-spacing);
+}
+
+.logo {
+  width: calc(var(--spacing) * 6);
+  height: auto;
+}
+
+/* Sem `overflow`: o anel de foco dos campos aparece inteiro. A borda fica dentro do recuo, como no quadro. */
+.card {
+  padding: calc(var(--spacing) * 6 - 1px);
+  background-color: var(--zen-surface);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-auth-card);
+  corner-shape: var(--ds-corner-shape);
+}
+
+/* Conteúdo do cartão: blocos com 24 px entre eles. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+}
+
+/* Cabeçalho: ícone opcional, título e descrição opcional. */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  text-align: center;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: calc(var(--spacing) * 2);
+  width: calc(var(--spacing) * 10);
+  height: calc(var(--spacing) * 10);
+  border-radius: 50%;
+  background-color: var(--ds-accent-subtle);
+  color: var(--ds-accent-text);
+}
+
+.icon svg {
+  width: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 5);
+}
+
+.title {
+  margin: 0;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-l);
+  line-height: var(--ds-text-heading-l--line-height);
+  font-weight: var(--ds-text-heading-l--font-weight);
+  letter-spacing: var(--ds-text-heading-l--letter-spacing);
+}
+
+/* O título só recebe o foco por código, para o leitor de tela anunciar a tela nova. */
+.title:focus {
+  outline: none;
+}
+
+.description {
+  margin: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body--line-height);
+  text-wrap: balance;
+}
+
+/* Nota abaixo do cabeçalho, como a validade do link. */
+.note {
+  margin: 0;
+  text-align: center;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+  text-wrap: balance;
+}
+
+/* Botões empilhados, com 8 px entre eles. */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+
+@media (max-width: 767px) {
+  .card :global([data-slot="input-group"]),
+  .card :global(button) {
+    height: calc(var(--spacing) * 11);
+  }
+}
+
+@media (min-width: 768px) {
+  .main {
+    max-width: calc(var(--spacing) * 100);
+  }
+
+  .card {
+    padding: calc(var(--spacing) * 8 - 1px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .page {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--spacing) * 4);
+    background-color: var(--zen-surface);
+  }
+
+  .panel {
+    display: flex;
+  }
+
+  .main {
+    max-width: calc(var(--spacing) * 90);
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .card {
+    padding: 0;
+    border: none;
+    background-color: transparent;
+  }
+}
