@@ -10,7 +10,8 @@
 //     (E3.1.3), contra a L7.1, e a moldura das configurações do site (E3.2.1), os cartões "Dados do
 //     site" e "Código de rastreamento" (E3.2.2), o cartão "Mapas de calor" (E3.3.1), o cartão "Zona
 //     de perigo" (E3.5.1) e o cartão "Compartilhar" com a linha de link (E3.4.1), contra a L7.2 e a
-//     L7.3, e os diálogos de transferir, redefinir e excluir (E3.5.2), contra a L7.3,
+//     L7.3, os diálogos de transferir, redefinir e excluir (E3.5.2) e os do link, formulário e
+//     exclusão (E3.4.2), contra a L7.3,
 //     em design/l7-sites/ (escala 2);
 //   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
 //     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
@@ -369,8 +370,10 @@ function sitesApi({ websites = SITES, role = 'admin', replayConfig, shares = [],
       const { values, total, ...website } = site;
       return { ...website, userId: LOGIN.id, teamId: null, replayConfig: replayConfig ?? null };
     }
-    // Links de compartilhamento do site (E3.4.1).
+    // Links de compartilhamento do site (E3.4.1) e o link aberto na edição (E3.4.2).
     if (websites?.some(({ id }) => path === `/api/websites/${id}/shares`)) return paged(shares);
+    const share = shares.find(({ id }) => path === `/api/share/id/${id}`);
+    if (share) return share;
     // As equipes da pessoa (E3.5.2): com uma em que ela é proprietária, o Transferir libera.
     if (path === `/api/users/${LOGIN.id}/teams`) return paged(teams);
     if (path === '/api/websites/charts') {
@@ -618,6 +621,8 @@ const SHARES = [
     id: '00000000-0000-4000-8000-000000000201',
     name: 'Relatório do cliente',
     slug: 'cliente-exemplo',
+    // As seções marcadas no quadro de editar (E3.4.2).
+    parameters: { overview: true, events: true, goals: true, utm: true, revenue: true },
   },
   { id: '00000000-0000-4000-8000-000000000202', name: 'Painel da equipe', slug: 'equipe-exemplo' },
 ];
@@ -802,6 +807,73 @@ SITES_SCREENS.excluir = dangerDialogScreen('l7-3-excluir', 'confirmacao', async 
   await page.locator('[data-test="button-delete"]').click();
   await page.getByRole('dialog').getByRole('textbox').fill('DELETE');
 });
+
+// E3.4.2: o formulário do link (novo e editar) e a exclusão, abertos pelo cartão "Compartilhar".
+// Compara só o diálogo, como na E3.5.2: no quadro, a caixa dele com a borda (`SHARE_DIALOG_BOARD`, em
+// px de tela). Em 768 e 1440 as caixas se alinham pelo centro; em 375 o formulário ocupa a tela toda,
+// e a exclusão vira painel inferior, alinhada por baixo.
+const SHARE_DIALOG_BOARD = {
+  novo: {
+    375: { x: 0, y: 0, width: 375, height: 812 },
+    768: { x: 84, y: 217, width: 600, height: 590 },
+    1440: { x: 420, y: 155, width: 600, height: 590 },
+  },
+  editar: {
+    375: { x: 0, y: 0, width: 375, height: 812 },
+    768: { x: 84, y: 178, width: 600, height: 668 },
+    1440: { x: 420, y: 116, width: 600, height: 668 },
+  },
+  excluir: {
+    375: { x: 0, y: 566, width: 375, height: 246 },
+    768: { x: 184, y: 395, width: 400, height: 234 },
+    1440: { x: 520, y: 333, width: 400, height: 234 },
+  },
+};
+
+const shareDialogScreen = (board, open, ready) => ({
+  image: `l7-3-compartilhar-${board}`,
+  path: `/settings/websites/${SITES[0].id}`,
+  sites: { shares: SHARES },
+  act: async page => {
+    await page.locator(SHARE_ROW).first().waitFor();
+    await open(page);
+  },
+  ready: async page => {
+    await page.getByRole('dialog').waitFor();
+    await ready?.(page);
+  },
+  blur: true,
+  crop: async page => {
+    const box = await page.locator('[data-slot="modal-panel"]').boundingBox();
+    const { width, height } = page.viewportSize();
+    const frame = SHARE_DIALOG_BOARD[board][width];
+    const y =
+      width < 768 ? height - frame.height : Math.round(box.y + box.height / 2 - frame.height / 2);
+    return {
+      actual: { x: Math.round(box.x), y, width: frame.width, height: frame.height },
+      expected: frame,
+    };
+  },
+});
+
+SITES_SCREENS['compartilhar-novo'] = shareDialogScreen('novo', page =>
+  page.locator(SHARE_CARD).getByRole('button', { name: 'Adicionar' }).click(),
+);
+SITES_SCREENS['compartilhar-editar'] = shareDialogScreen(
+  'editar',
+  page => page.locator(SHARE_ROW).first().getByRole('button', { name: 'Editar' }).click(),
+  async page => {
+    const dialog = page.getByRole('dialog');
+    await dialog.locator('input[value="Relatório do cliente"]').waitFor();
+    // O link mostra o `next dev`; o quadro, o endereço de exemplo.
+    await dialog.locator('textarea[readonly]').evaluate(input => {
+      input.value = input.value.replace(window.location.origin, 'https://analytics.exemplo.com.br');
+    });
+  },
+);
+SITES_SCREENS['compartilhar-excluir'] = shareDialogScreen('excluir', page =>
+  page.locator(SHARE_ROW).first().getByRole('button', { name: 'Excluir' }).click(),
+);
 
 async function fillWebsite(page, domain) {
   await page.getByText('Loja Exemplo').first().waitFor();

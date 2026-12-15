@@ -35,6 +35,7 @@ export function WebsiteShareForm({ websiteId }: WebsiteShareFormProps) {
             title={t(labels.share)}
             variant="outline"
             size="M"
+            fillPhone
           >
             {({ close }) => <ShareEditForm websiteId={websiteId} onClose={close} />}
           </DialogButton>
