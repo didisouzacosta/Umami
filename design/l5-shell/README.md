@@ -84,12 +84,14 @@ pelo dono são os grupos recolhíveis da navegação do site, com o estado guard
   - No celular, Editar fica na linha do nome e o seletor de período ocupa a largura toda na linha de baixo.
 - **Erro numa página:** dentro do shell, centralizado, com:
   - o ícone de alerta em `error`;
-  - "Ocorreu um erro." e o código do erro, quando existir;
+  - "Ocorreu um erro.";
+  - a orientação padrão, igual em todos os erros: "Não foi possível carregar agora. Tente de novo; se continuar, fale
+    com o administrador.";
+  - o código do erro, quando existir;
   - o botão "Tentar de novo".
 - **404:** tela inteira, fora do shell, com a marca, "Página não encontrada." e "Ir para o início".
-- **ErrorBoundary:**
-  - o mesmo padrão, com a mensagem do erro;
-  - "Detalhes técnicos" recolhido por padrão, que abre a pilha numa caixa mono.
+- **ErrorBoundary e erro do conteúdo (PageBody):** o mesmo padrão, com a orientação padrão e "Tentar de novo", sem
+  código. Nenhum erro mostra mensagem do servidor nem pilha (decisão do dono, 2026-12-15, UMR-184).
 - **Aviso de nova versão:** o Alerta Info da L3.1, com 600 px de largura, no topo, com a sombra de sobreposição e os
   botões "Ver mais" e "Fechar".
 - **2FA obrigatório:** modal M sem o X e sem Cancelar, com o conteúdo centralizado na ordem do processo:
