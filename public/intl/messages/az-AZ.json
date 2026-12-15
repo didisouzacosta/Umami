@@ -468,7 +468,11 @@
     "try-again": "Yenidən cəhd et",
     "loading": "Yüklənir",
     "vs-previous-period": "əvvəlki dövrlə müqayisədə",
-    "vs-previous-year": "əvvəlki illə müqayisədə"
+    "vs-previous-year": "əvvəlki illə müqayisədə",
+    "light": "Açıq",
+    "dark": "Tünd",
+    "system": "Sistem",
+    "manage-teams": "Komandaları idarə et"
   },
   "message": {
     "action-confirmation": "Təsdiqləmək üçün aşağıdakı xanaya {confirmation} yazın.",

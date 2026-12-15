@@ -468,7 +468,11 @@
     "try-again": "আবার চেষ্টা করুন",
     "loading": "লোড হচ্ছে",
     "vs-previous-period": "আগের সময়কালের তুলনায়",
-    "vs-previous-year": "গত বছরের তুলনায়"
+    "vs-previous-year": "গত বছরের তুলনায়",
+    "light": "লাইট",
+    "dark": "ডার্ক",
+    "system": "সিস্টেম",
+    "manage-teams": "টিম পরিচালনা করুন"
   },
   "message": {
     "action-confirmation": "নিশ্চিত করতে নিচের বক্সে {confirmation} টাইপ করুন।",

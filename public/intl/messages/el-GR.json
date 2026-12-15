@@ -468,7 +468,11 @@
     "try-again": "Δοκιμάστε ξανά",
     "loading": "Φόρτωση",
     "vs-previous-period": "έναντι προηγούμενης περιόδου",
-    "vs-previous-year": "έναντι προηγούμενου έτους"
+    "vs-previous-year": "έναντι προηγούμενου έτους",
+    "light": "Φωτεινό",
+    "dark": "Σκοτεινό",
+    "system": "Σύστημα",
+    "manage-teams": "Διαχείριση ομάδων"
   },
   "message": {
     "action-confirmation": "Πληκτρολογήστε {confirmation} στο παρακάτω πεδίο για επιβεβαίωση.",

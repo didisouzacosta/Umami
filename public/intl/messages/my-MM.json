@@ -468,7 +468,11 @@
     "try-again": "ထပ်ကြိုးစားပါ",
     "loading": "ဖွင့်နေသည်",
     "vs-previous-period": "ယခင်ကာလနှင့် နှိုင်းယှဉ်လျှင်",
-    "vs-previous-year": "ယခင်နှစ်နှင့် နှိုင်းယှဉ်လျှင်"
+    "vs-previous-year": "ယခင်နှစ်နှင့် နှိုင်းယှဉ်လျှင်",
+    "light": "အလင်း",
+    "dark": "အမှောင်",
+    "system": "စနစ်",
+    "manage-teams": "အသင်းများကို စီမံမည်"
   },
   "message": {
     "action-confirmation": "အတည်ပြုရန် အောက်ပါအကွက်တွင် {confirmation} ကို ရိုက်ထည့်ပါ။",

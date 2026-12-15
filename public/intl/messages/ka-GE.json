@@ -468,7 +468,11 @@
     "try-again": "სცადეთ თავიდან",
     "loading": "იტვირთება",
     "vs-previous-period": "წინა პერიოდთან შედარებით",
-    "vs-previous-year": "წინა წელთან შედარებით"
+    "vs-previous-year": "წინა წელთან შედარებით",
+    "light": "ღია",
+    "dark": "მუქი",
+    "system": "სისტემური",
+    "manage-teams": "გუნდების მართვა"
   },
   "message": {
     "action-confirmation": "დასადასტურებლად ქვემოთ მოცემულ ველში ჩაწერეთ {confirmation}.",

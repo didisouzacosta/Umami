@@ -468,7 +468,11 @@
     "try-again": "Thử lại",
     "loading": "Đang tải",
     "vs-previous-period": "so với kỳ trước",
-    "vs-previous-year": "so với năm trước"
+    "vs-previous-year": "so với năm trước",
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Hệ thống",
+    "manage-teams": "Quản lý nhóm"
   },
   "message": {
     "action-confirmation": "Nhập {confirmation} vào ô bên dưới để xác nhận.",

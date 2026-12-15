@@ -468,7 +468,11 @@
     "try-again": "Prøv igen",
     "loading": "Indlæser",
     "vs-previous-period": "ift. forrige periode",
-    "vs-previous-year": "ift. forrige år"
+    "vs-previous-year": "ift. forrige år",
+    "light": "Lys",
+    "dark": "Mørk",
+    "system": "System",
+    "manage-teams": "Administrer hold"
   },
   "message": {
     "action-confirmation": "Skriv {confirmation} i feltet herunder for at bekræfte.",
