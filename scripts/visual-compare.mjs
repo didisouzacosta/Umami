@@ -271,6 +271,8 @@ const L3_MENU = { dir: 'l3-sobreposicoes', image: 'l3-3-menu-tooltip-gaveta' };
 const L4_FILTERS = { dir: 'l4-componentes-analytics', image: 'l4-2-periodo-filtros' };
 const L4_MAP = { dir: 'l4-componentes-analytics', image: 'l4-3-mapa-metricas-online' };
 const L4_CHARTS = { dir: 'l4-componentes-analytics', image: 'l4-1-paleta-graficos' };
+const L5_PARTS = { dir: 'l5-shell', image: 'l5-2-componentes' };
+const L5_MENUS = { dir: 'l5-shell', image: 'l5-2-barra-e-menus' };
 const L4_FILTERS_PHONE = { ...L4_FILTERS, image: 'l4-2-periodo-filtros-375', scale: 2 };
 
 // Cada bloco da galeria (`data-gallery`) e onde ele fica no quadro do layout, sem a borda tracejada que
@@ -421,6 +423,8 @@ const COMPONENTS = {
   'tooltip-e-popover': { ...L3_MENU, x: 73, y: 706, width: 888, height: 188 },
   gaveta: { ...L3_MENU, x: 73, y: 1046, width: 375, height: 560 },
   'icones-de-menu': { ...L3_MENU, x: 73, y: 1734, width: 304, height: 16 },
+  'cartao-do-usuario': { ...L5_PARTS, x: 685, y: 191, width: 208, height: 210 },
+  'menu-do-usuario': { ...L5_MENUS, x: 729, y: 865, width: 424, height: 304 },
   'paleta-dos-graficos': {
     dir: 'l4-componentes-analytics',
     image: 'l4-1-paleta-graficos',

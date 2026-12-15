@@ -131,3 +131,15 @@ pelo dono são os grupos recolhíveis da navegação do site, com o estado guard
   `MobileNav`.
 - **Tokens:** `--ds-layout-content`, `--ds-layout-form`, `--ds-layout-sidebar`, `--ds-layout-sidebar-collapsed`,
   `--ds-layout-drawer`, `--ds-layout-topbar` e `--ds-text-heading-xl`.
+
+## No código (E1.2, UMR-9)
+
+- **E1.2.1 · Textos:** `label.light`, `label.dark`, `label.system` e `label.manage-teams` nos 54 idiomas. Em pt-BR,
+  "Gerenciar equipes", para combinar com o "Equipes" do mesmo menu. O `ThemeModeSelector` passou pelo i18n.
+- **E1.2.2 · Cartão e menu do usuário:**
+  - **Cartão:** `UserButton` com `shell/UserCard` (avatar de iniciais, nome em heading-s, função em caption e ⇅). Ele
+    tem 54 de altura, recuo 8, raio de cartão, e fica com o fundo subtle no hover e aberto. Recolhido, só o avatar,
+    num quadrado de 40.
+  - **Menu:** tem a largura do cartão e abre para cima.
+  - **Itens:** vêm de `shell/userMenu.ts`. "Sair" fica sem a cor de perigo e "Administrador" segue `label.admin`.
+  - **Galeria:** `cartao-do-usuario` e `menu-do-usuario`, comparados com a L5.2.
