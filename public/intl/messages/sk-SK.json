@@ -487,6 +487,7 @@
     "delete-website-warning": "Všetky príbuzné data budu tiež zmazané.",
     "error": "Niečo sa pokazilo.",
     "empty-dashboard": "Váš dashboard je prázdny. Kliknite na Návrh a pridajte prvý komponent.",
+    "error-code": "Kód {code}",
     "event-log": "<b>{event}</b> na <a>{url}</a>",
     "forbidden": "Zakázané",
     "go-to-settings": "Ísť do nastavení",

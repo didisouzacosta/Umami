@@ -487,6 +487,7 @@
     "delete-website-warning": "Tất cả dữ liệu liên quan cũng sẽ bị xóa.",
     "error": "Đã xảy ra lỗi.",
     "empty-dashboard": "Bảng điều khiển của bạn đang trống. Nhấp Thiết kế để thêm thành phần đầu tiên.",
+    "error-code": "Mã {code}",
     "event-log": "<b>{event}</b> trên <a>{url}</a>",
     "forbidden": "Bị cấm",
     "go-to-settings": "Chuyển đến cài đặt",

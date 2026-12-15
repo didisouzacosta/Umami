@@ -487,6 +487,7 @@
     "delete-website-warning": "Alle tilknyttede data slettes også.",
     "error": "Noget gik galt.",
     "empty-dashboard": "Dit dashboard er tomt. Klik på Design for at tilføje din første komponent.",
+    "error-code": "Kode {code}",
     "event-log": "<b>{event}</b> på <a>{url}</a>",
     "forbidden": "Forbudt",
     "go-to-settings": "Gå til betjeningspanel",
