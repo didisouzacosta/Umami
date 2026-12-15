@@ -118,3 +118,15 @@ como mensagens novas.
   Transferir em `outline`, Redefinir e Excluir em `danger`. Comparação recortada (tela `zona-de-perigo`) com os 4 px
   do título compensados: 375 99,05/99,06, 768 99,23/99,24, 1440 99,28/99,28 (sem compensar, 92,23% a 97,05%).
   Ficou de fora: o quadro diz "dono … de um time", e o app diz "proprietário … de uma equipe".
+- **E3.4.1 · Cartão "Compartilhar" e linha de link (UMR-197, PR 145):** o vazio e o cartão contra
+  `l7-2-configuracoes-desligado-*` (99,30% a 99,43%); a lista com o modal de excluir contra
+  `l7-3-compartilhar-excluir-{768,1440}-*`, recortando o cartão (98,02% a 98,56%); o "Cartão de compartilhamento" e a
+  "Linha de compartilhamento" contra `l7-2-componentes-*` (96,61% a 96,83%). Os 4 px do título do `Panel` foram
+  compensados no vazio de 768 e 1440 e na lista (sem compensar, o vazio dá 97,6% a 98,6%). Ficou de fora: a lixeira do
+  lucide tem linhas internas que o quadro não desenha.
+- **E3.5.2 · Diálogos de transferir, redefinir e excluir (UMR-198, PR 144):** os textos do quadro nos três diálogos,
+  com "equipe" no lugar de "time"; a moldura da E0.5 não mudou. A mensagem do Transferir fica em `fg-muted` e o select
+  tem o rótulo "Equipe". As telas `transferir`, `redefinir` e `excluir` recortam só o diálogo
+  (`[data-slot="modal-panel"]`), alinhado pelo centro em 768 e 1440 e por baixo em 375. Transferir 95,92/95,89 (375),
+  98,35/98,39 (768), 98,35/98,38 (1440); Redefinir 96,55/96,52, 99,23/99,84, 99,81/99,25; Excluir 96,49/96,50,
+  99,69/99,71, 99,69/99,72. Ficou de fora: o rótulo do zen em seminegrito 13 (o quadro usa regular 14).
