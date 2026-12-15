@@ -1,40 +1,48 @@
-import { Button, Icon, Row } from '@umami/react-zen';
-import type { ReactNode } from 'react';
+import { ToggleGroup, ToggleGroupItem } from '@umami/react-zen';
 import { useMessages } from '@/components/hooks';
-import { Monitor, Moon, Sun } from '@/components/icons';
+import { getThemeModes, type ThemeMode } from '@/lib/share-form';
+import styles from './ThemeModeSelector.module.css';
 
-export type ThemeMode = 'light' | 'dark' | 'system';
+export type { ThemeMode };
 
+/** O segmentado do ds, com texto: Sistema (com `includeSystem`), Claro e Escuro. */
 export function ThemeModeSelector({
+  id,
   value,
   onChange,
   includeSystem = false,
 }: {
+  /** Vem do `FormField`, para o rótulo apontar para o segmentado. */
+  id?: string;
   value?: ThemeMode;
   onChange: (value: ThemeMode) => void;
   includeSystem?: boolean;
 }) {
   const { t, labels } = useMessages();
-  const options: { id: ThemeMode; icon: ReactNode; label: string }[] = [
-    { id: 'light', icon: <Sun />, label: t(labels.light) },
-    ...(includeSystem
-      ? [{ id: 'system' as const, icon: <Monitor />, label: t(labels.system) }]
-      : []),
-    { id: 'dark', icon: <Moon />, label: t(labels.dark) },
-  ];
+  const names: Record<ThemeMode, string> = {
+    system: labels.system,
+    light: labels.light,
+    dark: labels.dark,
+  };
 
   return (
-    <Row gap>
-      {options.map(({ id, icon, label }) => (
-        <Button
-          key={id}
-          variant={value === id ? 'primary' : undefined}
-          onPress={() => onChange(id)}
-          aria-label={label}
-        >
-          <Icon>{icon}</Icon>
-        </Button>
+    <ToggleGroup
+      id={id}
+      className={styles.selector}
+      aria-label={t(labels.theme)}
+      value={value ? [value] : []}
+      onChange={([next]) => {
+        // Clicar no que já está escolhido devolve uma lista vazia.
+        if (next) {
+          onChange(next as ThemeMode);
+        }
+      }}
+    >
+      {getThemeModes(includeSystem).map(id => (
+        <ToggleGroupItem key={id} id={id} className={styles.option}>
+          {t(names[id])}
+        </ToggleGroupItem>
       ))}
-    </Row>
+    </ToggleGroup>
   );
 }
