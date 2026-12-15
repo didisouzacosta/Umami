@@ -379,6 +379,9 @@ export const labels: Record<string, string> = {
   firstClick: 'label.first-click',
   lastClick: 'label.last-click',
   online: 'label.online',
+  onlineNow: 'label.online-now',
+  allCountries: 'label.all-countries',
+  viewSession: 'label.view-session',
   preferences: 'label.preferences',
   location: 'label.location',
   chart: 'label.chart',
@@ -556,6 +559,11 @@ export const messages: Record<string, string> = {
   replayMinDurationDescription: 'message.replay-min-duration-description',
   apiKeyCreated: 'message.api-key-created',
   noApiKeys: 'message.no-api-keys',
+  noOneOnline: 'message.no-one-online',
+  onlineSummary: 'message.online-summary',
+  timeAgo: 'message.time-ago',
+  range: 'message.range',
+  orMore: 'message.or-more',
 };
 
 // Telas do Magic Link (UMI-4.5). O namespace `magicLink` também guarda os textos do e-mail.

@@ -345,6 +345,9 @@ export interface RealtimeActivity {
   os: string;
   device: string;
   country: string;
+  /** Só para quem tem acesso próprio ao site: a rota tira em link de compartilhamento. */
+  region?: string;
+  city?: string;
   urlPath: string;
   referrerDomain: string;
   hostname: string;
