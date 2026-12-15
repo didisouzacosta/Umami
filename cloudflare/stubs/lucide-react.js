@@ -112,7 +112,6 @@ export {
   SquarePen,
   SquareSlash,
   Sun,
-  SunMoon,
   Table,
   Tablet,
   Tag,
