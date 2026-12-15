@@ -13,6 +13,7 @@ import { useEffect, useState } from 'react';
 import { ModalForm } from '@/components/ds/ModalForm';
 import { useApi, useConfig, useMessages, useModified } from '@/components/hooks';
 import { ThemeModeSelector } from '@/components/input/ThemeModeSelector';
+import { getShareUrl } from '@/lib/share-url';
 import { SHARE_NAV_ITEMS } from './constants';
 
 export function ShareEditForm({
@@ -37,9 +38,13 @@ export function ShareEditForm({
 
   const isEditing = !!shareId;
 
-  const getUrl = (slug: string) => {
-    return `${cloudMode ? process.env.cloudUrl : window?.location.origin}${process.env.basePath || ''}/share/${slug}`;
-  };
+  const getUrl = (slug: string) =>
+    getShareUrl(slug, {
+      cloudMode,
+      cloudUrl: process.env.cloudUrl,
+      origin: window?.location.origin,
+      basePath: process.env.basePath,
+    });
 
   useEffect(() => {
     if (!shareId) return;

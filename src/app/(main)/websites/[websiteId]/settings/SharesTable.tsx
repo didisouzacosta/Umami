@@ -1,5 +1,5 @@
 import { Button, Icon, Row } from '@umami/react-zen';
-import { Edit, Trash } from 'lucide-react';
+import { Pencil, Trash } from 'lucide-react';
 import { useState } from 'react';
 import { Confirmation, ConfirmationForm } from '@/components/ds/Confirmation';
 import { Modal } from '@/components/ds/Modal';
@@ -20,7 +20,7 @@ export function SharesTable({ data = [] }: { data?: any[] }) {
           <Row>
             <Button variant="quiet" aria-label={t(labels.edit)} onPress={() => setEditShareId(id)}>
               <Icon>
-                <Edit />
+                <Pencil />
               </Icon>
             </Button>
             <Button
