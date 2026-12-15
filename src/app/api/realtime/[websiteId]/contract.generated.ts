@@ -281,13 +281,6 @@ const operation1 = defineOperation({
             schema: {
               type: 'object',
               properties: {
-                countries: {
-                  type: 'object',
-                  properties: {},
-                  additionalProperties: {
-                    type: 'number',
-                  },
-                },
                 events: {
                   type: 'array',
                   items: {
@@ -342,6 +335,14 @@ const operation1 = defineOperation({
                         type: 'string',
                         description: 'Country code of the visitor.',
                       },
+                      region: {
+                        type: 'string',
+                        description: 'Region or subdivision of the visitor.',
+                      },
+                      city: {
+                        type: 'string',
+                        description: 'City of the visitor.',
+                      },
                       urlPath: {
                         type: 'string',
                         description: 'Path portion of the page URL.',
@@ -368,6 +369,13 @@ const operation1 = defineOperation({
                       'referrerDomain',
                       'hostname',
                     ],
+                  },
+                },
+                countries: {
+                  type: 'object',
+                  properties: {},
+                  additionalProperties: {
+                    type: 'number',
                   },
                 },
                 referrers: {
@@ -453,8 +461,8 @@ const operation1 = defineOperation({
                 },
               },
               required: [
-                'countries',
                 'events',
+                'countries',
                 'referrers',
                 'timestamp',
                 'series',

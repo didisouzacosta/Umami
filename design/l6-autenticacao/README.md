@@ -64,6 +64,14 @@ sem movimento. O desenho que vale continua sendo o do FigCraft.
 - **Leitor de tela:** o desenho é decorativo (`aria-hidden`).
 - **Sem botão de pausa:** a WCAG 2.2.2 pede um controle para movimento contínuo. O dono aprovou sem ele, por ser um
   painel de uso interno; a preferência do sistema continua valendo.
+- **No código (E2.1.1, UMR-115):** `AuthPanel`, em `src/components/ds/AuthPanel.tsx`, com os números das ondas e das
+  bolinhas em `src/lib/auth-panel.ts` (o componente e os testes usam os mesmos). Raio no token novo
+  `--ds-radius-panel` (24 px). O contêiner do `cqw` é o desenho, que ocupa o painel todo, e não o painel, cujo recuo de
+  40 px o `cqw` descontaria. A frase são duas chaves do i18n (`message.auth-panel-understand` e
+  `message.auth-panel-respect`), uma por linha. O painel ocupa a altura do pai; mostrar só a partir de 1024 px e
+  ligá-lo no login, no link mágico e no 2FA fica para a moldura da E2.1. Na galeria:
+  `painel-de-autenticacao` (contra este quadro), `painel-de-autenticacao-na-tela` (contra o login de 1440) e o de
+  1024, sem quadro.
 
 ## Textos (para a implementação, pelo i18n)
 

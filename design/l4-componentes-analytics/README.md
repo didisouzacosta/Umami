@@ -180,6 +180,18 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
     - aberto, mostra a linha do tempo dos eventos (componente "Evento na linha do tempo": Visualização e Evento) e o
       botão "Ver sessão", que abre o modal de sessão que já existe.
   - **Página de tempo real:** o mapa já abre nesse modo.
+  - **No código (E0.6.10, UMR-162):**
+    - quem está online (evento nos últimos 5 minutos), o agrupamento por país e por cidade, o tamanho do marcador e o
+      "há 12 s" são funções de `src/lib/online.ts`. O `RealtimeLog` usa a mesma regra (`getActiveSessions`);
+    - o mapa é o `OnlineMap` (`src/components/metrics/WorldMap.tsx`): o `DotMap` neutro, com os marcadores em HTML por
+      cima (`overlay`), no tamanho de tela. Cada marcador é um botão; o tooltip abre a 22 px do centro e, perto da borda
+      direita, do outro lado. No mapa de até 480 px ele desce 12 px, como no quadro de 375;
+    - o painel é o `OnlinePanel` (`src/components/metrics/OnlinePanel.tsx`), com a `OnlineVisitorRow` e a `Timeline`.
+      A hora some quando o painel tem até 400 px (`@container`), e não pela janela;
+    - a rota `/api/realtime/[websiteId]` só devolve `city` e `region` para quem tem acesso próprio ao site; em link de
+      site ou de quadro, os dois campos saem;
+    - o aparelho segue a tradução que já existe: "Computador", e não o "Desktop" do quadro;
+    - ligar nas telas é da E4.3 (UMR-22) e da E4.4 (UMR-23).
 - **Tráfego semanal:**
   - grade de 24 × 7 com quadrados de 12 px, raio 4 e vão de 4;
   - 6 níveis, de `border` até o accent (componente "Célula semanal");

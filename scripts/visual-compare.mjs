@@ -3,8 +3,8 @@
 // largura × tema precisa de 95% ou mais de pixels iguais. Suítes:
 //   - magic-link: login e Magic Link (UMI-4.5), em design/umi-4-magic-link/;
 //   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/;
-//   - componentes: a galeria (/galeria) contra os quadros da L1 à L4, em design/. Mostra
-//     também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
+//   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
+//     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
 //   pnpm dev                                    # em outro terminal
 //   node scripts/visual-compare.mjs [--url http://localhost:3000] [--suite usuarios] [--only users]
@@ -456,6 +456,37 @@ const COMPONENTS = {
     height: 24,
   },
   'mapa-carregando': { ...L4_MAP, x: 849, y: 1637, darkY: 1635, width: 408, height: 170 },
+  // Online agora (E0.6.10): o mapa neutro com o tooltip do Brasil, o painel, os marcadores e as linhas.
+  'mapa-online': { ...L4_MAP, x: 73, y: 2151, darkY: 2149, width: 728, height: 413 },
+  'painel-online': { ...L4_MAP, x: 849, y: 2151, darkY: 2149, width: 520, height: 664 },
+  'marcador-online': { ...L4_MAP, x: 86, y: 2889, darkX: 85, darkY: 2887, width: 140, height: 28 },
+  'linha-de-visitante-online': {
+    ...L4_MAP,
+    x: 795,
+    y: 2890,
+    darkX: 794,
+    darkY: 2887,
+    width: 488,
+    height: 178,
+  },
+  'mapa-online-no-celular': {
+    ...L4_MAP,
+    image: 'l4-3-mapa-metricas-online-375',
+    scale: 2,
+    x: 1075,
+    y: 168,
+    width: 311,
+    height: 202,
+  },
+  'painel-online-no-celular': {
+    ...L4_MAP,
+    image: 'l4-3-mapa-metricas-online-375',
+    scale: 2,
+    x: 1058,
+    y: 404,
+    width: 341,
+    height: 681,
+  },
   rosca: { ...L4_CHARTS, x: 73, y: 1542, width: 382, height: 140 },
   'barras-horizontais': { ...L4_CHARTS, x: 529, y: 1556, width: 300, height: 144 },
   minigrafico: { ...L4_CHARTS, x: 1229, y: 1553, width: 88, height: 24 },
@@ -524,6 +555,25 @@ const COMPONENTS = {
     width: 375,
     height: 812,
     isPhone: true,
+  },
+  // Painel de autenticação (L6): o quadro do componente e o painel no login de 1440.
+  'painel-de-autenticacao': {
+    dir: 'l6-autenticacao',
+    image: 'l6-painel',
+    scale: 2,
+    x: 0,
+    y: 0,
+    width: 792,
+    height: 964,
+  },
+  'painel-de-autenticacao-na-tela': {
+    dir: 'l6-autenticacao',
+    image: 'l6-1-login-1440',
+    scale: 2,
+    x: 0,
+    y: 0,
+    width: 728,
+    height: 900,
   },
 };
 // Largura da janela dos blocos com `isPhone`, para valer a forma do celular.
