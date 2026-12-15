@@ -130,3 +130,10 @@ como mensagens novas.
   (`[data-slot="modal-panel"]`), alinhado pelo centro em 768 e 1440 e por baixo em 375. Transferir 95,92/95,89 (375),
   98,35/98,39 (768), 98,35/98,38 (1440); Redefinir 96,55/96,52, 99,23/99,84, 99,81/99,25; Excluir 96,49/96,50,
   99,69/99,71, 99,69/99,72. Ficou de fora: o rótulo do zen em seminegrito 13 (o quadro usa regular 14).
+- **E3.4.2 · Diálogos do link: formulário e exclusão (UMR-199, PR 147):** `ShareEditForm` de 600 px, com Tema e
+  Filtros e as seções em duas colunas; em 375 o link novo abre em tela cheia (`fillPhone` no `WebsiteShareForm`).
+  `ThemeModeSelector` segmentado com texto em todo o app (250 px nas Preferências até a E7.1). Novo 97,06/97,05 (375),
+  98,77/98,77 (768), 98,77/98,76 (1440); editar 96,36/96,36, 98,57/98,66, 98,57/98,66; excluir 97,30/97,32,
+  99,60/99,63, 99,60/99,64 (claro/escuro). Ficaram de fora: o modal em tela cheia usa padding de 16 (o quadro, 24); os
+  rótulos do zen em seminegrito 13 (o quadro, regular 14); o pt-BR diz "Tipos de eventos" onde o quadro diz "Eventos";
+  o link não cresce no Firefox, que não tem `field-sizing`.
