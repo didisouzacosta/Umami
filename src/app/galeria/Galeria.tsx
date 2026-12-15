@@ -126,7 +126,7 @@ import {
   TabelaSection,
   TrocaDeVisaoSection,
 } from './tabelas';
-import { CartaoDoUsuarioSection, MenuDoUsuarioSection } from './usuario';
+import { CartaoDoUsuarioSection, MenuDoTimeSection, MenuDoUsuarioSection } from './usuario';
 
 export function Section({
   id,
@@ -370,6 +370,9 @@ export function Galeria() {
       </Section>
       <Section id="menu-do-usuario" title="Menu do usuário">
         <MenuDoUsuarioSection />
+      </Section>
+      <Section id="menu-do-time" title="Menu do time">
+        <MenuDoTimeSection />
       </Section>
       <Section id="paleta-dos-graficos" title="Paleta dos gráficos">
         <PaletaSection />
