@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Comparação visual local (fora do CI) das telas com o layout aprovado em design/. Cada tela ×
 // largura × tema precisa de 95% ou mais de pixels iguais. Suítes:
-//   - magic-link: login e Magic Link (UMI-4.5), em design/umi-4-magic-link/;
+//   - magic-link: login e Magic Link (E2.1), contra a L6 em design/l6-autenticacao/ (escala 2);
 //   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/;
 //   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
 //     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
@@ -43,6 +43,17 @@ const never = () => new Promise(() => {});
 const json = (status, body) => route =>
   route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
 
+// Em cada página, o primeiro pedido responde 200 e os seguintes ficam pendentes (o reenvio em andamento).
+function resendHangs() {
+  const calls = new WeakMap();
+  return route => {
+    const page = route.request().frame().page();
+    const count = calls.get(page) ?? 0;
+    calls.set(page, count + 1);
+    return count === 0 ? json(200, { ok: true })(route) : never();
+  };
+}
+
 async function submitEmail(page) {
   await page.getByLabel('E-mail').fill(EMAIL);
   await page.getByRole('button', { name: 'Enviar link' }).click();
@@ -54,8 +65,13 @@ async function clickSignIn(page) {
 
 // Cada tela: a rota, a resposta simulada da API e como chegar ao estado.
 const MAGIC_LINK_SCREENS = {
-  login: { path: '/login', ready: page => page.getByLabel('E-mail').waitFor() },
+  login: {
+    image: 'l6-1-login',
+    path: '/login',
+    ready: page => page.getByLabel('E-mail').waitFor(),
+  },
   'login-sending': {
+    image: 'l6-1-login-enviando',
     path: '/login',
     api: { '/api/auth/magic-link': never },
     act: submitEmail,
@@ -63,6 +79,7 @@ const MAGIC_LINK_SCREENS = {
       page.getByRole('button', { name: 'Enviar link' }).and(page.locator(':disabled')).waitFor(),
   },
   'login-error': {
+    image: 'l6-1-login-erro',
     path: '/login',
     api: { '/api/auth/magic-link': json(500, { error: { message: 'error', status: 500 } }) },
     act: submitEmail,
@@ -70,18 +87,33 @@ const MAGIC_LINK_SCREENS = {
     blur: true,
   },
   'check-email': {
+    image: 'l6-1-confira-email',
     path: '/login',
     api: { '/api/auth/magic-link': json(200, { ok: true }) },
     act: submitEmail,
     ready: page => page.getByText('Confira seu e-mail').waitFor(),
     blur: true,
   },
+  // "Enviar de novo" com o pedido em andamento.
+  'check-email-resending': {
+    image: 'l6-1-confira-email-reenviando',
+    path: '/login',
+    api: { '/api/auth/magic-link': resendHangs() },
+    act: async page => {
+      await submitEmail(page);
+      await page.getByRole('button', { name: 'Enviar de novo' }).click();
+    },
+    ready: page => page.locator('[aria-busy="true"]').waitFor(),
+    blur: true,
+  },
   'magic-link': {
+    image: 'l6-2-link',
     path: '/login/magic-link?token=visual-compare',
     ready: page =>
       page.getByRole('button', { name: 'Entrar' }).and(page.locator(':enabled')).waitFor(),
   },
   'magic-link-sending': {
+    image: 'l6-2-link-entrando',
     path: '/login/magic-link?token=visual-compare',
     api: { '/api/auth/magic-link/verify': never },
     act: clickSignIn,
@@ -89,6 +121,7 @@ const MAGIC_LINK_SCREENS = {
       page.getByRole('button', { name: 'Entrar' }).and(page.locator(':disabled')).waitFor(),
   },
   'magic-link-invalid': {
+    image: 'l6-2-link-invalido',
     path: '/login/magic-link?token=visual-compare',
     api: {
       '/api/auth/magic-link/verify': json(401, {
@@ -100,6 +133,7 @@ const MAGIC_LINK_SCREENS = {
     blur: true,
   },
   'magic-link-error': {
+    image: 'l6-2-link-erro',
     path: '/login/magic-link?token=visual-compare',
     api: { '/api/auth/magic-link/verify': json(500, { error: { message: 'error', status: 500 } }) },
     act: clickSignIn,
@@ -207,7 +241,8 @@ const USERS_SCREENS = {
 
 const SUITES = {
   'magic-link': {
-    designDir: join(root, 'design', 'umi-4-magic-link'),
+    designDir: join(root, 'design', 'l6-autenticacao'),
+    scale: 2,
     screens: MAGIC_LINK_SCREENS,
     auth: null,
     routes: page =>
@@ -798,7 +833,7 @@ function compare(actualPath, expectedPath, diffPath) {
 async function capture(browser, suite, name, screen, viewport, theme) {
   const context = await browser.newContext({
     viewport,
-    deviceScaleFactor: 1,
+    deviceScaleFactor: suite.scale ?? 1,
     colorScheme: theme,
     locale: 'pt-BR',
     reducedMotion: 'reduce',
@@ -870,10 +905,14 @@ async function main() {
         for (const viewport of VIEWPORTS) {
           for (const theme of THEMES) {
             const key = `${name}-${viewport.width}-${theme}`;
+            // Os quadros da L6 se chamam l6-{n}-{estado}-{largura}-{claro,escuro}.png.
+            const image = screen.image
+              ? `${screen.image}-${viewport.width}-${THEME_SUFFIX[theme]}`
+              : key;
             const actual = await capture(browser, suite, name, screen, viewport, theme);
             const score = compare(
               actual,
-              join(suite.designDir, `${key}.png`),
+              join(suite.designDir, `${image}.png`),
               join(outDir, `${key}-diff.png`),
             );
 

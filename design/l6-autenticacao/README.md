@@ -28,6 +28,14 @@ falsos, e nenhum texto revela se um e-mail tem conta.
   - No código: `min-height: 100dvh` com rolagem, para o campo em foco continuar visível com o teclado aberto.
 - **Carregando:** a marca e o spinner no centro, em qualquer largura. Serve à raiz, ao logout e ao SSO.
 
+- **No código (E2.1.2, UMR-166):** a moldura é o `AuthLayout`, em `src/app/login/AuthLayout.tsx` e
+  `AuthLayout.module.css`, usado pelo `LoginPageWrapper` (login, link mágico e 2FA). Junto dele ficam
+  `AuthHeader` (ícone, título e descrição; `focusOnMount` leva o foco ao título ao trocar de tela),
+  `AuthStack` (blocos com 24 px), `AuthNote` (body-s, como a validade do link) e `AuthActions` (botões com
+  8 px). O raio do cartão é o token novo `--ds-radius-auth-card` (16 px), e a borda fica dentro do recuo,
+  como no quadro. O carregando do login continua o `Loading` do zen até a E2.3. O 2FA já está na moldura,
+  com o conteúdo antigo (só saíram o logo repetido e a largura mínima de 300 px) até a E2.2.
+
 ## Componentes novos
 
 - **Painel de autenticação:** fundo `accent-subtle`, raio 24, quatro ondas em `accent` (opacidade 0,06, 0,08, 0,14 e 1)
