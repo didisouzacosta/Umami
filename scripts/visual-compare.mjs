@@ -7,8 +7,8 @@
 //   - dois-fatores: configurar o 2FA e os códigos de reserva (E1.3), recortando o painel do modal: o
 //     exigido contra a prancha da L5.3 e o opcional contra a L11.1;
 //   - sites: a lista de sites, em tabela (E3.1.1) e em cartões (E3.1.2), e o modal "Adicionar site"
-//     (E3.1.3), contra a L7.1, e a moldura das configurações do site (E3.2.1), contra a L7.2, em
-//     design/l7-sites/ (escala 2);
+//     (E3.1.3), contra a L7.1, e a moldura das configurações do site (E3.2.1) e o cartão "Zona de
+//     perigo" (E3.5.1), contra a L7.2, em design/l7-sites/ (escala 2);
 //   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
 //     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
@@ -496,6 +496,37 @@ SITES_SCREENS.configuracoes = {
   crop: async page => {
     const box = await page.locator('[data-slot="panel"]').first().boundingBox();
     return { height: Math.ceil(box.y) + 2 };
+  },
+};
+
+// E3.5.1: o cartão "Zona de perigo", recortado da captura e do quadro. Os cartões de cima são de
+// outras tarefas e mudam a altura da página, então o recorte segue o cartão na captura e fica no
+// lugar dele no quadro (`board`, em px do quadro). O quadro mostra o Transferir desabilitado
+// (`disabled-user`): a pessoa não é proprietária nem gerente de equipe nenhuma.
+// O quadro desenha o título do cartão em 16 px (heading-m); o `Panel` fica em 14 px, como a L2
+// aprovou (decisão do Adriano em 2026-12-15). Isso sobe as linhas 4 px: o recorte compensa só esse
+// deslocamento (`shift`), e a faixa do título continua comparada como está.
+const DANGER_ZONE_BOARD = {
+  375: { x: 32, y: 2346, width: 686, height: 880 },
+  768: { x: 48, y: 2138, width: 1440, height: 552 },
+  1440: { x: 528, y: 2138, width: 1536, height: 552 },
+};
+
+SITES_SCREENS['zona-de-perigo'] = {
+  image: 'l7-2-configuracoes-desligado',
+  path: `/settings/websites/${SITES[0].id}`,
+  ready: page => page.getByText('Zona de perigo').waitFor(),
+  crop: async page => {
+    const card = page.locator('[data-slot="panel"]').last();
+    await card.evaluate(element => element.scrollIntoView({ block: 'center' }));
+    const box = await card.boundingBox();
+    const inset = page.viewportSize().width < 768 ? 16 : 24;
+    // Da borda e do recuo até o fim do título de 16 do quadro; daí para baixo, a captura vem 4 acima.
+    return {
+      card: box,
+      board: DANGER_ZONE_BOARD[page.viewportSize().width],
+      shift: { at: 1 + inset + 24, by: 4 },
+    };
   },
 };
 
@@ -1324,13 +1355,25 @@ async function compareComponents(browser, theme, scale, isPhone = false) {
   return rows;
 }
 
-// `crop`: compara só a faixa de cima, com essa altura (em px da imagem), da captura e do quadro.
+// `crop`: compara só a faixa de cima, com essa altura (em px da imagem), da captura e do quadro; ou,
+// com `board`, só o cartão (`card`, na captura) contra o mesmo retângulo do quadro.
 function compare(actualPath, expectedPath, diffPath, crop) {
   const top = image => cropPng(image, { x: 0, y: 0, width: image.width, height: crop.height });
   let actual = PNG.sync.read(readFileSync(actualPath));
   let expected = PNG.sync.read(readFileSync(expectedPath));
 
-  if (crop) {
+  if (crop?.board) {
+    // O cartão: o tamanho do quadro, a partir do canto do cartão na captura. Com `shift`, a captura
+    // abaixo de `at` vem `by` px acima (em px da imagem).
+    const { at = crop.board.height, by = 0 } = crop.shift ?? {};
+    const area = { ...crop.board, x: crop.card.x, y: crop.card.y };
+    const cropped = cropPng(actual, { ...area, height: at });
+    const rest = cropPng(actual, { ...area, y: area.y + at - by, height: area.height - at });
+    actual = new PNG({ width: area.width, height: area.height });
+    PNG.bitblt(cropped, actual, 0, 0, area.width, at, 0, 0);
+    PNG.bitblt(rest, actual, 0, 0, area.width, area.height - at, 0, at);
+    expected = cropPng(expected, crop.board);
+  } else if (crop) {
     actual = top(actual);
     expected = top(expected);
   }
@@ -1416,7 +1459,14 @@ async function capture(browser, suite, name, screen, viewport, theme) {
   await page.screenshot({ path: file, animations: 'disabled', caret: 'hide' });
   await context.close();
 
-  return { file, crop: crop && { ...crop, height: crop.height * (suite.scale ?? 1) } };
+  const scale = suite.scale ?? 1;
+  if (crop?.board) {
+    const card = { x: Math.round(crop.card.x * scale), y: Math.round(crop.card.y * scale) };
+    const shift = crop.shift && { at: crop.shift.at * scale, by: crop.shift.by * scale };
+    return { file, crop: { ...crop, card, shift } };
+  }
+
+  return { file, crop: crop && { ...crop, height: crop.height * scale } };
 }
 
 async function main() {

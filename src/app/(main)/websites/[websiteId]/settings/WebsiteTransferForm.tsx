@@ -7,7 +7,7 @@ import {
   useUserTeamsQuery,
   useWebsite,
 } from '@/components/hooks';
-import { ROLES } from '@/lib/constants';
+import { getTransferTeams, type TransferTeam } from '@/lib/website-transfer';
 
 export function WebsiteTransferForm({
   websiteId,
@@ -25,13 +25,10 @@ export function WebsiteTransferForm({
   const { data: teams, isLoading } = useUserTeamsQuery(user.id);
   const isTeamWebsite = !!website?.teamId;
 
-  const items =
-    teams?.data?.filter(({ members }) =>
-      members.some(
-        ({ role, userId }) =>
-          [ROLES.teamOwner, ROLES.teamManager].includes(role) && userId === user.id,
-      ),
-    ) || [];
+  const items = getTransferTeams<TransferTeam & { name: string }>({
+    teams: teams?.data,
+    userId: user.id,
+  });
 
   const handleSubmit = async (data: { teamId?: string }) => {
     await mutateAsync(
