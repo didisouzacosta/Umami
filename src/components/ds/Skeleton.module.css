@@ -61,6 +61,25 @@
   aspect-ratio: 728 / 369;
 }
 
+/* Os números são os da grade: horas, vãos e os sete dias (`WeeklyTraffic.module.css`). */
+.weeklyRoot {
+  container-type: inline-size;
+}
+
+.weekly {
+  width: calc(var(--spacing) * 104);
+  height: calc(var(--spacing) * 32);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+}
+
+@container (max-width: 415px) {
+  .weekly {
+    width: 100%;
+    height: calc(var(--spacing) * 35.5);
+  }
+}
+
 .list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

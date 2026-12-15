@@ -9,8 +9,8 @@ import {
   getOtherTotal,
   getPropertyTableData,
 } from '@/components/property-data/getPropertyTableData';
-import { getChartColor } from '@/lib/colors';
-import { DATA_TYPE, THEME_COLORS } from '@/lib/constants';
+import { DATA_TYPE } from '@/lib/constants';
+import { getSliceColor } from '@/lib/slices';
 
 const STACKED_LAYOUT_WIDTH = 900;
 
@@ -49,23 +49,13 @@ export function BoardEventProperties({
   // The server returns its top 100 values; grandTotal also counts the ones past that limit.
   const grandTotal = rows.length ? Number(rows[0].grandTotal) || undefined : undefined;
   const itemLimit = Number(limit) || 10;
-  const items = getPropertyTableData(totals, itemLimit, grandTotal);
+  const items = getPropertyTableData(totals, itemLimit, grandTotal).map((item, index) => ({
+    ...item,
+    color: getSliceColor(theme, index),
+  }));
 
   // The pie gets an "Other" slice for everything not shown, so its shares match the table's.
   const otherTotal = getOtherTotal(totals, itemLimit, grandTotal);
-  const chartData = {
-    labels: [...items.map(({ label }) => label), ...(otherTotal ? [t(labels.other)] : [])],
-    datasets: [
-      {
-        data: [...items.map(({ count }) => count), ...(otherTotal ? [otherTotal] : [])],
-        backgroundColor: [
-          ...items.map((_, index) => getChartColor(theme, index)),
-          THEME_COLORS[theme].other,
-        ],
-        borderWidth: 0,
-      },
-    ],
-  };
 
   useEffect(() => {
     const updateLayout = () => {
@@ -121,8 +111,9 @@ export function BoardEventProperties({
             </Column>
             <Column style={{ minWidth: 0, overflow: 'hidden' }}>
               <PieChart
-                type="doughnut"
-                chartData={chartData}
+                data={items}
+                otherTotal={otherTotal}
+                showLegend={false}
                 height={isStacked ? '240px' : '300px'}
               />
             </Column>

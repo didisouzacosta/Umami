@@ -71,12 +71,7 @@ export function SeriesSection() {
 
   return (
     <div className={styles.series}>
-      <DistributionBarChart
-        labels={['Chrome', 'Safari']}
-        datasets={SERIES}
-        stacked
-        height="160px"
-      />
+      <DistributionBarChart labels={['Chrome', 'Safari']} datasets={SERIES} stacked />
       <ChartTooltipCard value="Outros: 70" color={getChartColor(theme, 12)} />
       <ChartTooltipCard
         title="/blog/um-endereco-bem-comprido-sem-espaco-nenhum-para-quebrar-a-linha"

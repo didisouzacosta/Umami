@@ -16,8 +16,9 @@ import {
 import type { PropertyDataSource } from '@/components/hooks/queries/usePropertyFieldsQuery';
 import { ListTable } from '@/components/metrics/ListTable';
 import { renderDateLabels } from '@/lib/charts';
-import { getChartBarColors, getChartColor } from '@/lib/colors';
+import { getChartBarColors } from '@/lib/colors';
 import { generateTimeSeries } from '@/lib/date';
+import { getSliceColor } from '@/lib/slices';
 import type { EventDataSeriesPoint, PropertyFilter } from '@/lib/types';
 
 export function PropertyChart({
@@ -124,25 +125,13 @@ export function PropertyChart({
   );
   const tableData = useMemo(() => {
     if (!aggregated.length || propertySum === 0) return [];
-    return aggregated.map(({ value, total }) => ({
+    return aggregated.map(({ value, total }, index) => ({
       label: value,
       count: total,
       percent: 100 * (total / propertySum),
+      color: getSliceColor(theme, index),
     }));
-  }, [aggregated, propertySum]);
-  const pieChartData = useMemo(() => {
-    if (!aggregated.length) return null;
-    return {
-      labels: valueLabels,
-      datasets: [
-        {
-          data: aggregated.map(({ total }) => total),
-          backgroundColor: valueLabels.map((_, index) => getChartColor(theme, index)),
-          borderWidth: 0,
-        },
-      ],
-    };
-  }, [aggregated, valueLabels, theme]);
+  }, [aggregated, propertySum, theme]);
 
   return (
     <Column gap="6">
@@ -168,7 +157,7 @@ export function PropertyChart({
       >
         <Grid columns={{ base: '1fr', md: '1fr 1fr' }} gap padding="2" alignItems="start">
           <ListTable title={propertyName} metric={t(labels.count)} data={tableData} />
-          {pieChartData && <PieChart type="doughnut" chartData={pieChartData} />}
+          <PieChart data={tableData} showLegend={false} />
         </Grid>
       </LoadingPanel>
     </Column>

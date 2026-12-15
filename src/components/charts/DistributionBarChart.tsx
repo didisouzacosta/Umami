@@ -3,9 +3,21 @@ import { useTheme } from '@umami/react-zen';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { Chart } from '@/components/charts/Chart';
 import { ChartTooltip } from '@/components/charts/ChartTooltip';
-import { renderNumberLabels } from '@/lib/charts';
+import { BAR_RADIUS, renderNumberLabels, TICK_FONT, TICK_PADDING } from '@/lib/charts';
 import { getChartColor, getThemeColors } from '@/lib/colors';
 import { formatLongNumber } from '@/lib/format';
+import {
+  fitLabel,
+  getHorizontalBarsHeight,
+  HORIZONTAL_BAR_SIZE,
+  VALUE_AXIS_HEIGHT,
+} from '@/lib/horizontal-bars';
+
+// Largura mínima dos nomes, para as barras de dois gráficos começarem juntas; a máxima é uma fatia
+// do gráfico, para sobrar barra no celular.
+const LABEL_AXIS_WIDTH = 80;
+const LABEL_MAX_SHARE = 0.4;
+const VALUE_TICK_SPACING = 96;
 
 interface DistributionDatum {
   label: string;
@@ -27,130 +39,131 @@ export interface DistributionBarChartProps {
   data?: DistributionDatum[];
   labels?: string[];
   datasets?: DistributionDataset[];
-  height?: string;
   stacked?: boolean;
-  horizontal?: boolean;
 }
 
+/** Barras horizontais, conforme a L4.1. A altura segue a quantidade de linhas. */
 function DistributionBarChartComponent({
   data,
   labels,
   datasets,
-  height = '320px',
   stacked = false,
-  horizontal = true,
 }: DistributionBarChartProps) {
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
   const { theme } = useTheme();
   const { colors } = useMemo(() => getThemeColors(theme), [theme]);
 
   const chartData = useMemo(() => {
-    if (datasets?.length && labels?.length) {
-      return {
-        labels,
-        datasets: datasets.map((dataset, index) => ({
-          label: dataset.label,
-          data: dataset.values,
-          backgroundColor: getChartColor(theme, index),
-          borderWidth: 0,
-        })),
-      };
-    }
+    const series =
+      datasets?.length && labels?.length
+        ? datasets
+        : [{ label: '', values: (data || []).map(item => item.count) }];
 
     return {
-      labels: (data || []).map(item => item.label),
-      datasets: [
-        {
-          label: '',
-          data: (data || []).map(item => item.count),
-          backgroundColor: getChartColor(theme, 0),
-          borderWidth: 0,
-        },
-      ],
+      labels: datasets?.length && labels?.length ? labels : (data || []).map(item => item.label),
+      datasets: series.map((dataset, index) => ({
+        label: dataset.label,
+        data: dataset.values,
+        backgroundColor: getChartColor(theme, index),
+        borderWidth: 0,
+      })),
     };
   }, [data, labels, datasets, theme]);
 
-  const chartOptions = useMemo(
+  const chartOptions: any = useMemo(
     () => ({
-      indexAxis: horizontal ? ('y' as const) : ('x' as const),
+      indexAxis: 'y',
+      datasets: {
+        bar: {
+          barThickness: HORIZONTAL_BAR_SIZE,
+          borderRadius: BAR_RADIUS,
+        },
+      },
       scales: {
         x: {
-          type: horizontal ? ('linear' as const) : ('category' as const),
-          min: horizontal ? 0 : undefined,
-          beginAtZero: horizontal ? true : undefined,
+          type: 'linear',
+          min: 0,
+          beginAtZero: true,
           stacked,
-          grid: {
-            display: horizontal,
-            color: colors.chart.line,
+          // Altura fixa: o Chart.js soma o recuo dos rótulos também por fora, e as barras encolheriam.
+          afterFit: (scale: { height: number }) => {
+            scale.height = VALUE_AXIS_HEIGHT;
           },
-          border: {
-            color: colors.chart.line,
-          },
+          grid: { display: false, drawTicks: false },
+          border: { display: false },
           ticks: {
             color: colors.chart.text,
-            autoSkip: horizontal ? undefined : true,
-            maxRotation: horizontal ? undefined : 0,
-            callback: horizontal
-              ? (tickValue: string | number) => renderNumberLabels(String(tickValue))
-              : (tickValue: string | number) => chartData.labels?.[Number(tickValue)] || '',
+            font: TICK_FONT,
+            padding: TICK_PADDING,
+            maxRotation: 0,
+            maxTicksLimit: ({ chart }: { chart: { width: number } }) =>
+              Math.max(3, Math.floor(chart.width / VALUE_TICK_SPACING)),
+            callback: renderNumberLabels,
           },
         },
         y: {
-          type: horizontal ? ('category' as const) : ('linear' as const),
-          min: horizontal ? undefined : 0,
-          beginAtZero: horizontal ? undefined : true,
+          type: 'category',
           stacked,
-          grid: {
-            display: !horizontal,
-            color: colors.chart.line,
+          afterFit: (scale: { width: number; paddingTop: number; paddingBottom: number }) => {
+            scale.width = Math.max(scale.width - TICK_PADDING, LABEL_AXIS_WIDTH);
+            // O nome cabe na faixa da barra: sem folga em cima e embaixo.
+            scale.paddingTop = 0;
+            scale.paddingBottom = 0;
           },
-          border: {
-            color: colors.chart.line,
-          },
+          grid: { display: false, drawTicks: false },
+          border: { display: false },
           ticks: {
             color: colors.chart.text,
-            callback: horizontal
-              ? (tickValue: string | number) => chartData.labels?.[Number(tickValue)] || ''
-              : (tickValue: string | number) => renderNumberLabels(String(tickValue)),
+            font: TICK_FONT,
+            padding: TICK_PADDING,
+            autoSkip: false,
+            crossAlign: 'far',
+            callback(this: any, index: number) {
+              const { ctx, width } = this.chart;
+
+              ctx.save();
+              ctx.font = `${TICK_FONT.size}px ${this.chart.options.font.family}`;
+              const label = fitLabel(
+                String(chartData.labels[index] ?? ''),
+                width * LABEL_MAX_SHARE,
+                text => ctx.measureText(text).width,
+              );
+              ctx.restore();
+
+              return label;
+            },
           },
         },
       },
     }),
-    [chartData.labels, colors, horizontal, stacked],
+    [chartData.labels, colors, stacked],
   );
 
-  const handleTooltip = useCallback(
-    ({ tooltip }: { tooltip: any }) => {
-      const { opacity, labelColors, dataPoints } = tooltip;
-      const point = dataPoints?.[0];
-      const nextTooltip = opacity
-        ? {
-            title: (point?.label ?? '').toString(),
-            color: labelColors?.[0]?.backgroundColor,
-            value: `${formatLongNumber(
-              Number(
-                horizontal
-                  ? (point?.raw?.x ?? point?.raw ?? 0)
-                  : (point?.raw?.y ?? point?.raw ?? 0),
-              ),
-            )}${point?.dataset?.label ? ` ${point.dataset.label}` : ''}`,
-          }
-        : null;
-
-      setTooltip(prev => {
-        if (
-          prev?.title === nextTooltip?.title &&
-          prev?.color === nextTooltip?.color &&
-          prev?.value === nextTooltip?.value
-        ) {
-          return prev;
+  const handleTooltip = useCallback(({ tooltip }: { tooltip: any }) => {
+    const { opacity, labelColors, dataPoints } = tooltip;
+    const point = dataPoints?.[0];
+    const nextTooltip = opacity
+      ? {
+          title: String(point?.label ?? ''),
+          color: labelColors?.[0]?.backgroundColor,
+          value: `${formatLongNumber(Number(point?.raw ?? 0))}${
+            point?.dataset?.label ? ` ${point.dataset.label}` : ''
+          }`,
         }
+      : null;
 
-        return nextTooltip;
-      });
-    },
-    [horizontal],
-  );
+    setTooltip(prev => {
+      if (
+        prev?.title === nextTooltip?.title &&
+        prev?.color === nextTooltip?.color &&
+        prev?.value === nextTooltip?.value
+      ) {
+        return prev;
+      }
+
+      return nextTooltip;
+    });
+  }, []);
 
   return (
     <>
@@ -159,7 +172,7 @@ function DistributionBarChartComponent({
         chartData={chartData}
         chartOptions={chartOptions}
         onTooltip={handleTooltip}
-        height={height}
+        height={`${getHorizontalBarsHeight(chartData.labels.length)}px`}
       />
       {tooltip && <ChartTooltip {...tooltip} />}
     </>
