@@ -7,6 +7,7 @@ export const labels: Record<string, string> = {
   cancel: 'label.cancel',
   cloud: 'label.cloud',
   close: 'label.close',
+  skipToContent: 'label.skip-to-content',
   continue: 'label.continue',
   delete: 'label.delete',
   deleting: 'label.deleting',
