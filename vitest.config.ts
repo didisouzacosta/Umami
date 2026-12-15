@@ -19,8 +19,9 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    setupFiles: ['./src/test/setup.ts'],
-    // Desfaz todo vi.stubEnv depois de cada teste: no vmThreads o process.env é do worker.
+    setupFiles: ['./src/test/setup.ts', './cloudflare/vitest-setup.ts'],
+    // Desfaz todo vi.stubEnv antes de cada teste; o cloudflare/vitest-setup.ts restaura o
+    // process.env no fim de cada arquivo. No vmThreads o process.env é do worker.
     unstubEnvs: true,
     // Dois pools (UMI-50): o vmThreads cria o jsdom uma vez por worker e é ~5x mais rápido; os
     // testes do upstream que não aguentam dividir o processo ficam no forks
