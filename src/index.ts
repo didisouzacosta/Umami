@@ -39,7 +39,6 @@ export * from '@/app/(main)/websites/WebsiteAddButton';
 export * from '@/app/(main)/websites/WebsiteAddForm';
 export * from '@/app/(main)/websites/WebsiteProvider';
 export * from '@/app/(main)/websites/WebsitesDataTable';
-export * from '@/app/(main)/websites/WebsitesHeader';
 export * from '@/app/(main)/websites/WebsitesTable';
 
 export * from '@/components/charts/BarChart';

@@ -1,0 +1,24 @@
+/* Vazio inicial e busca sem resultado da lista de sites (E3.1.1), conforme a L7.1. */
+.empty,
+.noResults {
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface);
+}
+
+.empty {
+  padding-block: calc(var(--spacing) * 10);
+  padding-inline: calc(var(--spacing) * 6);
+}
+
+.noResults {
+  display: grid;
+  place-content: center;
+  min-height: calc(var(--spacing) * 48);
+  padding: calc(var(--spacing) * 6);
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+  text-align: center;
+}

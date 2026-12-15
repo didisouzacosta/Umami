@@ -1,0 +1,23 @@
+/* Ícone do site na lista (E3.1.1), conforme a L7.1. */
+.icon {
+  display: grid;
+  flex-shrink: 0;
+  place-content: center;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--ds-accent-subtle);
+  color: var(--ds-accent-text);
+  font-size: var(--ds-text-caption);
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+}
+
+.icon > img {
+  display: block;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}

@@ -5,6 +5,7 @@
 //   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/;
 //   - dois-fatores: configurar o 2FA e os códigos de reserva (E1.3), recortando o painel do modal: o
 //     exigido contra a prancha da L5.3 e o opcional contra a L11.1;
+//   - sites: a lista de sites (E3.1.1), contra a L7.1 em design/l7-sites/ (escala 2);
 //   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
 //     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
@@ -241,6 +242,85 @@ const USERS_SCREENS = {
   },
 };
 
+// E3.1.1: a lista de sites, com os oito sites do quadro da L7.1. A data de criação conta a partir de
+// agora, para "há 3 meses" sair igual ao quadro em qualquer dia.
+const MONTH = 30 * 24 * 60 * 60 * 1000;
+const ago = months => new Date(Date.now() - months * MONTH).toISOString();
+const RISING = [1, 3, 2, 5, 4, 7, 10];
+const FALLING = [7, 5, 10, 4, 6, 2, 1];
+const SITES = [
+  ['Loja Exemplo', 'loja.exemplo.com.br', 3, RISING, 2418],
+  ['Blog pessoal', 'blog.exemplo.com.br', 5, FALLING, 731],
+  ['Documentação', 'docs.exemplo.com.br', 6, RISING, 1204],
+  ['Portfólio', 'portfolio.exemplo.com', 8, FALLING, 96],
+  ['Curso de fotografia', 'curso.exemplo.com.br', 10, RISING, 318],
+  ['Newsletter', 'news.exemplo.com', 13, [0, 0, 0, 0, 0, 0, 0], 0],
+  ['Site institucional', 'exemplo.com.br', 14, RISING, 5872],
+  ['Central de ajuda', 'ajuda.exemplo.com.br', 26, FALLING, 640],
+].map(([name, domain, months, values, total], index) => ({
+  id: `00000000-0000-4000-8000-00000000010${index}`,
+  name,
+  domain,
+  createdAt: ago(months),
+  values,
+  total,
+}));
+
+function sitesApi({ websites = SITES, role = 'admin' }) {
+  const login = { ...LOGIN, username: 'Adriano', role, isAdmin: role === 'admin' };
+
+  return (path, method) => {
+    if (path === '/api/auth/verify') return login;
+    if (path === '/api/me') return { user: login, authType: 'session' };
+    if (path === `/api/users/${LOGIN.id}/websites`) {
+      return paged(websites.map(({ values, total, ...site }) => site));
+    }
+    if (path === '/api/websites/charts') {
+      return {
+        data: Object.fromEntries(websites.map(({ id, values, total }) => [id, { values, total }])),
+      };
+    }
+    if (method === 'GET') return paged([]);
+    return { ok: true };
+  };
+}
+
+const SITES_SCREENS = {
+  tabela: {
+    image: 'l7-1-tabela',
+    // O quadro mostra a lista ordenada pelo nome.
+    path: '/websites?orderBy=name',
+    // Em 375 só há cartões (E3.1.2).
+    viewports: VIEWPORTS.filter(({ width }) => width >= 768),
+    ready: page => page.getByText('2.418').waitFor(),
+  },
+  carregando: {
+    image: 'l7-1-carregando',
+    path: '/websites',
+    sites: { websites: null },
+    waitUntil: 'load',
+    ready: page => page.getByRole('status').first().waitFor(),
+  },
+  vazio: {
+    image: 'l7-1-vazio',
+    path: '/websites',
+    sites: { websites: [] },
+    ready: page => page.getByText('Adicione seu primeiro site').waitFor(),
+  },
+  'vazio-sem-permissao': {
+    image: 'l7-1-vazio-sem-permissao',
+    path: '/websites',
+    sites: { websites: [], role: 'view-only' },
+    ready: page => page.getByText('Adicione seu primeiro site').waitFor(),
+  },
+  'busca-sem-resultado': {
+    image: 'l7-1-busca-sem-resultado',
+    path: '/websites?search=padaria',
+    sites: { websites: [] },
+    ready: page => page.getByText('Nenhum resultado encontrado.').waitFor(),
+  },
+};
+
 // E1.3: o modal de configurar o 2FA e o dos códigos de reserva. Compara só o painel do modal, porque
 // a página por baixo é de outras tarefas: o exigido contra a prancha da L5.3 (escala 1, painel em
 // 421 × 1735) e o opcional contra a L11.1 (escala 2; em 375 o modal ocupa a tela, e vale a tela toda).
@@ -460,6 +540,25 @@ async function compareTwoFactor(browser) {
 }
 
 const SUITES = {
+  sites: {
+    designDir: join(root, 'design', 'l7-sites'),
+    scale: 2,
+    screens: SITES_SCREENS,
+    auth: 'visual-compare-token',
+    routes: (page, screen) =>
+      Promise.all([
+        // O favicon dos domínios de exemplo não existe: vale a inicial, como no quadro.
+        page.route('**/icons.duckduckgo.com/**', route => route.abort()),
+        page.route('**/api/**', route => {
+          const request = route.request();
+          const path = new URL(request.url()).pathname;
+          // Carregando: a lista de sites não responde.
+          if (screen.sites?.websites === null && path.endsWith('/websites')) return never();
+          const body = sitesApi(screen.sites ?? {})(path, request.method());
+          return json(200, body)(route);
+        }),
+      ]),
+  },
   'magic-link': {
     designDir: join(root, 'design', 'l6-autenticacao'),
     scale: 2,
@@ -1085,12 +1184,13 @@ async function capture(browser, suite, name, screen, viewport, theme) {
 
   const page = await context.newPage();
 
-  await suite.routes(page);
+  await suite.routes(page, screen);
   for (const [path, handler] of Object.entries(screen.api ?? {})) {
     await page.route(`**${path}`, handler);
   }
 
-  await page.goto(`${baseUrl}${screen.path}`, { waitUntil: 'networkidle' });
+  // Uma tela com pedido pendente (carregando) nunca chega a networkidle.
+  await page.goto(`${baseUrl}${screen.path}`, { waitUntil: screen.waitUntil ?? 'networkidle' });
   // O indicador do `next dev` não existe em produção nem no layout.
   await page.addStyleTag({ content: 'nextjs-portal { display: none !important; }' });
   await page.evaluate(() => document.fonts.ready);
@@ -1136,7 +1236,7 @@ async function main() {
       for (const [name, screen] of Object.entries(suite.screens)) {
         if (only && !only.includes(name)) continue;
 
-        for (const viewport of VIEWPORTS) {
+        for (const viewport of screen.viewports ?? VIEWPORTS) {
           for (const theme of THEMES) {
             const key = `${name}-${viewport.width}-${theme}`;
             // Os quadros da L6 se chamam l6-{n}-{estado}-{largura}-{claro,escuro}.png.
