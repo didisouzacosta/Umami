@@ -76,7 +76,7 @@ export function WebsiteData({ websiteId, onSave }: { websiteId: string; onSave?:
         <ActionRow title={t(labels.resetWebsite)} description={t(messages.resetWebsiteWarning)}>
           <Confirmation
             isDanger
-            title={t(labels.resetWebsite)}
+            title={t(labels.resetWebsiteQuestion)}
             trigger={<Button variant="danger">{t(labels.reset)}</Button>}
           >
             {({ close }) => (
@@ -88,7 +88,7 @@ export function WebsiteData({ websiteId, onSave }: { websiteId: string; onSave?:
         <ActionRow title={t(labels.deleteWebsite)} description={t(messages.deleteWebsiteWarning)}>
           <Confirmation
             isDanger
-            title={t(labels.deleteWebsite)}
+            title={t(labels.deleteWebsiteQuestion)}
             trigger={
               <Button data-test="button-delete" variant="danger">
                 {t(labels.delete)}

@@ -9,7 +9,8 @@
 //   - sites: a lista de sites, em tabela (E3.1.1) e em cartões (E3.1.2), e o modal "Adicionar site"
 //     (E3.1.3), contra a L7.1, e a moldura das configurações do site (E3.2.1), os cartões "Dados do
 //     site" e "Código de rastreamento" (E3.2.2), o cartão "Mapas de calor" (E3.3.1), o cartão "Zona
-//     de perigo" (E3.5.1) e o cartão "Compartilhar" com a linha de link (E3.4.1), contra a L7.2 e a L7.3,
+//     de perigo" (E3.5.1) e o cartão "Compartilhar" com a linha de link (E3.4.1), contra a L7.2 e a
+//     L7.3, e os diálogos de transferir, redefinir e excluir (E3.5.2), contra a L7.3,
 //     em design/l7-sites/ (escala 2);
 //   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
 //     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
@@ -353,7 +354,7 @@ const SITES = [
   total,
 }));
 
-function sitesApi({ websites = SITES, role = 'admin', replayConfig, shares = [] }) {
+function sitesApi({ websites = SITES, role = 'admin', replayConfig, shares = [], teams = [] }) {
   const login = { ...LOGIN, username: 'Adriano', role, isAdmin: role === 'admin' };
 
   return (path, method) => {
@@ -370,6 +371,8 @@ function sitesApi({ websites = SITES, role = 'admin', replayConfig, shares = [] 
     }
     // Links de compartilhamento do site (E3.4.1).
     if (websites?.some(({ id }) => path === `/api/websites/${id}/shares`)) return paged(shares);
+    // As equipes da pessoa (E3.5.2): com uma em que ela é proprietária, o Transferir libera.
+    if (path === `/api/users/${LOGIN.id}/teams`) return paged(teams);
     if (path === '/api/websites/charts') {
       return {
         data: Object.fromEntries(websites.map(({ id, values, total }) => [id, { values, total }])),
@@ -725,6 +728,51 @@ const shareComponentScreen = ({ viewport, width, expected, hover, themes }) => (
   },
 });
 
+// E3.5.2: os diálogos de transferir, redefinir e excluir o site, abertos pela zona de perigo. Compara
+// só o diálogo: na captura, onde ele está; no quadro, a caixa dele (`DIALOG_BOARD`, em px de tela,
+// com a borda). Em 768 e 1440 o diálogo fica no centro, então as caixas se alinham pelo centro; em
+// 375 ele vira painel inferior, e as caixas se alinham por baixo.
+const DIALOG_BOARD = {
+  transferir: {
+    375: { x: 0, y: 536, width: 375, height: 276 },
+    768: { x: 184, y: 380, width: 400, height: 264 },
+    1440: { x: 520, y: 318, width: 400, height: 264 },
+  },
+  confirmacao: {
+    375: { x: 0, y: 488, width: 375, height: 324 },
+    768: { x: 184, y: 356, width: 400, height: 312 },
+    1440: { x: 520, y: 294, width: 400, height: 312 },
+  },
+};
+const TRANSFER_TEAM = {
+  id: '00000000-0000-4000-8000-000000000201',
+  name: 'Marketing',
+  members: [{ userId: LOGIN.id, role: 'team-owner' }],
+};
+
+const dangerDialogScreen = (image, board, open) => ({
+  image,
+  path: `/settings/websites/${SITES[0].id}`,
+  sites: { teams: [TRANSFER_TEAM] },
+  act: async page => {
+    await page.getByText('Zona de perigo').waitFor();
+    await open(page);
+  },
+  ready: page => page.getByRole('dialog').waitFor(),
+  blur: true,
+  crop: async page => {
+    const box = await page.locator('[data-slot="modal-panel"]').boundingBox();
+    const { width, height } = page.viewportSize();
+    const frame = DIALOG_BOARD[board][width];
+    const y =
+      width < 768 ? height - frame.height : Math.round(box.y + box.height / 2 - frame.height / 2);
+    return {
+      actual: { x: Math.round(box.x), y, width: frame.width, height: frame.height },
+      expected: frame,
+    };
+  },
+});
+
 SITES_SCREENS['compartilhar-cartao'] = shareComponentScreen({
   viewport: { width: 375, height: 812 },
   width: 293,
@@ -740,6 +788,19 @@ SITES_SCREENS['compartilhar-linha-hover'] = shareComponentScreen({
   hover: true,
   // O quadro escuro não tem a linha de hover.
   themes: ['light'],
+});
+SITES_SCREENS.transferir = dangerDialogScreen('l7-3-transferir', 'transferir', async page => {
+  await page.getByRole('button', { name: 'Transferir', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('combobox', { name: 'Equipe' }).click();
+  await page.getByRole('option', { name: TRANSFER_TEAM.name }).click();
+});
+SITES_SCREENS.redefinir = dangerDialogScreen('l7-3-redefinir', 'confirmacao', page =>
+  page.getByRole('button', { name: 'Redefinir', exact: true }).click(),
+);
+SITES_SCREENS.excluir = dangerDialogScreen('l7-3-excluir', 'confirmacao', async page => {
+  await page.locator('[data-test="button-delete"]').click();
+  await page.getByRole('dialog').getByRole('textbox').fill('DELETE');
 });
 
 async function fillWebsite(page, domain) {
