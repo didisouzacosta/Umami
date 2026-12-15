@@ -459,6 +459,7 @@
     "two-factor-verify": "Verificați",
     "two-factor-login": "Autentificare cu doi factori",
     "two-factor-digit": "Cifra {n}",
+    "two-factor-use-app": "Folosiți codul din aplicație",
     "api-keys": "Chei API",
     "api-key": "Cheie API",
     "create-api-key": "Creează cheie API",

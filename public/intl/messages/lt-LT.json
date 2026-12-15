@@ -459,6 +459,7 @@
     "two-factor-verify": "Patvirtinti",
     "two-factor-login": "Dviejų veiksnių autentifikavimas",
     "two-factor-digit": "Skaitmuo {n}",
+    "two-factor-use-app": "Naudoti programėlės kodą",
     "api-keys": "API raktai",
     "api-key": "API raktas",
     "create-api-key": "Sukurti API raktą",

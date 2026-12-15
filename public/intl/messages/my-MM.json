@@ -459,6 +459,7 @@
     "two-factor-verify": "စိစစ်ပါ။",
     "two-factor-login": "two-factor authentication",
     "two-factor-digit": "ဂဏန်း {n}",
+    "two-factor-use-app": "အက်ပ်ကုဒ်ကို အသုံးပြုပါ",
     "api-keys": "API ကီးများ",
     "api-key": "API ကီး",
     "create-api-key": "API ကီး ဖန်တီးမည်",

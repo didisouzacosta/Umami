@@ -459,6 +459,7 @@
     "two-factor-verify": "Verifikasi",
     "two-factor-login": "Otentikasi dua faktor",
     "two-factor-digit": "Digit {n}",
+    "two-factor-use-app": "Gunakan kode aplikasi",
     "api-keys": "Kunci API",
     "api-key": "Kunci API",
     "create-api-key": "Buat kunci API",

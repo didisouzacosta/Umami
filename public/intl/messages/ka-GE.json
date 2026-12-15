@@ -459,6 +459,7 @@
     "two-factor-verify": "დადასტურება",
     "two-factor-login": "ორფაქტორიანი ავთენტიფიკაცია",
     "two-factor-digit": "ციფრი {n}",
+    "two-factor-use-app": "აპლიკაციის კოდის გამოყენება",
     "api-keys": "API გასაღებები",
     "api-key": "API გასაღები",
     "create-api-key": "API გასაღების შექმნა",

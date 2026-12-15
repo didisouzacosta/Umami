@@ -459,6 +459,7 @@
     "two-factor-verify": "තහවුරු කරන්න",
     "two-factor-login": "ද්වි-සාධක සත්‍යාපනය",
     "two-factor-digit": "ඉලක්කම {n}",
+    "two-factor-use-app": "යෙදුමේ කේතය භාවිතා කරන්න",
     "api-keys": "API යතුරු",
     "api-key": "API යතුර",
     "create-api-key": "API යතුරක් සාදන්න",

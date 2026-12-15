@@ -459,6 +459,7 @@
     "two-factor-verify": "Doğrula",
     "two-factor-login": "İki faktörlü kimlik doğrulama",
     "two-factor-digit": "{n}. hane",
+    "two-factor-use-app": "Uygulama kodunu kullan",
     "api-keys": "API anahtarları",
     "api-key": "API anahtarı",
     "create-api-key": "API anahtarı oluştur",

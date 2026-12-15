@@ -1,147 +1,168 @@
 'use client';
-import {
-  Button,
-  Column,
-  Form,
-  FormButtons,
-  FormField,
-  FormSubmitButton,
-  Text,
-  TextField,
-} from '@umami/react-zen';
+import { Button, LoadingButton, TextField } from '@umami/react-zen';
 import { useRouter } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { type FormEvent, useEffect, useId, useReducer, useRef } from 'react';
 import { OtpInput } from '@/components/common/OtpInput';
-import { useMessages, useTwoFactorVerifyMutation } from '@/components/hooks';
+import { Alert } from '@/components/ds/Alert';
+import { useLocale, useMessages, useTwoFactorVerifyMutation } from '@/components/hooks';
+import { ShieldCheck } from '@/components/icons';
 import { setClientAuthToken } from '@/lib/client';
 import { consumeReturnUrl } from '@/lib/return-url';
 import { setUser } from '@/store/app';
-import { AuthHeader } from '../AuthLayout';
+import { AuthActions, AuthHeader, AuthStack } from '../AuthLayout';
 import styles from './LoginTwoFactorPage.module.css';
+import {
+  buildVerifyRequest,
+  canSubmit,
+  formatLockTime,
+  initialTwoFactorState,
+  isLockOver,
+  readVerifyError,
+  takePartialToken,
+  twoFactorReducer,
+} from './two-factor-flow';
 
+// Segunda etapa do login (E2.2.2, UMR-188), no visual da L6.3: código do aplicativo, código de
+// reserva, verificando, erro abaixo do campo e bloqueio no Alert de aviso.
 export function LoginTwoFactorPage() {
-  const { t, labels, messages, getErrorMessage } = useMessages();
+  const { t, labels, messages } = useMessages();
+  const { locale } = useLocale();
   const router = useRouter();
-  const { mutateAsync, isPending } = useTwoFactorVerifyMutation();
+  const { mutateAsync } = useTwoFactorVerifyMutation();
   const partialTokenRef = useRef<string | null>(null);
-  const [useBackup, setUseBackup] = useState(false);
-  const [otpValue, setOtpValue] = useState('');
-  const [lockUntil, setLockUntil] = useState<Date | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [state, dispatch] = useReducer(twoFactorReducer, initialTwoFactorState);
+  const labelId = useId();
+  const { lockedUntil } = state;
+  const locked = !!lockedUntil;
 
-  // Redirect to the login page when no token
+  // Sem o partial token (ex.: recarregou a página), volta ao login.
   useEffect(() => {
-    const token = sessionStorage.getItem('umami.partial-token');
+    const token = takePartialToken(sessionStorage);
     if (!token) {
       router.replace('/login');
       return;
     }
-    sessionStorage.removeItem('umami.partial-token');
     partialTokenRef.current = token;
   }, [router]);
 
-  // Keep the locked state until the time is up
+  // Bloqueado até a hora; depois, tudo volta.
   useEffect(() => {
-    if (!lockUntil) return;
+    if (!lockedUntil) return;
     const interval = setInterval(() => {
-      if (new Date() >= lockUntil) {
-        setLockUntil(null);
+      if (isLockOver(lockedUntil, new Date())) {
+        dispatch({ type: 'unlock' });
       }
     }, 1000);
     return () => clearInterval(interval);
-  }, [lockUntil]);
+  }, [lockedUntil]);
 
-  const submitVerification = async (token?: string, backupCode?: string) => {
+  const verify = async (value: string) => {
     const partialToken = partialTokenRef.current;
     if (!partialToken) {
       router.replace('/login');
       return;
     }
 
-    setError(null);
+    dispatch({ type: 'submit' });
 
     try {
-      const data = await mutateAsync({ partialToken, token, backupCode });
+      const data = await mutateAsync(buildVerifyRequest(partialToken, state.mode, value));
       setClientAuthToken(data.token);
       setUser(data.user);
       router.push(consumeReturnUrl() ?? '/');
-    } catch (err: any) {
-      if (err.lockedUntil) {
-        setLockUntil(new Date(err.lockedUntil));
-      }
-      setOtpValue('');
-      setError(getErrorMessage(err));
+    } catch (err) {
+      dispatch({ type: 'failure', result: readVerifyError(err) });
     }
   };
 
-  const handleSubmit = async (data: any) => {
-    await submitVerification(
-      useBackup ? undefined : otpValue,
-      useBackup ? data.backupCode : undefined,
-    );
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    if (canSubmit(state)) {
+      verify(state.mode === 'backup' ? state.backupCode : state.code);
+    }
   };
 
-  const lockMessage = lockUntil
-    ? t(messages.twoFactorLockedMessage, {
-        time: lockUntil.toLocaleTimeString(),
-      })
-    : null;
+  // O sexto dígito (digitado ou colado) já envia.
+  const handleComplete = (value: string) => {
+    if (!locked && !state.verifying) {
+      verify(value);
+    }
+  };
+
+  const error = state.error && (
+    <p role="alert" className={styles.error}>
+      {t(state.error)}
+    </p>
+  );
 
   return (
-    // A marca e a largura vêm da moldura de autenticação (AuthLayout); tudo centralizado, como na L6.3.
-    // Os textos e o resto do visual mudam na E2.2.
-    <div className={styles.content}>
-      <Column gap="4">
-        <AuthHeader
-          title={t(labels.twoFactorLogin)}
-          description={t(messages.twoFactorLoginDescription)}
-        />
+    <AuthStack>
+      <AuthHeader
+        icon={<ShieldCheck />}
+        title={t(labels.twoFactorLogin)}
+        description={state.mode === 'code' ? t(messages.twoFactorLoginDescription) : undefined}
+      />
 
-        {!!lockUntil && lockMessage && (
-          <Text style={{ color: 'var(--zen-status-error)' }}>{lockMessage}</Text>
+      {lockedUntil && (
+        <Alert
+          variant="warning"
+          role="alert"
+          title={t(messages.twoFactorLockedMessage, {
+            time: formatLockTime(lockedUntil, locale),
+          })}
+        />
+      )}
+
+      <form className={styles.form} onSubmit={handleSubmit} noValidate>
+        {state.mode === 'code' ? (
+          <div className={styles.code}>
+            <p id={labelId} className={styles.codeLabel}>
+              {t(labels.twoFactorEnterCode)}
+            </p>
+            <div role="group" aria-labelledby={labelId}>
+              <OtpInput
+                value={state.code}
+                onChange={value => dispatch({ type: 'code', value })}
+                onComplete={handleComplete}
+                invalid={!!state.error}
+                disabled={locked}
+                readOnly={state.verifying}
+                autoFocus
+              />
+            </div>
+            {error}
+          </div>
+        ) : (
+          <div className={styles.backup}>
+            <TextField
+              label={t(labels.twoFactorBackupCode)}
+              value={state.backupCode}
+              onChange={value => dispatch({ type: 'backupCode', value })}
+              aria-invalid={!!state.error || undefined}
+              isDisabled={locked}
+              isReadOnly={state.verifying}
+              autoComplete="off"
+              autoFocus
+            />
+            {error}
+          </div>
         )}
 
-        <Form onSubmit={handleSubmit} error={error ?? undefined} defaultValues={{ backupCode: '' }}>
-          {!useBackup ? (
-            <Column gap="2">
-              <Text weight="bold">{t(labels.twoFactorEnterCode)}</Text>
-              <div className={styles.code}>
-                <OtpInput
-                  value={otpValue}
-                  onChange={val => {
-                    setOtpValue(val);
-                    if (error) setError(null);
-                  }}
-                  onComplete={val => submitVerification(val)}
-                  disabled={!!lockUntil}
-                  readOnly={isPending}
-                  autoFocus
-                />
-              </div>
-            </Column>
-          ) : (
-            <FormField label={t(labels.twoFactorBackupCode)} name="backupCode">
-              <TextField autoComplete="off" autoFocus />
-            </FormField>
-          )}
-
-          <FormButtons>
-            <FormSubmitButton
-              variant="primary"
-              style={{ flex: 1 }}
-              isDisabled={
-                !!lockUntil || isPending || (!useBackup && (otpValue.length !== 6 || !!error))
-              }
-            >
-              {t(labels.twoFactorVerify)}
-            </FormSubmitButton>
-          </FormButtons>
-        </Form>
-
-        <Button variant="quiet" onPress={() => setUseBackup(v => !v)}>
-          {useBackup ? t(labels.twoFactorLogin) : t(labels.twoFactorUseBackup)}
-        </Button>
-      </Column>
-    </div>
+        <AuthActions>
+          <LoadingButton
+            type="submit"
+            variant="primary"
+            isLoading={state.verifying}
+            // Verificando, o botão fica cheio com o spinner (o LoadingButton já o desabilita).
+            isDisabled={!state.verifying && !canSubmit(state)}
+          >
+            {t(labels.twoFactorVerify)}
+          </LoadingButton>
+          <Button variant="quiet" onPress={() => dispatch({ type: 'toggle' })}>
+            {state.mode === 'code' ? t(labels.twoFactorUseBackup) : t(labels.twoFactorUseApp)}
+          </Button>
+        </AuthActions>
+      </form>
+    </AuthStack>
   );
 }

@@ -459,6 +459,7 @@
     "two-factor-verify": "Xác minh",
     "two-factor-login": "Xác thực hai yếu tố",
     "two-factor-digit": "Chữ số {n}",
+    "two-factor-use-app": "Dùng mã từ ứng dụng",
     "api-keys": "Các khóa API",
     "api-key": "Khóa API",
     "create-api-key": "Tạo khóa API",

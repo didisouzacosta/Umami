@@ -459,6 +459,7 @@
     "two-factor-verify": "확인",
     "two-factor-login": "이중 인증",
     "two-factor-digit": "{n}번째 자리",
+    "two-factor-use-app": "인증 앱 코드 사용",
     "api-keys": "API 키",
     "api-key": "API 키",
     "create-api-key": "API 키 생성",

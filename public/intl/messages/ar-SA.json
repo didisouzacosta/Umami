@@ -459,6 +459,7 @@
     "two-factor-verify": "تحقق",
     "two-factor-login": "المصادقة الثنائية",
     "two-factor-digit": "الرقم {n}",
+    "two-factor-use-app": "استخدم رمز تطبيق المصادقة",
     "api-keys": "مفاتيح API",
     "api-key": "مفتاح API",
     "create-api-key": "إنشاء مفتاح API",

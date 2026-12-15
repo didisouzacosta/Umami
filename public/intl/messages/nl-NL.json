@@ -459,6 +459,7 @@
     "two-factor-verify": "Verifieer",
     "two-factor-login": "Tweefactorauthenticatie",
     "two-factor-digit": "Cijfer {n}",
+    "two-factor-use-app": "Code uit de app gebruiken",
     "api-keys": "API-sleutels",
     "api-key": "API-sleutel",
     "create-api-key": "API-sleutel aanmaken",
