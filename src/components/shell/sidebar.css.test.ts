@@ -22,6 +22,7 @@ it('só usa tokens: nenhuma cor solta', () => {
 
 it('tokens: sidebar de 240 e recolhida de 64', () => {
   const root = rule(THEME, ':root');
+  expect(root['--ds-layout-drawer']).toBe('18rem');
   expect(root['--ds-layout-sidebar']).toBe('15rem');
   expect(root['--ds-layout-sidebar-collapsed']).toBe('4rem');
 });
@@ -178,5 +179,33 @@ describe('grupo recolhível (navegação do site)', () => {
 
   it('selo "nuvem" depois do rótulo, no mesmo estilo', () => {
     expect(rule(SIDEBAR, '.badge')).toMatchObject({ 'flex-shrink': '0', color: 'inherit' });
+  });
+});
+
+describe('gaveta (E1.1.5)', () => {
+  it('288 pela esquerda, sem raio, fundo sidebar e borda à direita', () => {
+    expect(rule(SIDEBAR, '.drawer')).toMatchObject({
+      padding: '0',
+      border: '0',
+      'border-inline-end': '1px solid var(--zen-border)',
+      'border-radius': '0',
+      background: 'var(--ds-sidebar)',
+    });
+  });
+
+  it('a sidebar ocupa a gaveta toda, sem a própria borda', () => {
+    expect(rule(SIDEBAR, '.drawer .sidebar')).toMatchObject({
+      width: '100%',
+      'border-inline-end': '0',
+    });
+  });
+
+  it('título só para leitor de tela', () => {
+    expect(rule(SIDEBAR, '.srOnly')).toMatchObject({
+      position: 'absolute',
+      width: '1px',
+      height: '1px',
+      overflow: 'hidden',
+    });
   });
 });

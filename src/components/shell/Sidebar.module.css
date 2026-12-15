@@ -200,6 +200,29 @@
   background: var(--zen-border);
 }
 
+/* Gaveta (abaixo de 1024): a mesma sidebar, em 288 pela esquerda. */
+.drawer {
+  padding: 0;
+  border: 0;
+  border-inline-end: 1px solid var(--zen-border);
+  border-radius: 0;
+  background: var(--ds-sidebar);
+}
+
+.drawer .sidebar {
+  width: 100%;
+  border-inline-end: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .item,
   .groupToggle,

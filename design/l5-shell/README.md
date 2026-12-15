@@ -115,3 +115,19 @@ pelo dono são os grupos recolhíveis da navegação do site, com o estado guard
 - **Comportamento novo:** os grupos recolhíveis do site, com o estado no `localStorage`. A sidebar recolhida passa de
   60 para 64 px e continua sem ser lembrada.
 - **Sem mudança:** coleta, Access, rotas, permissões e estado na URL.
+
+## No código (E1.1, UMR-8)
+
+- **E1.1.1 · Contêineres:** `components/common/PageBody` (1.152 px; recuo 16, 24 a partir de 768; topo 24, 32 a
+  partir de 1024; fim 48; variante `form` de 768) e `PageHeader` (título 24 SemiBold, ações à direita, sem borda).
+- **E1.1.2 · Sidebar:** `src/components/shell/` (`Sidebar`, `NavItem`, `NavSection`, `BackNavItem`, `MainNav`); itens
+  de cada contexto em `nav.tsx`. O cartão do usuário é da E1.2: até lá, o rodapé tem o `UserButton` de antes.
+- **E1.1.3 · Navegação do site:** `WebsiteNav` com os grupos recolhíveis (o navegador guarda os fechados em
+  `umami.website-nav.closed`) e o selo "nuvem". Replays continua até a UMI-43.
+- **E1.1.4 · Barra:** `TopBar` com o breadcrumb (regras em `breadcrumb.ts`) e o skip link. Em link, pixel e board, o
+  breadcrumb termina na entidade.
+- **E1.1.5 · Celular e tablet:** o ☰ da barra abre a gaveta (`MobileDrawer`), com a mesma `Sidebar` e o time e a
+  entidade no topo; em 768 o breadcrumb inteiro, abaixo dele só o último nível. Saíram `SideNav`, `TopNav` e
+  `MobileNav`.
+- **Tokens:** `--ds-layout-content`, `--ds-layout-form`, `--ds-layout-sidebar`, `--ds-layout-sidebar-collapsed`,
+  `--ds-layout-drawer`, `--ds-layout-topbar` e `--ds-text-heading-xl`.

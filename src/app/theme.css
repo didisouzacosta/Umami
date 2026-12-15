@@ -214,6 +214,8 @@
   /* Sidebar de 240 px (64 px recolhida) a partir de 1024 px */
   --ds-layout-sidebar: 15rem;
   --ds-layout-sidebar-collapsed: 4rem;
+  /* Gaveta de 288 px abaixo de 1024 px */
+  --ds-layout-drawer: 18rem;
   /* Barra superior de 56 px */
   --ds-layout-topbar: 3.5rem;
 
