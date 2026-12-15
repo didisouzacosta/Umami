@@ -1,0 +1,71 @@
+/* Linha de ação (E3.5.1), como no cartão "Zona de perigo" da L7.2: título e descrição à esquerda e o
+   botão à direita, com divisória entre as linhas. Abaixo de 768 o botão desce e ocupa a largura. */
+.list {
+  display: grid;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--spacing) * 3);
+  padding-block: calc(var(--spacing) * 4);
+}
+
+.row:first-child {
+  padding-block-start: 0;
+}
+
+.row:last-child {
+  padding-block-end: 0;
+}
+
+.row + .row {
+  border-block-start: 1px solid var(--zen-border);
+}
+
+.text {
+  display: grid;
+  gap: calc(var(--spacing) * 0.5);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-s);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  letter-spacing: var(--ds-text-heading-s--letter-spacing);
+  line-height: var(--ds-text-heading-s--line-height);
+}
+
+.description {
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+.action {
+  display: flex;
+}
+
+.action > * {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 4);
+  }
+
+  .action {
+    flex-shrink: 0;
+  }
+
+  .action > * {
+    width: auto;
+  }
+}
