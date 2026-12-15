@@ -16,7 +16,7 @@ const DESIGN_SYSTEM = [
 ];
 
 /** Pastas de telas redesenhadas. Só cresce: cada tela que ganha o visual novo entra aqui. */
-const REDESIGNED_SCREENS: string[] = [];
+const REDESIGNED_SCREENS: string[] = ['src/components/shell', 'src/app/login'];
 
 /** Ocorrências aceitas por enquanto. Só encolhe: nenhuma entrada nova sem o dono aprovar. */
 const EXCEPTIONS: Exception[] = [
