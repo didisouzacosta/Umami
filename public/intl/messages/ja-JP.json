@@ -512,6 +512,8 @@
     "no-websites-configured": "Webサイトが設定されていません。",
     "add-first-website": "最初のウェブサイトを追加しましょう",
     "add-first-website-description": "あとはトラッキングコードをサイトに貼り付けるだけで、訪問がここに表示されます。",
+    "website-visitors-7-days": "{count, plural, =0 {7日間の訪問者なし} other {7日間の訪問者 #人}}",
+    "website-created": "作成: {distance}",
     "website-added": "{name} を追加しました。訪問の記録を始めるには、このコードをサイトの各ページの '<head>' に貼り付けてください。",
     "not-found": "見つかりません",
     "nothing-selected": "何も選択されていません。",

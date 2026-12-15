@@ -78,7 +78,6 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  row-gap: calc(var(--spacing) * 1);
   margin-bottom: calc(var(--spacing) * 6);
 }
 
@@ -93,6 +92,7 @@
   grid-row: 1;
   grid-column: 2 / -1;
   justify-self: start;
+  margin-bottom: calc(var(--spacing) * 1);
 }
 
 .inline > .title {

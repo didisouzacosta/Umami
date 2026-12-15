@@ -512,6 +512,8 @@
     "no-websites-configured": "Nemáte nastavený žiadny web.",
     "add-first-website": "Pridajte svoj prvý web",
     "add-first-website-description": "Potom stačí vložiť sledovací kód na web a návštevy sa zobrazia tu.",
+    "website-visitors-7-days": "{count, plural, =0 {Žiadni návštevníci za 7 dní} one {# návštevník za 7 dní} few {# návštevníci za 7 dní} many {# návštevníka za 7 dní} other {# návštevníkov za 7 dní}}",
+    "website-created": "Vytvorené {distance}",
     "website-added": "{name} bol pridaný. Vložte tento kód do '<head>' stránok webu a začnete prijímať návštevy.",
     "not-found": "Nenájdené",
     "nothing-selected": "Nič nie je vybrané.",

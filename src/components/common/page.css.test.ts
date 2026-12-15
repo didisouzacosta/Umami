@@ -96,6 +96,13 @@ describe('PageHeader', () => {
     expect(stripCssComments(readSource(HEADER))).not.toMatch(/border-bottom/);
   });
 
+  // E3.1.2 (UMR-191): sem rótulo, a primeira linha da grade fica vazia e o `row-gap` empurrava o título e
+  // as ações 4 px para baixo do quadro.
+  it('em linha: os 4 px entre o rótulo e o título ficam no rótulo, e sem rótulo não sobra espaço', () => {
+    expect(pick(HEADER, '.inline')).not.toHaveProperty('row-gap');
+    expect(pick(HEADER, '.label')).toMatchObject({ 'margin-bottom': S(1) });
+  });
+
   it('título em heading-xl (24 SemiBold)', () => {
     expect(pick(HEADER, '.title')).toMatchObject({
       margin: '0',

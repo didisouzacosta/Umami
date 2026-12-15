@@ -156,6 +156,14 @@ describe('lista com busca e paginação', () => {
     });
   });
 
+  // E3.1.2 (UMR-191): nos quadros da L7.1 a lista começa 24 px abaixo da busca (tabela, cartões e
+  // carregando); eram 16.
+  it('24 px entre a barra da busca e a lista', () => {
+    expect(readSource('src/components/common/DataGrid.tsx')).toMatch(
+      /<Column gap="6" minHeight="300px">/,
+    );
+  });
+
   it('dentro de um cartão não há caixa dentro de caixa', () => {
     expect(grid(':global([data-slot="panel"]) .box')).toMatchObject({
       padding: '0',

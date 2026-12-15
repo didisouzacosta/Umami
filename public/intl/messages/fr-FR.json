@@ -512,6 +512,8 @@
     "no-websites-configured": "Vous n'avez pas configuré de site.",
     "add-first-website": "Ajoutez votre premier site",
     "add-first-website-description": "Il suffit ensuite de coller le code de suivi sur le site pour que les visites s'affichent ici.",
+    "website-visitors-7-days": "{count, plural, =0 {Aucun visiteur en 7 jours} one {# visiteur en 7 jours} other {# visiteurs en 7 jours}}",
+    "website-created": "Créé {distance}",
     "website-added": "{name} a été ajouté. Collez ce code dans le '<head>' des pages du site pour commencer à recevoir des visites.",
     "not-found": "Non trouvé!",
     "nothing-selected": "Rien n'est sélectionné.",

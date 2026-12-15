@@ -512,6 +512,8 @@
     "no-websites-configured": "কোনও ওয়েবসাইট কনফিগার করা নেই।",
     "add-first-website": "আপনার প্রথম ওয়েবসাইট যোগ করুন",
     "add-first-website-description": "তারপর সাইটে ট্র্যাকিং কোডটি বসান, ভিজিটগুলো এখানে দেখা যাবে।",
+    "website-visitors-7-days": "{count, plural, =0 {৭ দিনে কোনো ভিজিটর নেই} other {৭ দিনে # জন ভিজিটর}}",
+    "website-created": "তৈরি: {distance}",
     "website-added": "{name} যোগ করা হয়েছে। ভিজিট পাওয়া শুরু করতে সাইটের পেজগুলোর '<head>'-এ এই কোডটি পেস্ট করুন।",
     "not-found": "পাওয়া যায়নি",
     "nothing-selected": "কিছু নির্বাচন করা হয়নি।",

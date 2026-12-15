@@ -1,0 +1,117 @@
+/* Cartão de site da lista em cartões (E3.1.2), conforme a L7.1. No quadro a borda fica por dentro do
+ * recuo de 16 px no topo e no pé, por isso o `- 1px`; as duas linhas têm a altura do texto (38 px). */
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: calc(var(--spacing) * 3.5);
+  padding: calc(var(--spacing) * 4 - 1px) calc(var(--spacing) * 4);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface);
+  transition: border-color 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--zen-border-strong);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  min-width: 0;
+}
+
+.identity {
+  display: grid;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Nome e domínio compridos ganham reticências; o texto inteiro fica no `title`. */
+.name,
+.domain {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  color: var(--zen-fg);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body--line-height);
+  font-weight: 600;
+}
+
+.domain {
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+.name a {
+  color: inherit;
+  text-decoration-color: transparent;
+}
+
+.name a:hover {
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 4px;
+}
+
+.edit {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.edit [data-variant] {
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  padding: 0;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 4);
+  min-width: 0;
+}
+
+.numbers {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.visitors {
+  color: var(--zen-fg);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body--line-height);
+}
+
+/* O `Text` do `DateDistance` herda o tamanho e a cor daqui. */
+.created,
+.created > * {
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+/* Enquanto os gráficos carregam, uma barra no lugar do total. */
+.pending {
+  display: block;
+  width: calc(var(--spacing) * 36);
+  max-width: 100%;
+  height: calc(var(--spacing) * 3);
+  margin-block: var(--spacing);
+  border-radius: var(--radius-sm);
+  background-color: var(--zen-interactive-bg);
+}
+
+.chart {
+  flex-shrink: 0;
+}

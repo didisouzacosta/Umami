@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { DataGrid } from '@/components/common/DataGrid';
 import Link from '@/components/common/Link';
+import { SiteCardSkeleton } from '@/components/ds/Skeleton';
 import { useLoginQuery, useNavigation, useUserWebsitesQuery } from '@/components/hooks';
 import { WebsitesTable } from './WebsitesTable';
 
@@ -25,7 +26,13 @@ export function WebsitesDataTable({
   );
 
   return (
-    <DataGrid query={queryResult} allowSearch allowPaging renderEmpty={renderEmpty}>
+    <DataGrid
+      query={queryResult}
+      allowSearch
+      allowPaging
+      renderEmpty={renderEmpty}
+      cardSkeleton={<SiteCardSkeleton />}
+    >
       {({ data }) => (
         <WebsitesTable data={data} showActions={showActions} renderLink={renderLink} />
       )}

@@ -512,6 +512,8 @@
     "no-websites-configured": "คุณยังไม่ได้ตั้งค่าเว็บไซต์ใด ๆ ไว้.",
     "add-first-website": "เพิ่มเว็บไซต์แรกของคุณ",
     "add-first-website-description": "จากนั้นเพียงวางโค้ดติดตามบนเว็บไซต์ แล้วการเข้าชมจะแสดงที่นี่",
+    "website-visitors-7-days": "{count, plural, =0 {ไม่มีผู้เยี่ยมชมใน 7 วัน} other {ผู้เยี่ยมชม # คนใน 7 วัน}}",
+    "website-created": "สร้างเมื่อ {distance}",
     "website-added": "เพิ่ม {name} แล้ว วางโค้ดนี้ใน '<head>' ของหน้าเว็บไซต์เพื่อเริ่มรับการเข้าชม",
     "not-found": "ไม่พบ",
     "nothing-selected": "ไม่ได้เลือกอะไร",

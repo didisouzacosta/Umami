@@ -6,8 +6,8 @@
 //   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/;
 //   - dois-fatores: configurar o 2FA e os códigos de reserva (E1.3), recortando o painel do modal: o
 //     exigido contra a prancha da L5.3 e o opcional contra a L11.1;
-//   - sites: a lista de sites (E3.1.1) e o modal "Adicionar site" (E3.1.3), contra a L7.1 em
-//     design/l7-sites/ (escala 2);
+//   - sites: a lista de sites, em tabela (E3.1.1) e em cartões (E3.1.2), e o modal "Adicionar site"
+//     (E3.1.3), contra a L7.1 em design/l7-sites/ (escala 2);
 //   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
 //     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
@@ -394,6 +394,19 @@ const SITES_SCREENS = {
     path: '/websites',
     sites: { websites: [], role: 'view-only' },
     ready: page => page.getByText('Adicione seu primeiro site').waitFor(),
+  },
+  // E3.1.2: a lista em cartões. Em 375 é o que abre; em 768 e 1440, a escolha salva na troca de visão.
+  // O quadro de 375 tem a lista inteira (1350 px de altura).
+  cartoes: {
+    image: 'l7-1-cartoes',
+    path: '/websites?orderBy=name',
+    storage: { 'umami.datagrid.displayMode': 'cards' },
+    // A ordenação acima dos cartões fica fora: os quadros não a mostram (design-system.md, E0.4.2).
+    hide: ['[data-card-sort]'],
+    viewports: VIEWPORTS.map(viewport =>
+      viewport.width === 375 ? { ...viewport, height: 1350 } : viewport,
+    ),
+    ready: page => page.getByText('2.418 visitantes em 7 dias').first().waitFor(),
   },
   'busca-sem-resultado': {
     image: 'l7-1-busca-sem-resultado',
@@ -1310,7 +1323,10 @@ async function capture(browser, suite, name, screen, viewport, theme) {
 
   // O app lê o tema e o idioma do localStorage, como depois de escolher nas configurações.
   await context.addInitScript(
-    ([themeValue, authValue]) => {
+    ([themeValue, authValue, storage]) => {
+      for (const [key, value] of Object.entries(storage)) {
+        localStorage.setItem(key, JSON.stringify(value));
+      }
       localStorage.setItem('umami.theme', JSON.stringify(themeValue));
       localStorage.setItem('umami.locale', JSON.stringify('pt-BR'));
       if (authValue) {
@@ -1319,7 +1335,7 @@ async function capture(browser, suite, name, screen, viewport, theme) {
         localStorage.removeItem('umami.auth');
       }
     },
-    [theme, suite.auth],
+    [theme, suite.auth, screen.storage ?? {}],
   );
 
   // O que a tela anterior deixou no sessionStorage, como o partial token do 2FA.
@@ -1340,6 +1356,9 @@ async function capture(browser, suite, name, screen, viewport, theme) {
   await page.goto(`${baseUrl}${screen.path}`, { waitUntil: screen.waitUntil ?? 'networkidle' });
   // O indicador do `next dev` não existe em produção nem no layout.
   await page.addStyleTag({ content: 'nextjs-portal { display: none !important; }' });
+  for (const selector of screen.hide ?? []) {
+    await page.addStyleTag({ content: `${selector} { display: none !important; }` });
+  }
   await page.evaluate(() => document.fonts.ready);
   await screen.act?.(page);
   await screen.ready(page);

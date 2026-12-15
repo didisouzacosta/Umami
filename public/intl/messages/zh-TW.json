@@ -512,6 +512,8 @@
     "no-websites-configured": "您尚未設定任何網站。",
     "add-first-website": "新增你的第一個網站",
     "add-first-website-description": "接著只要把追蹤程式碼貼到網站上，造訪就會顯示在這裡。",
+    "website-visitors-7-days": "{count, plural, =0 {7 天內無訪客} other {7 天內 # 位訪客}}",
+    "website-created": "建立於{distance}",
     "website-added": "已新增 {name}。將此程式碼貼到網站頁面的 '<head>' 中，即可開始接收造訪。",
     "not-found": "找不到",
     "nothing-selected": "尚未選取任何項目。",

@@ -7,11 +7,13 @@ import styles from './SiteIcon.module.css';
 export interface SiteIconProps {
   name?: string;
   domain?: string;
+  /** `large`: 32 px, no cartão de site. */
+  size?: 'medium' | 'large';
 }
 
 // Quadradinho do site (L7.1): o favicon e, quando ele não vem (modo privado, sem domínio ou imagem
 // com erro), a inicial do nome. Decorativo: o nome sempre aparece ao lado.
-export function SiteIcon({ name, domain }: SiteIconProps) {
+export function SiteIcon({ name, domain, size = 'medium' }: SiteIconProps) {
   const config = useConfig();
   const [failed, setFailed] = useState<string | null>(null);
   const showInitial = showSiteInitial({
@@ -22,7 +24,10 @@ export function SiteIcon({ name, domain }: SiteIconProps) {
   });
 
   return (
-    <span className={styles.icon} aria-hidden="true">
+    <span
+      className={size === 'large' ? `${styles.icon} ${styles.large}` : styles.icon}
+      aria-hidden="true"
+    >
       {showInitial ? (
         getSiteInitial(name)
       ) : (

@@ -512,6 +512,8 @@
     "no-websites-configured": "You don't have any websites configured.",
     "add-first-website": "Add your first website",
     "add-first-website-description": "Then just paste the tracking code on your site, and visits show up here.",
+    "website-visitors-7-days": "{count, plural, =0 {No visitors in 7 days} one {# visitor in 7 days} other {# visitors in 7 days}}",
+    "website-created": "Created {distance}",
     "website-added": "{name} has been added. Paste this code into the '<head>' of the site's pages to start receiving visits.",
     "not-found": "Not found",
     "nothing-selected": "Nothing selected.",

@@ -512,6 +512,8 @@
     "no-websites-configured": "Non hai ancora configurato alcun sito.",
     "add-first-website": "Aggiungi il tuo primo sito",
     "add-first-website-description": "Poi basta incollare il codice di monitoraggio nel sito e le visite compariranno qui.",
+    "website-visitors-7-days": "{count, plural, =0 {Nessun visitatore in 7 giorni} one {# visitatore in 7 giorni} other {# visitatori in 7 giorni}}",
+    "website-created": "Creato {distance}",
     "website-added": "{name} è stato aggiunto. Incolla questo codice nel '<head>' delle pagine del sito per iniziare a ricevere visite.",
     "not-found": "Non trovato",
     "nothing-selected": "Nessuna selezione.",

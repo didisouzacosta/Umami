@@ -512,6 +512,8 @@
     "no-websites-configured": "კონფიგურირებული ვებსაიტები არ გაქვთ.",
     "add-first-website": "დაამატეთ თქვენი პირველი ვებსაიტი",
     "add-first-website-description": "შემდეგ უბრალოდ ჩასვით თვალთვალის კოდი საიტზე და ვიზიტები აქ გამოჩნდება.",
+    "website-visitors-7-days": "{count, plural, =0 {7 დღეში ვიზიტორი არ არის} other {# ვიზიტორი 7 დღეში}}",
+    "website-created": "შექმნილია {distance}",
     "website-added": "{name} დაემატა. ვიზიტების მისაღებად ჩასვით ეს კოდი საიტის გვერდების '<head>'-ში.",
     "not-found": "ვერ მოიძებნა",
     "nothing-selected": "არაფერია არჩეული.",
