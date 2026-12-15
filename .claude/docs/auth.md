@@ -129,12 +129,12 @@ A autenticação é só por **Magic Link, sem senha**. As decisões estão na UM
 - O token do Magic Link só é gasto no POST do botão "Entrar" de `/login/magic-link`, nunca ao abrir a página. A URL perde o token assim que a página abre, e a rota não manda Referer.
 - Depois do login, o app volta para a URL de origem (`lib/return-url.ts`, `consumeReturnUrl`).
 - No 2FA, o *partial token* vai para o `sessionStorage` (`umami.partial-token`) e é apagado ao ler; recarregar a página manda de volta para `/login`. O partial token só vale em `/api/2fa/verify`.
-- O OTP de 6 dígitos envia sozinho ao completar. Há um alternador para usar o código de backup.
+- O OTP de 6 dígitos envia sozinho ao completar. Há um alternador para usar o código de backup. Cada caixa do `OtpInput` tem o rótulo `label.two-factor-digit` ("Dígito {n}"), e a prop `invalid` liga o `aria-invalid` nas seis (E2.2.1, UMR-186).
 - Bloqueio: 5 tentativas erradas bloqueiam por 15 min. A tela mostra a hora (`lockedUntil`) e desabilita o envio.
 - O `App.tsx` não tem mais o modal de troca de senha obrigatória (UMI-4.5); o único modal bloqueante é o do 2FA obrigatório.
 - **2FA obrigatório** (global, por time ou por usuário) e ainda não configurado: abre o `TwoFactorSetupModal required`, sem saída, e o conteúdo por baixo fica inerte (`pointer-events: none`, `aria-hidden`).
-- O logout chama a API **antes** de apagar o token local, e apaga mesmo se a API falhar.
-- `/sso` só redireciona para caminho relativo (`/` sem `//` nem `:`).
+- O logout chama a API **antes** de apagar o token local, e apaga mesmo se a API falhar. O fluxo está em `app/logout/logout-flow.ts`, com as dependências injetadas (E2.3.1).
+- `/sso` só redireciona para caminho da mesma origem: começa com `/`, sem `//`, `\`, `:` nem caractere de controle ou espaço, e o caminho normalizado não pode começar com `//` (fecha `/\evil.com`, `/<tab>/evil.com` e `/..//evil.com`). Recusado, vai para `/` sem gravar o token. A regra está em `app/sso/sso-redirect.ts` (E2.3.1, UMR-187).
 - O token (JWT com `APP_SECRET`) fica em `localStorage['umami.auth']`, dura 30 dias e carrega a impressão do `password` do usuário (`pwd`). Ninguém conhece esse valor: ele é aleatório e só muda em "Sair de todos os aparelhos" (`POST /api/me/sessions/revoke`), que derruba todas as sessões, inclusive a atual.
 - Desativar o 2FA pede o código TOTP de 6 dígitos, sem senha.
 - O 2FA exige `TWO_FACTOR_ENCRYPTION_KEY`. Sem ela, a UI mostra "não configurado" e desabilita os switches.
@@ -145,5 +145,5 @@ A autenticação é só por **Magic Link, sem senha**. As decisões estão na UM
 
 - Não há e2e: a suíte `tests/e2e` saiu na UMI-4.7. As telas de login são conferidas pela comparação visual (`scripts/visual-compare.mjs`).
 - API (`tests/api`): `auth.spec.ts` (410 do login antigo, pedido do link, verify de uso único, token vencido, primeiro acesso), `account.spec.ts` (`/api/me/sessions/revoke`), `two-factor.spec.ts` (verify com TOTP devolve o partial token) e `users.spec.ts` (criar e editar com e-mail). Entram por Magic Link plantado no banco (`tests/api/helpers/auth.ts`).
-- Unitários: `app/login/magic-link-flow.test.ts` (pedido do link, token da URL, resposta do verify, abertura da sessão, estados da página), `LoginTwoFactorPage.test.tsx` e `OtpInput.test.tsx`. Saíram `PasswordChangeRequiredModal.test.tsx` e `PasswordEditForm.test.tsx`.
+- Unitários: `app/login/magic-link-flow.test.ts` (pedido do link, token da URL, resposta do verify, abertura da sessão, estados da página), `app/sso/sso-redirect.test.ts` (destinos aceitos e recusados), `app/logout/logout-flow.test.ts` (ordem do logout, falha da API, `basePath`), `components/common/otp-input.css.test.ts` e `OtpInput.test.tsx`. Saíram `PasswordChangeRequiredModal.test.tsx`, `PasswordEditForm.test.tsx` e `LoginTwoFactorPage.test.tsx` (E2.2.1: quebrou com o rótulo no i18n; a lógica da tela ganha testes na E2.2.2).
 - Unitários de rota (UMI-4.6): `api/me/sessions/revoke/route.test.ts`, `api/users/route.test.ts`, `api/users/[userId]/route.test.ts`, `api/2fa/disable/route.test.ts` (só com TOTP) e `randomPasswordHash` em `lib/password.test.ts`. Os de usuários e 2FA rodam o schema zod da rota (o mock do `parseRequest` chama `schema.safeParse`). Saiu `api/me/password/route.test.ts`.

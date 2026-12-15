@@ -74,3 +74,10 @@ versão Cloud (`WebsiteAddButton.tsx`). A implementação é da E3.1 (UMR-15). A
 
 O termo continua "Código de rastreamento", o que o app já usa. As demais descrições curtas dos quadros também entram
 como mensagens novas.
+
+## No código (E3.1, UMR-15)
+
+- **E3.1.1 · Lista de sites (UMR-190):** `WebsitesPage` e `WebsitesTable` seguem
+  `l7-1-{tabela,carregando,vazio,vazio-sem-permissao,busca-sem-resultado}`. A coluna Nome usa 1fr abaixo de 1024 e 2fr
+  acima; a do gráfico tem 176 px e a de criação, 136 px. O esqueleto de cartões em 375 ainda é o genérico (93,85% no
+  escuro); o do cartão de site vem com a E3.1.2 (UMR-191). Os outros pares ficaram entre 96,54% e 99,74%.
