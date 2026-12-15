@@ -1,0 +1,54 @@
+/*
+ * Tela de carregamento (E2.3.2), conforme o quadro L6.3 · Carregando (design/l6-autenticacao/): a marca
+ * e o spinner centralizados sobre o canvas, com 24 px entre eles, em qualquer largura.
+ */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 6);
+  min-height: 100dvh;
+  padding: calc(var(--spacing) * 4);
+  background-color: var(--ds-canvas);
+}
+
+/* A mesma marca da moldura de autenticação: o logo de 24 × 22 e "umami". */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-l);
+  line-height: var(--ds-text-heading-l--line-height);
+  font-weight: var(--ds-text-heading-l--font-weight);
+  letter-spacing: var(--ds-text-heading-l--letter-spacing);
+}
+
+.logo {
+  width: calc(var(--spacing) * 6);
+  height: auto;
+}
+
+/* Spinner de 20 px em accent: um arco de três quartos, sem trilho, que gira. */
+.spinner {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 5);
+  color: var(--zen-primary);
+  animation: spin 1s linear infinite;
+}
+
+.arc {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 75 100;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

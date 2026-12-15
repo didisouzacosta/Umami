@@ -1,7 +1,8 @@
 'use client';
-import { Column, Grid, Loading, Row, Text } from '@umami/react-zen';
+import { Column, Grid, Row, Text } from '@umami/react-zen';
 import Script from 'next/script';
 import { useEffect, useState } from 'react';
+import { LoadingScreen } from '@/components/ds/LoadingScreen';
 import {
   useConfig,
   useLoginQuery,
@@ -55,7 +56,7 @@ export function App({ children }) {
   }, [isBillingPastDue, isOwner, teamId]);
 
   if (isLoading || (config.cloudMode && isSubscriptionLoading) || (teamId && isTeamLoading)) {
-    return <Loading placement="absolute" />;
+    return <LoadingScreen />;
   }
 
   if (error) {

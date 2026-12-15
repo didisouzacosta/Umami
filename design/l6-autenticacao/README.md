@@ -33,13 +33,24 @@ falsos, e nenhum texto revela se um e-mail tem conta.
   `AuthHeader` (ícone, título e descrição; `focusOnMount` leva o foco ao título ao trocar de tela),
   `AuthStack` (blocos com 24 px), `AuthNote` (body-s, como a validade do link) e `AuthActions` (botões com
   8 px). O raio do cartão é o token novo `--ds-radius-auth-card` (16 px), e a borda fica dentro do recuo,
-  como no quadro. O carregando do login continua o `Loading` do zen até a E2.3. O 2FA já está na moldura,
+  como no quadro. O carregando do login ficou com o `Loading` do zen até a E2.3.2. O 2FA já está na moldura,
   com o conteúdo antigo (só saíram o logo repetido e a largura mínima de 300 px) até a E2.2.
 - **No código (E2.2.2, UMR-188):** o 2FA segue `l6-3-2fa-{codigo,reserva,verificando,erro,bloqueado}` com
   `AuthHeader` (ícone `ShieldCheck`), `AuthStack` e `AuthActions`. O rótulo "Código do aplicativo" (body-s,
   `fg-muted`) dá nome ao grupo das seis caixas, que ficam com 52 px também no celular. O erro fica em caption
   `--zen-status-error` abaixo do campo, e o bloqueio num `Alert` de aviso. A suíte `magic-link` do
   `visual-compare.mjs` tem as cinco telas (partial token plantado e verify simulado): 84 pares, mínimo 99,56%.
+- **No código (E2.3.2, UMR-189):** o Carregando é a `LoadingScreen`, em `src/components/ds/LoadingScreen.tsx` e
+  `LoadingScreen.module.css`: `min-height: 100dvh` sobre o `canvas`, a marca da moldura (logo `aria-hidden` e
+  "umami" em heading-l) e, 24 px abaixo, um spinner de 20 px em `accent` (arco de três quartos, sem trilho,
+  ponta redonda). É um `role="status"` com o rótulo `label.loading`, aparece na hora e continua girando com
+  `prefers-reduced-motion` (classe `animate-spin`, exceção do `theme.css`). Substitui o `Loading` do zen e o
+  `return null` na raiz, no logout, no SSO, no `LoginPageWrapper` e no carregando do usuário e do time do
+  `App.tsx`; os outros carregandos do app ficam. A regra de destino da raiz foi para `src/app/root-redirect.ts`
+  (com teste), e o `page.test.tsx` do upstream saiu. O `/sso` sem `url` ou sem `token` volta à
+  raiz em vez de girar para sempre. Na suíte `magic-link`, a tela `carregando` (login com o
+  verify pendente): 375 99,91% / 99,92%, 768 99,97% / 99,97%, 1440 99,98% / 99,98% (claro / escuro); a suíte
+  toda, 90 pares, mínimo 99,56%.
 
 ## Componentes novos
 

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect } from 'react';
+import { LoadingScreen } from '@/components/ds/LoadingScreen';
 import { useApi } from '@/components/hooks';
 import { removeClientAuthToken } from '@/lib/client';
 import { setUser } from '@/store/app';
@@ -20,5 +21,5 @@ export function LogoutPage() {
     });
   }, [post]);
 
-  return null;
+  return <LoadingScreen />;
 }

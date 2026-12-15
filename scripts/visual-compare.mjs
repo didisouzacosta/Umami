@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Comparação visual local (fora do CI) das telas com o layout aprovado em design/. Cada tela ×
 // largura × tema precisa de 95% ou mais de pixels iguais. Suítes:
-//   - magic-link: login, Magic Link (E2.1) e 2FA (E2.2), contra a L6 em design/l6-autenticacao/
-//     (escala 2);
+//   - magic-link: login, Magic Link (E2.1), 2FA (E2.2) e a tela de carregamento (E2.3), contra a L6
+//     em design/l6-autenticacao/ (escala 2);
 //   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/;
 //   - dois-fatores: configurar o 2FA e os códigos de reserva (E1.3), recortando o painel do modal: o
 //     exigido contra a prancha da L5.3 e o opcional contra a L11.1;
@@ -217,6 +217,15 @@ const MAGIC_LINK_SCREENS = {
     act: page => typeCode(page, '482913'),
     ready: page => page.getByText('Tente de novo às 14:32.').waitFor(),
     blur: true,
+  },
+  // Tela de carregamento (E2.3.2): o login conferindo a sessão, que não responde. A raiz, o logout,
+  // o SSO e o app usam a mesma tela.
+  carregando: {
+    image: 'l6-3-carregando',
+    path: '/login',
+    api: { '/api/auth/verify': never },
+    waitUntil: 'domcontentloaded',
+    ready: page => page.getByRole('status', { name: 'Carregando' }).waitFor(),
   },
 };
 
