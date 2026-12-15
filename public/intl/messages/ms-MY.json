@@ -551,7 +551,9 @@
     "sign-out-everywhere-description": "Menamatkan sesi anda pada semua pelayar dan peranti, termasuk peranti ini. Untuk kembali, minta pautan baharu.",
     "sign-out-everywhere-confirm": "Semua sesi anda akan ditamatkan, termasuk sesi ini. Anda perlukan pautan baharu untuk log masuk.",
     "user-cannot-sign-in": "Tiada e-mel: tidak boleh log masuk",
-    "email-already-in-use": "E-mel ini sudah digunakan oleh pengguna lain."
+    "email-already-in-use": "E-mel ini sudah digunakan oleh pengguna lain.",
+    "auth-panel-understand": "Fahami lawatan anda.",
+    "auth-panel-respect": "Hormati mereka yang melawat."
   },
   "errorTracking": {
     "title": "Ralat",

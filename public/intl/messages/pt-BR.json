@@ -551,7 +551,9 @@
     "sign-out-everywhere-description": "Encerra a sessão em todos os navegadores e aparelhos, inclusive neste. Para voltar, peça um novo link.",
     "sign-out-everywhere-confirm": "Todas as suas sessões vão ser encerradas, inclusive esta. Você vai precisar de um novo link para entrar.",
     "user-cannot-sign-in": "Sem e-mail: não consegue entrar",
-    "email-already-in-use": "Este e-mail já está em uso por outro usuário."
+    "email-already-in-use": "Este e-mail já está em uso por outro usuário.",
+    "auth-panel-understand": "Entenda suas visitas.",
+    "auth-panel-respect": "Respeite quem visita."
   },
   "errorTracking": {
     "title": "Erros",

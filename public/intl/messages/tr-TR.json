@@ -551,7 +551,9 @@
     "sign-out-everywhere-description": "Bu cihaz dahil tüm tarayıcı ve cihazlardaki oturumunuzu sonlandırır. Geri dönmek için yeni bir bağlantı isteyin.",
     "sign-out-everywhere-confirm": "Bu oturum dahil tüm oturumlarınız sonlandırılacak. Giriş yapmak için yeni bir bağlantıya ihtiyacınız olacak.",
     "user-cannot-sign-in": "E-posta yok: giriş yapamaz",
-    "email-already-in-use": "Bu e-posta zaten başka bir kullanıcı tarafından kullanılıyor."
+    "email-already-in-use": "Bu e-posta zaten başka bir kullanıcı tarafından kullanılıyor.",
+    "auth-panel-understand": "Ziyaretlerinizi anlayın.",
+    "auth-panel-respect": "Ziyaret edenlere saygı gösterin."
   },
   "errorTracking": {
     "title": "Hatalar",

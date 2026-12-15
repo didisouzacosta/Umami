@@ -551,7 +551,9 @@
     "sign-out-everywhere-description": "Afslutter din session i alle browsere og på alle enheder, også denne. Bed om et nyt link for at komme tilbage.",
     "sign-out-everywhere-confirm": "Alle dine sessioner afsluttes, også denne. Du skal bruge et nyt link for at logge ind.",
     "user-cannot-sign-in": "Ingen e-mail: kan ikke logge ind",
-    "email-already-in-use": "Denne e-mail bruges allerede af en anden bruger."
+    "email-already-in-use": "Denne e-mail bruges allerede af en anden bruger.",
+    "auth-panel-understand": "Forstå dine besøg.",
+    "auth-panel-respect": "Respekter dem, der besøger."
   },
   "errorTracking": {
     "title": "Fejl",

@@ -5,6 +5,11 @@
 import { ThemeButton } from '@umami/react-zen';
 import type { ReactNode } from 'react';
 import {
+  PainelDeAutenticacaoEstreitoSection,
+  PainelDeAutenticacaoNaTelaSection,
+  PainelDeAutenticacaoSection,
+} from './autenticacao';
+import {
   AlertaSection,
   AvisoDeAtualizacaoSection,
   ToastNaTelaSection,
@@ -434,6 +439,15 @@ export function Galeria() {
       </Section>
       <Section id="periodo-personalizado-no-celular" title="Período personalizado no celular">
         <PeriodoPersonalizadoNoCelularSection />
+      </Section>
+      <Section id="painel-de-autenticacao" title="Painel de autenticação">
+        <PainelDeAutenticacaoSection />
+      </Section>
+      <Section id="painel-de-autenticacao-na-tela" title="Painel de autenticação na tela de 1440">
+        <PainelDeAutenticacaoNaTelaSection />
+      </Section>
+      <Section id="painel-de-autenticacao-estreito" title="Painel de autenticação na tela de 1024">
+        <PainelDeAutenticacaoEstreitoSection />
       </Section>
     </main>
   );

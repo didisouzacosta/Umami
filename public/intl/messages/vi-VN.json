@@ -551,7 +551,9 @@
     "sign-out-everywhere-description": "Kết thúc phiên của bạn trên mọi trình duyệt và thiết bị, kể cả thiết bị này. Để quay lại, hãy yêu cầu liên kết mới.",
     "sign-out-everywhere-confirm": "Tất cả các phiên của bạn sẽ kết thúc, kể cả phiên này. Bạn sẽ cần liên kết mới để đăng nhập.",
     "user-cannot-sign-in": "Không có email: không thể đăng nhập",
-    "email-already-in-use": "Email này đã được người dùng khác sử dụng."
+    "email-already-in-use": "Email này đã được người dùng khác sử dụng.",
+    "auth-panel-understand": "Hiểu lượt truy cập của bạn.",
+    "auth-panel-respect": "Tôn trọng người truy cập."
   },
   "errorTracking": {
     "title": "Lỗi",

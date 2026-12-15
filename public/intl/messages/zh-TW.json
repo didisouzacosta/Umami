@@ -551,7 +551,9 @@
     "sign-out-everywhere-description": "結束你在所有瀏覽器和裝置上的工作階段，包括這台裝置。若要回來，請申請新的連結。",
     "sign-out-everywhere-confirm": "你的所有工作階段都會結束，包括目前這個。你需要新的連結才能登入。",
     "user-cannot-sign-in": "沒有電子郵件：無法登入",
-    "email-already-in-use": "這個電子郵件已被其他使用者使用。"
+    "email-already-in-use": "這個電子郵件已被其他使用者使用。",
+    "auth-panel-understand": "了解你的造訪。",
+    "auth-panel-respect": "尊重每位訪客。"
   },
   "errorTracking": {
     "title": "錯誤",

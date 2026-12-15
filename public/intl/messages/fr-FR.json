@@ -551,7 +551,9 @@
     "sign-out-everywhere-description": "Met fin à votre session dans tous les navigateurs et sur tous les appareils, y compris celui-ci. Pour revenir, demandez un nouveau lien.",
     "sign-out-everywhere-confirm": "Toutes vos sessions seront fermées, y compris celle-ci. Vous aurez besoin d’un nouveau lien pour vous connecter.",
     "user-cannot-sign-in": "Pas d’e-mail : ne peut pas se connecter",
-    "email-already-in-use": "Cette adresse e-mail est déjà utilisée par un autre utilisateur."
+    "email-already-in-use": "Cette adresse e-mail est déjà utilisée par un autre utilisateur.",
+    "auth-panel-understand": "Comprenez vos visites.",
+    "auth-panel-respect": "Respectez ceux qui vous visitent."
   },
   "errorTracking": {
     "title": "Erreurs",
