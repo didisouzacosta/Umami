@@ -9,6 +9,24 @@ describe('DOMAIN_REGEX', () => {
     },
   );
 
+  // "Adicionar site" (E3.1.3): os casos do quadro e o punycode, que é como um domínio com acento
+  // precisa ser digitado.
+  it.each([
+    'ioga.exemplo.com.br',
+    'exemplo.com',
+    'xn--estdio-wva.exemplo.com.br',
+    'loja.xn--exmplo-hva.com',
+  ])('accepts domain %s', domain => {
+    expect(DOMAIN_REGEX.test(domain)).toBe(true);
+  });
+
+  it.each(['estúdio de ioga', 'estúdio.exemplo.com.br', 'ioga .exemplo.com.br', ' exemplo.com'])(
+    'rejects domain with space or accent %j',
+    domain => {
+      expect(DOMAIN_REGEX.test(domain)).toBe(false);
+    },
+  );
+
   it.each(['intranet.example', 'localhost', 'localhost:3000'])(
     'continues to accept %s',
     hostname => {

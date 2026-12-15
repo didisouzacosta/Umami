@@ -6,7 +6,8 @@
 //   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/;
 //   - dois-fatores: configurar o 2FA e os códigos de reserva (E1.3), recortando o painel do modal: o
 //     exigido contra a prancha da L5.3 e o opcional contra a L11.1;
-//   - sites: a lista de sites (E3.1.1), contra a L7.1 em design/l7-sites/ (escala 2);
+//   - sites: a lista de sites (E3.1.1) e o modal "Adicionar site" (E3.1.3), contra a L7.1 em
+//     design/l7-sites/ (escala 2);
 //   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
 //     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
@@ -359,6 +360,13 @@ function sitesApi({ websites = SITES, role = 'admin' }) {
   };
 }
 
+// O site salvo no quadro do código.
+const NEW_SITE = {
+  id: '00000000-0000-0000-0000-000000000000',
+  name: 'Estúdio de ioga',
+  domain: 'ioga.exemplo.com.br',
+};
+
 const SITES_SCREENS = {
   tabela: {
     image: 'l7-1-tabela',
@@ -393,7 +401,65 @@ const SITES_SCREENS = {
     sites: { websites: [] },
     ready: page => page.getByText('Nenhum resultado encontrado.').waitFor(),
   },
+  // E3.1.3: o modal "Adicionar site" sobre a lista, do preenchimento ao código.
+  adicionar: {
+    image: 'l7-1-adicionar',
+    path: '/websites?orderBy=name',
+    act: page => fillWebsite(page, 'ioga.exemplo.com.br'),
+    ready: page => page.getByRole('dialog').getByRole('button', { name: 'Salvar' }).waitFor(),
+    blur: true,
+  },
+  'dominio-invalido': {
+    image: 'l7-1-adicionar-dominio-invalido',
+    path: '/websites?orderBy=name',
+    act: async page => {
+      await fillWebsite(page, 'estúdio de ioga');
+      await page.getByRole('dialog').getByRole('button', { name: 'Salvar' }).click();
+    },
+    ready: page => page.getByRole('dialog').getByText('Domínio inválido').waitFor(),
+    blur: true,
+  },
+  salvando: {
+    image: 'l7-1-adicionar-salvando',
+    path: '/websites?orderBy=name',
+    api: { '/api/websites': never },
+    act: async page => {
+      await fillWebsite(page, 'ioga.exemplo.com.br');
+      await page.getByRole('dialog').getByRole('button', { name: 'Salvar' }).click();
+    },
+    ready: page => page.getByRole('dialog').getByRole('button', { name: 'Salvando' }).waitFor(),
+    blur: true,
+  },
+  codigo: {
+    image: 'l7-1-adicionar-codigo',
+    path: '/websites?orderBy=name',
+    api: { '/api/websites': json(200, NEW_SITE) },
+    act: async page => {
+      await fillWebsite(page, 'ioga.exemplo.com.br');
+      await page.getByRole('dialog').getByRole('button', { name: 'Salvar' }).click();
+      // O script aponta para o servidor local; o quadro, para o endereço de exemplo. Só o texto
+      // na tela muda, para a quebra de linha ser a mesma.
+      const code = page.getByRole('dialog').locator('pre code');
+      await code.waitFor();
+      await code.evaluate((element, origin) => {
+        element.textContent = element.textContent.replace(
+          origin,
+          'https://analytics.exemplo.com.br',
+        );
+      }, new URL(baseUrl).origin);
+    },
+    ready: page => page.getByRole('dialog').getByRole('button', { name: 'Copiar' }).waitFor(),
+    blur: true,
+  },
 };
+
+async function fillWebsite(page, domain) {
+  await page.getByText('Loja Exemplo').first().waitFor();
+  await page.getByRole('button', { name: 'Adicionar site' }).first().click();
+  const dialog = page.getByRole('dialog');
+  await dialog.locator('[data-test="input-name"] input').fill(NEW_SITE.name);
+  await dialog.locator('[data-test="input-domain"] input').fill(domain);
+}
 
 // E1.3: o modal de configurar o 2FA e o dos códigos de reserva. Compara só o painel do modal, porque
 // a página por baixo é de outras tarefas: o exigido contra a prancha da L5.3 (escala 1, painel em
