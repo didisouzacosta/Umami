@@ -214,6 +214,8 @@
   /* Sidebar de 240 px (64 px recolhida) a partir de 1024 px */
   --ds-layout-sidebar: 15rem;
   --ds-layout-sidebar-collapsed: 4rem;
+  /* Barra superior de 56 px */
+  --ds-layout-topbar: 3.5rem;
 
   /* Fonte mono: JetBrains Mono, carregada em layout.tsx na variável --font-mono */
   --zen-font-family-mono:

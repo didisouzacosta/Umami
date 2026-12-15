@@ -3,7 +3,6 @@ import { Column, Grid, Loading, Row, Text } from '@umami/react-zen';
 import Script from 'next/script';
 import { useEffect, useState } from 'react';
 import { MobileNav } from '@/app/(main)/MobileNav';
-import { TopNav } from '@/app/(main)/TopNav';
 import {
   useConfig,
   useLoginQuery,
@@ -14,6 +13,7 @@ import {
 } from '@/components/hooks';
 import { TwoFactorSetupModal } from '@/components/modals/TwoFactorSetupModal';
 import { Sidebar } from '@/components/shell/Sidebar';
+import { SkipLink, TopBar } from '@/components/shell/TopBar';
 import { LAST_TEAM_CONFIG } from '@/lib/constants';
 import { removeItem, setItem } from '@/lib/storage';
 import { UpdateNotice } from './UpdateNotice';
@@ -106,6 +106,7 @@ export function App({ children }) {
       rows={{ base: 'auto 1fr', lg: '1fr' }}
       height="screen"
     >
+      <SkipLink />
       <Row display={{ base: 'flex', lg: 'none' }} alignItems="center" gap padding="3">
         <MobileNav />
       </Row>
@@ -113,8 +114,10 @@ export function App({ children }) {
         <Sidebar />
       </Column>
       <Column overflowX="hidden" minHeight="0" position="relative">
-        <TopNav />
+        <TopBar />
         <Column
+          id="main-content"
+          tabIndex={-1}
           alignItems="center"
           aria-hidden={accessBlocked || undefined}
           style={accessBlocked ? { pointerEvents: 'none' } : undefined}
