@@ -5,13 +5,15 @@
 | URL | Arquivo | O que faz |
 |---|---|---|
 | `/websites` | `websites/WebsitesPage.tsx`, `WebsitesDataTable`, `WebsitesTable`, `WebsiteSparkline` | Lista os sites do usuário ou do time: busca, paginação, colunas Nome (`SiteIcon`), Domínio, Visitantes (7 dias) com o total ao lado do minigráfico, Criado e editar. Botão "Adicionar site" (modal). Visual da L7.1 desde a E3.1.1 (UMR-190) |
-| `/websites/{id}/settings` | `settings/websites/[websiteId]/WebsiteSettingsPage.tsx` | Coluna de 800 px com o painel de edição (ID com copiar, nome, domínio), o tracking code, as configurações de replay e heatmap, os shares (`WebsiteShareForm`, `SharesTable`) e Dados (Transferir, Resetar, Excluir) |
+| `/websites/{id}/settings` (também `/settings/websites/{id}` e `/admin/websites/{id}`) | `settings/websites/[websiteId]/WebsiteSettingsPage.tsx` | Coluna de 768 px à esquerda (L7.2), com 24 px entre o cabeçalho e os cartões. Cabeçalho: `SiteIcon` de 40 px (`xlarge`), o nome (link para o painel do site) e o domínio, sem "voltar"; nome e domínio longos quebram a linha. Cartões na ordem Dados do site, Código de rastreamento, Mapas de calor, Compartilhar e Zona de perigo. Cada seção é dona do próprio `Panel`, e o `WebsiteSettings` só lista as seções. Moldura desde a E3.2.1 (UMR-193); o miolo de cada cartão muda na E3.2.2, E3.3, E3.4 e E3.5 |
 | `/settings/websites/{id}` e `/admin/websites/{id}` | o mesmo `WebsiteSettingsPage` | Mesmas configurações (no admin, Transferir fica escondido) |
 
 O cabeçalho de todo `/websites/{id}/*` é o `WebsiteHeader`: título com favicon, `ActiveUsers` (visitantes ao vivo, link para Realtime) e o botão "Edit" (vai para as configurações; escondido em `/settings`).
 
 ## Regras
 
+- Em configurações do site, o breadcrumb termina em "Configurações" (`labels.settings`): `isWebsiteSettingsPath` reconhece as três rotas, com ou sem `/teams/{id}`, e o `getPageCrumb` usa o rótulo (`src/components/shell/breadcrumb.ts`). Em 375 aparece só "Configurações".
+- Nas três rotas de configurações, a sidebar é a do site, sem item ativo (`getWebsiteNavSelectedKey`).
 - O domínio é validado por `DOMAIN_REGEX` (aceita hostname de rótulo único) e mostrado com punycode decodificado.
 - "Adicionar site" só para quem não é view-only (global, e no time ≠ `team-view-only`). As regras estão em `src/lib/websites.ts`: `canAddWebsite` e `canEditWebsites` (iguais às de antes) e `getWebsiteListState` (estado da lista). Caso herdado e mantido: num time, quem é view-only global e membro comum vê o lápis, mas não vê "Adicionar site". A checagem de papel no time usa a lista paginada de membros (defeito conhecido, UMI-47).
 - Toda lista abre em tabela a partir de 768 px; abaixo disso, só cartões. A escolha guardada continua valendo (`getDisplayMode` em `src/lib/table-cards.ts`, regra global do `DataGrid`).
@@ -31,4 +33,4 @@ O cabeçalho de todo `/websites/{id}/*` é o `WebsiteHeader`: título com favico
 
 ## Testes existentes
 
-- Unitários: `SharesTable.test.tsx`, `lib/websites.test.ts` (permissões e estado da lista), `lib/table-cards.test.ts` (`getDisplayMode`), `lib/website-card.test.ts` (textos do cartão), `lib/tracking-code.test.ts` (`getTrackingCode`) e os testes de CSS do `SiteIcon`, do `CodeBlock` e do cartão (`websites/website-card.css.test.ts`).
+- Unitários: `SharesTable.test.tsx`, `components/shell/breadcrumb.test.ts` (rotas de configurações), `components/shell/website-nav.test.ts` (nenhum item ativo em configurações), `settings/websites/[websiteId]/website-settings.css.test.ts` (coluna, cabeçalho e `SiteIcon` xlarge), `lib/websites.test.ts` (permissões e estado da lista), `lib/table-cards.test.ts` (`getDisplayMode`), `lib/website-card.test.ts` (textos do cartão), `lib/tracking-code.test.ts` (`getTrackingCode`) e os testes de CSS do `SiteIcon`, do `CodeBlock` e do cartão (`websites/website-card.css.test.ts`).

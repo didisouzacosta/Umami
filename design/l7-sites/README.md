@@ -92,3 +92,11 @@ como mensagens novas.
   viram painel inferior, com os botões lado a lado. `CodeBlock` (`components/ds`): cabeçalho de 32 com a linguagem
   em caption `fg-subtle`, corpo mono 12/16 sobre `subtle`, borda e raio de cartão, quebra de linha em qualquer
   ponto, e uma ação opcional para o copiar da L12. Pares entre 95,82% e 99,08%.
+- **E3.2.1 · Moldura das configurações do site (UMR-193):** `WebsiteSettingsPage` com coluna de 768 px
+  (`--ds-layout-form`) à esquerda e 24 px entre o cabeçalho e os cartões; cada seção é dona do próprio `Panel`.
+  Cabeçalho com `SiteIcon` de 40 px (tamanho `xlarge`: raio 8, inicial em heading-m, favicon de 24), 12 px até o nome
+  (heading-xl, link para o painel) e o domínio em body, em fg-muted. Breadcrumb terminando em "Configurações" e
+  sidebar sem item ativo nas três rotas. Comparação contra `l7-2-configuracoes-desligado`, do topo até a borda do
+  primeiro cartão (`crop` da tela `configuracoes`, rota `/settings/websites/{id}`): 375 99,20% / 99,21%, 768
+  97,88% / 96,80%, 1440 99,47% / 99,47% (claro / escuro). Ficou de fora: em 768 o quadro tem 32 px de topo e o
+  `PageBody` dá 24.
