@@ -559,7 +559,9 @@
     "sign-out-everywhere-description": "Beëindigt je sessie in alle browsers en op alle apparaten, ook op dit apparaat. Vraag een nieuwe link aan om terug te komen.",
     "sign-out-everywhere-confirm": "Al je sessies worden beëindigd, ook deze. Je hebt een nieuwe link nodig om in te loggen.",
     "user-cannot-sign-in": "Geen e-mail: kan niet inloggen",
-    "email-already-in-use": "Dit e-mailadres wordt al gebruikt door een andere gebruiker."
+    "email-already-in-use": "Dit e-mailadres wordt al gebruikt door een andere gebruiker.",
+    "auth-panel-understand": "Begrijp je bezoeken.",
+    "auth-panel-respect": "Respecteer wie je bezoekt."
   },
   "errorTracking": {
     "title": "Fouten",

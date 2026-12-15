@@ -559,7 +559,9 @@
     "sign-out-everywhere-description": "Endar setuna í øllum kagum og tólum, eisini hesum. Fyri at koma aftur, bið um eitt nýtt leinki.",
     "sign-out-everywhere-confirm": "Allar tínar setur verða endaðar, eisini henda. Tú fært tørv á einum nýggjum leinki fyri at rita inn.",
     "user-cannot-sign-in": "Ongin teldupostur: kann ikki rita inn",
-    "email-already-in-use": "Hesin teldupostur verður longu nýttur av øðrum brúkara."
+    "email-already-in-use": "Hesin teldupostur verður longu nýttur av øðrum brúkara.",
+    "auth-panel-understand": "Skil tínar vitjanir.",
+    "auth-panel-respect": "Virð tey, ið vitja."
   },
   "errorTracking": {
     "title": "Feilir",

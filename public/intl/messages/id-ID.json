@@ -559,7 +559,9 @@
     "sign-out-everywhere-description": "Mengakhiri sesi Anda di semua browser dan perangkat, termasuk yang ini. Untuk kembali, minta tautan baru.",
     "sign-out-everywhere-confirm": "Semua sesi Anda akan berakhir, termasuk sesi ini. Anda memerlukan tautan baru untuk masuk.",
     "user-cannot-sign-in": "Tanpa email: tidak bisa masuk",
-    "email-already-in-use": "Email ini sudah digunakan oleh pengguna lain."
+    "email-already-in-use": "Email ini sudah digunakan oleh pengguna lain.",
+    "auth-panel-understand": "Pahami kunjungan Anda.",
+    "auth-panel-respect": "Hormati yang berkunjung."
   },
   "errorTracking": {
     "title": "Kesalahan",

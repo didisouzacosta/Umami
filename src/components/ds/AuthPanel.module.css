@@ -1,0 +1,116 @@
+/*
+ * Painel de autenticação (E2.1.1), conforme a L6 (design/l6-autenticacao/, quadro l6-painel e seção
+ * "Animação do painel" do README). As medidas do desenho são frações da largura do painel (`cqw`),
+ * que o AuthPanel passa em `--size` e `--dot` (src/lib/auth-panel.ts).
+ */
+.panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: calc(var(--spacing) * 10);
+  border-radius: var(--ds-radius-panel);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--ds-accent-subtle);
+}
+
+/* O contêiner do `cqw` é o desenho, que ocupa o painel todo: no painel, ele descontaria o recuo. */
+.drawing {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+/* Cada onda é um círculo com o centro na base do painel. Cresce e volta, do centro para fora. */
+.wave {
+  position: absolute;
+  inset-inline-start: calc(50% - var(--size) * 50cqw);
+  bottom: calc(var(--size) * -50cqw);
+  width: calc(var(--size) * 100cqw);
+  height: calc(var(--size) * 100cqw);
+  animation: auth-panel-breathe 5s ease-in-out var(--delay) infinite alternate;
+}
+
+.disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--zen-primary);
+  opacity: var(--opacity);
+}
+
+/* As bolinhas giram dentro da onda: crescem junto com ela. */
+.orbit {
+  position: absolute;
+  inset: 0;
+  animation: auth-panel-orbit var(--turn) linear infinite;
+}
+
+.dot {
+  position: absolute;
+  top: calc(50% - var(--dot) * 50cqw);
+  left: calc(50% - var(--dot) * 50cqw);
+  width: calc(var(--dot) * 100cqw);
+  height: calc(var(--dot) * 100cqw);
+  border-radius: 50%;
+  background-color: var(--zen-primary);
+  transform: rotate(var(--angle)) translateX(calc(var(--size) * 50cqw));
+}
+
+@keyframes auth-panel-breathe {
+  to {
+    transform: scale(var(--grow));
+  }
+}
+
+/* De 0 a uma volta inteira: o reinício cai no mesmo ponto, sem salto. */
+@keyframes auth-panel-orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Parado, o painel é igual ao layout aprovado. */
+@media (prefers-reduced-motion: reduce) {
+  .wave,
+  .orbit {
+    animation: none;
+  }
+}
+
+/* Marca e frase ficam por cima do desenho. A marca ocupa 32 px: a linha de 28 e 4 embaixo. */
+.brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  padding-block-end: var(--spacing);
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-l);
+  line-height: var(--ds-text-heading-l--line-height);
+  font-weight: var(--ds-text-heading-l--font-weight);
+}
+
+/* O logo do Umami, com 24 × 22 px. */
+.logo {
+  width: calc(var(--spacing) * 6);
+  height: auto;
+}
+
+/* 112 px do topo do painel, como no quadro: 40 de recuo, 32 da marca e 40 até a frase. */
+.phrase {
+  position: relative;
+  margin-top: calc(var(--spacing) * 10);
+  overflow-wrap: break-word;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-display);
+  line-height: var(--ds-text-display--line-height);
+  font-weight: var(--ds-text-display--font-weight);
+  letter-spacing: var(--ds-text-display--letter-spacing);
+}
+
+.phrase > span {
+  display: block;
+}

@@ -559,7 +559,9 @@
     "sign-out-everywhere-description": "Încheie sesiunea în toate browserele și pe toate dispozitivele, inclusiv pe acesta. Pentru a reveni, cereți un link nou.",
     "sign-out-everywhere-confirm": "Toate sesiunile dvs. vor fi încheiate, inclusiv aceasta. Veți avea nevoie de un link nou pentru a vă conecta.",
     "user-cannot-sign-in": "Fără e-mail: nu se poate conecta",
-    "email-already-in-use": "Acest e-mail este deja folosit de alt utilizator."
+    "email-already-in-use": "Acest e-mail este deja folosit de alt utilizator.",
+    "auth-panel-understand": "Înțelegeți vizitele.",
+    "auth-panel-respect": "Respectați vizitatorii."
   },
   "errorTracking": {
     "title": "Erori",

@@ -559,7 +559,9 @@
     "sign-out-everywhere-description": "Beendet Ihre Sitzung in allen Browsern und auf allen Geräten, auch auf diesem. Fordern Sie für die Rückkehr einen neuen Link an.",
     "sign-out-everywhere-confirm": "Alle Ihre Sitzungen werden beendet, auch diese. Zum Anmelden brauchen Sie einen neuen Link.",
     "user-cannot-sign-in": "Keine E-Mail: kann sich nicht anmelden",
-    "email-already-in-use": "Diese E-Mail-Adresse wird bereits von einem anderen Benutzer verwendet."
+    "email-already-in-use": "Diese E-Mail-Adresse wird bereits von einem anderen Benutzer verwendet.",
+    "auth-panel-understand": "Verstehen Sie Ihre Besuche.",
+    "auth-panel-respect": "Respektieren Sie, wer Sie besucht."
   },
   "errorTracking": {
     "title": "Fehler",

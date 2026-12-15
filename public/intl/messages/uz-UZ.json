@@ -559,7 +559,9 @@
     "sign-out-everywhere-description": "Bu qurilma bilan birga barcha brauzer va qurilmalardagi seansingizni tugatadi. Qaytish uchun yangi havola so‘rang.",
     "sign-out-everywhere-confirm": "Barcha seanslaringiz, shu jumladan bu seans ham tugaydi. Kirish uchun yangi havola kerak bo‘ladi.",
     "user-cannot-sign-in": "Elektron pochta yo‘q: kira olmaydi",
-    "email-already-in-use": "Bu elektron pochtadan boshqa foydalanuvchi allaqachon foydalanmoqda."
+    "email-already-in-use": "Bu elektron pochtadan boshqa foydalanuvchi allaqachon foydalanmoqda.",
+    "auth-panel-understand": "Tashriflaringizni tushuning.",
+    "auth-panel-respect": "Tashrif buyuruvchilarni hurmat qiling."
   },
   "errorTracking": {
     "title": "Xatolar",

@@ -559,7 +559,9 @@
     "sign-out-everywhere-description": "Befejezi a munkamenetet minden böngészőben és eszközön, ezen is. A visszatéréshez kérjen új linket.",
     "sign-out-everywhere-confirm": "Minden munkamenete véget ér, ez is. A bejelentkezéshez új linkre lesz szüksége.",
     "user-cannot-sign-in": "Nincs e-mail: nem tud bejelentkezni",
-    "email-already-in-use": "Ezt az e-mail-címet már egy másik felhasználó használja."
+    "email-already-in-use": "Ezt az e-mail-címet már egy másik felhasználó használja.",
+    "auth-panel-understand": "Értse meg a látogatásait.",
+    "auth-panel-respect": "Tisztelje a látogatóit."
   },
   "errorTracking": {
     "title": "Hibák",

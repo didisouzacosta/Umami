@@ -559,7 +559,9 @@
     "sign-out-everywhere-description": "Užbaigia jūsų sesiją visose naršyklėse ir įrenginiuose, įskaitant šį. Norėdami grįžti, paprašykite naujos nuorodos.",
     "sign-out-everywhere-confirm": "Visos jūsų sesijos bus užbaigtos, įskaitant šią. Prisijungti reikės naujos nuorodos.",
     "user-cannot-sign-in": "Nėra el. pašto: negali prisijungti",
-    "email-already-in-use": "Šį el. paštą jau naudoja kitas naudotojas."
+    "email-already-in-use": "Šį el. paštą jau naudoja kitas naudotojas.",
+    "auth-panel-understand": "Supraskite savo apsilankymus.",
+    "auth-panel-respect": "Gerbkite lankytojus."
   },
   "errorTracking": {
     "title": "Klaidos",

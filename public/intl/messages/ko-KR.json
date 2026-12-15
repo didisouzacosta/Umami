@@ -559,7 +559,9 @@
     "sign-out-everywhere-description": "이 기기를 포함한 모든 브라우저와 기기에서 세션을 종료합니다. 다시 돌아오려면 새 링크를 요청하세요.",
     "sign-out-everywhere-confirm": "이 세션을 포함한 모든 세션이 종료됩니다. 로그인하려면 새 링크가 필요합니다.",
     "user-cannot-sign-in": "이메일 없음: 로그인할 수 없음",
-    "email-already-in-use": "이 이메일은 이미 다른 사용자가 사용하고 있습니다."
+    "email-already-in-use": "이 이메일은 이미 다른 사용자가 사용하고 있습니다.",
+    "auth-panel-understand": "방문을 이해하세요.",
+    "auth-panel-respect": "방문자를 존중하세요."
   },
   "errorTracking": {
     "title": "오류",

@@ -3,8 +3,8 @@
 // largura × tema precisa de 95% ou mais de pixels iguais. Suítes:
 //   - magic-link: login e Magic Link (UMI-4.5), em design/umi-4-magic-link/;
 //   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/;
-//   - componentes: a galeria (/galeria) contra os quadros da L1 à L4, em design/. Mostra
-//     também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
+//   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
+//     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
 //   pnpm dev                                    # em outro terminal
 //   node scripts/visual-compare.mjs [--url http://localhost:3000] [--suite usuarios] [--only users]
@@ -555,6 +555,25 @@ const COMPONENTS = {
     width: 375,
     height: 812,
     isPhone: true,
+  },
+  // Painel de autenticação (L6): o quadro do componente e o painel no login de 1440.
+  'painel-de-autenticacao': {
+    dir: 'l6-autenticacao',
+    image: 'l6-painel',
+    scale: 2,
+    x: 0,
+    y: 0,
+    width: 792,
+    height: 964,
+  },
+  'painel-de-autenticacao-na-tela': {
+    dir: 'l6-autenticacao',
+    image: 'l6-1-login-1440',
+    scale: 2,
+    x: 0,
+    y: 0,
+    width: 728,
+    height: 900,
   },
 };
 // Largura da janela dos blocos com `isPhone`, para valer a forma do celular.

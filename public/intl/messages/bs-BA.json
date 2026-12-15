@@ -559,7 +559,9 @@
     "sign-out-everywhere-description": "Završava sesiju u svim preglednicima i na svim uređajima, uključujući ovaj. Za povratak zatražite novi link.",
     "sign-out-everywhere-confirm": "Sve vaše sesije bit će završene, uključujući ovu. Za prijavu će vam trebati novi link.",
     "user-cannot-sign-in": "Nema e-maila: ne može se prijaviti",
-    "email-already-in-use": "Ovaj e-mail već koristi drugi korisnik."
+    "email-already-in-use": "Ovaj e-mail već koristi drugi korisnik.",
+    "auth-panel-understand": "Razumijte svoje posjete.",
+    "auth-panel-respect": "Poštujte one koji vas posjećuju."
   },
   "errorTracking": {
     "title": "Greške",

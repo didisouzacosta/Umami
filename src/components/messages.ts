@@ -564,6 +564,8 @@ export const messages: Record<string, string> = {
   timeAgo: 'message.time-ago',
   range: 'message.range',
   orMore: 'message.or-more',
+  authPanelUnderstand: 'message.auth-panel-understand',
+  authPanelRespect: 'message.auth-panel-respect',
 };
 
 // Telas do Magic Link (UMI-4.5). O namespace `magicLink` também guarda os textos do e-mail.

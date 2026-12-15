@@ -559,7 +559,9 @@
     "sign-out-everywhere-description": "このデバイスを含む、すべてのブラウザとデバイスのセッションを終了します。戻るには新しいリンクをリクエストしてください。",
     "sign-out-everywhere-confirm": "このセッションを含む、すべてのセッションが終了します。サインインするには新しいリンクが必要です。",
     "user-cannot-sign-in": "メールなし：サインインできません",
-    "email-already-in-use": "このメールアドレスは他のユーザーがすでに使用しています。"
+    "email-already-in-use": "このメールアドレスは他のユーザーがすでに使用しています。",
+    "auth-panel-understand": "訪問を理解する。",
+    "auth-panel-respect": "訪れる人を尊重する。"
   },
   "errorTracking": {
     "title": "エラー",

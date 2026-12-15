@@ -559,7 +559,9 @@
     "sign-out-everywhere-description": "Chiude la sessione su tutti i browser e i dispositivi, compreso questo. Per tornare, richiedi un nuovo link.",
     "sign-out-everywhere-confirm": "Tutte le tue sessioni verranno chiuse, compresa questa. Ti servirà un nuovo link per accedere.",
     "user-cannot-sign-in": "Senza email: non può accedere",
-    "email-already-in-use": "Questa email è già usata da un altro utente."
+    "email-already-in-use": "Questa email è già usata da un altro utente.",
+    "auth-panel-understand": "Comprendi le tue visite.",
+    "auth-panel-respect": "Rispetta chi ti visita."
   },
   "errorTracking": {
     "title": "Errori",

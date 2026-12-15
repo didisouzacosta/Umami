@@ -559,7 +559,9 @@
     "sign-out-everywhere-description": "结束你在所有浏览器和设备上的会话，包括这台设备。要重新进入，请申请新的链接。",
     "sign-out-everywhere-confirm": "你的所有会话都将结束，包括当前会话。你需要新的链接才能登录。",
     "user-cannot-sign-in": "没有邮箱：无法登录",
-    "email-already-in-use": "该邮箱已被其他用户使用。"
+    "email-already-in-use": "该邮箱已被其他用户使用。",
+    "auth-panel-understand": "了解你的访问。",
+    "auth-panel-respect": "尊重每位访客。"
   },
   "errorTracking": {
     "title": "错误",

@@ -905,3 +905,27 @@
 .onlinePhoneMap {
   width: calc(var(--spacing) * 77.75);
 }
+
+/* Painel de autenticação (L6): 696 × 868, o tamanho dele na tela de 1440. */
+.authFrame {
+  width: max-content;
+  padding: calc(var(--spacing) * 12);
+  background-color: var(--ds-canvas);
+}
+
+.authScreen {
+  width: max-content;
+  padding: calc(var(--spacing) * 4);
+  background-color: var(--zen-surface);
+}
+
+.authPanel {
+  width: calc(var(--spacing) * 174);
+  height: calc(var(--spacing) * 217);
+}
+
+/* Na janela de 1024 × 768: 488 × 736. */
+.authPanelNarrow {
+  width: calc(var(--spacing) * 122);
+  height: calc(var(--spacing) * 184);
+}
