@@ -1,12 +1,10 @@
 'use client';
-import { Fragment, type MouseEvent, type ReactNode } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 import { useMessages, useNavigation, useWebsiteNavItems } from '@/components/hooks';
-import { BoardSelect } from '@/components/input/BoardSelect';
-import { LinkSelect } from '@/components/input/LinkSelect';
-import { PixelSelect } from '@/components/input/PixelSelect';
 import { TeamsButton } from '@/components/input/TeamsButton';
-import { WebsiteSelect } from '@/components/input/WebsiteSelect';
-import { type EntityKind, getEntityHref, getEntityKind, getPageCrumb } from './breadcrumb';
+import { getEntityKind, getPageCrumb } from './breadcrumb';
+import { EntitySelect } from './Crumbs';
+import { MobileDrawer } from './MobileDrawer';
 import {
   getActiveId,
   getAdminNav,
@@ -17,115 +15,79 @@ import {
 } from './nav';
 import styles from './TopBar.module.css';
 
-/** Barra superior de 56 px com o breadcrumb Time ▾ / Entidade ▾ / Página. */
-export function TopBar() {
+/** O rótulo do item ativo da sidebar no contexto da rota. */
+function useActiveLabel() {
   const { t } = useMessages();
-  const { pathname, websiteId, linkId, pixelId, boardId, teamId, router, renderUrl } =
-    useNavigation();
+  const { pathname, websiteId, teamId, renderUrl } = useNavigation();
   const { items: websiteGroups, selectedKey: websiteKey } = useWebsiteNavItems(websiteId ?? '');
   const context = getNavContext({ pathname, websiteId });
-  const entity = getEntityKind({ websiteId, linkId, pixelId, boardId });
   const options = { t, renderUrl, teamId };
+  const find = (items: NavItem[], id?: string) => items.find(item => item.id === id)?.label;
 
-  const activeLabel = (() => {
-    const find = (items: NavItem[], id?: string) => items.find(item => item.id === id)?.label;
-
-    switch (context) {
-      case 'website':
-        return websiteGroups.flatMap(group => group.items).find(({ id }) => id === websiteKey)
-          ?.label;
-      case 'settings': {
-        const { items } = getSettingsNav(options);
-        return find(items, getActiveId(items, pathname, 'contains'));
-      }
-      case 'admin': {
-        const { items } = getAdminNav(options);
-        return find(items, getActiveId(items, pathname, 'prefix'));
-      }
-      default: {
-        const items = getMainNav(options);
-        return find(items, getActiveId(items, pathname, 'prefix'));
-      }
+  switch (context) {
+    case 'website':
+      return {
+        context,
+        label: websiteGroups.flatMap(group => group.items).find(({ id }) => id === websiteKey)
+          ?.label,
+      };
+    case 'settings': {
+      const { items } = getSettingsNav(options);
+      return { context, label: find(items, getActiveId(items, pathname, 'contains')) };
     }
-  })();
-
-  const page = getPageCrumb({ context, entity, activeLabel });
-
-  const handleChange = (kind: EntityKind) => (value: string | number | null) => {
-    const href = getEntityHref(renderUrl, kind, value);
-
-    if (href) {
-      router.push(href);
+    case 'admin': {
+      const { items } = getAdminNav(options);
+      return { context, label: find(items, getActiveId(items, pathname, 'prefix')) };
     }
-  };
+    default: {
+      const items = getMainNav(options);
+      return { context, label: find(items, getActiveId(items, pathname, 'prefix')) };
+    }
+  }
+}
 
-  // Os seletores forçam o próprio vão em linha; o segmento usa 8 entre o nome e o chevron.
-  const buttonProps = { className: styles.segment, style: { gap: 'calc(var(--spacing) * 2)' } };
-  const crumbs: ReactNode[] = [<TeamsButton key="team" />];
+/**
+ * Barra superior de 56 px com o breadcrumb Time ▾ / Entidade ▾ / Página. Abaixo de 1024, o ☰ abre
+ * a gaveta; abaixo de 768, o breadcrumb mostra só o último nível.
+ */
+export function TopBar() {
+  const { websiteId, linkId, pixelId, boardId } = useNavigation();
+  const entity = getEntityKind({ websiteId, linkId, pixelId, boardId });
+  const { context, label } = useActiveLabel();
+  const page = getPageCrumb({ context, entity, activeLabel: label });
 
-  if (entity === 'website') {
-    crumbs.push(
-      <WebsiteSelect
-        key="entity"
-        websiteId={websiteId}
-        teamId={teamId}
-        includeTeams={!teamId}
-        onChange={handleChange('website')}
-        buttonProps={buttonProps}
-      />,
-    );
-  } else if (entity === 'link') {
-    crumbs.push(
-      <LinkSelect
-        key="entity"
-        linkId={linkId}
-        teamId={teamId}
-        onChange={handleChange('link')}
-        buttonProps={buttonProps}
-      />,
-    );
-  } else if (entity === 'pixel') {
-    crumbs.push(
-      <PixelSelect
-        key="entity"
-        pixelId={pixelId}
-        teamId={teamId}
-        onChange={handleChange('pixel')}
-        buttonProps={buttonProps}
-      />,
-    );
-  } else if (entity === 'board') {
-    crumbs.push(
-      <BoardSelect
-        key="entity"
-        boardId={boardId}
-        teamId={teamId}
-        onChange={handleChange('board')}
-        buttonProps={buttonProps}
-      />,
-    );
+  const crumbs: { key: string; node: ReactNode }[] = [{ key: 'team', node: <TeamsButton /> }];
+
+  if (entity) {
+    crumbs.push({ key: 'entity', node: <EntitySelect /> });
   }
 
   if (page) {
-    crumbs.push(
-      <span key="page" className={styles.current} aria-current="page" title={page}>
-        {page}
-      </span>,
-    );
+    crumbs.push({
+      key: 'page',
+      node: (
+        <span className={styles.current} aria-current="page" title={page}>
+          {page}
+        </span>
+      ),
+    });
   }
 
   return (
     <header className={styles.bar}>
-      {crumbs.map((crumb, index) => (
-        <Fragment key={index}>
-          {index > 0 && (
-            <span className={styles.separator} aria-hidden="true">
-              /
-            </span>
-          )}
-          {crumb}
-        </Fragment>
-      ))}
+      <MobileDrawer />
+      <div className={styles.crumbs}>
+        {crumbs.map(({ key, node }, index) => (
+          <span key={key} className={styles.crumb}>
+            {index > 0 && (
+              <span className={styles.separator} aria-hidden="true">
+                /
+              </span>
+            )}
+            {node}
+          </span>
+        ))}
+      </div>
     </header>
   );
 }

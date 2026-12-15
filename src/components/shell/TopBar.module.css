@@ -15,7 +15,7 @@
   width: 100%;
   min-width: 0;
   height: var(--ds-layout-topbar);
-  padding-inline: calc(var(--spacing) * 6);
+  padding-inline: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
   background: var(--ds-canvas);
   border-bottom: 1px solid var(--zen-border);
 }
@@ -28,7 +28,7 @@
 }
 
 /* Segmento do breadcrumb: Padrão e Hover. */
-.bar .segment {
+.crumbs .segment {
   display: inline-flex;
   flex-shrink: 1;
   align-items: center;
@@ -51,36 +51,36 @@
   font-weight: 400;
 }
 
-.bar .segment:hover {
+.crumbs .segment:hover {
   background: var(--zen-interactive-bg);
   color: var(--zen-fg);
 }
 
-.bar .segment .chevron {
+.crumbs .segment .chevron {
   color: var(--ds-fg-subtle);
 }
 
-.bar .segment [data-slot="select-icon"] {
+.crumbs .segment [data-slot="select-icon"] {
   color: var(--ds-fg-subtle);
 }
 
 /* O seletor da entidade: o contêiner e o valor encolhem; o nome termina em reticências. */
-.bar [data-slot="select"] {
+.crumbs [data-slot="select"] {
   flex: 0 1 auto;
   min-width: 0;
 }
 
-.bar .segment [data-slot="select-value"] {
+.crumbs .segment [data-slot="select-value"] {
   min-width: 0;
   color: inherit;
 }
 
-.bar .segment [data-slot="select-value"] > div {
+.crumbs .segment [data-slot="select-value"] > div {
   gap: calc(var(--spacing) * 2);
   min-width: 0;
 }
 
-.bar .segment [data-slot="select-value"] :global(.truncate) {
+.crumbs .segment [data-slot="select-value"] :global(.truncate) {
   max-width: calc(var(--spacing) * 60);
   font-size: var(--ds-text-body);
   line-height: var(--ds-text-body--line-height);
@@ -106,6 +106,73 @@
   font-weight: var(--ds-text-heading-s--font-weight);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* O ☰ que abre a gaveta: só abaixo de 1024. */
+.bar .menuButton {
+  flex-shrink: 0;
+}
+
+/* O breadcrumb: no celular só o último nível (a página ou, sem ela, a entidade). */
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+  min-width: 0;
+}
+
+.crumb {
+  display: none;
+}
+
+.crumb:last-child {
+  display: contents;
+}
+
+.crumb:last-child .separator {
+  display: none;
+}
+
+/* Na gaveta: o time e a entidade empilhados, com uma divisória embaixo. */
+.stacked {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 0.5);
+}
+
+.stacked .segment {
+  max-width: 100%;
+}
+
+.stackedDivider {
+  align-self: stretch;
+  height: 1px;
+  background: var(--zen-border);
+}
+
+@media (min-width: 768px) {
+  .bar {
+    padding-inline: calc(var(--spacing) * 4) calc(var(--spacing) * 6);
+  }
+
+  .crumb {
+    display: contents;
+  }
+
+  .crumb:last-child .separator {
+    display: inline;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bar {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+
+  .bar .menuButton {
+    display: none;
+  }
 }
 
 /* Pular para o conteúdo: fora da tela até receber foco pelo teclado. */

@@ -2,7 +2,6 @@
 import { Column, Grid, Loading, Row, Text } from '@umami/react-zen';
 import Script from 'next/script';
 import { useEffect, useState } from 'react';
-import { MobileNav } from '@/app/(main)/MobileNav';
 import {
   useConfig,
   useLoginQuery,
@@ -81,8 +80,8 @@ export function App({ children }) {
         rows={{ base: 'auto 1fr', lg: '1fr' }}
         height="screen"
       >
-        <Row display={{ base: 'flex', lg: 'none' }} alignItems="center" gap padding="3">
-          <MobileNav />
+        <Row display={{ base: 'flex', lg: 'none' }}>
+          <TopBar />
         </Row>
         <Column display={{ base: 'none', lg: 'flex' }} minHeight="0">
           <Sidebar />
@@ -101,15 +100,8 @@ export function App({ children }) {
   }
 
   return (
-    <Grid
-      columns={{ base: '1fr', lg: 'auto 1fr' }}
-      rows={{ base: 'auto 1fr', lg: '1fr' }}
-      height="screen"
-    >
+    <Grid columns={{ base: '1fr', lg: 'auto 1fr' }} rows="1fr" height="screen">
       <SkipLink />
-      <Row display={{ base: 'flex', lg: 'none' }} alignItems="center" gap padding="3">
-        <MobileNav />
-      </Row>
       <Column display={{ base: 'none', lg: 'flex' }} minHeight="0">
         <Sidebar />
       </Column>
