@@ -148,3 +148,35 @@ describe('cabeçalho de grupo', () => {
     });
   });
 });
+
+describe('grupo recolhível (navegação do site)', () => {
+  it('o cabeçalho é um botão na largura toda, com raio e sem fundo', () => {
+    expect(rule(SIDEBAR, '.groupToggle')).toMatchObject({
+      width: '100%',
+      border: '0',
+      background: 'none',
+      cursor: 'pointer',
+      'border-radius': 'var(--zen-radius)',
+      'corner-shape': 'var(--ds-corner-shape)',
+    });
+  });
+
+  it('hover: rótulo e chevron em fg-muted', () => {
+    expect(rule(SIDEBAR, '.groupToggle:hover')).toMatchObject({ color: 'var(--zen-fg-muted)' });
+  });
+
+  it('fechado: chevron para a direita', () => {
+    expect(rule(SIDEBAR, '.groupToggle[aria-expanded="false"] .chevron')).toMatchObject({
+      transform: 'rotate(-90deg)',
+    });
+  });
+
+  it('recolhida: a divisória fica 2 acima do primeiro item, como o vão entre itens', () => {
+    expect(rule(SIDEBAR, '.divider')['margin-block-end']).toBeUndefined();
+    expect(rule(SIDEBAR, '.divider')).toMatchObject({ 'flex-shrink': '0' });
+  });
+
+  it('selo "nuvem" depois do rótulo, no mesmo estilo', () => {
+    expect(rule(SIDEBAR, '.badge')).toMatchObject({ 'flex-shrink': '0', color: 'inherit' });
+  });
+});

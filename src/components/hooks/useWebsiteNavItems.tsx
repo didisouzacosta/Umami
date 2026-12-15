@@ -18,27 +18,37 @@ import { useConfig } from './useConfig';
 import { useMessages } from './useMessages';
 import { useNavigation } from './useNavigation';
 
+/** Trocar de seção limpa a busca, a página e os filtros próprios de cada relatório. */
+export const WEBSITE_NAV_RESET_PARAMS = {
+  search: undefined,
+  page: undefined,
+  event: undefined,
+  compare: undefined,
+  view: undefined,
+  unit: undefined,
+  excludeBounce: undefined,
+};
+
+/** Item ativo: pelo fim do caminho; Erros continua ativo no detalhe de um erro. */
+export function getWebsiteNavSelectedKey(items: { id: string; path: string }[], pathname: string) {
+  return items.find(
+    ({ path }) =>
+      path &&
+      (pathname.endsWith(path.split('?')[0]) ||
+        (path.split('?')[0].endsWith('/errors') && pathname.includes('/errors/'))),
+  )?.id;
+}
+
 export function useWebsiteNavItems(websiteId: string) {
   const { t, labels } = useMessages();
   const { pathname, renderUrl } = useNavigation();
   const config = useConfig();
-  const resetParams = {
-    search: undefined,
-    page: undefined,
-  };
-
   const renderPath = (path: string) =>
-    renderUrl(`/websites/${websiteId}${path}`, {
-      ...resetParams,
-      event: undefined,
-      compare: undefined,
-      view: undefined,
-      unit: undefined,
-      excludeBounce: undefined,
-    });
+    renderUrl(`/websites/${websiteId}${path}`, WEBSITE_NAV_RESET_PARAMS);
 
   const items = [
     {
+      id: 'traffic',
       label: t(labels.traffic),
       items: [
         {
@@ -79,12 +89,14 @@ export function useWebsiteNavItems(websiteId: string) {
                 label: t('searchConsole.searches'),
                 icon: <Search />,
                 path: renderPath('/search-console'),
+                cloud: true,
               },
             ]
           : []),
       ],
     },
     {
+      id: 'behavior',
       label: t(labels.behavior),
       items: [
         {
@@ -126,6 +138,7 @@ export function useWebsiteNavItems(websiteId: string) {
       ],
     },
     {
+      id: 'audience',
       label: t(labels.audience),
       items: [
         {
@@ -143,6 +156,7 @@ export function useWebsiteNavItems(websiteId: string) {
       ],
     },
     {
+      id: 'growth',
       label: t(labels.growth),
       items: [
         // Google Ads is a Cloud integration.
@@ -153,6 +167,7 @@ export function useWebsiteNavItems(websiteId: string) {
                 label: t('ads.ads'),
                 icon: <Megaphone />,
                 path: renderPath('/google-ads'),
+                cloud: true,
               },
             ]
           : []),
@@ -177,6 +192,7 @@ export function useWebsiteNavItems(websiteId: string) {
       ],
     },
     {
+      id: 'monitoring',
       label: t(labels.monitoring),
       items: [
         {
@@ -201,14 +217,10 @@ export function useWebsiteNavItems(websiteId: string) {
     },
   ];
 
-  const selectedKey = items
-    .flatMap(e => e.items)
-    .find(
-      ({ path }) =>
-        path &&
-        (pathname.endsWith(path.split('?')[0]) ||
-          (path.split('?')[0].endsWith('/errors') && pathname.includes('/errors/'))),
-    )?.id;
+  const selectedKey = getWebsiteNavSelectedKey(
+    items.flatMap(e => e.items),
+    pathname,
+  );
 
   return { items, selectedKey, renderPath };
 }

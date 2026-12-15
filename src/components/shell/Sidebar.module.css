@@ -152,16 +152,58 @@
   text-transform: uppercase;
 }
 
+/* Cabeçalho recolhível (navegação do site): um botão com o rótulo e o chevron. */
+.groupToggle {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--zen-radius);
+  corner-shape: var(--ds-corner-shape);
+  font-family: inherit;
+  text-align: start;
+  outline: none;
+  transition: color 150ms;
+}
+
+.groupToggle:hover {
+  color: var(--zen-fg-muted);
+}
+
+.groupToggle:focus-visible {
+  outline: 2px solid var(--zen-focus-ring);
+  outline-offset: -2px;
+}
+
+.chevron {
+  display: inline-flex;
+  transition: transform 150ms;
+}
+
+.groupToggle[aria-expanded="false"] .chevron {
+  transform: rotate(-90deg);
+}
+
+/* Selo "nuvem" dos itens do Cloud, depois do rótulo. */
+.badge {
+  flex-shrink: 0;
+  color: inherit;
+}
+
 /* Recolhida: no lugar do cabeçalho, uma divisória de 24. */
 .divider {
+  flex-shrink: 0;
   width: calc(var(--spacing) * 6);
   height: 1px;
-  margin-block-end: calc(var(--spacing) * 0.5);
   background: var(--zen-border);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .item {
+  .item,
+  .groupToggle,
+  .chevron {
     transition: none;
   }
 }

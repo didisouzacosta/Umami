@@ -1,8 +1,14 @@
-import { Column, Row, Text, Tooltip, TooltipTrigger } from '@umami/react-zen';
-import { IconLabel } from '@/components/common/IconLabel';
-import Link from '@/components/common/Link';
-import { useMessages, useNavigation, useWebsiteNavItems } from '@/components/hooks';
-import { ArrowLeft } from '@/components/icons';
+import { useEffect, useState } from 'react';
+import { useMessages, useWebsiteNavItems } from '@/components/hooks';
+import { BackNavItem } from '@/components/shell/BackNavItem';
+import { NavItem, NavSection } from '@/components/shell/NavItem';
+import styles from '@/components/shell/Sidebar.module.css';
+import {
+  parseClosedGroups,
+  toggleClosedGroup,
+  WEBSITE_NAV_GROUPS_STORAGE,
+} from '@/components/shell/websiteNavGroups';
+import { getItem, setItem } from '@/lib/storage';
 
 export function WebsiteNav({
   websiteId,
@@ -14,89 +20,45 @@ export function WebsiteNav({
   onItemClick?: () => void;
 }) {
   const { t, labels } = useMessages();
-  const { renderUrl } = useNavigation();
   const { items, selectedKey } = useWebsiteNavItems(websiteId);
+  // Abertos no primeiro render (igual ao servidor); o que o navegador guardou entra depois.
+  const [closed, setClosed] = useState<string[]>([]);
+
+  useEffect(() => {
+    setClosed(parseClosedGroups(getItem(WEBSITE_NAV_GROUPS_STORAGE)));
+  }, []);
+
+  const toggle = (id: string) => {
+    const next = toggleClosedGroup(closed, id);
+    setClosed(next);
+    setItem(WEBSITE_NAV_GROUPS_STORAGE, next);
+  };
 
   return (
-    <Column gap="2" marginTop={isCollapsed ? '2' : undefined}>
-      <Link href={renderUrl('/websites', false)} role="button" onClick={onItemClick}>
-        {isCollapsed ? (
-          <TooltipTrigger delay={0}>
-            <Row
-              tabIndex={0}
-              alignItems="center"
-              justifyContent="center"
-              hover={{ backgroundColor: 'surface-sunken' }}
-              borderRadius
-              minHeight="9"
-            >
-              <IconLabel icon={<ArrowLeft />} label="" padding />
-            </Row>
-            <Tooltip placement="right">{t(labels.back)}</Tooltip>
-          </TooltipTrigger>
-        ) : (
-          <Row
-            alignItems="center"
-            hover={{ backgroundColor: 'surface-sunken' }}
-            borderRadius
-            minHeight="9"
-          >
-            <IconLabel icon={<ArrowLeft />} label={t(labels.back)} padding />
-          </Row>
-        )}
-      </Link>
-      {items.map(({ label: sectionLabel, items: sectionItems }, index) => (
-        <Column key={`${sectionLabel}${index}`} gap="1" marginBottom="1">
-          {!isCollapsed && (
-            <Row paddingX="3" marginTop="2">
-              <Text weight="bold">{sectionLabel}</Text>
-            </Row>
-          )}
-          {sectionItems.map(({ id, path, label, icon }) => {
-            const isSelected = selectedKey === id;
-            return (
-              <Link key={id} href={path} role="button" onClick={onItemClick}>
-                {isCollapsed ? (
-                  <TooltipTrigger delay={0}>
-                    <Row
-                      tabIndex={0}
-                      alignItems="center"
-                      justifyContent="center"
-                      hover={{ backgroundColor: 'surface-sunken' }}
-                      backgroundColor={isSelected ? 'surface-sunken' : undefined}
-                      borderRadius
-                      minHeight="9"
-                    >
-                      <IconLabel
-                        icon={icon}
-                        label=""
-                        weight={isSelected ? 'bold' : undefined}
-                        padding
-                      />
-                    </Row>
-                    <Tooltip placement="right">{label}</Tooltip>
-                  </TooltipTrigger>
-                ) : (
-                  <Row
-                    alignItems="center"
-                    hover={{ backgroundColor: 'surface-sunken' }}
-                    backgroundColor={isSelected ? 'surface-sunken' : undefined}
-                    borderRadius
-                    minHeight="9"
-                  >
-                    <IconLabel
-                      icon={icon}
-                      label={label}
-                      weight={isSelected ? 'bold' : undefined}
-                      padding
-                    />
-                  </Row>
-                )}
-              </Link>
-            );
-          })}
-        </Column>
+    <div className={styles.groups}>
+      <BackNavItem isCollapsed={isCollapsed} onClick={onItemClick} />
+      {items.map(({ id: groupId, label: groupLabel, items: groupItems }) => (
+        <NavSection
+          key={groupId}
+          label={groupLabel}
+          isCollapsed={isCollapsed}
+          isOpen={!closed.includes(groupId)}
+          onToggle={() => toggle(groupId)}
+        >
+          {groupItems.map(({ id, path, label, icon, cloud }) => (
+            <NavItem
+              key={id}
+              href={path}
+              label={label}
+              icon={icon}
+              badge={cloud ? t(labels.cloud) : undefined}
+              isActive={id === selectedKey}
+              isCollapsed={isCollapsed}
+              onClick={onItemClick}
+            />
+          ))}
+        </NavSection>
       ))}
-    </Column>
+    </div>
   );
 }
