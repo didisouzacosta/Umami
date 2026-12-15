@@ -171,9 +171,23 @@
   padding: calc(var(--spacing) * 1);
 }
 
-.bars {
-  display: grid;
-  gap: calc(var(--spacing) * 6);
+/* Quadros da L4.3: a barra de 1294 px, a de 342 no celular e a cápsula do indicador. */
+.metricsBar {
+  width: calc(var(--spacing) * 323.5);
+}
+
+.metricsBarPhone {
+  width: calc(var(--spacing) * 85.5);
+}
+
+.online {
+  display: flex;
+  width: max-content;
+  padding: var(--spacing);
+}
+
+.onlinePhone {
+  width: max-content;
 }
 
 /* Quadros da L2.2: as ordens a cada 62 px, na altura do cabeçalho, a tabela de 849 px e o cartão de 416 px. */
@@ -695,4 +709,97 @@
   height: calc(var(--spacing) * 75);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: calc(var(--spacing) * 6);
+}
+
+/* Quadro da L4.2: quatro períodos a cada 86 px, e o aberto com a lista à direita. */
+.periods {
+  position: relative;
+  width: calc(var(--spacing) * 262);
+  height: calc(var(--spacing) * 121);
+}
+
+.periods > * {
+  position: absolute;
+}
+
+.periods > :nth-child(2) {
+  top: calc(var(--spacing) * 21.5);
+}
+
+.periods > :nth-child(3) {
+  top: calc(var(--spacing) * 43);
+}
+
+.periods > :nth-child(4) {
+  top: calc(var(--spacing) * 64.5);
+}
+
+.periods > :nth-child(5) {
+  left: calc(var(--spacing) * 154);
+}
+
+.periods > :nth-child(6) {
+  top: calc(var(--spacing) * 11);
+  left: calc(var(--spacing) * 154);
+}
+
+.periodList {
+  width: calc(var(--spacing) * 60);
+  padding: calc(var(--spacing) * 1);
+  border: 1px solid var(--zen-border);
+}
+
+.periodPhone {
+  width: calc(var(--spacing) * 85.75);
+}
+
+.periodPhone > * {
+  width: 100%;
+}
+
+.periodSamples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing) * 6);
+}
+
+.periodSamples > * {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: calc(var(--spacing) * 3);
+}
+
+/* Chips de filtro (L4.2): as ações terminam 4 px antes da dica, que fica parada como no quadro. */
+.filterChips {
+  position: relative;
+  width: calc(var(--spacing) * 323.5);
+  height: calc(var(--spacing) * 16);
+}
+
+.filterChips > [data-slot="tooltip"] {
+  position: absolute;
+  inset-block-start: calc(var(--spacing) * 10);
+  inset-inline-end: calc(var(--spacing) * -1);
+  width: max-content;
+}
+
+/* Em 375, a lista ocupa a largura do conteúdo, e a barra continua na coluna do celular. */
+.filterChipsPhone {
+  width: calc(var(--spacing) * 85.25);
+  background-color: var(--ds-canvas);
+}
+
+.filterChipsPhone > div {
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+}
+
+.filterChipsPhone > div > ul {
+  flex: none;
+  padding-block: 0;
+}
+
+.filterChipsPhone > div > :last-child {
+  align-self: flex-end;
 }

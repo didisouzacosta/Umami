@@ -12,8 +12,27 @@ import {
 } from './avisos';
 import { BotaoDeIconeSection, BotaoSection } from './botoes';
 import { CampoDeFormularioSection, CampoSection, MultiSelectSection } from './campos';
-import { BarraDeMetricasSection, CartaoSection, MetricaSection, VariacaoSection } from './cartoes';
+import {
+  AtualizandoSection,
+  BarraAtualizandoSection,
+  BarraCarregandoSection,
+  BarraComSelecaoSection,
+  BarraDeMetricasSection,
+  BarraNoCelularSection,
+  BarraSemComparacaoSection,
+  CartaoSection,
+  MetricaSection,
+  VariacaoSection,
+} from './cartoes';
+import {
+  ConfirmacaoAbertaSection,
+  ConfirmacaoEnviandoSection,
+  ConfirmacaoNaTelaSection,
+  ConfirmacaoNoCelularSection,
+  ConfirmacaoSection,
+} from './confirmacoes';
 import { ErroSection, EstadosVaziosSection, SkeletonSection } from './estados';
+import { ChipsLongosSection, ChipsNoCelularSection, ChipsSection } from './filtros';
 import styles from './galeria.module.css';
 import {
   ComparacaoSection,
@@ -26,6 +45,8 @@ import {
 import {
   AvatarDeSessaoSection,
   AvatarSection,
+  IndicadorOnlineNoCelularSection,
+  IndicadorOnlineSection,
   LuzDeStatusSection,
   SeloSection,
   TagSection,
@@ -49,6 +70,7 @@ import {
   ModalCompactoRodapeInteiroSection,
   ModalCompactoRodapeSection,
   ModalEnviandoSection,
+  ModalErroSection,
   ModalNoFundoSection,
   ModalRodapeSection,
   ModalSection,
@@ -56,6 +78,7 @@ import {
   PainelInferiorNaTelaSection,
   PainelInferiorSection,
 } from './modais';
+import { PeriodoCompactoSection, PeriodoNaTelaSection, PeriodoSection } from './periodo';
 import { CheckboxSection, SegmentadoSection, SegmentoSection, SwitchSection } from './selecao';
 import {
   CartaoDeLinhaSection,
@@ -142,6 +165,33 @@ export function Galeria() {
       <Section id="barra-de-metricas" title="Barra de métricas">
         <BarraDeMetricasSection />
       </Section>
+      <Section id="barra-sem-comparacao" title="Barra de métricas sem comparação">
+        <BarraSemComparacaoSection />
+      </Section>
+      <Section id="barra-com-selecao" title="Barra de métricas com seleção">
+        <BarraComSelecaoSection />
+      </Section>
+      <Section id="barra-carregando" title="Barra de métricas carregando">
+        <BarraCarregandoSection />
+      </Section>
+      <Section id="barra-atualizando" title="Barra de métricas atualizando">
+        <BarraAtualizandoSection />
+      </Section>
+      <Section id="barra-no-celular" title="Barra de métricas no celular">
+        <BarraNoCelularSection />
+      </Section>
+      <Section id="atualizando" title="Lista atualizando, primeira carga e erro">
+        <AtualizandoSection />
+      </Section>
+      <Section id="indicador-online" title="Indicador online">
+        <IndicadorOnlineSection />
+      </Section>
+      <Section id="indicador-online-hover" title="Indicador online em hover">
+        <IndicadorOnlineSection state="hover" />
+      </Section>
+      <Section id="indicador-online-no-celular" title="Indicador online no celular">
+        <IndicadorOnlineNoCelularSection />
+      </Section>
       <Section id="ordenacao" title="Ordenação">
         <OrdenacaoSection />
       </Section>
@@ -187,6 +237,9 @@ export function Galeria() {
       <Section id="modal-enviando" title="Modal enviando">
         <ModalEnviandoSection />
       </Section>
+      <Section id="modal-com-erro" title="Modal com erro">
+        <ModalErroSection />
+      </Section>
       <Section id="modal-com-progresso" title="Modal com progresso">
         <ModalComProgressoSection />
       </Section>
@@ -219,6 +272,21 @@ export function Galeria() {
       </Section>
       <Section id="modal-aberto" title="Modal aberto">
         <ModalAbertoSection />
+      </Section>
+      <Section id="confirmacao" title="Confirmação">
+        <ConfirmacaoSection />
+      </Section>
+      <Section id="confirmacao-enviando" title="Confirmação enviando">
+        <ConfirmacaoEnviandoSection />
+      </Section>
+      <Section id="confirmacao-no-celular" title="Confirmação no celular">
+        <ConfirmacaoNoCelularSection />
+      </Section>
+      <Section id="confirmacao-na-tela" title="Confirmação na tela do celular">
+        <ConfirmacaoNaTelaSection />
+      </Section>
+      <Section id="confirmacao-aberta" title="Confirmação aberta">
+        <ConfirmacaoAbertaSection />
       </Section>
       <Section id="alerta" title="Alerta">
         <AlertaSection />
@@ -265,6 +333,15 @@ export function Galeria() {
       <Section id="estados-do-grafico" title="Gráfico carregando e vazio">
         <EstadosDoGraficoSection />
       </Section>
+      <Section id="chips-de-filtro" title="Chips de filtro">
+        <ChipsSection />
+      </Section>
+      <Section id="chips-de-filtro-no-celular" title="Chips de filtro no celular">
+        <ChipsNoCelularSection />
+      </Section>
+      <Section id="chips-de-filtro-longos" title="Chips com texto longo e Excluir rejeição">
+        <ChipsLongosSection />
+      </Section>
       <Section id="series" title="Treze séries, texto longo e tema ao vivo">
         <SeriesSection />
       </Section>
@@ -279,6 +356,15 @@ export function Galeria() {
       </Section>
       <Section id="mapa-ao-vivo" title="Mapa com ponteiro, toque e sem dados">
         <MapaAoVivoSection />
+      </Section>
+      <Section id="periodo" title="Seletor de período">
+        <PeriodoSection />
+      </Section>
+      <Section id="periodo-compacto" title="Seletor de período no celular">
+        <PeriodoCompactoSection />
+      </Section>
+      <Section id="periodo-na-tela" title="Seletor de período na tela">
+        <PeriodoNaTelaSection />
       </Section>
     </main>
   );

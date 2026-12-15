@@ -256,6 +256,9 @@
     "preferences": "Innstillinger",
     "previous": "Forrige",
     "previous-period": "Forrige periode",
+    "next-period": "Neste periode",
+    "versus": "vs.",
+    "year": "År",
     "previous-year": "Forrige år",
     "profile": "Profil",
     "profiles": "Profiler",
@@ -275,6 +278,7 @@
     "regions": "Regioner",
     "remaining": "Gjenstår",
     "remove": "Fjern",
+    "remove-filter": "Fjern filter",
     "remove-member": "Fjern bruker",
     "play": "Spill av",
     "replay": "Avspilling",
@@ -387,6 +391,7 @@
     "untitled": "Uten tittel",
     "upgrade": "Oppgrader",
     "update": "Oppdater",
+    "updating": "Oppdaterer",
     "url": "URL",
     "user": "Bruker",
     "username": "Brukernavn",
@@ -456,7 +461,9 @@
     "deny": "Avslå",
     "sign-out-everywhere": "Logg ut på alle enheter",
     "try-again": "Prøv igjen",
-    "loading": "Laster inn"
+    "loading": "Laster inn",
+    "vs-previous-period": "mot forrige periode",
+    "vs-previous-year": "mot forrige år"
   },
   "message": {
     "action-confirmation": "Skriv {confirmation} i feltet nedenfor for å bekrefte.",

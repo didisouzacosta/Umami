@@ -256,6 +256,9 @@
     "preferences": "Предпочитания",
     "previous": "Предишен",
     "previous-period": "Предишен период",
+    "next-period": "Следващ период",
+    "versus": "спрямо",
+    "year": "Година",
     "previous-year": "Предишна година",
     "profile": "Профил",
     "profiles": "Профили",
@@ -275,6 +278,7 @@
     "regions": "Региони",
     "remaining": "Оставащи",
     "remove": "Премахни",
+    "remove-filter": "Премахване на филтъра",
     "remove-member": "Премахни член",
     "play": "Пусни",
     "replay": "Повторение",
@@ -387,6 +391,7 @@
     "untitled": "Без заглавие",
     "upgrade": "Надграждане",
     "update": "Актуализирай",
+    "updating": "Актуализиране",
     "url": "URL",
     "user": "Потребител",
     "username": "Потребителско име",
@@ -456,7 +461,9 @@
     "deny": "Откажи",
     "sign-out-everywhere": "Изход от всички устройства",
     "try-again": "Опитайте отново",
-    "loading": "Зареждане"
+    "loading": "Зареждане",
+    "vs-previous-period": "спрямо предишния период",
+    "vs-previous-year": "спрямо предишната година"
   },
   "message": {
     "action-confirmation": "Въведете {confirmation} в полето по-долу, за да потвърдите.",

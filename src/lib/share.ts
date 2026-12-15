@@ -7,6 +7,15 @@ export function allowShareFilter(parameters?: ShareParameters | null) {
   return parameters?.allowFilter !== false;
 }
 
+/** O detalhe da sessão só abre no compartilhamento que inclui a seção Sessões. */
+export function canViewSharedSession(parameters?: ShareParameters | null) {
+  const hasSections = Object.entries(parameters ?? {}).some(
+    ([key, value]) => key !== 'allowFilter' && typeof value === 'boolean',
+  );
+
+  return !hasSections || parameters?.sessions === true;
+}
+
 export function getShareTheme(parameters?: ShareParameters | null): ShareTheme | undefined {
   return parameters?.theme === 'light' || parameters?.theme === 'dark'
     ? parameters.theme

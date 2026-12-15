@@ -18,7 +18,14 @@ import {
 import { useMessages } from '@/components/hooks/useMessages';
 import { useMobile } from '@/components/hooks/useMobile';
 import { X } from '@/components/icons';
-import { canCloseModal, getModalShape, type ModalShape, type ModalSize } from '@/lib/modal';
+import {
+  canCloseModal,
+  getModalShape,
+  getReturnTarget,
+  type ModalShape,
+  type ModalSize,
+  shouldReturnFocus,
+} from '@/lib/modal';
 import styles from './Modal.module.css';
 import { ProgressBar } from './ProgressBar';
 
@@ -28,7 +35,8 @@ const SendingContext = createContext<((isSending: boolean) => void) | null>(null
 
 /**
  * Avisa o modal em volta que o formulário está enviando: a barra corre e ele não fecha. Fora de um
- * modal não faz nada, então serve para o formulário que também vive em página.
+ * modal não faz nada, então serve para o formulário que também vive em página. Devolve se há um
+ * modal em volta.
  */
 export function useModalSending(isSending: boolean) {
   const setSending = useContext(SendingContext);
@@ -38,6 +46,35 @@ export function useModalSending(isSending: boolean) {
     setSending?.(true);
     return () => setSending?.(false);
   }, [isSending, setSending]);
+
+  return setSending !== null;
+}
+
+/** Guarda quem tinha o foco antes do modal e o devolve quando ele sai da tela. */
+function ReturnFocus({ children }: { children: ReactNode }) {
+  const previous = useRef<HTMLElement | null>(null);
+
+  useEffect(
+    () => () => {
+      if (shouldReturnFocus(previous.current, document.activeElement)) {
+        previous.current?.focus({ preventScroll: true });
+      }
+    },
+    [],
+  );
+
+  return (
+    <div
+      style={{ display: 'contents' }}
+      onFocus={({ relatedTarget, currentTarget }) => {
+        if (!currentTarget.contains(relatedTarget)) {
+          previous.current ??= getReturnTarget(relatedTarget as HTMLElement | null);
+        }
+      }}
+    >
+      {children}
+    </div>
+  );
 }
 
 export interface ModalPanelProps {
@@ -51,6 +88,8 @@ export interface ModalPanelProps {
   /** Tela cheia no celular por opção (L4.2): margem de 16 e cabeçalho sem divisória. */
   isCompact?: boolean;
   isSending?: boolean;
+  /** Título em cima da descrição, sem linha de cabeçalho; a barra de envio fica no rodapé. */
+  isConfirmation?: boolean;
   bodyClassName?: string;
   children?: ReactNode;
 }
@@ -63,6 +102,7 @@ export function ModalPanel({
   shape = 'center',
   isCompact,
   isSending,
+  isConfirmation,
   bodyClassName,
   children,
 }: ModalPanelProps) {
@@ -74,13 +114,16 @@ export function ModalPanel({
       data-slot="modal-panel"
       data-shape={shape}
       data-compact={isCompact || undefined}
+      data-confirmation={isConfirmation || undefined}
       aria-busy={isSending || undefined}
     >
       {shape === 'sheet' && <span className={styles.handle} aria-hidden="true" />}
       <div className={styles.header}>
         <div className={styles.title}>{heading}</div>
         {headerAction && <div className={styles.headerAction}>{headerAction}</div>}
-        {isSending && <ProgressBar thin label={t(labels.loading)} className={styles.sending} />}
+        {isSending && !isConfirmation && (
+          <ProgressBar thin label={t(labels.loading)} className={styles.sending} />
+        )}
       </div>
       <div className={classNames(styles.body, bodyClassName)} data-slot="modal-body">
         {children}
@@ -135,6 +178,8 @@ export interface ModalProps {
   isSending?: boolean;
   /** Obrigatório: sem ×, e nem Esc nem clique fora fecham. */
   isRequired?: boolean;
+  /** Só do `Confirmation`: sem × nem linha de cabeçalho, mas Esc e clique fora fecham. */
+  isConfirmation?: boolean;
   /** No celular, ocupa a tela em qualquer tamanho. */
   fillPhone?: boolean;
   headerAction?: ReactNode;
@@ -150,6 +195,7 @@ export function Modal({
   onOpenChange,
   isSending = false,
   isRequired = false,
+  isConfirmation = false,
   fillPhone = false,
   headerAction,
   bodyClassName,
@@ -178,11 +224,15 @@ export function Modal({
   const content = (
     <ModalPanel
       heading={<ModalTitle render={<h2 />}>{title}</ModalTitle>}
-      closeButton={!isRequired && <ModalClose disabled={sending} render={<ModalCloseButton />} />}
+      closeButton={
+        !isRequired &&
+        !isConfirmation && <ModalClose disabled={sending} render={<ModalCloseButton />} />
+      }
       headerAction={headerAction}
       shape={shape}
       isCompact={fillPhone && shape === 'fullscreen'}
       isSending={sending}
+      isConfirmation={isConfirmation}
       bodyClassName={bodyClassName}
     >
       {typeof children === 'function' ? children({ close: () => changeOpen(false) }) : children}
@@ -204,7 +254,7 @@ export function Modal({
         className={classNames(styles.popup, styles[shape], shape === 'center' && styles[size])}
       >
         <SendingContext.Provider value={setSendingInside}>
-          {open ? content : lastContent.current}
+          <ReturnFocus>{open ? content : lastContent.current}</ReturnFocus>
         </SendingContext.Provider>
       </ZenModal>
     </DialogTrigger>

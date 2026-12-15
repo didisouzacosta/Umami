@@ -256,6 +256,9 @@
     "preferences": "Nuostatos",
     "previous": "Ankstesnis",
     "previous-period": "Ankstesnis laikotarpis",
+    "next-period": "Kitas laikotarpis",
+    "versus": "vs.",
+    "year": "Metai",
     "previous-year": "Ankstesni metai",
     "profile": "Profilis",
     "profiles": "Profiliai",
@@ -275,6 +278,7 @@
     "regions": "Regionai",
     "remaining": "Likę",
     "remove": "Pašalinti",
+    "remove-filter": "Pašalinti filtrą",
     "remove-member": "Pašalinti narį",
     "play": "Leisti",
     "replay": "Pakartojimas",
@@ -387,6 +391,7 @@
     "untitled": "Be pavadinimo",
     "upgrade": "Atnaujinti",
     "update": "Atnaujinti",
+    "updating": "Atnaujinama",
     "url": "URL",
     "user": "Vartotojas",
     "username": "Vartotojo vardas",
@@ -456,7 +461,9 @@
     "deny": "Atmesti",
     "sign-out-everywhere": "Atsijungti visuose įrenginiuose",
     "try-again": "Bandyti dar kartą",
-    "loading": "Įkeliama"
+    "loading": "Įkeliama",
+    "vs-previous-period": "palyginti su ankstesniu laikotarpiu",
+    "vs-previous-year": "palyginti su ankstesniais metais"
   },
   "message": {
     "action-confirmation": "Įrašykite {confirmation} žemiau, kad patvirtintumėte.",

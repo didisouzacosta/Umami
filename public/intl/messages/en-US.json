@@ -257,6 +257,9 @@
     "preferences": "Preferences",
     "previous": "Previous",
     "previous-period": "Previous period",
+    "next-period": "Next period",
+    "versus": "vs",
+    "year": "Year",
     "previous-year": "Previous year",
     "profile": "Profile",
     "profiles": "Profiles",
@@ -276,6 +279,7 @@
     "regions": "Regions",
     "remaining": "Remaining",
     "remove": "Remove",
+    "remove-filter": "Remove filter",
     "remove-member": "Remove member",
     "play": "Play",
     "replay": "Replay",
@@ -391,6 +395,7 @@
     "untitled": "Untitled",
     "upgrade": "Upgrade",
     "update": "Update",
+    "updating": "Updating",
     "url": "URL",
     "user": "User",
     "username": "Username",
@@ -460,7 +465,9 @@
     "deny": "Deny",
     "sign-out-everywhere": "Sign out of all devices",
     "try-again": "Try again",
-    "loading": "Loading"
+    "loading": "Loading",
+    "vs-previous-period": "vs. previous period",
+    "vs-previous-year": "vs. previous year"
   },
   "message": {
     "action-confirmation": "Type {confirmation} in the box below to confirm.",

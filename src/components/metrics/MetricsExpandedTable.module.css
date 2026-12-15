@@ -1,0 +1,8 @@
+/* O lugar da barra de "atualizando": o modal não tem cartão em volta da tabela. */
+.results {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}

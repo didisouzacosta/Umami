@@ -256,6 +256,9 @@
     "preferences": "Nastavitve",
     "previous": "Prejšnji",
     "previous-period": "Prejšnje obdobje",
+    "next-period": "Naslednje obdobje",
+    "versus": "vs.",
+    "year": "Leto",
     "previous-year": "Prejšnje leto",
     "profile": "Profil",
     "profiles": "Profili",
@@ -275,6 +278,7 @@
     "regions": "Regije",
     "remaining": "Preostalo",
     "remove": "Odstrani",
+    "remove-filter": "Odstrani filter",
     "remove-member": "Odstrani člana",
     "play": "Predvajaj",
     "replay": "Predvajanje",
@@ -387,6 +391,7 @@
     "untitled": "Brez naslova",
     "upgrade": "Nadgradi",
     "update": "Posodobi",
+    "updating": "Posodabljanje",
     "url": "URL",
     "user": "Uporabnik",
     "username": "Uporabniško ime",
@@ -456,7 +461,9 @@
     "deny": "Zavrni",
     "sign-out-everywhere": "Odjava z vseh naprav",
     "try-again": "Poskusi znova",
-    "loading": "Nalaganje"
+    "loading": "Nalaganje",
+    "vs-previous-period": "glede na prejšnje obdobje",
+    "vs-previous-year": "glede na prejšnje leto"
   },
   "message": {
     "action-confirmation": "Za potrditev v spodnje polje vnesite {confirmation}.",

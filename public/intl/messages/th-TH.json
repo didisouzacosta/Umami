@@ -256,6 +256,9 @@
     "preferences": "การตั้งค่า",
     "previous": "ก่อนหน้า",
     "previous-period": "ช่วงก่อนหน้า",
+    "next-period": "ช่วงถัดไป",
+    "versus": "เทียบกับ",
+    "year": "ปี",
     "previous-year": "ปีก่อนหน้า",
     "profile": "โปรไฟล์",
     "profiles": "โปรไฟล์",
@@ -275,6 +278,7 @@
     "regions": "ภูมิภาค",
     "remaining": "ที่เหลือ",
     "remove": "ลบ",
+    "remove-filter": "ลบตัวกรอง",
     "remove-member": "ลบสมาชิก",
     "play": "เล่น",
     "replay": "เล่นซ้ำ",
@@ -387,6 +391,7 @@
     "untitled": "ไม่มีชื่อ",
     "upgrade": "อัพเกรด",
     "update": "อัปเดต",
+    "updating": "กำลังอัปเดต",
     "url": "URL",
     "user": "ผู้ใช้",
     "username": "ชื่อผู้ใช้",
@@ -456,7 +461,9 @@
     "deny": "ปฏิเสธ",
     "sign-out-everywhere": "ออกจากระบบทุกอุปกรณ์",
     "try-again": "ลองอีกครั้ง",
-    "loading": "กำลังโหลด"
+    "loading": "กำลังโหลด",
+    "vs-previous-period": "เทียบกับช่วงก่อนหน้า",
+    "vs-previous-year": "เทียบกับปีก่อนหน้า"
   },
   "message": {
     "action-confirmation": "พิมพ์ {confirmation} ในช่องด้านล่างเพื่อยืนยัน",

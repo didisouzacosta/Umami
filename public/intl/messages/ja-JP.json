@@ -256,6 +256,9 @@
     "preferences": "環境設定",
     "previous": "以前",
     "previous-period": "前期",
+    "next-period": "次の期間",
+    "versus": "対",
+    "year": "年",
     "previous-year": "前年",
     "profile": "プロフィール",
     "profiles": "プロフィール",
@@ -275,6 +278,7 @@
     "regions": "地域",
     "remaining": "残り",
     "remove": "削除",
+    "remove-filter": "フィルターを削除",
     "remove-member": "メンバーの削除",
     "play": "再生",
     "replay": "リプレイ",
@@ -387,6 +391,7 @@
     "untitled": "無題",
     "upgrade": "アップグレード",
     "update": "更新",
+    "updating": "更新中",
     "url": "URL",
     "user": "ユーザー",
     "username": "ユーザー名",
@@ -456,7 +461,9 @@
     "deny": "拒否",
     "sign-out-everywhere": "すべてのデバイスからサインアウト",
     "try-again": "再試行",
-    "loading": "読み込み中"
+    "loading": "読み込み中",
+    "vs-previous-period": "前期比",
+    "vs-previous-year": "前年比"
   },
   "message": {
     "action-confirmation": "承認する場合は、下のフォームに「{confirmation}」と入力してください。",

@@ -256,6 +256,9 @@
     "preferences": "환경설정",
     "previous": "이전",
     "previous-period": "이전 기간",
+    "next-period": "다음 기간",
+    "versus": "대비",
+    "year": "연도",
     "previous-year": "이전 연도",
     "profile": "프로필",
     "profiles": "프로필",
@@ -275,6 +278,7 @@
     "regions": "지역",
     "remaining": "남음",
     "remove": "제거",
+    "remove-filter": "필터 제거",
     "remove-member": "멤버 제거",
     "play": "재생",
     "replay": "다시보기",
@@ -387,6 +391,7 @@
     "untitled": "제목 없음",
     "upgrade": "업그레이드",
     "update": "업데이트",
+    "updating": "업데이트 중",
     "url": "URL",
     "user": "사용자",
     "username": "사용자 이름",
@@ -456,7 +461,9 @@
     "deny": "거부",
     "sign-out-everywhere": "모든 기기에서 로그아웃",
     "try-again": "다시 시도",
-    "loading": "불러오는 중"
+    "loading": "불러오는 중",
+    "vs-previous-period": "이전 기간 대비",
+    "vs-previous-year": "전년 대비"
   },
   "message": {
     "action-confirmation": "확인을 위해 아래 상자에 {confirmation}을(를) 입력하세요.",

@@ -1,0 +1,64 @@
+/* Indicador online (E0.6.4), conforme a L4.3. */
+.online {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2.5);
+  min-height: calc(var(--spacing) * 6);
+  padding-inline: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3);
+  border: 1px solid var(--zen-border);
+  border-radius: 999px;
+  background-color: var(--zen-surface);
+  color: var(--zen-fg);
+  font-size: var(--ds-text-body-s);
+  font-weight: var(--ds-text-body-s--font-weight);
+  line-height: var(--ds-text-body-s--line-height);
+  white-space: nowrap;
+}
+
+.link {
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.link:hover {
+  background-color: var(--zen-interactive-bg);
+}
+
+.link:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}
+
+.dot {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 2);
+  border-radius: 999px;
+  background-color: var(--zen-status-success);
+}
+
+/* O anel de 12 px cresce até 20 e some. */
+.dot::before {
+  position: absolute;
+  inset: calc(var(--spacing) * -0.5);
+  border-radius: inherit;
+  background-color: var(--zen-status-success);
+  content: "";
+  opacity: 0.24;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot::before {
+    animation: pulse 2s ease-out infinite;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0;
+    transform: scale(1.6667);
+  }
+}

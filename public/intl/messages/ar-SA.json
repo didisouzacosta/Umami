@@ -256,6 +256,9 @@
     "preferences": "التفضيلات",
     "previous": "السابق",
     "previous-period": "الفترة السابقة",
+    "next-period": "الفترة التالية",
+    "versus": "مقابل",
+    "year": "السنة",
     "previous-year": "العام السابق",
     "profile": "الملف الشخصي",
     "profiles": "الملفات الشخصية",
@@ -275,6 +278,7 @@
     "regions": "المناطق",
     "remaining": "متبقي",
     "remove": "أزِل",
+    "remove-filter": "أزِل التصفية",
     "remove-member": "احذف عضو",
     "play": "تشغيل",
     "replay": "إعادة التشغيل",
@@ -387,6 +391,7 @@
     "untitled": "بدون عنوان",
     "upgrade": "ترقية",
     "update": "تحديث",
+    "updating": "جارٍ التحديث",
     "url": "URL",
     "user": "المستخدم",
     "username": "اسم المستخدم",
@@ -456,7 +461,9 @@
     "deny": "رفض",
     "sign-out-everywhere": "تسجيل الخروج من جميع الأجهزة",
     "try-again": "حاول مرة أخرى",
-    "loading": "جارٍ التحميل"
+    "loading": "جارٍ التحميل",
+    "vs-previous-period": "مقارنة بالفترة السابقة",
+    "vs-previous-year": "مقارنة بالعام السابق"
   },
   "message": {
     "action-confirmation": "اكتب {confirmation} في المربع أدناه للتأكيد.",

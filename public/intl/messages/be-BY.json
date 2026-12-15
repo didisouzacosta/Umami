@@ -256,6 +256,9 @@
     "preferences": "Налады",
     "previous": "Папярэдні",
     "previous-period": "Папярэдні перыяд",
+    "next-period": "Наступны перыяд",
+    "versus": "супраць",
+    "year": "Год",
     "previous-year": "Папярэдні год",
     "profile": "Профіль",
     "profiles": "Профілі",
@@ -275,6 +278,7 @@
     "regions": "Рэгіёны",
     "remaining": "Засталося",
     "remove": "Выдаліць",
+    "remove-filter": "Выдаліць фільтр",
     "remove-member": "Выдаліць удзельніка",
     "play": "Прайграць",
     "replay": "Паўтор",
@@ -387,6 +391,7 @@
     "untitled": "Без назвы",
     "upgrade": "Абнаўленне",
     "update": "Абнавіць",
+    "updating": "Абнаўленне",
     "url": "URL",
     "user": "Карыстальнік",
     "username": "Імя карыстальніка",
@@ -456,7 +461,9 @@
     "deny": "Адхіліць",
     "sign-out-everywhere": "Выйсці на ўсіх прыладах",
     "try-again": "Паспрабаваць зноў",
-    "loading": "Загрузка"
+    "loading": "Загрузка",
+    "vs-previous-period": "у параўнанні з папярэднім перыядам",
+    "vs-previous-year": "у параўнанні з папярэднім годам"
   },
   "message": {
     "action-confirmation": "Увядзіце {confirmation} у поле ніжэй, каб пацвердзіць.",

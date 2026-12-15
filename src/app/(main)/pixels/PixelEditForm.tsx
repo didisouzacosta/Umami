@@ -1,16 +1,6 @@
-import {
-  Button,
-  Column,
-  Form,
-  FormField,
-  FormSubmitButton,
-  Icon,
-  Label,
-  Loading,
-  Row,
-  TextField,
-} from '@umami/react-zen';
+import { Button, Column, FormField, Icon, Label, Loading, Row, TextField } from '@umami/react-zen';
 import { useEffect, useState } from 'react';
+import { ModalForm } from '@/components/ds/ModalForm';
 import { useConfig, useMessages, usePixelQuery } from '@/components/hooks';
 import { useUpdateQuery } from '@/components/hooks/queries/useUpdateQuery';
 import { RefreshCw } from '@/components/icons';
@@ -31,7 +21,7 @@ export function PixelEditForm({
   onClose?: () => void;
 }) {
   const { t, labels, messages, getErrorMessage } = useMessages();
-  const { mutateAsync, error, isPending, touch, toast } = useUpdateQuery(
+  const { mutateAsync, error, touch, toast } = useUpdateQuery(
     pixelId ? `/pixels/${pixelId}` : '/pixels',
     {
       id: pixelId,
@@ -75,7 +65,12 @@ export function PixelEditForm({
   }
 
   return (
-    <Form onSubmit={handleSubmit} error={getErrorMessage(error)} defaultValues={{ slug, ...data }}>
+    <ModalForm
+      onSubmit={handleSubmit}
+      error={getErrorMessage(error)}
+      onClose={onClose}
+      defaultValues={{ slug, ...data }}
+    >
       {({ setValue }) => {
         return (
           <>
@@ -110,18 +105,9 @@ export function PixelEditForm({
                 </Button>
               </Row>
             </Column>
-
-            <Row justifyContent="flex-end" paddingTop="3" gap="3">
-              {onClose && (
-                <Button isDisabled={isPending} onPress={onClose}>
-                  {t(labels.cancel)}
-                </Button>
-              )}
-              <FormSubmitButton isDisabled={false}>{t(labels.save)}</FormSubmitButton>
-            </Row>
           </>
         );
       }}
-    </Form>
+    </ModalForm>
   );
 }

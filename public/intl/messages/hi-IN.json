@@ -256,6 +256,9 @@
     "preferences": "प्राथमिकताएँ",
     "previous": "पिछला",
     "previous-period": "पिछली अवधि",
+    "next-period": "अगली अवधि",
+    "versus": "बनाम",
+    "year": "वर्ष",
     "previous-year": "पिछला वर्ष",
     "profile": "प्रोफ़ाइल",
     "profiles": "प्रोफ़ाइल",
@@ -275,6 +278,7 @@
     "regions": "क्षेत्र",
     "remaining": "शेष",
     "remove": "हटाएं",
+    "remove-filter": "फ़िल्टर हटाएं",
     "remove-member": "सदस्य हटाएं",
     "play": "चलाएं",
     "replay": "रीप्ले",
@@ -387,6 +391,7 @@
     "untitled": "बिना शीर्षक",
     "upgrade": "अपग्रेड करें",
     "update": "अपडेट",
+    "updating": "अपडेट हो रहा है",
     "url": "URL",
     "user": "उपयोगकर्ता",
     "username": "उपयोगकर्ता नाम",
@@ -456,7 +461,9 @@
     "deny": "अस्वीकार करें",
     "sign-out-everywhere": "सभी डिवाइस से साइन आउट करें",
     "try-again": "फिर से कोशिश करें",
-    "loading": "लोड हो रहा है"
+    "loading": "लोड हो रहा है",
+    "vs-previous-period": "पिछली अवधि की तुलना में",
+    "vs-previous-year": "पिछले वर्ष की तुलना में"
   },
   "message": {
     "action-confirmation": "पुष्टि करने के लिए नीचे बॉक्स में {confirmation} टाइप करें।",

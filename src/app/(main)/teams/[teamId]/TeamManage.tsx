@@ -1,6 +1,7 @@
-import { Button, Dialog, DialogTrigger, Modal } from '@umami/react-zen';
+import { Button } from '@umami/react-zen';
 import { useRouter } from 'next/navigation';
 import { ActionForm } from '@/components/common/ActionForm';
+import { Confirmation } from '@/components/ds/Confirmation';
 import { useMessages, useModified } from '@/components/hooks';
 import { TeamDeleteForm } from './TeamDeleteForm';
 
@@ -16,14 +17,13 @@ export function TeamManage({ teamId }: { teamId: string }) {
 
   return (
     <ActionForm label={t(labels.deleteTeam)} description={t(messages.deleteTeamWarning)}>
-      <DialogTrigger>
-        <Button variant="danger">{t(labels.delete)}</Button>
-        <Modal>
-          <Dialog title={t(labels.deleteTeam)} style={{ width: 400 }}>
-            {({ close }) => <TeamDeleteForm teamId={teamId} onSave={handleLeave} onClose={close} />}
-          </Dialog>
-        </Modal>
-      </DialogTrigger>
+      <Confirmation
+        isDanger
+        title={t(labels.deleteTeam)}
+        trigger={<Button variant="danger">{t(labels.delete)}</Button>}
+      >
+        {({ close }) => <TeamDeleteForm teamId={teamId} onSave={handleLeave} onClose={close} />}
+      </Confirmation>
     </ActionForm>
   );
 }

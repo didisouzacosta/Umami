@@ -3,11 +3,8 @@ import {
   Box,
   Button,
   Column,
-  Dialog,
   Grid,
-  Heading,
   Icon,
-  Modal,
   Row,
   Tab,
   TabList,
@@ -18,9 +15,9 @@ import {
   TooltipTrigger,
 } from '@umami/react-zen';
 import { useState } from 'react';
-import { ControlledDialog } from '@/components/common/ControlledDialog';
+import { Modal } from '@/components/ds/Modal';
 import { useFunnelTimesQuery, useMessages } from '@/components/hooks';
-import { Clock, File, Maximize, X } from '@/components/icons';
+import { Clock, File, Maximize } from '@/components/icons';
 import { FilterButtons } from '@/components/input/FilterButtons';
 import { ChangeLabel } from '@/components/metrics/ChangeLabel';
 import { MetricCard } from '@/components/metrics/MetricCard';
@@ -75,23 +72,9 @@ export function FunnelMaximizeButton({
         </Button>
         <Tooltip>{t(labels.maximize)}</Tooltip>
       </TooltipTrigger>
-      <ControlledDialog>
-        <Modal isOpen={isOpen} onOpenChange={setIsOpen} placement="fullscreen">
-          <Dialog
-            aria-label={name}
-            style={{ width: '100%', height: '100%', padding: '32px', overflowY: 'auto' }}
-          >
-            <FunnelExpandedView
-              websiteId={websiteId}
-              id={id}
-              name={name}
-              strict={strict}
-              data={data}
-              onClose={() => setIsOpen(false)}
-            />
-          </Dialog>
-        </Modal>
-      </ControlledDialog>
+      <Modal title={name} size="full" isOpen={isOpen} onOpenChange={setIsOpen}>
+        <FunnelExpandedView websiteId={websiteId} id={id} strict={strict} data={data} />
+      </Modal>
     </>
   );
 }
@@ -99,17 +82,13 @@ export function FunnelMaximizeButton({
 function FunnelExpandedView({
   websiteId,
   id,
-  name,
   strict,
   data,
-  onClose,
 }: {
   websiteId: string;
   id: string;
-  name: string;
   strict?: boolean;
   data: FunnelResult[];
-  onClose: () => void;
 }) {
   const { t, labels } = useMessages();
   const [mode, setMode] = useState<PercentMode>('first');
@@ -123,16 +102,8 @@ function FunnelExpandedView({
 
   return (
     <Column gap="6">
-      <Row justifyContent="space-between" alignItems="center" gap>
-        <Row alignItems="center" gap>
-          <Heading size="2xl">{name}</Heading>
-          {strict && (
-            <Badge variant="outline" size="sm">
-              {t(labels.strictOrder)}
-            </Badge>
-          )}
-        </Row>
-        <Row alignItems="center" gap>
+      {(strict || hasMiddleSteps) && (
+        <Row alignItems="center" gap wrap="wrap">
           {hasMiddleSteps && (
             <FilterButtons
               items={[
@@ -143,13 +114,13 @@ function FunnelExpandedView({
               onChange={value => setMode(value as PercentMode)}
             />
           )}
-          <Button size="sm" variant="quiet" onPress={onClose} aria-label={t(labels.close)}>
-            <Icon>
-              <X />
-            </Icon>
-          </Button>
+          {strict && (
+            <Badge variant="outline" size="sm">
+              {t(labels.strictOrder)}
+            </Badge>
+          )}
         </Row>
-      </Row>
+      )}
       {/* Two per row until there is room for every card's large value on one row. */}
       <MetricsBar columns={{ base: 'repeat(2, 1fr)', xl: `repeat(${cardCount}, 1fr)` }}>
         <MetricCard

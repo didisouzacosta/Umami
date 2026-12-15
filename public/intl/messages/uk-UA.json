@@ -256,6 +256,9 @@
     "preferences": "Налаштування",
     "previous": "Попередній",
     "previous-period": "Попередній період",
+    "next-period": "Наступний період",
+    "versus": "проти",
+    "year": "Рік",
     "previous-year": "Попередній рік",
     "profile": "Профіль",
     "profiles": "Профілі",
@@ -275,6 +278,7 @@
     "regions": "Регіони",
     "remaining": "Залишилось",
     "remove": "Видалити",
+    "remove-filter": "Видалити фільтр",
     "remove-member": "Видалити користувача",
     "play": "Відтворити",
     "replay": "Відтворення",
@@ -387,6 +391,7 @@
     "untitled": "Без заголовку",
     "upgrade": "Оновлення",
     "update": "Оновлення",
+    "updating": "Оновлюється",
     "url": "URL",
     "user": "Користувач",
     "username": "Ім'я користувача",
@@ -456,7 +461,9 @@
     "deny": "Відхилити",
     "sign-out-everywhere": "Вийти на всіх пристроях",
     "try-again": "Спробувати ще раз",
-    "loading": "Завантаження"
+    "loading": "Завантаження",
+    "vs-previous-period": "до попереднього періоду",
+    "vs-previous-year": "до попереднього року"
   },
   "message": {
     "action-confirmation": "Введіть {confirmation} у полі нижче, щоб підтвердити.",

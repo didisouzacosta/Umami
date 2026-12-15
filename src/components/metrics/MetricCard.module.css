@@ -28,6 +28,30 @@
   overflow-wrap: anywhere;
 }
 
+/* O selo e a legenda; sem espaço na linha, a legenda desce. */
+.change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--spacing) * 1) calc(var(--spacing) * 2);
+  min-width: 0;
+}
+
+.legend {
+  min-width: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+  overflow-wrap: anywhere;
+}
+
+/* A barra com 2 colunas ou menos, como no celular, fica só com o selo. */
+@container (width < 479px) {
+  .legend {
+    display: none;
+  }
+}
+
 /* O botão da dica não deixa a linha do rótulo mais alta que a dos cartões sem dica. */
 .tooltip {
   display: flex;

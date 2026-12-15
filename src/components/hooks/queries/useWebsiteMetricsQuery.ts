@@ -1,4 +1,4 @@
-import { keepPreviousData } from '@tanstack/react-query';
+import { keepPreviousOf } from '@/lib/keep-previous';
 import type { ReactQueryOptions } from '@/lib/types';
 import { useApi } from '../useApi';
 import { useDateParameters } from '../useDateParameters';
@@ -37,7 +37,7 @@ export function useWebsiteMetricsQuery(
         ...params,
       }),
     enabled: !!websiteId,
-    placeholderData: keepPreviousData,
+    placeholderData: keepPreviousOf({ websiteId, type: params.type }),
     ...options,
   });
 }

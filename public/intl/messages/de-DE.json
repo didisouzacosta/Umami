@@ -256,6 +256,9 @@
     "preferences": "Einstellungen",
     "previous": "Vorherig",
     "previous-period": "Vorherige Periode",
+    "next-period": "Nächste Periode",
+    "versus": "vs.",
+    "year": "Jahr",
     "previous-year": "Vorheriges Jahr",
     "profile": "Profil",
     "profiles": "Profile",
@@ -275,6 +278,7 @@
     "regions": "Regionen",
     "remaining": "Verbleibend",
     "remove": "Entfernen",
+    "remove-filter": "Filter entfernen",
     "remove-member": "Mitglied entfernen",
     "play": "Abspielen",
     "replay": "Wiedergabe",
@@ -387,6 +391,7 @@
     "untitled": "Unbenannt",
     "upgrade": "Upgrade",
     "update": "Aktualisieren",
+    "updating": "Wird aktualisiert",
     "url": "URL",
     "user": "Benutzer",
     "username": "Benutzername",
@@ -456,7 +461,9 @@
     "deny": "Ablehnen",
     "sign-out-everywhere": "Auf allen Geräten abmelden",
     "try-again": "Erneut versuchen",
-    "loading": "Wird geladen"
+    "loading": "Wird geladen",
+    "vs-previous-period": "vs. vorherige Periode",
+    "vs-previous-year": "vs. vorheriges Jahr"
   },
   "message": {
     "action-confirmation": "Schreibe {confirmation} in die Box zur bestätigung.",

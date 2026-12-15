@@ -256,6 +256,9 @@
     "preferences": "העדפות",
     "previous": "הקודם",
     "previous-period": "תקופה קודמת",
+    "next-period": "תקופה הבאה",
+    "versus": "מול",
+    "year": "שנה",
     "previous-year": "שנה קודמת",
     "profile": "פרופיל",
     "profiles": "פרופילים",
@@ -275,6 +278,7 @@
     "regions": "אזורים",
     "remaining": "נותר",
     "remove": "הסרה",
+    "remove-filter": "הסרת מסנן",
     "remove-member": "הסרת חבר",
     "play": "הפעל",
     "replay": "הקלטה חוזרת",
@@ -387,6 +391,7 @@
     "untitled": "ללא כותרת",
     "upgrade": "שדרוג",
     "update": "עדכון",
+    "updating": "מתעדכן",
     "url": "URL",
     "user": "משתמש",
     "username": "שם משתמש",
@@ -456,7 +461,9 @@
     "deny": "דחייה",
     "sign-out-everywhere": "התנתקות מכל המכשירים",
     "try-again": "נסו שוב",
-    "loading": "טוען"
+    "loading": "טוען",
+    "vs-previous-period": "לעומת התקופה הקודמת",
+    "vs-previous-year": "לעומת השנה הקודמת"
   },
   "message": {
     "action-confirmation": "הקלידו {confirmation} בתיבה למטה לאישור.",

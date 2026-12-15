@@ -325,10 +325,15 @@ const COMPONENTS = {
   'modal-no-fundo': { ...L3_MODAL, x: 73, y: 1239, width: 1296, height: 480 },
   'barra-de-progresso': { ...L3_MODAL, x: 73, y: 2371, width: 504, height: 12 },
   'modal-enviando': { ...L3_MODAL, x: 73, y: 2427, width: 824, height: 289 },
+  'modal-com-erro': { ...L3_MODAL, x: 921, y: 2427, width: 400, height: 371 },
   'modal-com-progresso': { ...L3_MODAL, x: 497, y: 2847, width: 400, height: 229 },
   'painel-inferior': { ...L3_MODAL, x: 73, y: 3267, width: 375, height: 321 },
   'painel-inferior-na-tela': { ...L3_MODAL, x: 73, y: 3637, width: 375, height: 640 },
   'modal-tela-cheia': { ...L3_MODAL, x: 871, y: 3637, width: 375, height: 640 },
+  confirmacao: { ...L3_MODAL, x: 73, y: 1873, width: 1248, height: 312 },
+  'confirmacao-enviando': { ...L3_MODAL, x: 73, y: 2847, width: 400, height: 242 },
+  'confirmacao-no-celular': { ...L3_MODAL, x: 472, y: 3343, width: 375, height: 246 },
+  'confirmacao-na-tela': { ...L3_MODAL, x: 472, y: 3637, width: 375, height: 640 },
   // Do modal de filtros, só o cabeçalho e o rodapé: o conteúdo é da E0.6.
   'modal-cabecalho': { ...L4_FILTERS, x: 320, y: 1925, darkY: 1917, width: 800, height: 64 },
   'modal-rodape': { ...L4_FILTERS, x: 320, y: 2470, darkY: 2462, width: 800, height: 76 },
@@ -341,6 +346,8 @@ const COMPONENTS = {
     width: 375,
     height: 77,
   },
+  'chips-de-filtro': { ...L4_FILTERS, x: 73, y: 1640, darkY: 1632, width: 1298, height: 66 },
+  'chips-de-filtro-no-celular': { ...L4_FILTERS_PHONE, x: 911, y: 147, width: 341, height: 144 },
   alerta: {
     dir: 'l3-sobreposicoes',
     image: 'l3-1-alerta-toast',
@@ -397,6 +404,48 @@ const COMPONENTS = {
     height: 190,
   },
   // O skeleton do quadro é mais baixo que a proporção do mapa, que é a que vale.
+  'barra-de-metricas': { ...L4_MAP, x: 73, y: 213, width: 1294, height: 132 },
+  'barra-sem-comparacao': { ...L4_MAP, x: 73, y: 411, width: 1294, height: 104 },
+  'barra-com-selecao': { ...L4_MAP, x: 73, y: 581, width: 1294, height: 132 },
+  'barra-carregando': { ...L4_MAP, x: 73, y: 779, width: 1294, height: 132 },
+  'barra-atualizando': { ...L4_MAP, x: 73, y: 977, width: 1294, height: 132 },
+  // Com 4 px de folga em volta. No quadro escuro as duas cápsulas ficam uma embaixo da outra.
+  'indicador-online': {
+    ...L4_MAP,
+    x: 86,
+    y: 1276,
+    darkX: 69,
+    darkY: 1259,
+    width: 104,
+    height: 32,
+  },
+  'indicador-online-hover': {
+    ...L4_MAP,
+    x: 198,
+    y: 1276,
+    darkX: 69,
+    darkY: 1291,
+    width: 104,
+    height: 32,
+  },
+  'barra-no-celular': {
+    ...L4_MAP,
+    image: 'l4-3-mapa-metricas-online-375',
+    scale: 2,
+    x: 65,
+    y: 139,
+    width: 342,
+    height: 400,
+  },
+  'indicador-online-no-celular': {
+    ...L4_MAP,
+    image: 'l4-3-mapa-metricas-online-375',
+    scale: 2,
+    x: 310,
+    y: 99,
+    width: 96,
+    height: 24,
+  },
   'mapa-carregando': { ...L4_MAP, x: 849, y: 1637, darkY: 1635, width: 408, height: 170 },
   'grafico-principal': {
     dir: 'l4-componentes-analytics',
@@ -421,6 +470,17 @@ const COMPONENTS = {
     y: 1880,
     width: 854,
     height: 300,
+  },
+  periodo: { ...L4_FILTERS, x: 73, y: 179, width: 930, height: 483 },
+  // No celular vale a tela da L8.1: largura toda e rótulo no centro.
+  'periodo-compacto': {
+    dir: 'l8-painel-do-site',
+    image: 'l8-1-visao-geral-dados-375',
+    scale: 2,
+    x: 16,
+    y: 176,
+    width: 343,
+    height: 36,
   },
 };
 // Cada componente do bloco, para achar o pior.
@@ -457,8 +517,10 @@ const FORCED_FIELD_STATES = [
   ['[data-state="hover"] :is([data-slot="checkbox"], [data-slot="switch"])', 'hover'],
   ['[data-state="focus"] :is([data-slot="checkbox"], [data-slot="switch"])', 'focus-visible'],
   ['[data-state="hover"] [data-slot="tag"]', 'hover'],
+  ['[data-state="hover"] [data-slot="filter-chip-remove"]', 'hover'],
   ['[data-state="hover"] > [role="button"]', 'hover'],
   ['[data-state="focus"] > [role="button"]', 'focus-visible'],
+  ['[data-state="hover"] > a', 'hover'],
   ['[data-state="hover"] > button[aria-pressed]', 'hover'],
   ['[data-state="hover"][data-list-row] > * > :last-child > *', 'hover'],
   ['[data-list] > * > :last-child > :nth-child(2)', 'hover'],
@@ -536,7 +598,8 @@ async function compareComponents(browser, theme, scale) {
   const rows = [];
 
   for (const [name, component] of components) {
-    const { dir = 'l1-componentes', image, darkY, width, height, x } = component;
+    const { dir = 'l1-componentes', image, darkX, darkY, width, height } = component;
+    const x = theme === 'dark' ? (darkX ?? component.x) : component.x;
     const y = theme === 'dark' ? (darkY ?? component.y) : component.y;
     const frame = { x, y, width, height };
     const key = `${name}-${theme}`;

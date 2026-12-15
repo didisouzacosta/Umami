@@ -1,15 +1,6 @@
-import {
-  Button,
-  Column,
-  Form,
-  FormButtons,
-  FormField,
-  FormSubmitButton,
-  Loading,
-  Text,
-  TextField,
-} from '@umami/react-zen';
+import { Column, FormField, Loading, Text, TextField } from '@umami/react-zen';
 import { useEffect, useState } from 'react';
+import { ModalForm } from '@/components/ds/ModalForm';
 import { useMessages, useUpdateQuery, useWebsiteSegmentQuery } from '@/components/hooks';
 import { FieldFilters } from '@/components/input/FieldFilters';
 import { PropertyFilters } from '@/components/property-data/PropertyFilters';
@@ -40,7 +31,7 @@ export function SegmentEditForm({
     setCurrentMatch((data?.parameters as any)?.match || 'all');
   }, [data]);
 
-  const { mutateAsync, error, isPending, touch, toast } = useUpdateQuery(
+  const { mutateAsync, error, touch, toast } = useUpdateQuery(
     `/websites/${websiteId}/segments${segmentId ? `/${segmentId}` : ''}`,
     {
       type: 'segment',
@@ -72,10 +63,11 @@ export function SegmentEditForm({
   }
 
   return (
-    <Form
+    <ModalForm
       onSubmit={handleSubmit}
       defaultValues={data || { name: '', parameters: { filters, sessionPropertyFilters } }}
       error={getErrorMessage(error)}
+      onClose={onClose}
     >
       <Column gap="4">
         <FormField name="name" label={t(labels.name)} rules={{ required: t(labels.required) }}>
@@ -109,15 +101,7 @@ export function SegmentEditForm({
             </Column>
           </Column>
         )}
-        <FormButtons>
-          <Button isDisabled={isPending} onPress={onClose}>
-            {t(labels.cancel)}
-          </Button>
-          <FormSubmitButton variant="primary" data-test="button-submit" isDisabled={isPending}>
-            {t(labels.save)}
-          </FormSubmitButton>
-        </FormButtons>
       </Column>
-    </Form>
+    </ModalForm>
   );
 }

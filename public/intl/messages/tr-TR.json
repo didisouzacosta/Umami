@@ -256,6 +256,9 @@
     "preferences": "Tercihler",
     "previous": "Önceki",
     "previous-period": "Önceki dönem",
+    "next-period": "Sonraki dönem",
+    "versus": "vs.",
+    "year": "Yıl",
     "previous-year": "Önceki yıl",
     "profile": "Profil",
     "profiles": "Profiller",
@@ -275,6 +278,7 @@
     "regions": "Bölgeler",
     "remaining": "Kalan",
     "remove": "Kaldır",
+    "remove-filter": "Filtreyi kaldır",
     "remove-member": "Üyeyi kaldır",
     "play": "Oynat",
     "replay": "Tekrar oynatma",
@@ -387,6 +391,7 @@
     "untitled": "İsimsiz",
     "upgrade": "Yükselt",
     "update": "Güncelle",
+    "updating": "Güncelleniyor",
     "url": "URL",
     "user": "Kullanıcı",
     "username": "Kullanıcı adı",
@@ -456,7 +461,9 @@
     "deny": "Reddet",
     "sign-out-everywhere": "Tüm cihazlardan çıkış yap",
     "try-again": "Tekrar dene",
-    "loading": "Yükleniyor"
+    "loading": "Yükleniyor",
+    "vs-previous-period": "önceki döneme göre",
+    "vs-previous-year": "önceki yıla göre"
   },
   "message": {
     "action-confirmation": "Onaylamak için aşağıdaki kutuya {confirmation} yazın.",

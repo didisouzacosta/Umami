@@ -256,6 +256,9 @@
     "preferences": "Preferências",
     "previous": "Anterior",
     "previous-period": "Período anterior",
+    "next-period": "Próximo período",
+    "versus": "vs",
+    "year": "Ano",
     "previous-year": "Ano anterior",
     "profile": "Perfil",
     "profiles": "Perfis",
@@ -275,6 +278,7 @@
     "regions": "Estados",
     "remaining": "Restante",
     "remove": "Remover",
+    "remove-filter": "Remover filtro",
     "remove-member": "Remover membro",
     "play": "Reproduzir",
     "replay": "Reprodução",
@@ -387,6 +391,7 @@
     "untitled": "Sem título",
     "upgrade": "Atualizar",
     "update": "Atualizar",
+    "updating": "Atualizando",
     "url": "URL",
     "user": "Usuário",
     "username": "Nome de usuário",
@@ -456,7 +461,9 @@
     "deny": "Negar",
     "sign-out-everywhere": "Sair de todos os aparelhos",
     "try-again": "Tentar de novo",
-    "loading": "Carregando"
+    "loading": "Carregando",
+    "vs-previous-period": "vs. período anterior",
+    "vs-previous-year": "vs. ano anterior"
   },
   "message": {
     "action-confirmation": "Digite {confirmation} na caixa abaixo para confirmar.",

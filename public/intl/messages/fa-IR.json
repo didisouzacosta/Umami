@@ -256,6 +256,9 @@
     "preferences": "تنظیمات",
     "previous": "قبلی",
     "previous-period": "دوره‌ی قبل",
+    "next-period": "دوره‌ی بعد",
+    "versus": "در برابر",
+    "year": "سال",
     "previous-year": "سال قبل",
     "profile": "پروفایل",
     "profiles": "پروفایل‌ها",
@@ -275,6 +278,7 @@
     "regions": "مناطق",
     "remaining": "باقی‌مانده",
     "remove": "حذف",
+    "remove-filter": "حذف فیلتر",
     "remove-member": "حذف عضو",
     "play": "پخش",
     "replay": "پخش مجدد",
@@ -385,6 +389,7 @@
     "untitled": "بدون عنوان",
     "upgrade": "ارتقاء",
     "update": "به‌روزرسانی",
+    "updating": "در حال به‌روزرسانی",
     "url": "URL",
     "user": "کاربر",
     "username": "نام کاربری",
@@ -456,7 +461,9 @@
     "replay-enabled": "بازپخش فعال است",
     "sign-out-everywhere": "خروج از همه دستگاه‌ها",
     "try-again": "دوباره تلاش کنید",
-    "loading": "در حال بارگذاری"
+    "loading": "در حال بارگذاری",
+    "vs-previous-period": "نسبت به دوره‌ی قبل",
+    "vs-previous-year": "نسبت به سال قبل"
   },
   "message": {
     "action-confirmation": "برای تأیید این عملیات، لطفاً {confirmation} را تایپ کنید.",

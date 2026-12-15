@@ -1,4 +1,5 @@
 .bar {
+  position: relative;
   container-type: inline-size;
   /* Recorta os cantos, e por isso aceitaria encolher numa coluna e cortar os valores. */
   flex-shrink: 0;

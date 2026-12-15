@@ -90,8 +90,26 @@ Todas são `raised`, com a sombra `shadow-overlay`.
   - **G e tela cheia:** ocupam a tela, com o rodapé fixo.
 - **No código (E0.5.3):** `components/ds/Modal.tsx` e `ProgressBar.tsx`, usados por todo `DialogButton`, com a forma
   de cada largura em `lib/modal.ts`. A opção `fillPhone` abre qualquer tamanho na tela cheia da L4.2, com 16 de
-  margem. Os modais ainda montados à mão ganham só a moldura, em `src/app/modals.css`. A confirmação fica para a
-  UMR-150 e o estado de erro, para a UMR-151.
+  margem. Os modais ainda montados à mão ganham só a moldura, em `src/app/modals.css`.
+- **No código (E0.5.4):** `components/ds/Confirmation.tsx`: `Confirmation` é a moldura (P, sem ×, `isDanger` para a
+  destrutiva) e `ConfirmationForm`, o conteúdo, com `confirmationValue` para digitar. As regras do botão estão em
+  `lib/confirmation.ts`. Os textos continuam os de antes; os do quadro entram com cada tela (L7 a L11).
+- **No código (E0.5.5, UMR-151):** `components/ds/ModalForm.tsx`, usado por todo formulário que abre em modal. Os
+  rótulos e bloqueios de cada estado estão em `lib/modal-form.ts`.
+  - **Campos:** 16 px entre eles; enquanto envia, um `fieldset` trava todos de uma vez.
+  - **Rótulo:** salvar vira "Salvando" e, depois de uma falha, "Tentar de novo". Os outros botões (Entrar,
+    Transferir) mantêm o rótulo, com o indicador.
+  - **Erro:** o alerta mostra a mensagem de hoje, e o foco volta no "Tentar de novo".
+  - **Em página:** os formulários de quadro, link e pixel ficam como eram, com os botões no fim e sem rodapé.
+  - **Chave de API criada:** alerta de aviso, a chave com o botão de copiar e "Fechar" no rodapé. Aparece uma vez só.
+- **No código (E0.5.6, UMR-152):**
+  - **Tela cheia** (`size="full"`): sessão, perfil da sessão, replay, visão expandida, funil e meta expandidos, páginas
+    do mapa de calor e o seletor de componente do quadro. O × é só o do cabeçalho.
+  - O seletor de componente é o único com botões: eles ficam no rodapé preso. No celular, as três colunas dele ficam uma
+    embaixo da outra.
+  - O replay de celular também abre em 1320, com o player no centro (antes, o modal encolhia para 900).
+  - **2FA:** configurar G, códigos de backup M e desativar P. O exigido e os códigos são obrigatórios: sem × e sem saída.
+    No opcional, Esc, × e clique fora fazem o mesmo que Cancelar.
 
 ## L3.3 · Menu, tooltip, popover e gaveta (aprovada)
 

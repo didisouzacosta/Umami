@@ -1,7 +1,8 @@
-import { ConfirmationForm } from '@/components/common/ConfirmationForm';
+import { Button } from '@umami/react-zen';
+import { IconLabel } from '@/components/common/IconLabel';
+import { Confirmation, ConfirmationForm } from '@/components/ds/Confirmation';
 import { useDeleteQuery, useMessages, useModified } from '@/components/hooks';
 import { Trash } from '@/components/icons';
-import { DialogButton } from '@/components/input/DialogButton';
 
 export function PixelDeleteButton({
   pixelId,
@@ -27,7 +28,15 @@ export function PixelDeleteButton({
   };
 
   return (
-    <DialogButton icon={<Trash />} variant="quiet" title={t(labels.confirm)} size="P">
+    <Confirmation
+      isDanger
+      title={t(labels.confirm)}
+      trigger={
+        <Button variant="quiet">
+          <IconLabel icon={<Trash />} />
+        </Button>
+      }
+    >
       {({ close }) => (
         <ConfirmationForm
           message={t.rich(messages.confirmRemove, {
@@ -39,9 +48,9 @@ export function PixelDeleteButton({
           onConfirm={handleConfirm.bind(null, close)}
           onClose={close}
           buttonLabel={t(labels.delete)}
-          buttonVariant="danger"
+          loadingLabel={t(labels.deleting)}
         />
       )}
-    </DialogButton>
+    </Confirmation>
   );
 }

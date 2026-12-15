@@ -1,5 +1,7 @@
-import { Button, Column, Dialog, DialogTrigger, Modal } from '@umami/react-zen';
+import { Button, Column } from '@umami/react-zen';
 import { ActionForm } from '@/components/common/ActionForm';
+import { Confirmation } from '@/components/ds/Confirmation';
+import { Modal } from '@/components/ds/Modal';
 import {
   useLoginQuery,
   useMessages,
@@ -50,45 +52,44 @@ export function WebsiteData({ websiteId, onSave }: { websiteId: string; onSave?:
     <Column gap="6">
       {!isAdmin && (
         <ActionForm label={t(labels.transferWebsite)} description={t(messages.transferWebsite)}>
-          <DialogTrigger>
-            <Button isDisabled={!canTransferWebsite}>{t(labels.transfer)}</Button>
-            <Modal>
-              <Dialog title={t(labels.transferWebsite)} style={{ width: 400 }}>
-                {({ close }) => (
-                  <WebsiteTransferForm websiteId={websiteId} onSave={handleSave} onClose={close} />
-                )}
-              </Dialog>
-            </Modal>
-          </DialogTrigger>
+          <Modal
+            title={t(labels.transferWebsite)}
+            size="P"
+            trigger={<Button isDisabled={!canTransferWebsite}>{t(labels.transfer)}</Button>}
+          >
+            {({ close }) => (
+              <WebsiteTransferForm websiteId={websiteId} onSave={handleSave} onClose={close} />
+            )}
+          </Modal>
         </ActionForm>
       )}
 
       <ActionForm label={t(labels.resetWebsite)} description={t(messages.resetWebsiteWarning)}>
-        <DialogTrigger>
-          <Button>{t(labels.reset)}</Button>
-          <Modal>
-            <Dialog title={t(labels.resetWebsite)} style={{ width: 400 }}>
-              {({ close }) => (
-                <WebsiteResetForm websiteId={websiteId} onSave={handleReset} onClose={close} />
-              )}
-            </Dialog>
-          </Modal>
-        </DialogTrigger>
+        <Confirmation
+          isDanger
+          title={t(labels.resetWebsite)}
+          trigger={<Button>{t(labels.reset)}</Button>}
+        >
+          {({ close }) => (
+            <WebsiteResetForm websiteId={websiteId} onSave={handleReset} onClose={close} />
+          )}
+        </Confirmation>
       </ActionForm>
 
       <ActionForm label={t(labels.deleteWebsite)} description={t(messages.deleteWebsiteWarning)}>
-        <DialogTrigger>
-          <Button data-test="button-delete" variant="danger">
-            {t(labels.delete)}
-          </Button>
-          <Modal>
-            <Dialog title={t(labels.deleteWebsite)} style={{ width: 400 }}>
-              {({ close }) => (
-                <WebsiteDeleteForm websiteId={websiteId} onSave={handleSave} onClose={close} />
-              )}
-            </Dialog>
-          </Modal>
-        </DialogTrigger>
+        <Confirmation
+          isDanger
+          title={t(labels.deleteWebsite)}
+          trigger={
+            <Button data-test="button-delete" variant="danger">
+              {t(labels.delete)}
+            </Button>
+          }
+        >
+          {({ close }) => (
+            <WebsiteDeleteForm websiteId={websiteId} onSave={handleSave} onClose={close} />
+          )}
+        </Confirmation>
       </ActionForm>
     </Column>
   );

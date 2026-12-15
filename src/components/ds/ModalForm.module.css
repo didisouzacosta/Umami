@@ -1,0 +1,29 @@
+/* Formulário em modal (E0.5.5), conforme a L3.2, "Modal dinâmico". */
+
+/* Trava os campos de uma vez e põe 16 px entre eles. */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Depois do alerta de erro: aos 12 px do `Form` do zen somam-se 4. */
+.fields:not(:first-child) {
+  margin-block-start: var(--spacing);
+}
+
+.fields:disabled [data-slot="label"] {
+  color: var(--zen-fg-muted);
+}
+
+/* O controle é um `span`: o zen só o apaga com `data-disabled`, que o `fieldset` não repassa. */
+.fields:disabled [data-slot="checkbox"],
+.fields:disabled [data-slot="switch"],
+.fields:disabled [data-slot="checkbox"] ~ label,
+.fields:disabled [data-slot="switch"] ~ label {
+  opacity: 0.5;
+}

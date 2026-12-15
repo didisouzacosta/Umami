@@ -1,15 +1,5 @@
-import {
-  Button,
-  Column,
-  Form,
-  FormButtons,
-  FormField,
-  FormSubmitButton,
-  Grid,
-  Label,
-  Loading,
-  TextField,
-} from '@umami/react-zen';
+import { Column, FormField, Grid, Label, Loading, TextField } from '@umami/react-zen';
+import { ModalForm } from '@/components/ds/ModalForm';
 import { useGoalDefinitionQuery, useMessages, useMobile, useUpdateQuery } from '@/components/hooks';
 import { ActionSelect } from '@/components/input/ActionSelect';
 import { LookupField } from '@/components/input/LookupField';
@@ -28,7 +18,7 @@ export function GoalEditForm({
   const { t, labels } = useMessages();
   const { isMobile } = useMobile();
   const { data } = useGoalDefinitionQuery(websiteId, id);
-  const { mutateAsync, error, isPending, touch } = useUpdateQuery(
+  const { mutateAsync, error, touch } = useUpdateQuery(
     `/websites/${websiteId}/goals${id ? `/${id}` : ''}`,
   );
 
@@ -55,7 +45,12 @@ export function GoalEditForm({
   };
 
   return (
-    <Form onSubmit={handleSubmit} error={error?.message} defaultValues={data || defaultValues}>
+    <ModalForm
+      onSubmit={handleSubmit}
+      error={error?.message}
+      onClose={onClose}
+      defaultValues={data || defaultValues}
+    >
       {({ watch }) => {
         const type = watch('parameters.type');
 
@@ -108,16 +103,9 @@ export function GoalEditForm({
                 </Grid>
               )}
             </Column>
-
-            <FormButtons>
-              <Button onPress={onClose} isDisabled={isPending}>
-                {t(labels.cancel)}
-              </Button>
-              <FormSubmitButton>{t(labels.save)}</FormSubmitButton>
-            </FormButtons>
           </>
         );
       }}
-    </Form>
+    </ModalForm>
   );
 }

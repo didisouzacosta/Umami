@@ -1,13 +1,16 @@
 import type { ReactNode } from 'react';
-import { useDateRange, useMessages, useTimezone } from '@/components/hooks';
+import { useDateRange, useMessages } from '@/components/hooks';
 import type { RevenueStatsData } from '@/components/hooks/queries/useRevenueStatsQuery';
 import { MetricCard } from '@/components/metrics/MetricCard';
 import { MetricsBar } from '@/components/metrics/MetricsBar';
+import { useMetricsComparison } from '@/components/metrics/useMetricsComparison';
 import { formatLongCurrency, formatLongNumber } from '@/lib/format';
 
 export interface RevenueMetricsBarProps {
   data: RevenueStatsData;
   currency: string;
+  /** Os números na tela ainda são os do período ou filtro anterior. */
+  isPlaceholderData?: boolean;
 }
 
 interface RevenueMetricItem {
@@ -18,10 +21,10 @@ interface RevenueMetricItem {
   tooltip?: ReactNode;
 }
 
-export function RevenueMetricsBar({ data, currency }: RevenueMetricsBarProps) {
+export function RevenueMetricsBar({ data, currency, isPlaceholderData }: RevenueMetricsBarProps) {
   const { t, labels } = useMessages();
-  const { timezone } = useTimezone();
-  const { isAllTime, hasComparison } = useDateRange({ timezone });
+  const { compare } = useDateRange();
+  const { showChange, changeLabel } = useMetricsComparison({ compare, isPlaceholderData });
   const { sum, count, average, unique_count, arpu, comparison } = data;
 
   const metrics: RevenueMetricItem[] = [
@@ -80,7 +83,8 @@ export function RevenueMetricsBar({ data, currency }: RevenueMetricsBarProps) {
             tooltip={tooltip}
             change={change}
             formatValue={formatValue}
-            showChange={!isAllTime && hasComparison}
+            showChange={showChange}
+            changeLabel={changeLabel}
           />
         );
       })}

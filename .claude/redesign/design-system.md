@@ -449,6 +449,38 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   `thin` é a de 2 px. Com `prefers-reduced-motion`, pulsa em vez de correr.
 - **Modais montados à mão (E0.5.3):** os que ainda usam o `Modal` e o `Dialog` do zen ganham só a moldura e o fundo, em
   `src/app/modals.css`, até passarem para o `components/ds/Modal`.
+- **Confirmação (E0.5.4):** `components/ds/Confirmation`, nunca o `AlertDialog` do zen. `Confirmation` é a moldura (P, sem
+  ×) e `ConfirmationForm`, o conteúdo. `isDanger` para o que apaga ou encerra: ícone em `error-bg` e botão de perigo. Esc,
+  Cancelar e clique fora fecham, menos enquanto envia.
+- **Digite para confirmar (E0.5.4):** `confirmationValue` no `ConfirmationForm`. O botão só habilita com o texto igual, sem
+  aparar nem ignorar maiúsculas. As regras do botão estão em `src/lib/confirmation.ts`.
+- **Confirmação enviando (E0.5.4):** passe `isLoading` e `error` da mutação. A barra corre na divisa do rodapé, que cresce
+  8 px, e Cancelar desabilita. `loadingLabel` troca o rótulo ("Excluindo"); sem ele, o rótulo fica. Na falha, o alerta
+  aparece em cima e o botão vira "Tentar de novo". Ao reabrir, o erro antigo não aparece.
+- **Foco ao fechar (E0.5.4):** o modal sem `trigger`, aberto por menu ou por dado, devolve o foco a quem o tinha; do item de
+  menu, vai ao botão do menu. A tela não precisa fazer nada.
+- **Formulário em modal (E0.5.5):** `components/ds/ModalForm`, para todo formulário que abre em modal. Recebe `onSubmit`,
+  `error`, `onClose`, `submitLabel`, `isSubmitDisabled` e as props do `Form` do zen. Cancelar e o principal ficam no
+  `ModalFooter`, na largura toda no celular: não monte botões no formulário. 16 px entre os campos. Os rótulos e os
+  bloqueios de cada estado estão em `src/lib/modal-form.ts`.
+- **Formulário enviando (E0.5.5):** dura até o `onSubmit` terminar. A barra corre na divisa do cabeçalho, o `fieldset` trava
+  os campos, Cancelar e × desabilitam e o modal não fecha. Salvar vira "Salvando"; rótulo próprio (Participar, Transferir)
+  fica, com o indicador. No erro, alerta no topo com a mensagem da API, e o botão vira "Tentar de novo" e recebe o foco. No
+  sucesso, quem fecha o modal e mostra o toast é o `onSubmit`.
+- **`ModalForm` fora do modal (E0.5.5):** em página ou no segmento salvo pelo filtro, os botões vão para o fim, sem rodapé.
+  `ModalFormFields` e `ModalFormButtons` são os pedaços usados na galeria.
+- **Segredo mostrado uma vez (E0.5.5):** chave de API: `Alert` de aviso, campo com copiar e "Fechar" no rodapé.
+- **Modal de tela cheia (E0.5.6):** `size='full'` em sessão, perfil da sessão, replay, visão expandida, funil e meta
+  expandidos, páginas do mapa de calor e seletor de componente do quadro. O × é só o do cabeçalho: o conteúdo não tem o
+  dele. Exceção: o player dentro da lista de replays da sessão, em que o × fecha só o player.
+- **Modal pela URL (E0.5.6):** `isOpen` vem do parâmetro (`?session=`, `?view=`, `?replay=`) e fechar o tira, sempre com
+  `{ scroll: false }`. A sessão no compartilhamento passa por `canViewSharedSession` (`src/lib/share.ts`).
+- **Conteúdo que rola por dentro (E0.5.6):** quando só a lista ou a tabela rola, o `bodyClassName` põe `overflow: hidden` no
+  corpo e `flex: 1; min-height: 0` no filho. No seletor de componente, as três colunas rolam cada uma por dentro a partir de
+  768 px e ficam uma embaixo da outra no celular; é o único de tela cheia com `ModalFooter`.
+- **2FA (E0.5.6):** configurar G, códigos de backup M e desativar P, com o erro no `Alert` do `ds`. O exigido e os códigos
+  usam `isRequired`: sem ×, e nem Esc nem clique fora fecham. No opcional, Esc, × e clique fora fazem o mesmo que Cancelar.
+  No exigido, `onHoldChange` segura o modal até os códigos serem fechados, porque o status recarrega ao voltar à aba.
 - **Menu (E0.5.2):** `MenuTrigger` + `Menu` do zen, sem `Popover` em volta (o zen o ignora), com `icon` e `label` no
   `MenuItem`. Painel de 200 a 320 px, raio 10, recuo 4; item de 32 px, raio 6; nome longo quebra linha. Item destrutivo:
   `data-variant='danger'`. O submenu abre a 4 px do painel, com o primeiro item na altura do que o abre.
@@ -482,6 +514,38 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   país. Tooltip no mouse e no toque (tocar fora fecha), legenda "Menos / Mais", skeleton, vazio, erro e um resumo para
   leitor de tela. Sem arrastar e sem zoom. Os pontos ficam em `src/lib/world-map-data.ts`, gerado por `pnpm build:map`:
   não edite à mão.
+- **Variação com legenda (E0.6.4):** `changeLabel` no `MetricCard`, ou `MetricChange` quando o selo é montado à mão. O texto
+  e o "mostra ou não" vêm de `useMetricsComparison`, que segue os números na tela: com os antigos, vale a comparação
+  antiga. A legenda some com a barra abaixo de 479 px (até 2 colunas), e não pela janela.
+- **Atualizando (E0.6.4):** passe `isFetching` ao `LoadingPanel`. Com dados na tela, ele mantém o conteúdo e mostra a
+  `ProgressBar` de 2 px no topo do cartão (`Panel`, `DataGrid`, `MetricsBar`); sem dados, o skeleton. Um cartão montado à
+  mão precisa de `position: relative` e do `RefreshCard`. As regras estão em `src/lib/loading-state.ts`.
+- **Dado anterior (E0.6.4):** `placeholderData: keepPreviousOf({ websiteId, … })`, nunca o `keepPreviousData` do TanStack em
+  métricas e listas. Liste tudo o que diz de quem são os dados: site, tipo da lista, moeda, segmento. Gráfico não guarda:
+  período ou filtro novo mostra o skeleton. Em Performance, trocar só a métrica mantém o gráfico (`keepPreviousExcept`).
+- **Rótulo do dado anterior (E0.6.4):** o que descreve ou calcula com os números usa `useShownValue(valor,
+  isPlaceholderData)`, para não misturar número antigo com rótulo ou total novo.
+- **Indicador online (E0.6.4):** `OnlineIndicator` em `src/components/metrics/ActiveUsers.tsx`: cápsula de 24 px, anel que
+  pulsa em 2 s e fica parado com `prefers-reduced-motion`. Com `href` é link, com hover em `subtle`.
+- **Seletor de período (E0.6.5):** `WebsiteDateFilter`, nos painéis de site, link e pixel. Grupo unido de 36 px: seta,
+  calendário, período, fuso e seta. Fora do painel, use o `DateFilter` sem `isGrouped`: campo comum, sem calendário e sem
+  fuso. O visual está em `components/input/DateFilter.module.css`.
+- **Regras do período (E0.6.5):** fuso, datas, setas e parâmetros da URL são funções de `src/lib/period.ts`. As datas usam o
+  fuso da preferência, como os gráficos.
+- **Rótulo do período (E0.6.5):** nunca é cortado. Sem espaço, o fuso some e o texto quebra entre as datas. Abaixo de
+  768 px, o grupo ocupa a linha toda.
+- **Lista de períodos (E0.6.5):** 240 px, a 8 px do grupo. Abaixo de 1024 px, tela toda. Para estilizar a lista aberta de
+  um `Select`, use `[role='listbox']`: ela não tem `data-slot='list'`.
+- **Comparação e mês (E0.6.5):** `PeriodCompare` ("vs" e select) e `MonthSelect` (mês e ano) usam a mesma lista. Os 184 px
+  da comparação são o mínimo: o campo cresce com o idioma.
+- **Chip de filtro (E0.6.7):** `components/ds/FilterChip`, usado pela `FilterBar` e pela `PropertyFilterBar`. Cápsula de
+  28 px em `accent-subtle`: campo e operador em `fg-muted`, valor em `accent-text`. Sem `value`, o campo é o destaque
+  ("Excluir rejeição"). O valor vai até 500 px e é o primeiro a encolher; campo e operador têm teto de 45% e 30% da lista.
+  O × tem 20 px, e o toque pega a altura toda do chip.
+- **Barra de filtros (E0.6.7):** `FilterChipBar`, sem fundo, com `FilterChipAction` (botão de ícone quiet com dica) à
+  direita e, no celular, na linha de baixo. Ao remover um chip, o foco vai para a lista.
+- **Limpar filtros (E0.6.7):** `updateParams(clearFilterParams(query))`, de `src/lib/params.ts`, nunca `replaceParams()`:
+  tira só os filtros e a página. Período, unidade, comparação e o resto da URL ficam.
 - **Cabeçalho de página (E0.3.5):** com `inlineActions`, o `PageHeader` põe a ação na linha do título em qualquer
   largura, com o `label` (o "online" do site) acima dele. Vale para o site e para as listas com um botão só. Sem a
   prop, as ações descem para a linha de baixo no celular (Link, Pixel, Quadro e Equipes, que têm mais de uma).

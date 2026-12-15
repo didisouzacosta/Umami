@@ -1,4 +1,4 @@
-import { TypeConfirmationForm } from '@/components/common/TypeConfirmationForm';
+import { ConfirmationForm } from '@/components/ds/Confirmation';
 import { useMessages, useUpdateQuery } from '@/components/hooks';
 
 const CONFIRM_VALUE = 'RESET';
@@ -25,7 +25,7 @@ export function WebsiteResetForm({
   };
 
   return (
-    <TypeConfirmationForm
+    <ConfirmationForm
       confirmationValue={CONFIRM_VALUE}
       onConfirm={handleConfirm}
       onClose={onClose}

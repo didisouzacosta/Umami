@@ -22,8 +22,7 @@ export function BoardRevenueChart({
   return (
     <LoadingPanel
       data={data}
-      isLoading={isLoading}
-      isFetching={isFetching}
+      isLoading={isLoading || isFetching}
       error={error}
       skeleton={<ChartSkeleton />}
     >

@@ -256,6 +256,9 @@
     "preferences": "Předvolby",
     "previous": "Předchozí",
     "previous-period": "Předchozí období",
+    "next-period": "Následující období",
+    "versus": "vs.",
+    "year": "Rok",
     "previous-year": "Předchozí rok",
     "profile": "Profil",
     "profiles": "Profily",
@@ -275,6 +278,7 @@
     "regions": "Regiony",
     "remaining": "Zbývá",
     "remove": "Odstranit",
+    "remove-filter": "Odstranit filtr",
     "remove-member": "Odstranit člena",
     "play": "Přehrát",
     "replay": "Přehrávání",
@@ -387,6 +391,7 @@
     "untitled": "Bez názvu",
     "upgrade": "Upgradovat",
     "update": "Aktualizovat",
+    "updating": "Aktualizace",
     "url": "URL",
     "user": "Uživatel",
     "username": "Uživatelské jméno",
@@ -456,7 +461,9 @@
     "deny": "Zamítnout",
     "sign-out-everywhere": "Odhlásit ze všech zařízení",
     "try-again": "Zkusit znovu",
-    "loading": "Načítání"
+    "loading": "Načítání",
+    "vs-previous-period": "oproti předchozímu období",
+    "vs-previous-year": "oproti předchozímu roku"
   },
   "message": {
     "action-confirmation": "Zadejte {confirmation} do pole níže pro potvrzení.",

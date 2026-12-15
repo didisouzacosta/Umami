@@ -1,7 +1,7 @@
 'use client';
 import { Column, Grid, Loading, Row, Text } from '@umami/react-zen';
 import Script from 'next/script';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { MobileNav } from '@/app/(main)/MobileNav';
 import { SideNav } from '@/app/(main)/SideNav';
 import { TopNav } from '@/app/(main)/TopNav';
@@ -31,6 +31,8 @@ export function App({ children }) {
   const { data: twoFactorStatus } = useTwoFactorStatusQuery(!!user && !config.cloudMode);
   const needsTwoFactorSetup = !!(twoFactorStatus?.isRequired && !twoFactorStatus?.isEnabled);
   const accessBlocked = needsTwoFactorSetup;
+  // The status query refetches on window focus, so it may say enabled before the codes are saved.
+  const [isTwoFactorHeld, setIsTwoFactorHeld] = useState(false);
 
   useEffect(() => {
     if (teamId) {
@@ -119,7 +121,13 @@ export function App({ children }) {
           {children}
         </Column>
       </Column>
-      {needsTwoFactorSetup && <TwoFactorSetupModal required={true} />}
+      {(needsTwoFactorSetup || isTwoFactorHeld) && (
+        <TwoFactorSetupModal
+          required={true}
+          onHoldChange={setIsTwoFactorHeld}
+          onClose={() => setIsTwoFactorHeld(false)}
+        />
+      )}
       <UpdateNotice user={user} config={config} />
       {process.env.NODE_ENV === 'production' && !pathname.includes('/share/') && (
         <Script src={`${process.env.basePath || ''}/telemetry.js`} />

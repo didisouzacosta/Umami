@@ -1,6 +1,7 @@
 import { Badge, StatusLight, Tag, TagGroup } from '@umami/react-zen';
 import { Avatar as SessionAvatar } from '@/components/common/Avatar';
 import { Avatar } from '@/components/ds/Avatar';
+import { OnlineIndicator } from '@/components/metrics/ActiveUsers';
 import styles from './galeria.module.css';
 
 const BADGES = [
@@ -80,6 +81,22 @@ export function AvatarDeSessaoSection() {
       {SESSIONS.map(id => (
         <SessionAvatar key={id} seed={id} size={32} />
       ))}
+    </div>
+  );
+}
+
+export function IndicadorOnlineSection({ state }: { state?: 'hover' }) {
+  return (
+    <div className={styles.online} data-state={state}>
+      <OnlineIndicator count={12} href="#tempo-real" />
+    </div>
+  );
+}
+
+export function IndicadorOnlineNoCelularSection() {
+  return (
+    <div className={styles.onlinePhone}>
+      <OnlineIndicator count={12} />
     </div>
   );
 }

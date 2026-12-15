@@ -1,18 +1,10 @@
-import {
-  Button,
-  Form,
-  FormButtons,
-  FormField,
-  FormSubmitButton,
-  ListItem,
-  Select,
-  TextField,
-} from '@umami/react-zen';
+import { FormField, ListItem, Select, TextField } from '@umami/react-zen';
+import { ModalForm } from '@/components/ds/ModalForm';
 import { useMessages, useUpdateQuery } from '@/components/hooks';
 import { ROLES } from '@/lib/constants';
 
 export function UserAddForm({ onSave, onClose }) {
-  const { mutateAsync, error, isPending } = useUpdateQuery(`/users`);
+  const { mutateAsync, error } = useUpdateQuery(`/users`);
   const { t, labels, getErrorMessage } = useMessages();
 
   const handleSubmit = async (data: any) => {
@@ -25,7 +17,7 @@ export function UserAddForm({ onSave, onClose }) {
   };
 
   return (
-    <Form onSubmit={handleSubmit} error={getErrorMessage(error)}>
+    <ModalForm onSubmit={handleSubmit} error={getErrorMessage(error)} onClose={onClose}>
       <FormField
         label={t(labels.username)}
         name="username"
@@ -49,14 +41,6 @@ export function UserAddForm({ onSave, onClose }) {
           </ListItem>
         </Select>
       </FormField>
-      <FormButtons>
-        <Button isDisabled={isPending} onPress={onClose}>
-          {t(labels.cancel)}
-        </Button>
-        <FormSubmitButton variant="primary" data-test="button-submit" isDisabled={false}>
-          {t(labels.save)}
-        </FormSubmitButton>
-      </FormButtons>
-    </Form>
+    </ModalForm>
   );
 }

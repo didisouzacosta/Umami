@@ -256,6 +256,9 @@
     "preferences": "Beállítások",
     "previous": "Előző",
     "previous-period": "Előző időszak",
+    "next-period": "Következő időszak",
+    "versus": "vs.",
+    "year": "Év",
     "previous-year": "Előző év",
     "profile": "Profil",
     "profiles": "Profilok",
@@ -275,6 +278,7 @@
     "regions": "Régiók",
     "remaining": "Hátralévő",
     "remove": "Eltávolítás",
+    "remove-filter": "Szűrő eltávolítása",
     "remove-member": "Tag eltávolítása",
     "play": "Lejátszás",
     "replay": "Visszajátszás",
@@ -387,6 +391,7 @@
     "untitled": "Névtelen",
     "upgrade": "Frissítés",
     "update": "Frissítés",
+    "updating": "Frissítés folyamatban",
     "url": "URL",
     "user": "Felhasználó",
     "username": "Felhasználónév",
@@ -456,7 +461,9 @@
     "deny": "Elutasítás",
     "sign-out-everywhere": "Kijelentkezés minden eszközről",
     "try-again": "Próbálja újra",
-    "loading": "Betöltés"
+    "loading": "Betöltés",
+    "vs-previous-period": "az előző időszakhoz képest",
+    "vs-previous-year": "az előző évhez képest"
   },
   "message": {
     "action-confirmation": "Írja be a(z) {confirmation} szót az alábbi mezőbe a megerősítéshez.",

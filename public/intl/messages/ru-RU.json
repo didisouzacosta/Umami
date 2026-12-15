@@ -256,6 +256,9 @@
     "preferences": "Настройки",
     "previous": "Предыдущий",
     "previous-period": "Предыдущий период",
+    "next-period": "Следующий период",
+    "versus": "против",
+    "year": "Год",
     "previous-year": "Предыдущий год",
     "profile": "Профиль",
     "profiles": "Профили",
@@ -275,6 +278,7 @@
     "regions": "Регионы",
     "remaining": "Осталось",
     "remove": "Удалить",
+    "remove-filter": "Удалить фильтр",
     "remove-member": "Удалить участника",
     "play": "Воспроизвести",
     "replay": "Запись сессии",
@@ -387,6 +391,7 @@
     "untitled": "Без названия",
     "upgrade": "Улучшить план",
     "update": "Обновление",
+    "updating": "Обновление",
     "url": "URL",
     "user": "Пользователь",
     "username": "Имя пользователя",
@@ -456,7 +461,9 @@
     "deny": "Отклонить",
     "sign-out-everywhere": "Выйти на всех устройствах",
     "try-again": "Повторить попытку",
-    "loading": "Загрузка"
+    "loading": "Загрузка",
+    "vs-previous-period": "к предыдущему периоду",
+    "vs-previous-year": "к предыдущему году"
   },
   "message": {
     "action-confirmation": "Введите {confirmation} в поле ниже, чтобы подтвердить.",

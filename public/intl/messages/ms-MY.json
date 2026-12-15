@@ -256,6 +256,9 @@
     "preferences": "Keutamaan",
     "previous": "Sebelumnya",
     "previous-period": "Tempoh sebelumnya",
+    "next-period": "Tempoh seterusnya",
+    "versus": "vs",
+    "year": "Tahun",
     "previous-year": "Tahun sebelumnya",
     "profile": "Profil",
     "profiles": "Profil",
@@ -275,6 +278,7 @@
     "regions": "Wilayah",
     "remaining": "Baki",
     "remove": "Buang",
+    "remove-filter": "Buang tapis",
     "remove-member": "Buang ahli",
     "play": "Main",
     "replay": "Main semula",
@@ -387,6 +391,7 @@
     "untitled": "Tanpa tajuk",
     "upgrade": "Naik taraf",
     "update": "Kemas kini",
+    "updating": "Mengemas kini",
     "url": "URL",
     "user": "Pengguna",
     "username": "Nama pengguna",
@@ -456,7 +461,9 @@
     "deny": "Tolak",
     "sign-out-everywhere": "Log keluar daripada semua peranti",
     "try-again": "Cuba lagi",
-    "loading": "Memuatkan"
+    "loading": "Memuatkan",
+    "vs-previous-period": "vs. tempoh sebelumnya",
+    "vs-previous-year": "vs. tahun sebelumnya"
   },
   "message": {
     "action-confirmation": "Taip {confirmation} dalam kotak di bawah untuk mengesahkan.",

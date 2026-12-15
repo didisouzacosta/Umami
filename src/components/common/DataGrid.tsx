@@ -13,6 +13,7 @@ import {
 import { Empty } from '@/components/common/Empty';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { Pager } from '@/components/common/Pager';
+import { RefreshCard } from '@/components/common/RefreshCard';
 import { ViewToggle } from '@/components/common/ViewToggle';
 import { TableSkeleton } from '@/components/ds/Skeleton';
 import { useMessages, useMobile, useNavigation } from '@/components/hooks';
@@ -144,34 +145,36 @@ export function DataGrid({
             : styles.content
         }
       >
-        <LoadingPanel
-          data={data?.data}
-          isLoading={isLoading}
-          isFetching={isFetching}
-          error={error}
-          skeleton={<TableSkeleton displayMode={displayMode} />}
-          onRetry={refetch && (() => refetch())}
-          renderEmpty={renderEmpty}
-        >
-          {data && (
-            <Column>
-              {isValidElement(child)
-                ? cloneElement(child as ReactElement<any>, { displayMode })
-                : child}
-            </Column>
+        <RefreshCard>
+          <LoadingPanel
+            data={data?.data}
+            isLoading={isLoading}
+            isFetching={isFetching}
+            error={error}
+            skeleton={<TableSkeleton displayMode={displayMode} />}
+            onRetry={refetch && (() => refetch())}
+            renderEmpty={renderEmpty}
+          >
+            {data && (
+              <Column>
+                {isValidElement(child)
+                  ? cloneElement(child as ReactElement<any>, { displayMode })
+                  : child}
+              </Column>
+            )}
+          </LoadingPanel>
+          {showPager && (
+            <div className={styles.pager}>
+              <Pager
+                page={data.page}
+                pageSize={data.pageSize}
+                count={data.count}
+                isCapped={data.isCapped}
+                onPageChange={handlePageChange}
+              />
+            </div>
           )}
-        </LoadingPanel>
-        {showPager && (
-          <div className={styles.pager}>
-            <Pager
-              page={data.page}
-              pageSize={data.pageSize}
-              count={data.count}
-              isCapped={data.isCapped}
-              onPageChange={handlePageChange}
-            />
-          </div>
-        )}
+        </RefreshCard>
       </div>
     </Column>
   );

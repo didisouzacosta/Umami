@@ -152,6 +152,16 @@
   inset-block-start: calc(var(--spacing) * 5);
 }
 
+/* Confirmação (E0.5.4): o título fica 8 acima da descrição. */
+.panel[data-confirmation] .header {
+  min-height: 0;
+  padding: var(--modal-inset) var(--modal-inset) calc(var(--spacing) * 2);
+}
+
+.panel[data-confirmation][data-shape="sheet"] .header {
+  padding-block-start: calc(var(--spacing) * 7);
+}
+
 /* A barra fica na divisa, 8 px acima do conteúdo. */
 .sending {
   position: absolute;

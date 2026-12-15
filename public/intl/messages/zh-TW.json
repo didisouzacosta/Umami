@@ -256,6 +256,9 @@
     "preferences": "偏好設定",
     "previous": "上一個",
     "previous-period": "上一期間",
+    "next-period": "下一期間",
+    "versus": "對比",
+    "year": "年",
     "previous-year": "去年",
     "profile": "個人檔案",
     "profiles": "個人檔案",
@@ -275,6 +278,7 @@
     "regions": "地區",
     "remaining": "剩餘",
     "remove": "移除",
+    "remove-filter": "移除篩選器",
     "remove-member": "移除成員",
     "play": "播放",
     "replay": "回放",
@@ -387,6 +391,7 @@
     "untitled": "未命名",
     "upgrade": "升級",
     "update": "更新",
+    "updating": "正在更新",
     "url": "URL",
     "user": "使用者",
     "username": "使用者名稱",
@@ -456,7 +461,9 @@
     "deny": "拒絕",
     "sign-out-everywhere": "在所有裝置上登出",
     "try-again": "重試",
-    "loading": "載入中"
+    "loading": "載入中",
+    "vs-previous-period": "較上一期間",
+    "vs-previous-year": "較去年"
   },
   "message": {
     "action-confirmation": "請在下方欄位輸入 {confirmation} 以確認。",

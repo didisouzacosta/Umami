@@ -125,6 +125,7 @@ export * from './useOperatorLabels';
 export * from './usePagedQuery';
 export * from './usePageParameters';
 export * from './useRegionNames';
+export * from './useShownValue';
 export * from './useSlug';
 export * from './useSticky';
 export * from './useSubscription';

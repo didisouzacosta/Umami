@@ -9,6 +9,7 @@ import {
   TooltipTrigger,
 } from '@umami/react-zen';
 import { type CSSProperties, type ReactNode, useState } from 'react';
+import { RefreshCard } from '@/components/common/RefreshCard';
 import { useMessages } from '@/components/hooks';
 import { Maximize, X } from '@/components/icons';
 import styles from './Panel.module.css';
@@ -54,49 +55,51 @@ export function Panel({
         .join(' ')}
       style={isFullscreen ? style : ({ ...style, height, width } as CSSProperties)}
     >
-      {(title || description || toolbar || allowFullscreen) && (
-        <div className={styles.header}>
-          {(title || description) && (
-            <div className={styles.heading}>
-              {title && <Heading className={styles.title}>{title}</Heading>}
-              {description && <Text className={styles.description}>{description}</Text>}
-            </div>
-          )}
-          {(toolbar || allowFullscreen) && (
-            <div className={styles.tools}>
-              {toolbar}
-              {allowFullscreen &&
-                (isFullscreen ? (
-                  <Button
-                    size="sm"
-                    variant="quiet"
-                    aria-label={t(labels.close)}
-                    onPress={handleFullscreen}
-                  >
-                    <Icon>
-                      <X />
-                    </Icon>
-                  </Button>
-                ) : (
-                  <TooltipTrigger delay={0}>
+      <RefreshCard>
+        {(title || description || toolbar || allowFullscreen) && (
+          <div className={styles.header}>
+            {(title || description) && (
+              <div className={styles.heading}>
+                {title && <Heading className={styles.title}>{title}</Heading>}
+                {description && <Text className={styles.description}>{description}</Text>}
+              </div>
+            )}
+            {(toolbar || allowFullscreen) && (
+              <div className={styles.tools}>
+                {toolbar}
+                {allowFullscreen &&
+                  (isFullscreen ? (
                     <Button
                       size="sm"
                       variant="quiet"
-                      aria-label={t(labels.maximize)}
+                      aria-label={t(labels.close)}
                       onPress={handleFullscreen}
                     >
                       <Icon>
-                        <Maximize />
+                        <X />
                       </Icon>
                     </Button>
-                    <Tooltip>{t(labels.maximize)}</Tooltip>
-                  </TooltipTrigger>
-                ))}
-            </div>
-          )}
-        </div>
-      )}
-      {children}
+                  ) : (
+                    <TooltipTrigger delay={0}>
+                      <Button
+                        size="sm"
+                        variant="quiet"
+                        aria-label={t(labels.maximize)}
+                        onPress={handleFullscreen}
+                      >
+                        <Icon>
+                          <Maximize />
+                        </Icon>
+                      </Button>
+                      <Tooltip>{t(labels.maximize)}</Tooltip>
+                    </TooltipTrigger>
+                  ))}
+              </div>
+            )}
+          </div>
+        )}
+        {children}
+      </RefreshCard>
     </Column>
   );
 }

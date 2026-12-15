@@ -256,6 +256,9 @@
     "preferences": "Tərcihlər",
     "previous": "Əvvəlki",
     "previous-period": "Əvvəlki dövr",
+    "next-period": "Növbəti dövr",
+    "versus": "vs",
+    "year": "İl",
     "previous-year": "Əvvəlki il",
     "profile": "Profil",
     "profiles": "Profillər",
@@ -275,6 +278,7 @@
     "regions": "Bölgələr",
     "remaining": "Qalıb",
     "remove": "Çıxar",
+    "remove-filter": "Süzgəci çıxar",
     "remove-member": "Üzvü çıxar",
     "play": "Oynat",
     "replay": "Təkrar baxış",
@@ -387,6 +391,7 @@
     "untitled": "Adsız",
     "upgrade": "Təkmilləşdir",
     "update": "Yenilə",
+    "updating": "Yenilənir",
     "url": "URL",
     "user": "İstifadəçi",
     "username": "İstifadəçi adı",
@@ -456,7 +461,9 @@
     "deny": "Rədd et",
     "sign-out-everywhere": "Bütün cihazlardan çıxış",
     "try-again": "Yenidən cəhd et",
-    "loading": "Yüklənir"
+    "loading": "Yüklənir",
+    "vs-previous-period": "əvvəlki dövrlə müqayisədə",
+    "vs-previous-year": "əvvəlki illə müqayisədə"
   },
   "message": {
     "action-confirmation": "Təsdiqləmək üçün aşağıdakı xanaya {confirmation} yazın.",

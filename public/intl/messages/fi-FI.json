@@ -256,6 +256,9 @@
     "preferences": "Asetukset",
     "previous": "Edellinen",
     "previous-period": "Edellinen ajanjakso",
+    "next-period": "Seuraava ajanjakso",
+    "versus": "vs.",
+    "year": "Vuosi",
     "previous-year": "Edellinen vuosi",
     "profile": "Profiili",
     "profiles": "Profiilit",
@@ -275,6 +278,7 @@
     "regions": "Alueet",
     "remaining": "Jäljellä",
     "remove": "Poista",
+    "remove-filter": "Poista suodatin",
     "remove-member": "Poista jäsen",
     "play": "Toista",
     "replay": "Toisto",
@@ -387,6 +391,7 @@
     "untitled": "Nimetön",
     "upgrade": "Päivitä",
     "update": "Päivitä",
+    "updating": "Päivitetään",
     "url": "URL",
     "user": "Käyttäjä",
     "username": "Käyttäjänimi",
@@ -456,7 +461,9 @@
     "deny": "Hylkää",
     "sign-out-everywhere": "Kirjaudu ulos kaikilta laitteilta",
     "try-again": "Yritä uudelleen",
-    "loading": "Ladataan"
+    "loading": "Ladataan",
+    "vs-previous-period": "vs. edellinen ajanjakso",
+    "vs-previous-year": "vs. edellinen vuosi"
   },
   "message": {
     "action-confirmation": "Kirjoita {confirmation} alla olevaan kenttään vahvistaaksesi.",

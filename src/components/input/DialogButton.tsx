@@ -40,9 +40,7 @@ export function DialogButton({
       bodyClassName={dialogClassName}
       trigger={
         isOpen === undefined ? (
-          <Button {...props}>
-            <IconLabel icon={icon} label={label} />
-          </Button>
+          <Button {...props}>{icon ? <IconLabel icon={icon} label={label} /> : label}</Button>
         ) : undefined
       }
     >

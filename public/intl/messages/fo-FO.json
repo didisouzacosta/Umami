@@ -256,6 +256,9 @@
     "preferences": "Stillingar",
     "previous": "Fyrra",
     "previous-period": "Fyrra tíðarskeið",
+    "next-period": "Næsta tíðarskeið",
+    "versus": "vs.",
+    "year": "Ár",
     "previous-year": "Fyrra ár",
     "profile": "Vangi",
     "profiles": "Profilir",
@@ -275,6 +278,7 @@
     "regions": "Øki",
     "remaining": "Eftir",
     "remove": "Fjern",
+    "remove-filter": "Strika síu",
     "remove-member": "Fjern lim",
     "play": "Spæla",
     "replay": "Uppspæling",
@@ -387,6 +391,7 @@
     "untitled": "Einki heiti",
     "upgrade": "Dagfør",
     "update": "Dagfør",
+    "updating": "Dagførir",
     "url": "URL",
     "user": "Brúkari",
     "username": "Brúkaranavn",
@@ -456,7 +461,9 @@
     "deny": "Nokta",
     "sign-out-everywhere": "Rita út á øllum tólum",
     "try-again": "Royn aftur",
-    "loading": "Lesur inn"
+    "loading": "Lesur inn",
+    "vs-previous-period": "mótvegis fyrra tíðarskeiði",
+    "vs-previous-year": "mótvegis fyrra ári"
   },
   "message": {
     "action-confirmation": "Skriva {confirmation} í teigin niðanfyri at vátta.",

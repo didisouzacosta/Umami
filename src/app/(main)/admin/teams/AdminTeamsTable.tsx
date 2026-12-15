@@ -1,10 +1,10 @@
-import { DataColumn, Dialog, Icon, MenuItem, Modal, Row, Text } from '@umami/react-zen';
+import { DataColumn, Icon, MenuItem, Row, Text } from '@umami/react-zen';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { ControlledDialog } from '@/components/common/ControlledDialog';
 import { DateDistance } from '@/components/common/DateDistance';
 import Link from '@/components/common/Link';
 import { SortableLabel } from '@/components/common/SortableLabel';
+import { Confirmation } from '@/components/ds/Confirmation';
 import { DataTable } from '@/components/ds/DataTable';
 import { useMessages } from '@/components/hooks';
 import { Edit, Trash } from '@/components/icons';
@@ -80,6 +80,7 @@ export function AdminTeamsTable({
                   </MenuItem>
                   <MenuItem
                     id="delete"
+                    data-variant="danger"
                     onAction={() => setDeleteTeam(id)}
                     data-test="link-button-delete"
                   >
@@ -96,13 +97,14 @@ export function AdminTeamsTable({
           </DataColumn>
         )}
       </DataTable>
-      <ControlledDialog>
-        <Modal isOpen={!!deleteTeam}>
-          <Dialog style={{ width: 400 }}>
-            <TeamDeleteForm teamId={deleteTeam} onClose={() => setDeleteTeam(null)} />
-          </Dialog>
-        </Modal>
-      </ControlledDialog>
+      <Confirmation
+        isDanger
+        title={t(labels.deleteTeam)}
+        isOpen={!!deleteTeam}
+        onOpenChange={open => !open && setDeleteTeam(null)}
+      >
+        <TeamDeleteForm teamId={deleteTeam} onClose={() => setDeleteTeam(null)} />
+      </Confirmation>
     </>
   );
 }

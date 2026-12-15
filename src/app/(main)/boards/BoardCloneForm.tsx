@@ -1,14 +1,5 @@
-import {
-  Box,
-  Button,
-  Form,
-  FormField,
-  FormSubmitButton,
-  Loading,
-  Row,
-  Text,
-  TextField,
-} from '@umami/react-zen';
+import { Box, FormField, Loading, Text, TextField } from '@umami/react-zen';
+import { ModalForm } from '@/components/ds/ModalForm';
 import { useBoardQuery, useMessages, useUpdateQuery } from '@/components/hooks';
 import { LinkSelect } from '@/components/input/LinkSelect';
 import { PixelSelect } from '@/components/input/PixelSelect';
@@ -53,9 +44,7 @@ export function BoardCloneForm({
 }) {
   const { t, labels, messages, getErrorMessage } = useMessages();
   const { data: board, isLoading } = useBoardQuery(boardId);
-  const { mutateAsync, error, isPending, touch, toast } = useUpdateQuery(
-    `/boards/${boardId}/clone`,
-  );
+  const { mutateAsync, error, touch, toast } = useUpdateQuery(`/boards/${boardId}/clone`);
   const values = getDefaultValues(board);
   const boardType = getBoardType(board, { coerceDashboard: true });
   const resolvedTeamId = board?.teamId;
@@ -79,7 +68,13 @@ export function BoardCloneForm({
   }
 
   return (
-    <Form onSubmit={handleSubmit} error={getErrorMessage(error)} values={values}>
+    <ModalForm
+      onSubmit={handleSubmit}
+      error={getErrorMessage(error)}
+      onClose={onClose}
+      submitLabel="Clone"
+      values={values}
+    >
       {({ watch, setValue }) => {
         const entityId = watch('entityId') as string;
         const entityLabel =
@@ -150,17 +145,9 @@ export function BoardCloneForm({
                 </Box>
               </FormField>
             )}
-            <Row justifyContent="flex-end" paddingTop="3" gap="3">
-              {onClose && (
-                <Button isDisabled={isPending} onPress={onClose}>
-                  {t(labels.cancel)}
-                </Button>
-              )}
-              <FormSubmitButton isDisabled={isPending}>Clone</FormSubmitButton>
-            </Row>
           </>
         );
       }}
-    </Form>
+    </ModalForm>
   );
 }

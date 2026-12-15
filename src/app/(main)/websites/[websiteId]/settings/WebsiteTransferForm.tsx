@@ -1,14 +1,5 @@
-import {
-  Button,
-  Form,
-  FormButtons,
-  FormField,
-  FormSubmitButton,
-  ListItem,
-  Loading,
-  Select,
-  Text,
-} from '@umami/react-zen';
+import { FormField, ListItem, Loading, Select, Text } from '@umami/react-zen';
+import { ModalForm } from '@/components/ds/ModalForm';
 import {
   useLoginQuery,
   useMessages,
@@ -30,7 +21,7 @@ export function WebsiteTransferForm({
   const { user } = useLoginQuery();
   const website = useWebsite();
   const { t, labels, messages, getErrorMessage } = useMessages();
-  const { mutateAsync, error, isPending } = useUpdateQuery(`/websites/${websiteId}/transfer`);
+  const { mutateAsync, error } = useUpdateQuery(`/websites/${websiteId}/transfer`);
   const { data: teams, isLoading } = useUserTeamsQuery(user.id);
   const isTeamWebsite = !!website?.teamId;
 
@@ -62,45 +53,30 @@ export function WebsiteTransferForm({
   }
 
   return (
-    <Form onSubmit={handleSubmit} error={getErrorMessage(error)} defaultValues={{ teamId: '' }}>
-      {({ watch }) => {
-        const selectedTeamId = watch('teamId');
-
-        return (
-          <>
-            <Text>
-              {t(
-                isTeamWebsite
-                  ? messages.transferTeamWebsiteToUser
-                  : messages.transferUserWebsiteToTeam,
-              )}
-            </Text>
-            <FormField name="teamId">
-              {!isTeamWebsite && (
-                <Select>
-                  {items.map(({ id, name }) => {
-                    return (
-                      <ListItem key={`${id}`} id={`${id}`}>
-                        {name}
-                      </ListItem>
-                    );
-                  })}
-                </Select>
-              )}
-            </FormField>
-            <FormButtons>
-              <Button onPress={onClose}>{t(labels.cancel)}</Button>
-              <FormSubmitButton
-                variant="primary"
-                isLoading={isPending}
-                isDisabled={!isTeamWebsite && !selectedTeamId}
-              >
-                {t(labels.transfer)}
-              </FormSubmitButton>
-            </FormButtons>
-          </>
-        );
-      }}
-    </Form>
+    <ModalForm
+      onSubmit={handleSubmit}
+      error={getErrorMessage(error)}
+      onClose={onClose}
+      submitLabel={t(labels.transfer)}
+      isSubmitDisabled={form => !isTeamWebsite && !form.watch('teamId')}
+      defaultValues={{ teamId: '' }}
+    >
+      <Text>
+        {t(isTeamWebsite ? messages.transferTeamWebsiteToUser : messages.transferUserWebsiteToTeam)}
+      </Text>
+      <FormField name="teamId">
+        {!isTeamWebsite && (
+          <Select>
+            {items.map(({ id, name }) => {
+              return (
+                <ListItem key={`${id}`} id={`${id}`}>
+                  {name}
+                </ListItem>
+              );
+            })}
+          </Select>
+        )}
+      </FormField>
+    </ModalForm>
   );
 }

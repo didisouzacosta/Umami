@@ -256,6 +256,9 @@
     "preferences": "Preferințe",
     "previous": "Anterior",
     "previous-period": "Perioda anterioară",
+    "next-period": "Perioada următoare",
+    "versus": "vs.",
+    "year": "An",
     "previous-year": "Anul anterior",
     "profile": "Profil",
     "profiles": "Profiluri",
@@ -275,6 +278,7 @@
     "regions": "Regiuni",
     "remaining": "Rămas",
     "remove": "Îndepărtează",
+    "remove-filter": "Îndepărtează filtrul",
     "remove-member": "Îndepărtează membru",
     "play": "Redă",
     "replay": "Reluare",
@@ -387,6 +391,7 @@
     "untitled": "Fără titlu",
     "upgrade": "Actualizează",
     "update": "Actualizează",
+    "updating": "Se actualizează",
     "url": "URL",
     "user": "Utilizator",
     "username": "Nume utilizator",
@@ -456,7 +461,9 @@
     "deny": "Refuză",
     "sign-out-everywhere": "Deconectare de pe toate dispozitivele",
     "try-again": "Încearcă din nou",
-    "loading": "Se încarcă"
+    "loading": "Se încarcă",
+    "vs-previous-period": "față de perioada anterioară",
+    "vs-previous-year": "față de anul anterior"
   },
   "message": {
     "action-confirmation": "Scrie {confirmation} în câmpul de mai jos pentru a confirma.",
