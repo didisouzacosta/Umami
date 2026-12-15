@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Genel 2FA etkin",
     "two-factor-verify": "Doğrula",
     "two-factor-login": "İki faktörlü kimlik doğrulama",
+    "two-factor-digit": "{n}. hane",
     "api-keys": "API anahtarları",
     "api-key": "API anahtarı",
     "create-api-key": "API anahtarı oluştur",

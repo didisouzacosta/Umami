@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Pasaulinis 2FA įjungtas",
     "two-factor-verify": "Patvirtinti",
     "two-factor-login": "Dviejų veiksnių autentifikavimas",
+    "two-factor-digit": "Skaitmuo {n}",
     "api-keys": "API raktai",
     "api-key": "API raktas",
     "create-api-key": "Sukurti API raktą",

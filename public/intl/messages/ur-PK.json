@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "عالمی 2FA فعال ہے۔",
     "two-factor-verify": "تصدیق کریں۔",
     "two-factor-login": "دو عنصر کی توثیق",
+    "two-factor-digit": "ہندسہ {n}",
     "api-keys": "API کیز",
     "api-key": "API کی",
     "create-api-key": "API کی بنائیں",

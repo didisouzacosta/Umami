@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Global 2FA ကို ဖွင့်ထားသည်။",
     "two-factor-verify": "စိစစ်ပါ။",
     "two-factor-login": "two-factor authentication",
+    "two-factor-digit": "ဂဏန်း {n}",
     "api-keys": "API ကီးများ",
     "api-key": "API ကီး",
     "create-api-key": "API ကီး ဖန်တီးမည်",

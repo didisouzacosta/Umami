@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Глобал [[9001]]] идэвхжсэн",
     "two-factor-verify": "Баталгаажуулах",
     "two-factor-login": "Хоёр хүчин зүйлийн баталгаажуулалт",
+    "two-factor-digit": "Цифр {n}",
     "api-keys": "API түлхүүрүүд",
     "api-key": "API түлхүүр",
     "create-api-key": "API түлхүүр үүсгэх",

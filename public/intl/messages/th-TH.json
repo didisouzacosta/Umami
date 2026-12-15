@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "เปิดใช้งานส่วนกลาง 2FA แล้ว",
     "two-factor-verify": "ตรวจสอบ",
     "two-factor-login": "การรับรองความถูกต้องด้วยสองปัจจัย",
+    "two-factor-digit": "หลักที่ {n}",
     "api-keys": "คีย์ API",
     "api-key": "คีย์ API",
     "create-api-key": "สร้างคีย์ API",

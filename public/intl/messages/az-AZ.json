@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Qlobal 2FA aktivdir",
     "two-factor-verify": "Təsdiqlə",
     "two-factor-login": "İkifaktorlu doğrulama",
+    "two-factor-digit": "Rəqəm {n}",
     "api-keys": "API açarları",
     "api-key": "API açarı",
     "create-api-key": "API açarı yarat",

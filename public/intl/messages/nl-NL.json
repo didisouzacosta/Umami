@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Globaal 2FA is ingeschakeld",
     "two-factor-verify": "Verifieer",
     "two-factor-login": "Tweefactorauthenticatie",
+    "two-factor-digit": "Cijfer {n}",
     "api-keys": "API-sleutels",
     "api-key": "API-sleutel",
     "create-api-key": "API-sleutel aanmaken",

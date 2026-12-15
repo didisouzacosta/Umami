@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "សកល 2FA ត្រូវបានបើក",
     "two-factor-verify": "ផ្ទៀងផ្ទាត់",
     "two-factor-login": "ការផ្ទៀងផ្ទាត់កត្តាពីរ",
+    "two-factor-digit": "ខ្ទង់ទី {n}",
     "api-keys": "សោ API",
     "api-key": "សោ API",
     "create-api-key": "បង្កើតសោ API",

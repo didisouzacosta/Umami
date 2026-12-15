@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "전역 2FA이 활성화되었습니다.",
     "two-factor-verify": "확인",
     "two-factor-login": "이중 인증",
+    "two-factor-digit": "{n}번째 자리",
     "api-keys": "API 키",
     "api-key": "API 키",
     "create-api-key": "API 키 생성",

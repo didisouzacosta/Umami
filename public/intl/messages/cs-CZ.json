@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Globální 2FA je povoleno",
     "two-factor-verify": "Ověřte",
     "two-factor-login": "Dvoufaktorová autentizace",
+    "two-factor-digit": "Číslice {n}",
     "api-keys": "API klíče",
     "api-key": "API klíč",
     "create-api-key": "Vytvořit API klíč",

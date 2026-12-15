@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Global 2FA diaktifkan",
     "two-factor-verify": "Verifikasi",
     "two-factor-login": "Otentikasi dua faktor",
+    "two-factor-digit": "Digit {n}",
     "api-keys": "Kunci API",
     "api-key": "Kunci API",
     "create-api-key": "Buat kunci API",

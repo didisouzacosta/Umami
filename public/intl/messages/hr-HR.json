@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Globalno 2FA je omogućeno",
     "two-factor-verify": "Potvrdi",
     "two-factor-login": "Dvofaktorska autentifikacija",
+    "two-factor-digit": "Znamenka {n}",
     "api-keys": "API ključevi",
     "api-key": "API ključ",
     "create-api-key": "Kreiraj API ključ",

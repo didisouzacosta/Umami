@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "Global [[9001]]] yoqilgan",
     "two-factor-verify": "Tasdiqlash",
     "two-factor-login": "Ikki faktorli autentifikatsiya",
+    "two-factor-digit": "Raqam {n}",
     "api-keys": "API kalitlari",
     "api-key": "API kaliti",
     "create-api-key": "API kaliti yaratish",

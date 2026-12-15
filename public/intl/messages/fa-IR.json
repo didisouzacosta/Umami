@@ -455,6 +455,7 @@
     "two-factor-global-active-tooltip": "جهانی 2FA فعال است",
     "two-factor-verify": "تأیید کنید",
     "two-factor-login": "احراز هویت دو مرحله ای",
+    "two-factor-digit": "رقم {n}",
     "api-keys": "کلیدهای API",
     "api-key": "کلید API",
     "create-api-key": "ایجاد کلید API",

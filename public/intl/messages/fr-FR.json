@@ -457,6 +457,7 @@
     "two-factor-global-active-tooltip": "L’authentification à deux facteurs est obligatoire pour tous les utilisateurs",
     "two-factor-verify": "Vérifier",
     "two-factor-login": "Authentification à deux facteurs",
+    "two-factor-digit": "Chiffre {n}",
     "api-keys": "Clés API",
     "api-key": "Clé API",
     "create-api-key": "Créer une clé API",
