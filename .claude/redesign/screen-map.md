@@ -74,9 +74,9 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 
 | Código | Tarefa | URL (`/websites/{id}` + …) | Doc |
 |---|---|---|---|
-| E4.1 · UMR-20 | Cabeçalho do site e controles (subtarefas em série: E4.1.1 · UMR-201, identidade e "Editar"; E4.1.2 · UMR-202, controles no cabeçalho num bloco só, por `getWebsiteControls`; E4.1.3 · UMR-203, "Comparar com" na linha dos filtros, bloqueia a UMR-24. As seções da E4.2 em diante só começam depois do merge da UMR-202) | todas as seções | `website-analytics.md` |
-| E4.2 · UMR-21 | Visão geral: métricas, gráfico, anotações e drill-down | (overview) | `website-analytics.md` |
-| E4.3 · UMR-22 | Visão geral: painéis, mapa, tráfego semanal e visão expandida | (overview) | `website-analytics.md` |
+| E4.1 · UMR-20 | Cabeçalho do site e controles (subtarefas em série: E4.1.1 · UMR-201, feita, PR 150, identidade e "Editar"; E4.1.2 · UMR-202, controles no cabeçalho num bloco só, por `getWebsiteControls`; E4.1.3 · UMR-203, "Comparar com" na linha dos filtros, bloqueia a UMR-24. As seções da E4.2 em diante só começam depois do merge da UMR-202. A exceção é a UMR-208, que mexe só no `WebsiteChart.tsx` e em `src/lib/annotations.ts`) | todas as seções | `website-analytics.md` |
+| E4.2 · UMR-21 | Visão geral: métricas, gráfico, anotações e drill-down (subtarefas: E4.2.1 · UMR-208, nota de dia inteiro no gráfico por hora, que pode rodar junto com a E4.1; E4.2.2 · UMR-209, cartão único de métricas e gráfico, depois da UMR-202; E4.2.3 · UMR-210, lista de notas, permissão e share; E4.2.4 · UMR-211, formulário e exclusão. A E4.2 é dona do `WebsitePage`) | (overview) | `website-analytics.md` |
+| E4.3 · UMR-22 | Visão geral: painéis, mapa, tráfego semanal e visão expandida (subtarefas, todas depois da UMR-202: E4.3.1 · UMR-205, grade de 12 colunas e painéis sem os 570 px; E4.3.2 · UMR-206, "Online agora" no cartão Países, depois da UMR-205; E4.3.3 · UMR-207, visão expandida de site, links e pixels, que pode rodar junto com elas. Roda junto com a E4.2, sem tocar no `WebsitePage`) | (overview) | `website-analytics.md` |
 | E4.4 · UMR-23 | Tempo real | `/realtime` | `website-analytics.md` |
 | E4.5 · UMR-24 | Comparação de períodos | `/compare` | `website-analytics.md` |
 | E4.6 · UMR-25 | Eventos | `/events` | `website-analytics.md` |
