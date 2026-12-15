@@ -92,6 +92,8 @@ export interface ModalPanelProps {
   isConfirmation?: boolean;
   /** Título no centro, 16 acima do conteúdo e sem linha de cabeçalho (2FA exigido, L5.3). */
   isCentered?: boolean;
+  /** Sem ×: o cabeçalho fica justo ao título (L5.3 e L11.1). */
+  isRequired?: boolean;
   bodyClassName?: string;
   children?: ReactNode;
 }
@@ -106,6 +108,7 @@ export function ModalPanel({
   isSending,
   isConfirmation,
   isCentered,
+  isRequired,
   bodyClassName,
   children,
 }: ModalPanelProps) {
@@ -119,6 +122,7 @@ export function ModalPanel({
       data-compact={isCompact || undefined}
       data-confirmation={isConfirmation || undefined}
       data-centered={isCentered || undefined}
+      data-required={isRequired || undefined}
       aria-busy={isSending || undefined}
     >
       {shape === 'sheet' && <span className={styles.handle} aria-hidden="true" />}
@@ -241,6 +245,7 @@ export function Modal({
       isSending={sending}
       isConfirmation={isConfirmation}
       isCentered={isCentered}
+      isRequired={isRequired}
       bodyClassName={bodyClassName}
     >
       {typeof children === 'function' ? children({ close: () => changeOpen(false) }) : children}

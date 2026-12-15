@@ -100,3 +100,18 @@ Os quadros de 768 da L5, da L8 e da L9 foram refeitos: o período saiu do lado d
 | Confirmação digitada | "Digite {palavra} na caixa abaixo para confirmar." | "Digite {palavra} para confirmar" |
 | 2FA geral | "As configurações 2FA por usuário e por equipe são substituídas…" | "Vale para todo mundo", "Enquanto estiver ligada, a exigência por pessoa e por equipe não faz diferença." |
 | Link compartilhado inválido | página em branco | "Este link não existe mais", "Quem compartilhou pode ter apagado ou trocado o link. Peça um novo para essa pessoa." |
+
+## No código (E1.3, UMR-10)
+
+- **E1.3.1 · Ativar o 2FA:** o `TwoFactorSetupModal` segue `l11-1-ativar-2fa` no uso opcional. O exigido segue a
+  L5.3 (nota no README da L5).
+- **E1.3.2 · Códigos de reserva:** o `TwoFactorSuccessModal` segue `l11-1-codigos-de-reserva`.
+  - **Conteúdo:** título "Guarde os códigos…", a frase em body-s e os códigos em mono (caption 12/16) sobre
+    `--zen-interactive-bg`. Ficam numa coluna no celular e em duas a partir de 768, com 16 de recuo.
+  - **Ações:** "Baixar códigos", na largura toda no celular. Depois, a `Checkbox` do design system e "Fechar",
+    liberado só depois de marcar. Ficam 16 entre os blocos.
+  - **Saiu:** a frase "ativada" do começo, porque o título já diz isso.
+  - **Celular:** em 375, `fillPhone`.
+  - **Cabeçalho:** o `ds/Modal` obrigatório (sem ×) ganhou um cabeçalho justo ao título (`data-required`, 16 em cima e
+    embaixo).
+  - **Textos:** os da L11 ficam para a E7.3. A suíte `dois-fatores` troca só essas chaves no pt-BR.
