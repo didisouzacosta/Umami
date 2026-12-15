@@ -57,6 +57,7 @@ export {
   Group,
   Heading,
   Home,
+  House,
   Icon,
   Image,
   Info,

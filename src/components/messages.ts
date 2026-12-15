@@ -480,6 +480,7 @@ export const labels: Record<string, string> = {
   never: 'label.never',
   copy: 'label.copy',
   tryAgain: 'label.try-again',
+  goHome: 'label.go-home',
   loading: 'label.loading',
 };
 
