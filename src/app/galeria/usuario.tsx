@@ -1,5 +1,15 @@
-import { Menu, MenuItem, MenuSeparator } from '@umami/react-zen';
-import { ExternalLink, Globe, LockKeyhole, LogOut, Moon, Settings2 } from '@/components/icons';
+import { Menu, MenuItem, MenuSection, MenuSeparator } from '@umami/react-zen';
+import {
+  ExternalLink,
+  Globe,
+  LockKeyhole,
+  LogOut,
+  Moon,
+  Settings2,
+  User,
+  Users,
+} from '@/components/icons';
+import team from '@/components/shell/TeamMenu.module.css';
 import { UserCardContent } from '@/components/shell/UserCard';
 import card from '@/components/shell/UserCard.module.css';
 import styles from './usuario.module.css';
@@ -42,6 +52,25 @@ export function MenuDoUsuarioSection() {
       <button type="button" className={`${card.card} ${styles.card}`} aria-expanded="true">
         <UserCardContent name="Adriano" role="Administrador" />
       </button>
+    </div>
+  );
+}
+
+// Menu de troca de time (E1.2.3): Minha conta marcada, os times (o de pagamento em atraso apagado) e
+// Gerenciar equipes. Os textos são os do i18n em pt-BR.
+export function MenuDoTimeSection() {
+  return (
+    <div>
+      <Menu selectionMode="single" selectedKeys={['user']} className={team.menu}>
+        <MenuItem id="user" icon={<User />} label="Minha conta" />
+        <MenuSeparator />
+        <MenuSection title="Equipes">
+          <MenuItem id="marketing" icon={<Users />} label="Marketing" />
+          <MenuItem id="produto" icon={<Users />} label="Produto" className={team.dimmed} />
+        </MenuSection>
+        <MenuSeparator />
+        <MenuItem id="gerenciar" icon={<Settings2 />} label="Gerenciar equipes" />
+      </Menu>
     </div>
   );
 }

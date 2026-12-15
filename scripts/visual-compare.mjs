@@ -428,6 +428,7 @@ const COMPONENTS = {
   'icones-de-menu': { ...L3_MENU, x: 73, y: 1734, width: 304, height: 16 },
   'cartao-do-usuario': { ...L5_PARTS, x: 685, y: 191, width: 208, height: 210 },
   'menu-do-usuario': { ...L5_MENUS, x: 729, y: 865, width: 424, height: 304 },
+  'menu-do-time': { ...L5_MENUS, x: 73, y: 863, width: 280, height: 184 },
   'paleta-dos-graficos': {
     dir: 'l4-componentes-analytics',
     image: 'l4-1-paleta-graficos',
