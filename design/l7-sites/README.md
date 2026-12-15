@@ -100,3 +100,21 @@ como mensagens novas.
   primeiro cartão (`crop` da tela `configuracoes`, rota `/settings/websites/{id}`): 375 99,20% / 99,21%, 768
   97,88% / 96,80%, 1440 99,47% / 99,47% (claro / escuro). Ficou de fora: em 768 o quadro tem 32 px de topo e o
   `PageBody` dá 24.
+- **Título dos cartões (decisão do dono, 2026-12-15):** o `Panel` segue o heading-s da L2 (14/20); os quadros da L7.2
+  usam heading-m (16/24), então o resto de cada cartão fica 4 px mais alto que no quadro.
+- **E3.2.2 · Cartões "Dados do site" e "Código de rastreamento" (UMR-194):** campos em `WebsiteSettingsCards.module.css`,
+  grade de 1 coluna que vira 2 a partir de 480 px de cartão (container query); ID em mono caption com reticências; o
+  copiar do código fica 8 px mais perto da borda, alinhado ao do ID; o salvando reaproveita `ModalFormFields` e
+  `ModalFormButtons`. Comparação `configuracoes-cartoes` (topo até o fim do segundo cartão): 375 95,88% / 94,97%
+  (aceito pelo dono, pelo título), 768 96,72% / 95,23%, 1440 98,39% / 97,78%. Ficaram de fora: rótulos do zen em
+  seminegrito 13 (o quadro usa regular 14), campos de 16 px no celular e a quebra de linha do script.
+- **E3.3.1 · Cartão "Mapas de calor" (UMR-195):** telas `mapas-desligado` e `mapas-ligado` comparam só o cartão
+  (`[data-test='panel-heatmaps']`). Textos de apoio em body-s 13/18; slider 6 px abaixo do rótulo; código com
+  `word-break: break-all` só neste cartão (o `CodeBlock` não muda); erros da API num `Alert` dentro do cartão.
+  Desligado 96,12/95,06 (375), 98,10/97,02 (768), 98,22/97,13 (1440); ligado 96,79/96,82, 97,83/97,84, 97,90/97,91.
+- **E3.5.1 · Cartão "Zona de perigo" (UMR-196):** `ActionRows` e `ActionRow` (`components/ds`): título heading-s e
+  descrição body-s `fg-muted`, 2 px entre eles; 16 px acima e abaixo de cada linha, divisória de 1 px em `border`; a
+  partir de 768 o botão fica à direita, a 16 px do texto, e abaixo disso desce 12 px e ocupa a largura toda.
+  Transferir em `outline`, Redefinir e Excluir em `danger`. Comparação recortada (tela `zona-de-perigo`) com os 4 px
+  do título compensados: 375 99,05/99,06, 768 99,23/99,24, 1440 99,28/99,28 (sem compensar, 92,23% a 97,05%).
+  Ficou de fora: o quadro diz "dono … de um time", e o app diz "proprietário … de uma equipe".
