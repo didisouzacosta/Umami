@@ -10,24 +10,27 @@ import styles from './ErrorState.module.css';
 export function ErrorState({
   code,
   onRetry,
-  page,
+  fill,
+  heading: Heading = 'h1',
 }: {
   code?: string;
   onRetry?: () => void;
-  /** No lugar de uma página inteira: ocupa a janela abaixo da barra. */
-  page?: boolean;
+  /** `page`: no lugar de uma página, ocupa a janela abaixo da barra. `screen`: a janela toda. */
+  fill?: 'page' | 'screen';
+  /** `h2` quando a página já tem o seu h1 (o cabeçalho fica fora do PageBody). */
+  heading?: 'h1' | 'h2';
 }) {
   const { t, labels, messages } = useMessages();
 
   return (
-    <div role="alert" className={cn(styles.state, page && styles.page)}>
+    <div role="alert" className={cn(styles.state, fill && styles[fill])}>
       <div className={styles.icon}>
         <Icon size="md">
           <AlertTriangle />
         </Icon>
       </div>
       <div className={styles.text}>
-        <h1 className={styles.title}>{t(messages.error)}</h1>
+        <Heading className={styles.title}>{t(messages.error)}</Heading>
         {code && <p className={styles.code}>{t(messages.errorCode, { code })}</p>}
       </div>
       {onRetry && (
