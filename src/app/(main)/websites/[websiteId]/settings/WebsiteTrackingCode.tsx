@@ -1,7 +1,9 @@
-import { Column, Label, Text, TextField } from '@umami/react-zen';
+import { CopyButton } from '@/components/common/CopyButton';
 import { Panel } from '@/components/common/Panel';
+import { CodeBlock } from '@/components/ds/CodeBlock';
 import { useConfig, useMessages } from '@/components/hooks';
 import { getTrackingCode } from '@/lib/tracking-code';
+import styles from './WebsiteSettingsCards.module.css';
 
 /** O script do site, igual em Configurações e no modal "Adicionar site". */
 export function useTrackingCode(websiteId: string, hostUrl?: string) {
@@ -31,19 +33,19 @@ export function WebsiteTrackingCode({
   const code = useTrackingCode(websiteId, hostUrl);
 
   return (
-    <Panel>
-      <Column gap>
-        {showHeader && <Label>{t(labels.trackingCode)}</Label>}
-        <Text color="muted">{t(messages.trackingCode)}</Text>
-        <TextField
-          value={code}
-          isReadOnly
-          allowCopy
-          asTextArea
-          resize="none"
-          className="code-textarea"
-        />
-      </Column>
+    <Panel
+      title={showHeader ? t(labels.trackingCode) : undefined}
+      description={t(messages.trackingCodeHead)}
+    >
+      <CodeBlock
+        caption={t(labels.html)}
+        code={code}
+        action={
+          <span className={styles.codeAction}>
+            <CopyButton value={code} label={t(labels.copy)} size="icon-xs" />
+          </span>
+        }
+      />
     </Panel>
   );
 }

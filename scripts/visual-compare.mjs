@@ -7,8 +7,8 @@
 //   - dois-fatores: configurar o 2FA e os códigos de reserva (E1.3), recortando o painel do modal: o
 //     exigido contra a prancha da L5.3 e o opcional contra a L11.1;
 //   - sites: a lista de sites, em tabela (E3.1.1) e em cartões (E3.1.2), e o modal "Adicionar site"
-//     (E3.1.3), contra a L7.1, e a moldura das configurações do site (E3.2.1), contra a L7.2, em
-//     design/l7-sites/ (escala 2);
+//     (E3.1.3), contra a L7.1, e a moldura das configurações do site (E3.2.1) e os cartões "Dados do
+//     site" e "Código de rastreamento" (E3.2.2), contra a L7.2, em design/l7-sites/ (escala 2);
 //   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
 //     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
@@ -466,16 +466,7 @@ const SITES_SCREENS = {
     act: async page => {
       await fillWebsite(page, 'ioga.exemplo.com.br');
       await page.getByRole('dialog').getByRole('button', { name: 'Salvar' }).click();
-      // O script aponta para o servidor local; o quadro, para o endereço de exemplo. Só o texto
-      // na tela muda, para a quebra de linha ser a mesma.
-      const code = page.getByRole('dialog').locator('pre code');
-      await code.waitFor();
-      await code.evaluate((element, origin) => {
-        element.textContent = element.textContent.replace(
-          origin,
-          'https://analytics.exemplo.com.br',
-        );
-      }, new URL(baseUrl).origin);
+      await showExampleHost(page, page.getByRole('dialog').locator('pre code'));
     },
     ready: page => page.getByRole('dialog').getByRole('button', { name: 'Copiar' }).waitFor(),
     blur: true,
@@ -498,6 +489,42 @@ SITES_SCREENS.configuracoes = {
     return { height: Math.ceil(box.y) + 2 };
   },
 };
+
+// E3.2.2: os cartões "Dados do site" e "Código de rastreamento". A comparação vai do topo até a borda
+// de baixo do segundo cartão (moldura e os dois cartões); os outros são da E3.3, E3.4 e E3.5. O site
+// tem o ID do quadro, e a tela tem a altura do quadro, para os dois cartões caberem em 375. O par de
+// 375 escuro fica em 94,97%, aceito pelo dono: o quadro usa heading-m no título do cartão, e o `Panel`
+// segue o heading-s da L2. A diferença de 4 px desce o resto do cartão.
+const SETTINGS_SITE = { ...SITES[0], id: NEW_SITE.id };
+
+SITES_SCREENS['configuracoes-cartoes'] = {
+  image: 'l7-2-configuracoes-desligado',
+  path: `/settings/websites/${SETTINGS_SITE.id}`,
+  sites: { websites: [SETTINGS_SITE, ...SITES.slice(1)] },
+  viewports: [
+    { width: 375, height: 1661 },
+    { width: 768, height: 1393 },
+    { width: 1440, height: 1526 },
+  ],
+  act: page => showExampleHost(page, page.locator('[data-slot="code-block"] pre code')),
+  ready: async page => {
+    await page.getByRole('heading', { name: 'Loja Exemplo' }).waitFor();
+    await page.locator('[data-test="text-field-websiteId"]').waitFor();
+  },
+  crop: async page => {
+    const box = await page.locator('[data-slot="panel"]').nth(1).boundingBox();
+    return { height: Math.ceil(box.y + box.height) + 2 };
+  },
+};
+
+// O script aponta para o servidor local; o quadro, para o endereço de exemplo. Só o texto na tela
+// muda, para a quebra de linha ser a mesma.
+async function showExampleHost(page, code) {
+  await code.waitFor();
+  await code.evaluate((element, origin) => {
+    element.textContent = element.textContent.replace(origin, 'https://analytics.exemplo.com.br');
+  }, new URL(baseUrl).origin);
+}
 
 async function fillWebsite(page, domain) {
   await page.getByText('Loja Exemplo').first().waitFor();
