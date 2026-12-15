@@ -1,6 +1,65 @@
+/*
+ * Cabeçalho de página (L5.1): título em heading-xl, descrição em fg-muted e ações à direita. Sem borda:
+ * quem separa do conteúdo é o espaço de 24.
+ */
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--spacing) * 4);
+  margin-bottom: calc(var(--spacing) * 6);
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  min-width: 0;
+}
+
 .title {
   min-width: 0;
+  margin: 0;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-xl);
+  line-height: var(--ds-text-heading-xl--line-height);
+  font-weight: var(--ds-text-heading-xl--font-weight);
+  letter-spacing: var(--ds-text-heading-xl--letter-spacing);
   overflow-wrap: anywhere;
+}
+
+.suffix {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.description {
+  margin: 0;
+  max-width: calc(var(--spacing) * 150);
+  overflow: hidden;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+}
+
+.headerActions:empty {
+  display: none;
 }
 
 .link {
@@ -14,18 +73,13 @@
   color: var(--ds-accent-text);
 }
 
-/* Ícone, título e ações na mesma linha; o `label` em cima, alinhado com o título. */
+/* Ícone, título e ações na mesma linha em qualquer largura; o `label` em cima, alinhado com o título. */
 .inline {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   row-gap: calc(var(--spacing) * 1);
   margin-bottom: calc(var(--spacing) * 6);
-  padding-block: calc(var(--spacing) * 6);
-}
-
-.inline[data-border] {
-  border-bottom: 1px solid var(--zen-border);
 }
 
 .icon {
@@ -54,4 +108,15 @@
 
 .actions:empty {
   display: none;
+}
+
+@media (min-width: 768px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .headerActions {
+    justify-content: flex-end;
+  }
 }

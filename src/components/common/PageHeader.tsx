@@ -1,4 +1,4 @@
-import { Column, Grid, Heading, Icon, Row, Text } from '@umami/react-zen';
+import { Icon } from '@umami/react-zen';
 import type { ReactNode } from 'react';
 import Link from './Link';
 import styles from './PageHeader.module.css';
@@ -9,7 +9,6 @@ export function PageHeader({
   description,
   label,
   icon,
-  showBorder = true,
   titleHref,
   inlineActions,
   children,
@@ -19,7 +18,6 @@ export function PageHeader({
   description?: string;
   label?: ReactNode;
   icon?: ReactNode;
-  showBorder?: boolean;
   titleHref?: string;
   /** Ação na linha do título em qualquer largura, com o `label` acima. Sem `titleSuffix` e `description`. */
   inlineActions?: boolean;
@@ -28,7 +26,7 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   const heading = title && (
-    <Heading size={{ base: 'lg', md: '2xl', lg: '3xl' }} className={styles.title}>
+    <h2 className={styles.title}>
       {titleHref ? (
         <Link href={titleHref} className={styles.link}>
           {title}
@@ -36,12 +34,12 @@ export function PageHeader({
       ) : (
         title
       )}
-    </Heading>
+    </h2>
   );
 
   if (inlineActions) {
     return (
-      <div className={styles.inline} data-border={showBorder || undefined}>
+      <div className={styles.inline}>
         {icon && (
           <span className={styles.icon}>
             <Icon size="md" color="muted">
@@ -57,36 +55,25 @@ export function PageHeader({
   }
 
   return (
-    <Grid
-      columns={{ base: '1fr', md: '1fr 1fr' }}
-      paddingY="6"
-      marginBottom="6"
-      border={showBorder ? 'bottom' : undefined}
-    >
-      <Column gap="2">
+    <div className={styles.header}>
+      <div className={styles.texts}>
         {label}
-        <Row alignItems="center" gap="3">
+        <div className={styles.heading}>
           {icon && (
             <Icon size="md" color="muted">
               {icon}
             </Icon>
           )}
           {heading}
-          {titleSuffix && (
-            <Row alignItems="center" alignSelf="center" style={{ flexShrink: 0 }}>
-              {titleSuffix}
-            </Row>
-          )}
-        </Row>
+          {titleSuffix && <span className={styles.suffix}>{titleSuffix}</span>}
+        </div>
         {description && (
-          <Text color="muted" truncate style={{ maxWidth: 600 }} title={description}>
+          <p className={styles.description} title={description}>
             {description}
-          </Text>
+          </p>
         )}
-      </Column>
-      <Row justifyContent="flex-end" alignItems="center">
-        {children}
-      </Row>
-    </Grid>
+      </div>
+      <div className={styles.headerActions}>{children}</div>
+    </div>
   );
 }
