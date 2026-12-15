@@ -509,6 +509,8 @@
     "no-websites-configured": "Та ямар нэгэн веб тохируулаагүй байна.",
     "add-first-website": "Анхны вэбсайтаа нэмнэ үү",
     "add-first-website-description": "Дараа нь хянах кодыг сайтад буулгахад зочлолт энд харагдана.",
+    "website-visitors-7-days": "{count, plural, =0 {7 хоногт зочин алга} other {7 хоногт # зочин}}",
+    "website-created": "Үүсгэсэн: {distance}",
     "not-found": "Олдсонгүй",
     "nothing-selected": "Юу ч сонгоогүй байна.",
     "online-summary": "{count} одоо онлайн · {cities, plural, one {# хот} other {# хот}}",

@@ -509,6 +509,8 @@
     "no-websites-configured": "Nemáte nastavený žádný web.",
     "add-first-website": "Přidejte svůj první web",
     "add-first-website-description": "Pak stačí vložit sledovací kód na web a návštěvy se objeví tady.",
+    "website-visitors-7-days": "{count, plural, =0 {Žádní návštěvníci za 7 dní} one {# návštěvník za 7 dní} few {# návštěvníci za 7 dní} many {# návštěvníka za 7 dní} other {# návštěvníků za 7 dní}}",
+    "website-created": "Vytvořeno {distance}",
     "not-found": "Nenalezeno",
     "nothing-selected": "Nic není vybráno.",
     "online-summary": "{count} nyní online · {cities, plural, one {# město} few {# města} many {# města} other {# měst}}",

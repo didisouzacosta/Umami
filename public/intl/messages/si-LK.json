@@ -509,6 +509,8 @@
     "no-websites-configured": "ඔබ වෙබ් අඩවි කිසිවක් සකසා නැත.",
     "add-first-website": "ඔබේ පළමු වෙබ් අඩවිය එක් කරන්න",
     "add-first-website-description": "ඉන්පසු ලුහුබැඳීමේ කේතය අඩවියට අලවන්න, පිවිසීම් මෙහි පෙන්වනු ඇත.",
+    "website-visitors-7-days": "{count, plural, =0 {දින 7 තුළ අමුත්තන් නැත} other {දින 7 තුළ අමුත්තන් #}}",
+    "website-created": "සාදන ලදී: {distance}",
     "not-found": "සොයා ගත නොහැක",
     "nothing-selected": "කිසිවක් තෝරා නැත.",
     "online-summary": "{count} දැන් සබැඳිව · {cities, plural, one {# නගරය} other {# නගර}}",

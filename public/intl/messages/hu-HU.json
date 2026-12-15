@@ -509,6 +509,8 @@
     "no-websites-configured": "Még nem állítottál be egyetlen weboldalt sem.",
     "add-first-website": "Adja hozzá az első webhelyét",
     "add-first-website-description": "Utána csak illessze be a követőkódot a webhelyre, és a látogatások itt jelennek meg.",
+    "website-visitors-7-days": "{count, plural, =0 {Nincs látogató 7 nap alatt} other {# látogató 7 nap alatt}}",
+    "website-created": "Létrehozva: {distance}",
     "not-found": "Nem található",
     "nothing-selected": "Semmi nincs kijelölve.",
     "online-summary": "{count} most online · {cities, plural, one {# város} other {# város}}",

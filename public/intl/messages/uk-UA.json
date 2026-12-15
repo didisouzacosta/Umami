@@ -509,6 +509,8 @@
     "no-websites-configured": "У вас немає налаштованих сайтів.",
     "add-first-website": "Додайте свій перший сайт",
     "add-first-website-description": "Потім просто вставте код відстеження на сайт, і відвідування з'являться тут.",
+    "website-visitors-7-days": "{count, plural, =0 {Немає відвідувачів за 7 днів} one {# відвідувач за 7 днів} few {# відвідувачі за 7 днів} many {# відвідувачів за 7 днів} other {# відвідувача за 7 днів}}",
+    "website-created": "Створено {distance}",
     "not-found": "Не знайдено",
     "nothing-selected": "Нічого не вибрано.",
     "online-summary": "{count} онлайн зараз · {cities, plural, one {# місто} few {# міста} many {# міст} other {# міста}}",

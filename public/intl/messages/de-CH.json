@@ -509,6 +509,8 @@
     "no-websites-configured": "Es isch kei Websiite vorhande.",
     "add-first-website": "Fügen Sie Ihre erste Website hinzu",
     "add-first-website-description": "Danach einfach den Tracking-Code auf der Website einfügen, und die Besuche erscheinen hier.",
+    "website-visitors-7-days": "{count, plural, =0 {Keine Besucher in 7 Tagen} other {# Besucher in 7 Tagen}}",
+    "website-created": "Erstellt {distance}",
     "not-found": "Nicht gefunden",
     "nothing-selected": "Nichts ausgewählt.",
     "online-summary": "{count} jetzt online · {cities, plural, one {# Stadt} other {# Städte}}",

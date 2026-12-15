@@ -509,6 +509,8 @@
     "no-websites-configured": "Je hebt geen websites ingesteld.",
     "add-first-website": "Voeg je eerste website toe",
     "add-first-website-description": "Plak daarna de trackingcode op de site, en de bezoeken verschijnen hier.",
+    "website-visitors-7-days": "{count, plural, =0 {Geen bezoekers in 7 dagen} one {# bezoeker in 7 dagen} other {# bezoekers in 7 dagen}}",
+    "website-created": "Aangemaakt {distance}",
     "not-found": "Niet gevonden",
     "nothing-selected": "Niets geselecteerd.",
     "online-summary": "{count} nu online · {cities, plural, one {# stad} other {# steden}}",

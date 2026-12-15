@@ -509,6 +509,8 @@
     "no-websites-configured": "Δεν έχετε ρυθμίσει κανένα ιστότοπο.",
     "add-first-website": "Προσθέστε τον πρώτο σας ιστότοπο",
     "add-first-website-description": "Στη συνέχεια επικολλήστε τον κώδικα παρακολούθησης στον ιστότοπο και οι επισκέψεις θα εμφανιστούν εδώ.",
+    "website-visitors-7-days": "{count, plural, =0 {Κανένας επισκέπτης σε 7 ημέρες} one {# επισκέπτης σε 7 ημέρες} other {# επισκέπτες σε 7 ημέρες}}",
+    "website-created": "Δημιουργήθηκε {distance}",
     "not-found": "Δεν βρέθηκε",
     "nothing-selected": "Τίποτα δεν έχει επιλεγεί.",
     "online-summary": "{count} συνδεδεμένοι τώρα · {cities, plural, one {# πόλη} other {# πόλεις}}",

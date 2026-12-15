@@ -509,6 +509,8 @@
     "no-websites-configured": "ဝက်ဘ်ဆိုဒ်တစ်ခုမှ မထည့်ရသေးပါ",
     "add-first-website": "သင်၏ ပထမဆုံး ဝဘ်ဆိုက်ကို ထည့်ပါ",
     "add-first-website-description": "ထို့နောက် ခြေရာခံကုဒ်ကို ဆိုက်တွင် ကူးထည့်လိုက်ရုံဖြင့် လာရောက်မှုများ ဤနေရာတွင် ပေါ်လာပါမည်။",
+    "website-visitors-7-days": "{count, plural, =0 {၇ ရက်အတွင်း ဧည့်သည်မရှိပါ} other {၇ ရက်အတွင်း ဧည့်သည် # ဦး}}",
+    "website-created": "ဖန်တီးခဲ့သည်: {distance}",
     "not-found": "ရှာမတွေ့ပါ",
     "nothing-selected": "ဘာမှရွေးမထားပါ။",
     "online-summary": "{count} ယခု အွန်လိုင်း · {cities, plural, other {မြို့ #}}",

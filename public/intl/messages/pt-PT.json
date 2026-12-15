@@ -509,6 +509,8 @@
     "no-websites-configured": "Não tens nenhum website configurado.",
     "add-first-website": "Adicione o seu primeiro site",
     "add-first-website-description": "Depois basta colar o código de rastreio no site e as visitas aparecem aqui.",
+    "website-visitors-7-days": "{count, plural, =0 {Nenhum visitante em 7 dias} one {# visitante em 7 dias} other {# visitantes em 7 dias}}",
+    "website-created": "Criado {distance}",
     "not-found": "Não encontrado",
     "nothing-selected": "Nada selecionado.",
     "online-summary": "{count} online agora · {cities, plural, one {# cidade} other {# cidades}}",

@@ -509,6 +509,8 @@
     "no-websites-configured": "Henüz hiç web sitesi tanımlamadınız",
     "add-first-website": "İlk web sitenizi ekleyin",
     "add-first-website-description": "Ardından izleme kodunu siteye yapıştırmanız yeterli; ziyaretler burada görünür.",
+    "website-visitors-7-days": "{count, plural, =0 {7 günde ziyaretçi yok} other {7 günde # ziyaretçi}}",
+    "website-created": "Oluşturuldu: {distance}",
     "not-found": "Bulunamadı",
     "nothing-selected": "Hiçbir şey seçilmedi.",
     "online-summary": "{count} şu an çevrimiçi · {cities, plural, one {# şehir} other {# şehir}}",

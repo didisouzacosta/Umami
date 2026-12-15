@@ -509,6 +509,8 @@
     "no-websites-configured": "អ្នកមិនទាន់បានដាក់គេហទំព័រណាមួយចូលទេ។",
     "add-first-website": "បន្ថែមគេហទំព័រដំបូងរបស់អ្នក",
     "add-first-website-description": "បន្ទាប់មកគ្រាន់តែបិទភ្ជាប់កូដតាមដាននៅលើគេហទំព័រ ហើយការចូលមើលនឹងបង្ហាញនៅទីនេះ។",
+    "website-visitors-7-days": "{count, plural, =0 {គ្មានអ្នកទស្សនាក្នុង 7 ថ្ងៃ} other {អ្នកទស្សនា # នាក់ក្នុង 7 ថ្ងៃ}}",
+    "website-created": "បានបង្កើត {distance}",
     "not-found": "រកមិនឃើញ",
     "nothing-selected": "មិនបានជ្រើសអ្វីទេ។",
     "online-summary": "{count} អនឡាញឥឡូវ · {cities, plural, other {# ទីក្រុង}}",

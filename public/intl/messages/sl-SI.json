@@ -509,6 +509,8 @@
     "no-websites-configured": "Nimate nastavljenih nobenih spletnih mest.",
     "add-first-website": "Dodajte svoje prvo spletno mesto",
     "add-first-website-description": "Nato preprosto prilepite kodo za sledenje na spletno mesto in obiski se bodo prikazali tukaj.",
+    "website-visitors-7-days": "{count, plural, =0 {Ni obiskovalcev v 7 dneh} one {# obiskovalec v 7 dneh} two {# obiskovalca v 7 dneh} few {# obiskovalci v 7 dneh} other {# obiskovalcev v 7 dneh}}",
+    "website-created": "Ustvarjeno {distance}",
     "not-found": "Ni najdeno",
     "nothing-selected": "Nič ni izbrano.",
     "online-summary": "{count} zdaj na spletu · {cities, plural, one {# mesto} two {# mesti} few {# mesta} other {# mest}}",

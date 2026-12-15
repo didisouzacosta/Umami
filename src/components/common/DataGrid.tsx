@@ -33,6 +33,8 @@ export interface DataGridProps {
   autoFocus?: boolean;
   renderActions?: () => ReactNode;
   renderEmpty?: () => ReactNode;
+  /** O cartão carregando de uma lista com cartão próprio (`renderCard` da `DataTable`). */
+  cardSkeleton?: ReactNode;
   children: ReactNode | ((data: any) => ReactNode);
 }
 
@@ -44,6 +46,7 @@ export function DataGrid({
   autoFocus,
   renderActions,
   renderEmpty = () => <Empty />,
+  cardSkeleton,
   children,
 }: DataGridProps) {
   const { t, labels } = useMessages();
@@ -115,7 +118,7 @@ export function DataGrid({
   const showBar = allowSearch || renderActions || !isPhone;
 
   return (
-    <Column gap="4" minHeight="300px">
+    <Column gap="6" minHeight="300px">
       {showBar && (
         <div className={styles.bar}>
           {allowSearch && (
@@ -151,7 +154,7 @@ export function DataGrid({
             isLoading={isLoading}
             isFetching={isFetching}
             error={error}
-            skeleton={<TableSkeleton displayMode={displayMode} />}
+            skeleton={<TableSkeleton displayMode={displayMode} card={cardSkeleton} />}
             onRetry={refetch && (() => refetch())}
             renderEmpty={renderEmpty}
           >

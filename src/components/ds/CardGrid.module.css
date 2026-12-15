@@ -1,0 +1,39 @@
+/* Grade dos cartões próprios das listas (`renderCard` da DataTable, E3.1.2), conforme a L7.1. Conta a
+ * largura da lista, não a da tela: uma coluna no celular, duas quando cabem dois cartões de 300 px e
+ * três quando cabem três. O último cartão que sobra sozinho ocupa a linha toda. */
+.root {
+  container-type: inline-size;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--spacing) * 3);
+}
+
+/* 2 × 300 + 16 */
+@container (min-width: 616px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--spacing) * 4);
+  }
+
+  .grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 3 × 300 + 2 × 16 */
+@container (min-width: 932px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .grid > :last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+}

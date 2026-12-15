@@ -509,6 +509,8 @@
     "no-websites-configured": "شما هیچ وب‌سایتی را پیکربندی نکرده‌اید.",
     "add-first-website": "اولین وب‌سایت خود را اضافه کنید",
     "add-first-website-description": "سپس کافی است کد ردیابی را در سایت قرار دهید تا بازدیدها اینجا نمایش داده شوند.",
+    "website-visitors-7-days": "{count, plural, =0 {بدون بازدیدکننده در ۷ روز} other {# بازدیدکننده در ۷ روز}}",
+    "website-created": "ایجادشده {distance}",
     "not-found": "یافت نشد",
     "nothing-selected": "چیزی انتخاب نشده است.",
     "online-summary": "{count} آنلاین اکنون · {cities, plural, one {# شهر} other {# شهر}}",

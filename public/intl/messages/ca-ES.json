@@ -509,6 +509,8 @@
     "no-websites-configured": "No hi ha cap lloc web configurat.",
     "add-first-website": "Afegeix el teu primer lloc web",
     "add-first-website-description": "Després només cal enganxar el codi de seguiment al lloc i les visites apareixeran aquí.",
+    "website-visitors-7-days": "{count, plural, =0 {Cap visitant en 7 dies} one {# visitant en 7 dies} other {# visitants en 7 dies}}",
+    "website-created": "Creat {distance}",
     "not-found": "No trobat",
     "nothing-selected": "Res seleccionat.",
     "online-summary": "{count} en línia ara · {cities, plural, one {# ciutat} other {# ciutats}}",

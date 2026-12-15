@@ -509,6 +509,8 @@
     "no-websites-configured": "Nie masz skonfigurowanych żadnych witryn internetowych.",
     "add-first-website": "Dodaj swoją pierwszą witrynę",
     "add-first-website-description": "Potem wystarczy wkleić kod śledzenia na stronie, a wizyty pojawią się tutaj.",
+    "website-visitors-7-days": "{count, plural, =0 {Brak odwiedzających w 7 dni} one {# odwiedzający w 7 dni} few {# odwiedzających w 7 dni} many {# odwiedzających w 7 dni} other {# odwiedzającego w 7 dni}}",
+    "website-created": "Utworzono {distance}",
     "not-found": "Nie znaleziono",
     "nothing-selected": "Nic nie wybrano.",
     "online-summary": "{count} teraz online · {cities, plural, one {# miasto} few {# miasta} many {# miast} other {# miasta}}",

@@ -509,6 +509,8 @@
     "no-websites-configured": "你还没有设置任何网站。",
     "add-first-website": "添加你的第一个网站",
     "add-first-website-description": "然后只需将跟踪代码粘贴到网站上，访问数据就会显示在这里。",
+    "website-visitors-7-days": "{count, plural, =0 {7 天内无访客} other {7 天内 # 位访客}}",
+    "website-created": "创建于{distance}",
     "not-found": "未找到",
     "nothing-selected": "未选择",
     "online-summary": "当前在线 {count} 人 · {cities, plural, other {# 个城市}}",

@@ -145,3 +145,54 @@
   corner-shape: var(--ds-corner-shape);
   background-color: var(--zen-surface);
 }
+
+/* Cartão de site carregando (E3.1.2), conforme a L7.1: o mesmo recuo e as mesmas linhas de 38 px do
+ * cartão (`WebsiteCard.module.css`), com as barras no centro de cada uma. */
+.siteCard {
+  display: grid;
+  gap: calc(var(--spacing) * 3.5);
+  padding: calc(var(--spacing) * 4 - 1px) calc(var(--spacing) * 4);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface);
+}
+
+.siteRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 4);
+  min-height: calc(var(--spacing) * 9.5);
+}
+
+.siteHeader {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  min-width: 0;
+}
+
+.siteIcon {
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  border-radius: var(--radius-lg);
+  corner-shape: var(--ds-corner-shape);
+}
+
+.lines {
+  display: grid;
+  gap: calc(var(--spacing) * 2);
+  min-width: 0;
+}
+
+.thin {
+  height: calc(var(--spacing) * 2);
+}
+
+/* O minigráfico carregando (`WebsiteSparkline.module.css`). */
+.pill {
+  width: calc(var(--spacing) * 22);
+  height: calc(var(--spacing) * 6);
+  border-radius: 999px;
+}

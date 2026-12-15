@@ -8,6 +8,7 @@ import { SiteIcon } from '@/components/ds/SiteIcon';
 import { useMessages, useNavigation, useWebsiteListChartsQuery } from '@/components/hooks';
 import { Pencil } from '@/components/icons';
 import { decodePunycodeDomain } from '@/lib/format';
+import { WebsiteCard } from './WebsiteCard';
 import { WebsiteSparkline } from './WebsiteSparkline';
 import styles from './WebsitesTable.module.css';
 
@@ -35,6 +36,15 @@ export function WebsitesTable({
       {...props}
       data={data}
       className={[styles.table, className].filter(Boolean).join(' ')}
+      renderCard={(row: any) => (
+        <WebsiteCard
+          website={row}
+          chart={charts[row.id]}
+          isChartLoading={isChartLoading}
+          showActions={showActions}
+          renderLink={renderLink}
+        />
+      )}
     >
       <DataColumn
         id="name"

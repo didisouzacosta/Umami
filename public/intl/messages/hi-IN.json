@@ -509,6 +509,8 @@
     "no-websites-configured": "आपके पास कोई वेबसाइट कॉन्फ़िगर नहीं है।",
     "add-first-website": "अपनी पहली वेबसाइट जोड़ें",
     "add-first-website-description": "फिर बस साइट पर ट्रैकिंग कोड चिपकाएँ, और विज़िट यहाँ दिखेंगी।",
+    "website-visitors-7-days": "{count, plural, =0 {7 दिनों में कोई विज़िटर नहीं} other {7 दिनों में # विज़िटर}}",
+    "website-created": "बनाया गया: {distance}",
     "not-found": "नहीं मिला",
     "nothing-selected": "कुछ भी चयनित नहीं है।",
     "online-summary": "{count} अभी ऑनलाइन · {cities, plural, one {# शहर} other {# शहर}}",

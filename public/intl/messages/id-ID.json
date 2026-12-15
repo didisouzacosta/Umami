@@ -509,6 +509,8 @@
     "no-websites-configured": "Anda tidak memiliki situs web yang dikonfigurasi.",
     "add-first-website": "Tambahkan situs web pertama Anda",
     "add-first-website-description": "Lalu tempel kode pelacakan di situs, dan kunjungan akan muncul di sini.",
+    "website-visitors-7-days": "{count, plural, =0 {Tidak ada pengunjung dalam 7 hari} other {# pengunjung dalam 7 hari}}",
+    "website-created": "Dibuat {distance}",
     "not-found": "Tidak ditemukan",
     "nothing-selected": "Tidak ada yang dipilih.",
     "online-summary": "{count} online sekarang · {cities, plural, other {# kota}}",

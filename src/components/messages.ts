@@ -514,6 +514,8 @@ export const messages: Record<string, string> = {
   noWebsitesConfigured: 'message.no-websites-configured',
   addFirstWebsite: 'message.add-first-website',
   addFirstWebsiteDescription: 'message.add-first-website-description',
+  websiteVisitors7Days: 'message.website-visitors-7-days',
+  websiteCreated: 'message.website-created',
   noTeamWebsites: 'message.no-team-websites',
   emptyDashboard: 'message.empty-dashboard',
   selectComponentPreview: 'message.select-component-preview',

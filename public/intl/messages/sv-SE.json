@@ -509,6 +509,8 @@
     "no-websites-configured": "Du har inte konfigurerat några webbplatser.",
     "add-first-website": "Lägg till din första webbplats",
     "add-first-website-description": "Klistra sedan in spårningskoden på webbplatsen, så visas besöken här.",
+    "website-visitors-7-days": "{count, plural, =0 {Inga besökare på 7 dagar} other {# besökare på 7 dagar}}",
+    "website-created": "Skapad {distance}",
     "not-found": "Hittades inte",
     "nothing-selected": "Inget valt.",
     "online-summary": "{count} online nu · {cities, plural, one {# stad} other {# städer}}",

@@ -509,6 +509,8 @@
     "no-websites-configured": "Tú hevur ongar heimasíður stillaða til.",
     "add-first-website": "Legg tína fyrstu heimasíðu afturat",
     "add-first-website-description": "Set síðani sporingarkoduna inn á síðuna, so síggjast vitjanirnar her.",
+    "website-visitors-7-days": "{count, plural, =0 {Eingin vitjandi í 7 dagar} other {# vitjandi í 7 dagar}}",
+    "website-created": "Stovnað {distance}",
     "not-found": "Ikki funnið",
     "nothing-selected": "Einki valt.",
     "online-summary": "{count} online nú · {cities, plural, one {# býur} other {# býir}}",

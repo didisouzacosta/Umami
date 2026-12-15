@@ -509,6 +509,8 @@
     "no-websites-configured": "לא מוגדרים אתרים",
     "add-first-website": "הוסיפו את האתר הראשון שלכם",
     "add-first-website-description": "אחר כך פשוט מדביקים את קוד המעקב באתר, והביקורים יופיעו כאן.",
+    "website-visitors-7-days": "{count, plural, =0 {אין מבקרים ב-7 ימים} one {מבקר אחד ב-7 ימים} other {# מבקרים ב-7 ימים}}",
+    "website-created": "נוצר {distance}",
     "not-found": "לא נמצא",
     "nothing-selected": "לא נבחר דבר.",
     "online-summary": "{count} מחוברים עכשיו · {cities, plural, one {עיר אחת} other {# ערים}}",
