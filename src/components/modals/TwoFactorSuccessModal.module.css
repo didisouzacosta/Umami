@@ -1,18 +1,56 @@
-.body {
-  gap: calc(var(--spacing) * 6);
+/* Códigos de reserva (E1.3.2), como na L11.1: título, frase, códigos, baixar e marcar, 16 entre eles. */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
 }
 
-.codesGrid {
+.heading {
+  margin: 0;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-s);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  line-height: var(--ds-text-heading-s--line-height);
+}
+
+.description {
+  margin: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+/* Uma coluna no celular; duas a partir de 768, com 16 entre elas e 8 entre as linhas. */
+.codes {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: calc(var(--spacing) * 2);
-  padding: calc(var(--spacing) * 3);
+  grid-template-columns: 1fr;
+  gap: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 4);
   border-radius: var(--ds-radius-card);
   corner-shape: var(--ds-corner-shape);
-  background-color: var(--zen-surface-sunken);
+  background-color: var(--zen-interactive-bg);
 }
 
 .code {
-  font-family: monospace;
-  font-size: var(--ds-text-body);
+  color: var(--zen-fg);
+  font-family: var(--zen-font-family-mono);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+  overflow-wrap: anywhere;
+}
+
+.download {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .codes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .download {
+    align-self: flex-start;
+    width: auto;
+  }
 }

@@ -149,6 +149,67 @@ describe('2FA', () => {
     });
   });
 
+  // E1.3.2: os códigos de reserva como na L11.1.
+  describe('códigos de reserva (L11.1)', () => {
+    const CSS = 'src/components/modals/TwoFactorSuccessModal.module.css';
+    const rules = () => parseCssRules(readSource(CSS));
+    const all = (selector: string) => rules().filter(item => item.selector === selector);
+
+    it('no celular, ocupa a tela', () => {
+      expect(modalTag(SUCCESS)).toContain('fillPhone');
+    });
+
+    it('a caixa de marcar é a do design system, e Fechar só depois de marcar', () => {
+      const success = readSource(SUCCESS).replace(/\s+/g, ' ');
+      expect(zenImports(SUCCESS)).toContain('Checkbox');
+      expect(success).toContain('<Checkbox isSelected={saved} onChange={setSaved}>');
+      expect(success).not.toContain('type="checkbox"');
+      expect(success).toContain('isDisabled={!saved}');
+    });
+
+    it('o título dos códigos, a frase e os códigos, sem a frase de ativado (o título já diz)', () => {
+      const success = readSource(SUCCESS);
+      expect(success).not.toContain('twoFactorEnabledDescription');
+      const order = [
+        'twoFactorSaveBackupCodes',
+        'twoFactorBackupDescription',
+        'styles.codes',
+        'twoFactorDownloadCodes',
+        '<Checkbox',
+      ].map(text => success.indexOf(text));
+      expect(
+        order.every(index => index > -1),
+        order.join(),
+      ).toBe(true);
+      expect(order).toEqual([...order].sort((a, b) => a - b));
+    });
+
+    it('os códigos em mono, sobre o fundo de controle: uma coluna no celular, duas a partir de 768', () => {
+      const [base, wide] = all('.codes');
+      expect(base.declarations).toMatchObject({
+        'grid-template-columns': '1fr',
+        'background-color': 'var(--zen-interactive-bg)',
+        padding: 'calc(var(--spacing) * 4)',
+      });
+      // A frase de apoio é body-s, como as do configurar.
+      expect(all('.description')[0]?.declarations).toMatchObject({
+        'font-size': 'var(--ds-text-body-s)',
+      });
+      expect(wide?.declarations).toMatchObject({ 'grid-template-columns': '1fr 1fr' });
+      expect(all('.code')[0]?.declarations).toMatchObject({
+        'font-family': 'var(--zen-font-family-mono)',
+      });
+      expect(readSource(CSS).replace(/\s+/g, ' ')).toContain('@media (min-width: 768px)');
+    });
+
+    it('Baixar códigos na largura toda no celular', () => {
+      expect(readSource(SUCCESS)).toContain('className={styles.download}');
+      const [base, wide] = all('.download');
+      expect(base.declarations).toMatchObject({ width: '100%' });
+      expect(wide?.declarations).toMatchObject({ width: 'auto' });
+    });
+  });
+
   it('o exigido e os códigos de backup são obrigatórios: sem × e sem saída', () => {
     expect(modalTag(SETUP)).toContain('isRequired={required}');
     expect(modalTag(SUCCESS)).toMatch(/ isRequired(?: |>)/);
