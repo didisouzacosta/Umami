@@ -63,8 +63,8 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 | Código | Tarefa | URL | Doc |
 |---|---|---|---|
 | E3.1 · UMR-15 | Lista de sites e "Add website" | `/websites` | `websites.md` |
-| E3.2 · UMR-16 | Configurações do site: dados gerais e código de rastreio | `/websites/{id}/settings` | `websites.md` |
-| E3.3 · UMR-17 | Configurações do site: mapas de calor (o replay sai na UMI-43) | idem | `websites.md` |
+| E3.2 · UMR-16 | Configurações do site: dados gerais e código de rastreio (subtarefas E3.2.1 · UMR-193, moldura: coluna, cabeçalho, breadcrumb e cartões; e E3.2.2 · UMR-194, cartões Dados do site e Código. A E3.3, a E3.4 e a E3.5 dependem só da UMR-193) | `/websites/{id}/settings` | `websites.md` |
+| E3.3 · UMR-17 | Configurações do site: mapas de calor (subtarefa E3.3.1 · UMR-195; depende da E3.2.1 · UMR-193; o replay sai na UMI-43; em produção, só com a UMI-48) | idem | `websites.md` |
 | E3.4 · UMR-18 | Configurações do site: compartilhamentos | idem | `websites.md`, `sharing.md` |
 | E3.5 · UMR-19 | Configurações do site: transferir, resetar e excluir | idem | `websites.md` |
 

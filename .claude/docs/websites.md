@@ -24,6 +24,7 @@ O cabeçalho de todo `/websites/{id}/*` é o `WebsiteHeader`: título com favico
 - Transferir: no contexto pessoal, para quem é dono ou manager de um time; no contexto de time, para o dono do time. Fica escondido no admin.
 - Resetar e Excluir pedem a palavra digitada (`RESET` / `DELETE`). Depois de excluir, vai para `/websites`.
 - Replay: será removido na UMI-43; no layout novo só há mapas de calor.
+- Em produção, os mapas de calor não recebem dados enquanto `/recorder.js`, `/api/websites/{id}/recorder` e `/api/record` estiverem atrás do Access. A UMI-48 abre esses caminhos depois da UMI-43.
 - Replay e heatmap: os switches salvam na hora, com rollback se der erro. Padrões: amostragem 0,15, máscara `moderate`, duração máxima de 300000 ms.
 - Um site com `deletedAt` não renderiza.
 - Shares do site: ver [`sharing.md`](sharing.md).
