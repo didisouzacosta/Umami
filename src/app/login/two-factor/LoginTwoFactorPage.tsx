@@ -6,7 +6,6 @@ import {
   FormButtons,
   FormField,
   FormSubmitButton,
-  Heading,
   Text,
   TextField,
 } from '@umami/react-zen';
@@ -17,6 +16,8 @@ import { useMessages, useTwoFactorVerifyMutation } from '@/components/hooks';
 import { setClientAuthToken } from '@/lib/client';
 import { consumeReturnUrl } from '@/lib/return-url';
 import { setUser } from '@/store/app';
+import { AuthHeader } from '../AuthLayout';
+import styles from './LoginTwoFactorPage.module.css';
 
 export function LoginTwoFactorPage() {
   const { t, labels, messages, getErrorMessage } = useMessages();
@@ -87,11 +88,14 @@ export function LoginTwoFactorPage() {
     : null;
 
   return (
-    // A marca e a largura vêm da moldura de autenticação (AuthLayout); o resto muda na E2.2.
-    <Column gap="6">
+    // A marca e a largura vêm da moldura de autenticação (AuthLayout); tudo centralizado, como na L6.3.
+    // Os textos e o resto do visual mudam na E2.2.
+    <div className={styles.content}>
       <Column gap="4">
-        <Heading size="xl">{t(labels.twoFactorLogin)}</Heading>
-        <Text>{t(messages.twoFactorLoginDescription)}</Text>
+        <AuthHeader
+          title={t(labels.twoFactorLogin)}
+          description={t(messages.twoFactorLoginDescription)}
+        />
 
         {!!lockUntil && lockMessage && (
           <Text style={{ color: 'var(--zen-status-error)' }}>{lockMessage}</Text>
@@ -101,17 +105,19 @@ export function LoginTwoFactorPage() {
           {!useBackup ? (
             <Column gap="2">
               <Text weight="bold">{t(labels.twoFactorEnterCode)}</Text>
-              <OtpInput
-                value={otpValue}
-                onChange={val => {
-                  setOtpValue(val);
-                  if (error) setError(null);
-                }}
-                onComplete={val => submitVerification(val)}
-                disabled={!!lockUntil}
-                readOnly={isPending}
-                autoFocus
-              />
+              <div className={styles.code}>
+                <OtpInput
+                  value={otpValue}
+                  onChange={val => {
+                    setOtpValue(val);
+                    if (error) setError(null);
+                  }}
+                  onComplete={val => submitVerification(val)}
+                  disabled={!!lockUntil}
+                  readOnly={isPending}
+                  autoFocus
+                />
+              </div>
             </Column>
           ) : (
             <FormField label={t(labels.twoFactorBackupCode)} name="backupCode">
@@ -136,6 +142,6 @@ export function LoginTwoFactorPage() {
           {useBackup ? t(labels.twoFactorLogin) : t(labels.twoFactorUseBackup)}
         </Button>
       </Column>
-    </Column>
+    </div>
   );
 }
