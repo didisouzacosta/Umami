@@ -1,7 +1,18 @@
 /* Os 6 dígitos do 2FA (E1.3.1), como na L5.3 e na L6.3: caixas de 44 × 52, vazias. */
 
+/* A fileira não passa da largura de quem a contém. */
+.row {
+  max-width: 100%;
+}
+
+/* 44 de largura, encolhendo quando a tela não tem os 304 das seis. */
+.cell {
+  flex: 0 1 calc(var(--spacing) * 11);
+  min-width: 0;
+}
+
 .digit {
-  width: calc(var(--spacing) * 11);
+  width: 100%;
   height: calc(var(--spacing) * 13);
 }
 

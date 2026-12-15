@@ -106,10 +106,11 @@ export function OtpInput({
   };
 
   return (
-    <Row gap="2">
+    <Row gap="2" className={styles.row}>
       {digits.map((digit, i) => (
         <div
           key={i}
+          className={styles.cell}
           ref={el => {
             refs.current[i] = el;
           }}

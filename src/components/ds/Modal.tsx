@@ -90,7 +90,7 @@ export interface ModalPanelProps {
   isSending?: boolean;
   /** Título em cima da descrição, sem linha de cabeçalho; a barra de envio fica no rodapé. */
   isConfirmation?: boolean;
-  /** Título no centro, 8 acima do conteúdo e sem linha de cabeçalho (2FA exigido, L5.3). */
+  /** Título no centro, 16 acima do conteúdo e sem linha de cabeçalho (2FA exigido, L5.3). */
   isCentered?: boolean;
   bodyClassName?: string;
   children?: ReactNode;
