@@ -6,7 +6,10 @@ export type Rule = 'cor-solta' | 'medida-em-style' | 'dialogo-nativo' | 'px-fora
 
 export type Violation = { path: string; line: number; rule: Rule; text: string };
 
-/** Uma ocorrência aceita por enquanto. A lista só encolhe: o motivo diz por que ainda está lá. */
+/**
+ * Uma ocorrência aceita por enquanto (duas iguais no mesmo arquivo pedem duas entradas).
+ * A lista só encolhe: o motivo diz por que ainda está lá.
+ */
 export type Exception = { path: string; rule: Rule; text: string; reason: string };
 
 /** A escala de espaço do design system, mais o fio (0,5 e 1 px) e a pílula (999 px). */
@@ -45,7 +48,7 @@ const NATIVE_DIALOG = /(?<![\w$.])(?:(?:window|globalThis|self)\.)?(?:confirm|al
 const CSS_PX = /(?<![\w.-])-?(?:\d*\.\d+|\d+)px\b/g;
 const AT_RULE_PRELUDE = /@(?:media|container|supports)[^{;]*/g;
 const STYLE_PROP =
-  /(?<![\w$])([A-Za-z_$][\w$]*|'[^'\n]*'|"[^"\n]*")\s*:\s*(-?\d*\.?\d+(?![\w.])|'[^'\n]*'|"[^"\n]*"|`[^`$]*`)/g;
+  /(?<![\w$])([A-Za-z_$][\w$]*|'[^'\n]*'|"[^"\n]*")\s*:\s*(-?\d*\.?\d+(?=\s*[,}\n])|'[^'\n]*'|"[^"\n]*"|`[^`$]*`)/g;
 const LENGTH_IN_STRING = /\d(?:px|r?em)\b/;
 
 /** Troca o texto por espaços, mantendo as quebras de linha (e o número das linhas). */
@@ -174,9 +177,16 @@ const covers = (exception: Exception, violation: Violation) =>
   exception.rule === violation.rule &&
   exception.text === violation.text;
 
-/** O que sobra depois das exceções: precisa ser corrigido. */
-export const applyExceptions = (violations: Violation[], exceptions: Exception[]) =>
-  violations.filter(violation => !exceptions.some(exception => covers(exception, violation)));
+/** O que sobra depois das exceções: precisa ser corrigido. Cada exceção vale para uma ocorrência. */
+export function applyExceptions(violations: Violation[], exceptions: Exception[]) {
+  const pending = [...exceptions];
+  return violations.filter(violation => {
+    const index = pending.findIndex(exception => covers(exception, violation));
+    if (index === -1) return true;
+    pending.splice(index, 1);
+    return false;
+  });
+}
 
 /** Exceções que não acham mais nada: precisam sair da lista. */
 export const unusedExceptions = (violations: Violation[], exceptions: Exception[]) =>

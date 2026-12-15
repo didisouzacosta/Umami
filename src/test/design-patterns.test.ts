@@ -64,6 +64,7 @@ describe('medida solta em style', () => {
         [
           '<div style={{ marginBottom: 0 }} />',
           '<div style={{ width }} />',
+          '<div style={{ width: 2 * gap, height: 0.5 * size }} />',
           '<div style={{ ...style, gridTemplateColumns: tracks.join(" ") }} />',
           "<div style={{ display: 'contents', flex: 1, opacity: 0.5, zIndex: 2 }} />",
           `<div style={{ height: \`calc(var(--spacing) * \${height / 4})\` }} />`,
@@ -161,6 +162,11 @@ describe('exceções', () => {
   test('o que não está na lista continua falhando', () => {
     expect(applyExceptions(found, [])).toEqual(found);
     expect(applyExceptions(found, [{ ...exception, path: 'src/app/b.css' }])).toEqual(found);
+  });
+
+  test('a exceção vale só para uma ocorrência: um igual novo no mesmo arquivo falha', () => {
+    const twice = checkSource('src/app/a.css', '.a { top: 3px; }\n.b { left: 3px; }');
+    expect(applyExceptions(twice, [exception])).toEqual([twice[1]]);
   });
 
   test('uma exceção que não acha mais nada precisa sair da lista', () => {
