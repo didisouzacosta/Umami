@@ -509,6 +509,7 @@ export const messages: Record<string, string> = {
   shareUrl: 'message.share-url',
   trackingCode: 'message.tracking-code',
   trackingCodeHead: 'message.tracking-code-head',
+  recorderCode: 'message.recorder-code',
   joinTeamWarning: 'message.team-already-member',
   actionConfirmation: 'message.action-confirmation',
   resetWebsite: 'message.reset-website',

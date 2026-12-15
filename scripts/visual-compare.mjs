@@ -8,7 +8,8 @@
 //     exigido contra a prancha da L5.3 e o opcional contra a L11.1;
 //   - sites: a lista de sites, em tabela (E3.1.1) e em cartões (E3.1.2), e o modal "Adicionar site"
 //     (E3.1.3), contra a L7.1, e a moldura das configurações do site (E3.2.1), os cartões "Dados do
-//     site" e "Código de rastreamento" (E3.2.2) e o cartão "Zona de perigo" (E3.5.1), contra a L7.2,
+//     site" e "Código de rastreamento" (E3.2.2), o cartão "Mapas de calor" (E3.3.1) e o cartão "Zona
+//     de perigo" (E3.5.1), contra a L7.2,
 //     em design/l7-sites/ (escala 2);
 //   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
 //     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
@@ -352,7 +353,7 @@ const SITES = [
   total,
 }));
 
-function sitesApi({ websites = SITES, role = 'admin' }) {
+function sitesApi({ websites = SITES, role = 'admin', replayConfig }) {
   const login = { ...LOGIN, username: 'Adriano', role, isAdmin: role === 'admin' };
 
   return (path, method) => {
@@ -365,7 +366,7 @@ function sitesApi({ websites = SITES, role = 'admin' }) {
     const site = websites?.find(({ id }) => path === `/api/websites/${id}`);
     if (site) {
       const { values, total, ...website } = site;
-      return { ...website, userId: LOGIN.id, teamId: null, replayConfig: null };
+      return { ...website, userId: LOGIN.id, teamId: null, replayConfig: replayConfig ?? null };
     }
     if (path === '/api/websites/charts') {
       return {
@@ -526,6 +527,52 @@ async function showExampleHost(page, code) {
     element.textContent = element.textContent.replace(origin, 'https://analytics.exemplo.com.br');
   }, new URL(baseUrl).origin);
 }
+// E3.3.1: o cartão "Mapas de calor", desligado e ligado. Os cartões de cima são de outras tarefas
+// (E3.2.2), então a comparação recorta só o cartão: na captura, onde ele está; no quadro, a mesma
+// caixa a partir do topo do cartão no quadro (797 em 375, 709 em 768 e 1440).
+const HEATMAP_CARD = '[data-test="panel-heatmaps"]';
+const HEATMAP_FRAME_TOP = { 375: 797, 768: 709, 1440: 709 };
+const heatmapScreen = (image, replayConfig) => ({
+  image,
+  path: `/settings/websites/${SITES[0].id}`,
+  // Janela alta: o cartão fica abaixo da primeira dobra, e a captura é só da janela.
+  viewports: VIEWPORTS.map(({ width }) => ({ width, height: 2400 })),
+  sites: { replayConfig },
+  ready: async page => {
+    await page.locator(HEATMAP_CARD).waitFor();
+    if (!replayConfig) return;
+    // O código leva o endereço do `next dev` e o id do site de teste; o quadro usa o domínio e o id de
+    // exemplo. Só esse texto é trocado, para a comparação medir o layout e não o dado.
+    const code = page.locator(`${HEATMAP_CARD} [data-slot="code-block"] code`);
+    await code.waitFor();
+    await code.evaluate(
+      (node, [id, origin]) => {
+        node.textContent = node.textContent
+          .replace(window.location.origin, origin)
+          .replace(id, '00000000-0000-0000-0000-000000000000');
+      },
+      [SITES[0].id, 'https://analytics.exemplo.com.br'],
+    );
+  },
+  crop: async page => {
+    const box = await page.locator(HEATMAP_CARD).boundingBox();
+    const width = page.viewportSize().width;
+    const area = {
+      x: Math.round(box.x),
+      width: Math.round(box.width),
+      height: Math.round(box.height),
+    };
+    return {
+      actual: { ...area, y: Math.round(box.y) },
+      expected: { ...area, y: HEATMAP_FRAME_TOP[width] },
+    };
+  },
+});
+SITES_SCREENS['mapas-desligado'] = heatmapScreen('l7-2-configuracoes-desligado', null);
+SITES_SCREENS['mapas-ligado'] = heatmapScreen('l7-2-configuracoes-mapas', {
+  heatmapEnabled: true,
+  heatmapSampleRate: 0.15,
+});
 
 // E3.5.1: o cartão "Zona de perigo", recortado da captura e do quadro. Os cartões de cima são de
 // outras tarefas e mudam a altura da página, então o recorte segue o cartão na captura e fica no
@@ -1383,8 +1430,9 @@ async function compareComponents(browser, theme, scale, isPhone = false) {
   return rows;
 }
 
-// `crop`: compara só a faixa de cima, com essa altura (em px da imagem), da captura e do quadro; ou,
-// com `board`, só o cartão (`card`, na captura) contra o mesmo retângulo do quadro.
+// `crop`: compara só a faixa de cima, com essa altura (em px da imagem), da captura e do quadro. Com
+// `actual` e `expected`, compara uma caixa de cada um (o mesmo cartão em lugares diferentes); com
+// `board`, só o cartão (`card`, na captura) contra o mesmo retângulo do quadro.
 function compare(actualPath, expectedPath, diffPath, crop) {
   const top = image => cropPng(image, { x: 0, y: 0, width: image.width, height: crop.height });
   let actual = PNG.sync.read(readFileSync(actualPath));
@@ -1401,6 +1449,9 @@ function compare(actualPath, expectedPath, diffPath, crop) {
     PNG.bitblt(cropped, actual, 0, 0, area.width, at, 0, 0);
     PNG.bitblt(rest, actual, 0, 0, area.width, area.height - at, 0, at);
     expected = cropPng(expected, crop.board);
+  } else if (crop?.actual) {
+    actual = cropPng(actual, crop.actual);
+    expected = cropPng(expected, crop.expected);
   } else if (crop) {
     actual = top(actual);
     expected = top(expected);
@@ -1492,6 +1543,12 @@ async function capture(browser, suite, name, screen, viewport, theme) {
     const card = { x: Math.round(crop.card.x * scale), y: Math.round(crop.card.y * scale) };
     const shift = crop.shift && { at: crop.shift.at * scale, by: crop.shift.by * scale };
     return { file, crop: { ...crop, card, shift } };
+  }
+
+  const scaleBox = box => Object.fromEntries(Object.entries(box).map(([k, v]) => [k, v * scale]));
+
+  if (crop?.actual) {
+    return { file, crop: { actual: scaleBox(crop.actual), expected: scaleBox(crop.expected) } };
   }
 
   return { file, crop: crop && { ...crop, height: crop.height * scale } };
