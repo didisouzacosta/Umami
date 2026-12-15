@@ -1,19 +1,57 @@
-/* 2FA na moldura de autenticação: título, textos e caixas do código centralizados, como na L6.3. */
-.content {
-  text-align: center;
-}
-
-/* O rótulo do zen é flex: o text-align não o move. */
-.content :global([data-slot="label"]) {
-  justify-content: center;
+/*
+ * 2FA no visual da L6.3 (E2.2.2, UMR-188), dentro da moldura de autenticação: o campo e os botões com
+ * 24 px entre eles; no código do aplicativo, rótulo, seis caixas e erro centralizados, com 8 px.
+ */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
 }
 
 .code {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
 }
 
-/* O que se digita também fica no centro: nas seis caixas e no campo do código de reserva. */
-.content :global(input) {
+/* As seis caixas ocupam a largura toda e encolhem quando não cabem. */
+.code > [role="group"] {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* A moldura põe os campos do celular em 44 px; as caixas do código ficam com 52, como no quadro. */
+.code [role="group"] :global([data-slot="input-group"]) {
+  height: calc(var(--spacing) * 13);
+}
+
+.codeLabel {
+  margin: 0;
   text-align: center;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+/* Código de reserva: o rótulo do campo fica à esquerda, como no quadro. */
+.backup {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+
+/* Erro abaixo do campo, anunciado pelo role="alert". */
+.error {
+  margin: 0;
+  text-align: center;
+  color: var(--zen-status-error);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+  text-wrap: balance;
+}
+
+.backup .error {
+  text-align: start;
 }
