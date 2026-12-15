@@ -8,9 +8,9 @@
 //     exigido contra a prancha da L5.3 e o opcional contra a L11.1;
 //   - sites: a lista de sites, em tabela (E3.1.1) e em cartões (E3.1.2), e o modal "Adicionar site"
 //     (E3.1.3), contra a L7.1, e a moldura das configurações do site (E3.2.1), os cartões "Dados do
-//     site" e "Código de rastreamento" (E3.2.2), o cartão "Mapas de calor" (E3.3.1) e o cartão "Zona
-//     de perigo" (E3.5.1), contra a L7.2, e os diálogos de transferir, redefinir e excluir (E3.5.2),
-//     contra a L7.3,
+//     site" e "Código de rastreamento" (E3.2.2), o cartão "Mapas de calor" (E3.3.1), o cartão "Zona
+//     de perigo" (E3.5.1) e o cartão "Compartilhar" com a linha de link (E3.4.1), contra a L7.2 e a
+//     L7.3, e os diálogos de transferir, redefinir e excluir (E3.5.2), contra a L7.3,
 //     em design/l7-sites/ (escala 2);
 //   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
 //     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
@@ -354,7 +354,7 @@ const SITES = [
   total,
 }));
 
-function sitesApi({ websites = SITES, role = 'admin', replayConfig, teams = [] }) {
+function sitesApi({ websites = SITES, role = 'admin', replayConfig, shares = [], teams = [] }) {
   const login = { ...LOGIN, username: 'Adriano', role, isAdmin: role === 'admin' };
 
   return (path, method) => {
@@ -369,6 +369,8 @@ function sitesApi({ websites = SITES, role = 'admin', replayConfig, teams = [] }
       const { values, total, ...website } = site;
       return { ...website, userId: LOGIN.id, teamId: null, replayConfig: replayConfig ?? null };
     }
+    // Links de compartilhamento do site (E3.4.1).
+    if (websites?.some(({ id }) => path === `/api/websites/${id}/shares`)) return paged(shares);
     // As equipes da pessoa (E3.5.2): com uma em que ela é proprietária, o Transferir libera.
     if (path === `/api/users/${LOGIN.id}/teams`) return paged(teams);
     if (path === '/api/websites/charts') {
@@ -608,6 +610,124 @@ SITES_SCREENS['zona-de-perigo'] = {
   },
 };
 
+// E3.4.1: o cartão "Compartilhar" e a linha de link. Como na zona de perigo, o recorte segue o
+// cartão na captura e fica no lugar dele no quadro (`board`, em px do quadro), e o título de 14 px do
+// `Panel` contra o de 16 do quadro é compensado (`shift`). Os links levam o endereço do quadro.
+const SHARES = [
+  {
+    id: '00000000-0000-4000-8000-000000000201',
+    name: 'Relatório do cliente',
+    slug: 'cliente-exemplo',
+  },
+  { id: '00000000-0000-4000-8000-000000000202', name: 'Painel da equipe', slug: 'equipe-exemplo' },
+];
+const SHARE_CARD = '[data-test="panel-share"]';
+const SHARE_ROW = '[data-test="share-row"]';
+
+// O link mostra o `next dev`; o quadro, o endereço de exemplo. Só o texto na tela muda.
+async function showExampleShareHost(page) {
+  await page.locator(SHARE_ROW).first().waitFor();
+  await page.evaluate(selector => {
+    for (const row of document.querySelectorAll(`${selector} > span:nth-child(2)`)) {
+      row.textContent = row.textContent.replace(window.location.host, 'analytics.exemplo.com.br');
+    }
+  }, SHARE_ROW);
+}
+
+// Vazio, contra `l7-2-configuracoes-desligado`.
+const SHARE_EMPTY_BOARD = {
+  375: { x: 32, y: 1834, width: 686, height: 464 },
+  768: { x: 48, y: 1654, width: 1440, height: 436 },
+  1440: { x: 528, y: 1654, width: 1536, height: 436 },
+};
+
+SITES_SCREENS['compartilhar-vazio'] = {
+  image: 'l7-2-configuracoes-desligado',
+  path: `/settings/websites/${SITES[0].id}`,
+  ready: page => page.getByText('Nenhum link criado ainda.').waitFor(),
+  crop: async page => {
+    const card = page.locator(SHARE_CARD);
+    await card.evaluate(element => element.scrollIntoView({ block: 'center' }));
+    const box = await card.boundingBox();
+    const phone = page.viewportSize().width < 768;
+    const inset = phone ? 16 : 24;
+    return {
+      card: box,
+      board: SHARE_EMPTY_BOARD[page.viewportSize().width],
+      // Em 375 a linha do título tem a altura de "Adicionar" (36) no quadro e aqui: nada a compensar.
+      shift: { at: 1 + inset + 24, by: phone ? 0 : 4 },
+    };
+  },
+};
+
+// A lista atrás do diálogo de excluir, contra `l7-3-compartilhar-excluir` (só 768 e 1440: em 375 o
+// painel inferior cobre a lista). O diálogo é da E3.4.2: a captura põe o cartão no pé da tela, longe
+// dele, e compara só o cartão, com o fundo escurecido dos dois lados. Em 768 o diálogo do quadro cobre
+// o topo do cartão, e a comparação começa 30 px abaixo da borda (`skip`).
+const SHARE_LIST_BOARD = {
+  768: { x: 48, y: 1212, width: 1440, height: 502, skip: 30 },
+  1440: { x: 528, y: 1212, width: 1536, height: 502, skip: 0 },
+};
+
+SITES_SCREENS['compartilhar-lista'] = {
+  image: 'l7-3-compartilhar-excluir',
+  path: `/settings/websites/${SITES[0].id}`,
+  sites: { shares: SHARES },
+  viewports: VIEWPORTS.filter(({ width }) => width >= 768),
+  act: async page => {
+    await showExampleShareHost(page);
+    const card = page.locator(SHARE_CARD);
+    await card.evaluate(element => element.scrollIntoView({ block: 'end' }));
+    await card.locator(SHARE_ROW).first().getByRole('button', { name: 'Excluir' }).click();
+  },
+  ready: page => page.getByRole('dialog').waitFor(),
+  crop: async page => {
+    const box = await page.locator(SHARE_CARD).boundingBox();
+    const { skip, ...board } = SHARE_LIST_BOARD[page.viewportSize().width];
+    const inset = 24;
+    return {
+      card: { x: box.x, y: box.y + skip },
+      board: { ...board, y: board.y + skip * 2, height: board.height - skip * 2 },
+      shift: { at: 1 + inset + 24 - skip, by: 4 },
+    };
+  },
+};
+
+// O "Cartão de compartilhamento" de 375 e a "Linha de compartilhamento" (Padrão e Hover) contra
+// `l7-2-componentes`. O cartão do quadro tem 293 de largura: a captura usa a mesma, e a linha tem os
+// 718 do cartão em 768 e 1440.
+const shareComponentScreen = ({ viewport, width, expected, hover, themes }) => ({
+  themes,
+  image: (_viewport, theme) => `l7-2-componentes-${THEME_SUFFIX[theme]}`,
+  path: `/settings/websites/${SITES[0].id}`,
+  sites: { shares: SHARES },
+  viewports: [viewport],
+  act: async page => {
+    await showExampleShareHost(page);
+    const row = page.locator(SHARE_ROW).first();
+    if (width) await row.evaluate((element, value) => (element.style.width = value), `${width}px`);
+    await row.evaluate(element => element.scrollIntoView({ block: 'center' }));
+  },
+  ready: page => page.locator(SHARE_ROW).first().waitFor(),
+  crop: async page => {
+    const row = page.locator(SHARE_ROW).first();
+    if (hover) await row.hover({ position: { x: 4, y: 4 } });
+    // No quadro escuro o cartão fica mais acima: não há a linha de hover.
+    const dark = await page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches);
+    const box = await row.boundingBox();
+    const { darkY = expected.y, ...frame } = expected;
+    return {
+      actual: {
+        x: Math.round(box.x),
+        y: Math.round(box.y),
+        width: expected.width,
+        height: expected.height,
+      },
+      expected: { ...frame, y: dark ? darkY : frame.y },
+    };
+  },
+});
+
 // E3.5.2: os diálogos de transferir, redefinir e excluir o site, abertos pela zona de perigo. Compara
 // só o diálogo: na captura, onde ele está; no quadro, a caixa dele (`DIALOG_BOARD`, em px de tela,
 // com a borda). Em 768 e 1440 o diálogo fica no centro, então as caixas se alinham pelo centro; em
@@ -653,6 +773,22 @@ const dangerDialogScreen = (image, board, open) => ({
   },
 });
 
+SITES_SCREENS['compartilhar-cartao'] = shareComponentScreen({
+  viewport: { width: 375, height: 812 },
+  width: 293,
+  expected: { x: 48, y: 184, darkY: 128, width: 293, height: 86 },
+});
+SITES_SCREENS['compartilhar-linha'] = shareComponentScreen({
+  viewport: { width: 1440, height: 900 },
+  expected: { x: 48, y: 48, width: 718, height: 48 },
+});
+SITES_SCREENS['compartilhar-linha-hover'] = shareComponentScreen({
+  viewport: { width: 1440, height: 900 },
+  expected: { x: 48, y: 104, width: 718, height: 48 },
+  hover: true,
+  // O quadro escuro não tem a linha de hover.
+  themes: ['light'],
+});
 SITES_SCREENS.transferir = dangerDialogScreen('l7-3-transferir', 'transferir', async page => {
   await page.getByRole('button', { name: 'Transferir', exact: true }).click();
   const dialog = page.getByRole('dialog');
@@ -1641,12 +1777,16 @@ async function main() {
         if (only && !only.includes(name)) continue;
 
         for (const viewport of screen.viewports ?? VIEWPORTS) {
-          for (const theme of THEMES) {
+          for (const theme of screen.themes ?? THEMES) {
             const key = `${name}-${viewport.width}-${theme}`;
             // Os quadros da L6 se chamam l6-{n}-{estado}-{largura}-{claro,escuro}.png.
-            const image = screen.image
-              ? `${screen.image}-${viewport.width}-${THEME_SUFFIX[theme]}`
-              : key;
+            // Ou o nome vem da tela, como o do quadro de componentes, que não tem largura.
+            const image =
+              typeof screen.image === 'function'
+                ? screen.image(viewport, theme)
+                : screen.image
+                  ? `${screen.image}-${viewport.width}-${THEME_SUFFIX[theme]}`
+                  : key;
             const actual = await capture(browser, suite, name, screen, viewport, theme);
             const score = compare(
               actual.file,
