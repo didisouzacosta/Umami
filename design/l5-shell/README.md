@@ -143,3 +143,10 @@ pelo dono são os grupos recolhíveis da navegação do site, com o estado guard
   - **Menu:** tem a largura do cartão e abre para cima.
   - **Itens:** vêm de `shell/userMenu.ts`. "Sair" fica sem a cor de perigo e "Administrador" segue `label.admin`.
   - **Galeria:** `cartao-do-usuario` e `menu-do-usuario`, comparados com a L5.2.
+- **E1.2.3 · Menu do time:**
+  - **Itens:** "Minha conta" com ✓ fora de time; o cabeçalho "Equipes" (`label.teams`) com os times; e "Gerenciar
+    equipes" com o ícone de ajustes.
+  - **Medidas:** 280 de largura.
+  - **Time com pagamento em atraso:** fica em `fg-subtle`, sem o texto "pagamento pendente".
+  - **Onde está a lógica:** `shell/teamMenu.ts`.
+  - **Galeria:** `menu-do-time`.
