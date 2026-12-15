@@ -483,6 +483,7 @@
     "delete-website-warning": "سيتم حذف كافة بيانات الموقع.",
     "error": "حدث خطأ ما.",
     "empty-dashboard": "لوحة التحكم الخاصة بك فارغة. انقر فوق تصميم لإضافة مكونك الأول.",
+    "error-code": "الرمز {code}",
     "event-log": "<b>{event}</b> في <a>{url}</a>",
     "forbidden": "محظور",
     "go-to-settings": "الذهاب إلى الإعدادات",

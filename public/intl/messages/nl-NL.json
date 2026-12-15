@@ -483,6 +483,7 @@
     "delete-website-warning": "Alle verwante gegevens zullen ook verwijderd worden.",
     "error": "Er is iets misgegaan.",
     "empty-dashboard": "Uw dashboard is leeg. Klik op Ontwerp om uw eerste component toe te voegen.",
+    "error-code": "Code {code}",
     "event-log": "<b>{event}</b> op <a>{url}</a>",
     "forbidden": "Verboden",
     "go-to-settings": "Naar instellingen",

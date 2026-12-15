@@ -483,6 +483,7 @@
     "delete-website-warning": "Minden társított adat törlésre kerül.",
     "error": "Valami baj történt.",
     "empty-dashboard": "Az irányítópult üres. Kattintson a Tervezés gombra az első komponens hozzáadásához.",
+    "error-code": "Kód: {code}",
     "event-log": "<b>{event}</b> itt: <a>{url}</a>",
     "forbidden": "Tiltott",
     "go-to-settings": "Tovább a beállításokhoz",

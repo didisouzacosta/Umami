@@ -483,6 +483,7 @@
     "delete-website-warning": "සියලුම වෙබ් අඩවි දත්ත මකා දැමෙනු ඇත.",
     "error": "යමක් වැරදී ගියා.",
     "empty-dashboard": "ඔබේ ඩැෂ්බෝඩ් හිස් ය. ඔබේ පළමු කොටස එක් කිරීමට සැලසුම ක්ලික් කරන්න.",
+    "error-code": "කේතය {code}",
     "event-log": "<a>{url}</a> හි <b>{event}</b>",
     "forbidden": "තහනම්",
     "go-to-settings": "සැකසීම් වෙත යන්න",

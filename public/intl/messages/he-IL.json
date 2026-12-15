@@ -483,6 +483,7 @@
     "delete-website-warning": "כל המידע המקושר יימחק",
     "error": "משהו השתבש",
     "empty-dashboard": "לוח המחוונים שלך ריק. לחץ על עיצוב כדי להוסיף את הרכיב הראשון שלך.",
+    "error-code": "קוד {code}",
     "event-log": "<b>{event}</b> ב-<a>{url}</a>",
     "forbidden": "אסור",
     "go-to-settings": "להדרותג",

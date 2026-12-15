@@ -483,6 +483,7 @@
     "delete-website-warning": "Alle tilknyttede data vil også bli slettet.",
     "error": "Noe gikk galt.",
     "empty-dashboard": "Dashbordet ditt er tomt. Klikk Design for å legge til din første komponent.",
+    "error-code": "Kode {code}",
     "event-log": "<b>{event}</b> på <a>{url}</a>",
     "forbidden": "Forbudt",
     "go-to-settings": "Gå til innstillinger",

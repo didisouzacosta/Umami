@@ -271,11 +271,14 @@ const L3_MENU = { dir: 'l3-sobreposicoes', image: 'l3-3-menu-tooltip-gaveta' };
 const L4_FILTERS = { dir: 'l4-componentes-analytics', image: 'l4-2-periodo-filtros' };
 const L4_MAP = { dir: 'l4-componentes-analytics', image: 'l4-3-mapa-metricas-online' };
 const L4_CHARTS = { dir: 'l4-componentes-analytics', image: 'l4-1-paleta-graficos' };
+// Estados globais da L5.3: cada painel de 636 × 400.
+const L5_STATES = { dir: 'l5-shell', image: 'l5-3-estados', width: 636, height: 400 };
 const L4_FILTERS_PHONE = { ...L4_FILTERS, image: 'l4-2-periodo-filtros-375', scale: 2 };
 
 // Cada bloco da galeria (`data-gallery`) e onde ele fica no quadro do layout, sem a borda tracejada que
 // o FigCraft desenha em volta do conjunto. `darkY`: quando o quadro escuro tem outra altura.
 const COMPONENTS = {
+  'erro-na-pagina': { ...L5_STATES, x: 73, y: 177 },
   botao: { image: 'l1-1-botao', x: 25, y: 79, width: 1056, height: 536 },
   'botao-de-icone': { image: 'l1-1-botao', x: 25, y: 743, width: 300, height: 352 },
   campo: { image: 'l1-2-campos', x: 25, y: 97, width: 1272, height: 416 },

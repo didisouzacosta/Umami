@@ -483,6 +483,7 @@
     "delete-website-warning": "Alle zugehörigen Daten werden ebenfalls gelöscht.",
     "error": "Es ist ein Fehler aufgetreten.",
     "empty-dashboard": "Ihr Dashboard ist leer. Klicken Sie auf Design, um Ihre erste Komponente hinzuzufügen.",
+    "error-code": "Code {code}",
     "event-log": "<b>{event}</b> auf <a>{url}</a>",
     "forbidden": "Verboten",
     "go-to-settings": "Zu den Einstellungen",

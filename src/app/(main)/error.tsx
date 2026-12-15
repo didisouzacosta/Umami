@@ -1,23 +1,7 @@
 'use client';
-import { Button, Column, Text } from '@umami/react-zen';
-import { useMessages } from '@/components/hooks';
+import { ErrorState } from '@/components/common/ErrorState';
+import { getErrorDigest } from '@/components/common/error-digest';
 
 export default function RouteError({ error, reset }: { error: unknown; reset: () => void }) {
-  const { t, messages, labels } = useMessages();
-  const digest = error instanceof Error ? (error as Error & { digest?: string }).digest : undefined;
-
-  return (
-    <Column
-      role="alert"
-      alignItems="center"
-      justifyContent="center"
-      gap
-      padding="6"
-      minHeight="600px"
-    >
-      <h1>{t(messages.error)}</h1>
-      {digest && <Text color="muted">{digest}</Text>}
-      <Button onPress={() => reset()}>{t(labels.refresh)}</Button>
-    </Column>
-  );
+  return <ErrorState page code={getErrorDigest(error)} onRetry={() => reset()} />;
 }

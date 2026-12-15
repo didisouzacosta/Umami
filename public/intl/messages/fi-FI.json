@@ -483,6 +483,7 @@
     "delete-website-warning": "Kaikki siihen liittyvät tiedot poistetaan.",
     "error": "Jotain meni pieleen.",
     "empty-dashboard": "Koontinäyttösi on tyhjä. Napsauta Suunnittelu lisätäksesi ensimmäisen komponentin.",
+    "error-code": "Koodi {code}",
     "event-log": "<b>{event}</b> sivulla <a>{url}</a>",
     "forbidden": "Kielletty",
     "go-to-settings": "Mene asetuksiin",

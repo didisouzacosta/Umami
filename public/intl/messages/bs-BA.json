@@ -483,6 +483,7 @@
     "delete-website-warning": "Svi podaci web stranice biće obrisani.",
     "error": "Nešto je pošlo po zlu.",
     "empty-dashboard": "Vaša kontrolna tabla je prazna. Kliknite Dizajn da dodate prvu komponentu.",
+    "error-code": "Kod {code}",
     "event-log": "<b>{event}</b> na <a>{url}</a>",
     "forbidden": "Zabranjeno",
     "go-to-settings": "Idi na postavke",

@@ -483,6 +483,7 @@
     "delete-website-warning": "Toate datele asociate vor fi șterse, de asemenea.",
     "error": "Ceva n-a mers bine.",
     "empty-dashboard": "Tabloul de bord este gol. Faceți clic pe Design pentru a adăuga primul component.",
+    "error-code": "Cod {code}",
     "event-log": "<b>{event}</b> la <a>{url}</a>",
     "forbidden": "Interzis",
     "go-to-settings": "Mergi la Setări",

@@ -483,6 +483,7 @@
     "delete-website-warning": "Wszystkie powiązane dane również zostaną usunięte.",
     "error": "Coś poszło nie tak.",
     "empty-dashboard": "Twój pulpit jest pusty. Kliknij Projekt, aby dodać pierwszy komponent.",
+    "error-code": "Kod {code}",
     "event-log": "<b>{event}</b> na <a>{url}</a>",
     "forbidden": "Zabronione",
     "go-to-settings": "Przejdź do ustawień",

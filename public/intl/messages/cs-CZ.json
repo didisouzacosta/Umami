@@ -483,6 +483,7 @@
     "delete-website-warning": "Všechna související data budou také smazána.",
     "error": "Něco se pokazilo.",
     "empty-dashboard": "Váš řídicí panel je prázdný. Klikněte na Návrh a přidejte první komponentu.",
+    "error-code": "Kód {code}",
     "event-log": "<b>{event}</b> na <a>{url}</a>",
     "forbidden": "Zakázáno",
     "go-to-settings": "Jít do nastavení",

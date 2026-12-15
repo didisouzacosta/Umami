@@ -483,6 +483,7 @@
     "delete-website-warning": "Øll data ið er knýtt at verður eisini strika.",
     "error": "Okkurt bleiv gali.",
     "empty-dashboard": "Stjórnarborðið títt er tómt. Trýst á Design fyri at leggja afturat fyrstu íhlut.",
+    "error-code": "Kota {code}",
     "event-log": "<b>{event}</b> á <a>{url}</a>",
     "forbidden": "Forboðið",
     "go-to-settings": "Far til stillingar",

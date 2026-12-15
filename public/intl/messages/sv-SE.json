@@ -483,6 +483,7 @@
     "delete-website-warning": "All tillhörande data kommer också att raderas.",
     "error": "Något gick fel.",
     "empty-dashboard": "Din instrumentpanel är tom. Klicka på Design för att lägga till din första komponent.",
+    "error-code": "Kod {code}",
     "event-log": "<b>{event}</b> på <a>{url}</a>",
     "forbidden": "Förbjudet",
     "go-to-settings": "Gå till inställningar",

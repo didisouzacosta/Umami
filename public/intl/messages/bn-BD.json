@@ -483,6 +483,7 @@
     "delete-website-warning": "সমস্ত সম্পর্কিত ডেটা পাশাপাশি মুছে ফেলা হবে।",
     "error": "কিছু ভুল হয়েছে।",
     "empty-dashboard": "আপনার ড্যাশবোর্ড খালি। আপনার প্রথম উপাদান যোগ করতে ডিজাইন ক্লিক করুন.",
+    "error-code": "কোড {code}",
     "event-log": "<a>{url}</a>-এ <b>{event}</b>",
     "forbidden": "নিষিদ্ধ",
     "go-to-settings": "সেটিংস এ যান",

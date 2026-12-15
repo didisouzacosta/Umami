@@ -483,6 +483,7 @@
     "delete-website-warning": "Izbrisani bodo tudi vsi pripadajoči podatki.",
     "error": "Nekaj je šlo narobe.",
     "empty-dashboard": "Vaša nadzorna plošča je prazna. Kliknite Oblikovanje, da dodate svojo prvo komponento.",
+    "error-code": "Koda {code}",
     "event-log": "<b>{event}</b> na <a>{url}</a>",
     "forbidden": "Prepovedano",
     "go-to-settings": "Pojdi v nastavitve",

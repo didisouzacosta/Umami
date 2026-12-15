@@ -929,3 +929,13 @@
   width: calc(var(--spacing) * 122);
   height: calc(var(--spacing) * 184);
 }
+
+/* Estados globais da L5.3: o painel de 636 × 400 do quadro. */
+.globalState {
+  display: flex;
+  width: calc(var(--spacing) * 159);
+  height: calc(var(--spacing) * 100);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-canvas);
+}
