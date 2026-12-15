@@ -489,6 +489,7 @@
     "error": "Jotain meni pieleen.",
     "empty-dashboard": "Koontinäyttösi on tyhjä. Napsauta Suunnittelu lisätäksesi ensimmäisen komponentin.",
     "error-code": "Koodi {code}",
+    "error-guidance": "Lataus ei onnistunut juuri nyt. Yritä uudelleen; jos ongelma jatkuu, ota yhteys ylläpitäjään.",
     "event-log": "<b>{event}</b> sivulla <a>{url}</a>",
     "forbidden": "Kielletty",
     "go-to-settings": "Mene asetuksiin",

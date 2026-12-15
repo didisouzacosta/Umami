@@ -489,6 +489,7 @@
     "error": "Nešto je pošlo po zlu.",
     "empty-dashboard": "Vaša kontrolna tabla je prazna. Kliknite Dizajn da dodate prvu komponentu.",
     "error-code": "Kod {code}",
+    "error-guidance": "Trenutno nije moguće učitati. Pokušajte ponovo; ako se nastavi, obratite se administratoru.",
     "event-log": "<b>{event}</b> na <a>{url}</a>",
     "forbidden": "Zabranjeno",
     "go-to-settings": "Idi na postavke",

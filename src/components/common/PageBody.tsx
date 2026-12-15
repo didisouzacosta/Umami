@@ -8,6 +8,7 @@ export function PageBody({
   variant,
   error,
   isLoading,
+  onRetry,
   className,
   children,
   ...props
@@ -16,11 +17,12 @@ export function PageBody({
   variant?: 'form';
   error?: unknown;
   isLoading?: boolean;
+  /** Refaz o que falhou (por exemplo, o `refetch` da consulta), para o botão "Tentar de novo". */
+  onRetry?: () => void;
   children?: ReactNode;
 } & ColumnProps) {
-  // Sem botão: o PageBody não sabe como tentar de novo.
   if (error) {
-    return <ErrorState fill="page" heading="h2" />;
+    return <ErrorState fill="page" heading="h2" onRetry={onRetry} />;
   }
 
   if (isLoading) {

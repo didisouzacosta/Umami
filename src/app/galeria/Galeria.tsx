@@ -47,7 +47,13 @@ import {
   TrafegoSemanalNoCelularSection,
   TrafegoSemanalSection,
 } from './distribuicao';
-import { ErroNaPaginaSection, ErroSection, EstadosVaziosSection, SkeletonSection } from './estados';
+import {
+  ErroNaPaginaSection,
+  ErroSection,
+  ErroSemCodigoSection,
+  EstadosVaziosSection,
+  SkeletonSection,
+} from './estados';
 import {
   ChipsLongosSection,
   ChipsNoCelularSection,
@@ -268,6 +274,9 @@ export function Galeria() {
       </Section>
       <Section id="erro-na-pagina" title="Erro numa página">
         <ErroNaPaginaSection />
+      </Section>
+      <Section id="erro-sem-codigo" title="Erro inesperado e erro no conteúdo">
+        <ErroSemCodigoSection />
       </Section>
       <Section id="modal" title="Modal">
         <ModalSection />

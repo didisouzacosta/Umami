@@ -489,6 +489,7 @@
     "error": "Ocorreu um erro.",
     "empty-dashboard": "O seu painel está vazio. Clique em Design para adicionar o seu primeiro componente.",
     "error-code": "Código {code}",
+    "error-guidance": "Não foi possível carregar agora. Tente novamente; se continuar, contacte o administrador.",
     "event-log": "<b>{event}</b> em <a>{url}</a>",
     "forbidden": "Proibido",
     "go-to-settings": "Ir para as definições",

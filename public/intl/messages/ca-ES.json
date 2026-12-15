@@ -489,6 +489,7 @@
     "error": "S'ha produït un error.",
     "empty-dashboard": "El teu tauler és buit. Fes clic a Disseny per afegir el teu primer component.",
     "error-code": "Codi {code}",
+    "error-guidance": "Ara no s'ha pogut carregar. Torna-ho a provar; si continua, contacta amb l'administrador.",
     "event-log": "<b>{event}</b> a <a>{url}</a>",
     "forbidden": "Prohibit",
     "go-to-settings": "Vés a la configuració",

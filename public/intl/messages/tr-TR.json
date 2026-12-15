@@ -489,6 +489,7 @@
     "error": "Bir şeyler ters gitti!",
     "empty-dashboard": "Gösterge paneliniz boş. İlk bileşeninizi eklemek için Tasarım'a tıklayın.",
     "error-code": "Kod {code}",
+    "error-guidance": "Şu anda yüklenemedi. Tekrar deneyin; devam ederse yöneticiye başvurun.",
     "event-log": "<b>{event}</b> sayfasında <a>{url}</a>",
     "forbidden": "Yasaklandı",
     "go-to-settings": "Ayarlara git",

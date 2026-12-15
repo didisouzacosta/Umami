@@ -489,6 +489,7 @@
     "error": "Ceva n-a mers bine.",
     "empty-dashboard": "Tabloul de bord este gol. Faceți clic pe Design pentru a adăuga primul component.",
     "error-code": "Cod {code}",
+    "error-guidance": "Nu s-a putut încărca acum. Încercați din nou; dacă persistă, contactați administratorul.",
     "event-log": "<b>{event}</b> la <a>{url}</a>",
     "forbidden": "Interzis",
     "go-to-settings": "Mergi la Setări",

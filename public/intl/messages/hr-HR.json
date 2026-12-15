@@ -489,6 +489,7 @@
     "error": "Nešto je pošlo po krivu.",
     "empty-dashboard": "Vaša nadzorna ploča je prazna. Kliknite Dizajn da dodate prvu komponentu.",
     "error-code": "Kôd {code}",
+    "error-guidance": "Trenutno nije moguće učitati. Pokušajte ponovno; ako se nastavi, obratite se administratoru.",
     "event-log": "<b>{event}</b> na <a>{url}</a>",
     "forbidden": "Zabranjeno",
     "go-to-settings": "Idi u postavke",

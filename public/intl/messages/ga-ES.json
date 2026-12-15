@@ -489,6 +489,7 @@
     "error": "Houbo un fallo.",
     "empty-dashboard": "O teu panel está baleiro. Fai clic en Deseño para engadir o teu primeiro compoñente.",
     "error-code": "Cód {code}",
+    "error-guidance": "Níorbh fhéidir é a lódáil anois. Bain triail eile as; má leanann sé ar aghaidh, déan teagmháil leis an riarthóir.",
     "event-log": "<b>{event}</b> en <a>{url}</a>",
     "forbidden": "Prohibido",
     "go-to-settings": "Ir aos axustes",

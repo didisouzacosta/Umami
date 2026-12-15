@@ -489,6 +489,7 @@
     "error": "Si è verificato un errore.",
     "empty-dashboard": "La tua dashboard è vuota. Fai clic su Design per aggiungere il tuo primo componente.",
     "error-code": "Codice {code}",
+    "error-guidance": "Impossibile caricare in questo momento. Riprova; se continua, contatta l'amministratore.",
     "event-log": "<b>{event}</b> su <a>{url}</a>",
     "forbidden": "Vietato",
     "go-to-settings": "Vai alle impostazioni",

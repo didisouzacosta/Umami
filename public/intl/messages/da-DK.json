@@ -489,6 +489,7 @@
     "error": "Noget gik galt.",
     "empty-dashboard": "Dit dashboard er tomt. Klik på Design for at tilføje din første komponent.",
     "error-code": "Kode {code}",
+    "error-guidance": "Det kunne ikke indlæses lige nu. Prøv igen; hvis det fortsætter, så kontakt administratoren.",
     "event-log": "<b>{event}</b> på <a>{url}</a>",
     "forbidden": "Forbudt",
     "go-to-settings": "Gå til betjeningspanel",

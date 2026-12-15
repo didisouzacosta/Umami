@@ -489,6 +489,7 @@
     "error": "Ada yang tidak kena.",
     "empty-dashboard": "Papan pemuka anda kosong. Klik Reka Bentuk untuk menambah komponen pertama anda.",
     "error-code": "Kod {code}",
+    "error-guidance": "Tidak dapat memuatkan sekarang. Cuba lagi; jika berterusan, hubungi pentadbir.",
     "event-log": "<b>{event}</b> di <a>{url}</a>",
     "forbidden": "Dilarang",
     "go-to-settings": "Pergi ke tetapan",

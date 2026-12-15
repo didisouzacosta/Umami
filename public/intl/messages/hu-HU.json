@@ -489,6 +489,7 @@
     "error": "Valami baj történt.",
     "empty-dashboard": "Az irányítópult üres. Kattintson a Tervezés gombra az első komponens hozzáadásához.",
     "error-code": "Kód: {code}",
+    "error-guidance": "Most nem sikerült betölteni. Próbálja újra; ha továbbra is fennáll, forduljon a rendszergazdához.",
     "event-log": "<b>{event}</b> itt: <a>{url}</a>",
     "forbidden": "Tiltott",
     "go-to-settings": "Tovább a beállításokhoz",
