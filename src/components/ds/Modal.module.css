@@ -102,6 +102,11 @@
   --modal-inset-bottom: max(calc(var(--spacing) * 6), env(safe-area-inset-bottom));
 }
 
+/* Como na L4.2, o ícone do × fica a 2 px da margem de 16; o resto do botão de 32 é área de toque. */
+.panel[data-compact] .close {
+  inset-inline-end: calc(var(--modal-inset) - var(--spacing) * 1.5);
+}
+
 /* ---- Cabeçalho ---- */
 
 .header {
@@ -111,8 +116,9 @@
   align-items: center;
   gap: calc(var(--spacing) * 4);
   min-height: calc(var(--spacing) * 16);
-  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 16) calc(var(--spacing) * 4)
-    var(--modal-inset);
+  /* 64 do lado do ×, que troca de lado nos idiomas da direita para a esquerda. */
+  padding-block: calc(var(--spacing) * 4);
+  padding-inline: var(--modal-inset) calc(var(--spacing) * 16);
 }
 
 .title {
@@ -256,6 +262,13 @@
 
 .panel:not([data-shape="center"]) .title {
   flex-basis: 100%;
+}
+
+/* Na altura do ×, com o controle 16 abaixo. */
+.panel:not([data-shape="center"]) .header:has(> .headerAction) > .title {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--spacing) * 8);
 }
 
 .panel:not([data-shape="center"]) .headerAction {

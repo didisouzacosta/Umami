@@ -50,12 +50,3 @@
   border-radius: inherit;
   background-color: var(--ds-backdrop);
 }
-
-/*
- * "Excluir rejeição", que o filtro posiciona no canto, cairia sobre as abas: fica na linha dela, à
- * direita. Sai na UMR-160, quando passar para o cabeçalho do modal.
- */
-:where([data-slot="modal-body"] > .absolute:has([data-slot="checkbox-field"])) {
-  position: static;
-  align-self: flex-end;
-}

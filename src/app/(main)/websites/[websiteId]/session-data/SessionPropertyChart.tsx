@@ -40,7 +40,7 @@ export function SessionPropertyChart({
   return (
     <LoadingPanel isLoading={statsQuery.isLoading} error={statsQuery.error} minHeight="300px">
       <Column gap="6">
-        <Column minHeight="320px">
+        <Column minHeight={chartData.length ? undefined : '320px'}>
           {chartData.length ? (
             <Column gap="3">
               <Text weight="bold">{t(labels.activityByProperty)}</Text>
@@ -79,7 +79,16 @@ export function SessionPropertyChart({
               ) : isPhone ? (
                 <Column minWidth="0" width="100%">
                   <DataTable data={activeTable} style={{ width: '100%' }} displayMode="table">
-                    <DataColumn id="label" label={propertyName} width="1fr" align="start">
+                    <DataColumn
+                      id="label"
+                      label={
+                        <Text truncate title={propertyName}>
+                          {propertyName}
+                        </Text>
+                      }
+                      width="1fr"
+                      align="start"
+                    >
                       {row => (
                         <Row overflow="hidden" minWidth="0" width="100%">
                           <Text truncate style={{ maxWidth: '100%', width: '100%' }}>

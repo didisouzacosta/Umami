@@ -48,8 +48,7 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
   - a paleta está no `theme.css` (`--ds-chart-1…12`) e em `CHART_COLORS.light` e `.dark` (`src/lib/constants.ts`); quem
     desenha pega a cor com `getChartColor(theme, índice)` (`src/lib/colors.ts`);
   - da 13ª série em diante a cor é `border-strong`, o cinza de "Outros" na rosca;
-  - o tooltip é o `src/components/charts/ChartTooltip.tsx`. O mapa e o tráfego semanal passam a usá-lo nas tarefas deles;
-  - a rosca e as barras horizontais ainda têm a forma antiga: só a paleta mudou.
+  - o tooltip é o `src/components/charts/ChartTooltip.tsx`. O mapa e o tráfego semanal usam o mesmo cartão.
 - **No código (E0.6.2, UMR-154):**
   - a forma das barras, da grade e dos eixos está em `src/components/charts/BarChart.tsx`, e vale para todos os gráficos
     de barras do app;
@@ -60,6 +59,15 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
   - a unidade é o `src/components/input/UnitFilter.tsx`, com as opções de `getUnitConfig`;
   - carregando e vazio mantêm o cabeçalho e entram no lugar das barras (`placeholder`);
   - nova busca (período, filtro ou moeda) mostra o skeleton, e não o gráfico anterior (E0.6.4, UMR-156).
+- **No código (E0.6.3, UMR-155):**
+  - a rosca é o `src/components/charts/PieChart.tsx`, com os itens em `data`. Depois do limite (12, e 8 no UTM) os itens
+    viram uma fatia só, "Outros", em `border-strong`. A soma é do `groupSlices` (`src/lib/slices.ts`);
+  - a lista da rosca esconde a fatia no clique. Onde a tela já tem uma lista com os mesmos itens, a rosca usa
+    `showLegend={false}` e a lista (`ListTable`) ganha o ponto da cor. Nesse caso, o valor de "Outros" fica embaixo da
+    rosca, como na L9.3;
+  - as barras horizontais são o `src/components/charts/DistributionBarChart.tsx`: 16 px de barra e 8 px de vão. A altura
+    vem da quantidade de linhas (`src/lib/horizontal-bars.ts`), e o nome que não cabe ganha reticências;
+  - o minigráfico é o `src/app/(main)/websites/WebsiteSparkline.tsx`, com os pontos de `src/lib/sparkline.ts`.
 
 ## L4.2 · Período e filtros
 
@@ -88,6 +96,17 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
   - no rodapé, Redefinir, Cancelar e Aplicar;
   - componente novo "Linha de filtro";
   - no celular, tela cheia com o botão + e o operador e o valor empilhados; as abas viram um Select de largura toda.
+  - **No código (E0.6.8, UMR-160):**
+    - a coluna de campos e as linhas são o `FilterFields` e o `FilterRow`, em `components/ds/FilterFields.tsx`. Eles
+      servem ao modal de filtros, ao filtro de propriedade e aos formulários de segmento e de coorte;
+    - as abas são o `FilterTabs` (`components/input/FilterTabs.tsx`). No celular, viram um Select, que some
+      quando há uma aba só (link e pixel);
+    - as abas e os campos de cada tela, e o que o Aplicar põe na URL, são funções de `src/lib/filter-editor.ts`;
+    - a forma segue a largura do editor (`@container`), e não a da janela. Abaixo de 560 px, entram o + e o
+      "Correspondência: …";
+    - no desktop, cada coluna rola sozinha, com até 416 px. No celular, rola o corpo todo. Nos dois casos, o
+      cabeçalho e o rodapé ficam parados;
+    - o "Aba: sem fundo próprio" do quadro escuro não foi copiado: a aba fica sem fundo, como no claro.
 - **No código (E0.6.5, UMR-157):**
   - o grupo unido é o `PeriodGroup` e a comparação é o `PeriodCompare`, em `src/components/input/WebsiteDateFilter.tsx`;
     o visual está em `src/components/input/DateFilter.module.css`;
@@ -97,7 +116,20 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
   - no celular, o grupo ocupa a linha toda. O fuso some quando não cabe, e o rótulo nunca é cortado: ele quebra
     entre as datas;
   - a lista abre a 8 px do grupo, com 240 px. Abaixo de 1024 px, ela ocupa a tela toda;
-  - o modal de período personalizado fica para a E0.6.6 (UMR-158), e os chips para a E0.6.7 em diante.
+  - o modal de período personalizado é a E0.6.6 (UMR-158), e os chips são da E0.6.7 em diante.
+- **No código (E0.6.6, UMR-158):**
+  - o modal é o `ds/Modal` M com `fillPhone`, aberto pelo `DateFilter`; o conteúdo é o
+    `src/components/metrics/DatePickerForm.tsx`;
+  - o calendário continua o do zen. `src/components/ds/Calendar.tsx` passa a ele o idioma, o sentido da escrita e o
+    dia de hoje no fuso da preferência; o visual está no fim do `src/app/controls.css` e vale também para os
+    calendários das notas e do filtro de propriedade;
+  - **E0.6.11 (UMR-165):** esses dois também seguem o idioma do painel, pelo `useCalendarLocale` do `ds/Calendar`
+    (regras em `src/lib/calendar-locale.ts`). O das notas recebe pelo `calendarProps` do `DatePicker`; o do filtro, pelo
+    próprio `Calendar`. Os limites de data e os dias de fora do mês continuam como eram;
+  - a seleção, a validação do Aplicar, o valor gravado e os textos são funções de `src/lib/custom-period.ts`;
+  - os dias futuros ficam apagados, mas ainda podem ser escolhidos: o limite de datas não mudou;
+  - em "Apenas um dia", o mês fica no lugar do primeiro dos dois;
+  - na retenção, trocar o mês ou o ano usa `changeMonth` (`src/lib/period.ts`), que cai sempre no mês escolhido.
 
 ## L4.3 · Mapa, métricas e online
 
@@ -148,10 +180,28 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
     - aberto, mostra a linha do tempo dos eventos (componente "Evento na linha do tempo": Visualização e Evento) e o
       botão "Ver sessão", que abre o modal de sessão que já existe.
   - **Página de tempo real:** o mapa já abre nesse modo.
+  - **No código (E0.6.10, UMR-162):**
+    - quem está online (evento nos últimos 5 minutos), o agrupamento por país e por cidade, o tamanho do marcador e o
+      "há 12 s" são funções de `src/lib/online.ts`. O `RealtimeLog` usa a mesma regra (`getActiveSessions`);
+    - o mapa é o `OnlineMap` (`src/components/metrics/WorldMap.tsx`): o `DotMap` neutro, com os marcadores em HTML por
+      cima (`overlay`), no tamanho de tela. Cada marcador é um botão; o tooltip abre a 22 px do centro e, perto da borda
+      direita, do outro lado. No mapa de até 480 px ele desce 12 px, como no quadro de 375;
+    - o painel é o `OnlinePanel` (`src/components/metrics/OnlinePanel.tsx`), com a `OnlineVisitorRow` e a `Timeline`.
+      A hora some quando o painel tem até 400 px (`@container`), e não pela janela;
+    - a rota `/api/realtime/[websiteId]` só devolve `city` e `region` para quem tem acesso próprio ao site; em link de
+      site ou de quadro, os dois campos saem;
+    - o aparelho segue a tradução que já existe: "Computador", e não o "Desktop" do quadro;
+    - ligar nas telas é da E4.3 (UMR-22) e da E4.4 (UMR-23).
 - **Tráfego semanal:**
   - grade de 24 × 7 com quadrados de 12 px, raio 4 e vão de 4;
   - 6 níveis, de `border` até o accent (componente "Célula semanal");
-  - no celular, a grade ocupa a largura toda do cartão, com os sete dias e vão de 2 (ajuste da L8.1).
+  - no celular, a grade ocupa a largura toda do cartão, com os sete dias e vão de 2 (ajuste da L8.1);
+  - **No código (E0.6.3, UMR-155):**
+    - a grade é a `WeeklyGrid` (`src/components/metrics/WeeklyTraffic.tsx`); o nível, a ordem dos dias e os rótulos são
+      de `src/lib/weekly-traffic.ts`;
+    - quem manda é a largura do cartão, e não a da janela: até 415 px, as colunas ficam fluidas e o vão cai para 2;
+    - a primeira cor é só de quem não teve visita; a partir da primeira, a célula já sobe um nível;
+    - a célula sem visita não abre tooltip, como antes.
 
 ## Para a implementação (E0.6 e telas)
 

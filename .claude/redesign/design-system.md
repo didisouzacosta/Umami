@@ -546,6 +546,77 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   direita e, no celular, na linha de baixo. Ao remover um chip, o foco vai para a lista.
 - **Limpar filtros (E0.6.7):** `updateParams(clearFilterParams(query))`, de `src/lib/params.ts`, nunca `replaceParams()`:
   tira só os filtros e a página. Período, unidade, comparação e o resto da URL ficam.
+- **Rosca (E0.6.3):** `components/charts/PieChart.tsx` recebe os itens em `data`, não os dados do Chart.js. Recorte de 70%
+  e 2 px entre as fatias; com uma fatia só, o círculo fecha sem vão. Depois do limite (`MAX_SLICES` = 12;
+  `MAX_UTM_SLICES` = 8 no UTM), os itens viram "Outros", em `border-strong`, somados ao `otherTotal` (o que a lista não
+  trouxe): `groupSlices`, em `src/lib/slices.ts`, e a soma é igual ao total. A legenda é uma lista com ponto, nome, valor
+  e porcentagem, e o clique esconde a fatia.
+- **Rosca com lista ao lado (E0.6.3):** no UTM, `BoardUTM`, `BoardEventProperties` e propriedades, a rosca usa
+  `showLegend={false}`: a `ListTable` (com `color` por linha) ganha o ponto da cor, de `getSliceColor`, e o valor de
+  "Outros" aparece embaixo da rosca.
+- **Barras horizontais (E0.6.3):** `components/charts/DistributionBarChart.tsx`, sempre deitado. Barra de 16 px, raio 4 e
+  vão de 8, sem grade, com os eixos da E0.6.2 (`TICK_FONT`, `TICK_PADDING` e `BAR_RADIUS`, de `src/lib/charts.ts`). A
+  altura vem da quantidade de linhas (`getHorizontalBarsHeight`). O nome ocupa até 40% da largura, com reticências
+  (`fitLabel`); o nome inteiro fica no tooltip.
+- **Minigráfico (E0.6.3):** `WebsiteSparkline`, 88 × 24, linha de 2 px em `chart-1` e área de 10%; pontos de
+  `getSparkline` (`src/lib/sparkline.ts`). Carregando, uma cápsula `subtle`.
+- **Tráfego semanal (E0.6.3):** `WeeklyGrid` (`components/metrics/WeeklyTraffic.tsx`), deitada: horas nas colunas, dias
+  nas linhas, semana começando no dia do idioma. Célula de 12 px, raio 4 e vão de 4, em 6 níveis de `border` até o
+  accent; qualquer visita já sobe um nível (`getWeeklyLevel`, `src/lib/weekly-traffic.ts`). Hover com anel e o
+  `ChartTooltipCard`; o teclado chega a todas as células, e a célula sem visita não abre tooltip. Quem manda é a largura
+  do cartão: até 415 px, colunas fluidas e vão de 2. O skeleton é o `WeeklySkeleton`, do tamanho da grade. A hora segue
+  o formato de 12 ou 24 h do idioma ou da preferência.
+- **Calendário (E0.6.6):** `components/ds/Calendar` embrulha o do react-zen e já recebe o idioma do painel (nome do mês,
+  dias da semana, primeiro dia e sentido da escrita); "hoje" segue o fuso da preferência. Visual na seção "Calendário"
+  de `controls.css`: dia de 36 px com raio 8 (44 px de altura no celular), selecionado em accent, intervalo em
+  `accent-subtle` arredondado nas pontas da semana e do mês, hoje com anel, futuros apagados e sem dias de outros meses.
+- **Período personalizado (E0.6.6):** `ds/Modal` M com `fillPhone`: título, troca "Apenas um dia / Período", dois meses e
+  o resumo com o número de dias, no plural do idioma. No celular, tela toda, um mês e rodapé fixo. Regras em
+  `lib/custom-period.ts`; o valor gravado continua `range:início:fim`.
+- **Seletor de mês (E0.6.6):** escolher mês ou ano cai sempre no dia 1 do mês escolhido (`changeMonth`, em
+  `lib/period.ts`).
+- **Modal de filtros (E0.6.8):** `ds/Modal` G com "Excluir rejeição" no cabeçalho (`headerAction`) e, no rodapé,
+  Redefinir à esquerda (`ModalFooter start`), Cancelar e Aplicar à direita. No celular, tela cheia (`fillPhone`), e, com
+  controle no cabeçalho, o título fica na altura do ×. As abas e os campos de cada tela, e o que o Aplicar põe na URL,
+  são funções de `src/lib/filter-editor.ts`.
+- **Campos do filtro (E0.6.8):** `components/ds/FilterFields.tsx`. `FilterFields`: coluna de 180 px, grupos em overline,
+  itens de 32 px com hover e foco por dentro, que são botões (o teclado também adiciona). `FilterRow`: nome, operador de
+  200 px, valor e remover, com rótulo para o leitor de tela e foco devolvido à lista. A forma segue a largura do editor
+  (`@container`): abaixo de 560 px entram o "+" e o "Correspondência: …", e operador e valor empilham. `FilterTabs`: as
+  abas da L2 no desktop e um Select de largura toda no celular, que some com uma aba só. No desktop cada coluna rola
+  sozinha, até 416 px; no celular rola o corpo, e cabeçalho e rodapé ficam parados. As mesmas peças servem ao filtro de
+  propriedade e aos formulários de segmento e de coorte. "Salvar segmento" usa o `Modal` do ds.
+- **Online agora (E0.6.10, UMR-162):** `OnlineMap` (em `WorldMap.tsx`) põe sobre o `DotMap` neutro um marcador
+  `success` no centro de cada país, em três tamanhos: P para 1 pessoa, M para 2 a 4 e G para 5 ou mais.
+  - **Marcador:** o halo pulsa só com `prefers-reduced-motion: no-preference`. No hover, no foco ou com o país escolhido,
+    o halo fica mais forte e o ponto ganha anel `--zen-fg`.
+  - **Balão:** usa o `ChartTooltipCard` e vira para o outro lado depois de 75% da largura.
+  - **Legenda:** "1 / 2 a 4 / 5 ou mais".
+  - **Painel:** o `OnlinePanel` agrupa os visitantes por cidade ("Cidade · N", com "Desconhecido" quando não há cidade).
+    A linha de visitante tem avatar 28, página, "navegador · sistema · aparelho", "há N s/min" e um chevron; aberta,
+    mostra a linha do tempo e "Ver sessão". O marcador filtra o país, e "Todos os países" volta. Sem ninguém online,
+    aparece "Ninguém online agora".
+  - **Abaixo de 400 px:** a linha do tempo esconde a hora e o caminho quebra a palavra.
+  - **Galeria:** mapa-online, painel-online, marcador-online, linha-de-visitante-online, evento-na-linha-do-tempo,
+    versões no celular e online-ao-vivo; de 96,4% a 99,9% contra a L4.3. A ligação nas telas fica para a E4.3 e a E4.4.
+- **Acertos da quinta leva (E0.6.11, UMR-165):**
+  - **Idioma dos calendários:** `useCalendarLocale`, de `components/ds/Calendar`, dá a qualquer calendário do zen o
+    idioma do painel (nome do mês, dias da semana, primeiro dia, sentido da escrita e os rótulos do leitor de tela);
+    regras em `lib/calendar-locale.ts`. O `ds/Calendar` usa; o `DatePicker` das notas recebe pelo `calendarProps`; o
+    filtro de propriedade por data espalha no `Calendar`. Limites de data e dias de fora do mês não mudam.
+  - **Modal:** o cabeçalho usa lados lógicos (`padding-inline`), e o espaço do × vai junto com ele nos idiomas da
+    direita para a esquerda. Na tela cheia com `fillPhone`, o ícone do × fica a 2 px da margem de 16, como na L4.2; o
+    botão continua com 32 px de toque.
+  - **Nome de coluna com reticências:** `Text truncate` no `label` de uma coluna da `ds/DataTable` encolhe com
+    reticências, como nas células; ponha `title` com o nome inteiro. Usado no nome da propriedade de sessão em 375.
+  - **Selo da fonte no quadro:** 16 entre o título do componente e o selo; o selo fica numa linha só e quem quebra é o
+    título, que guarda ao menos 112 px.
+- **Painel de autenticação (E2.1.1, UMR-115):** `components/ds/AuthPanel.tsx` e `AuthPanel.module.css`, com as regras em
+  `src/lib/auth-panel.ts`. Fundo `accent-subtle` com recuo de 40 e raio `--ds-radius-panel` (24); marca de 24 × 22 com
+  "umami" em heading-l; a frase usa `message.auth-panel-understand` e `message.auth-panel-respect`. As ondas giram e as
+  bolinhas correm nas ondas 2, 3 e 4 (2, 3 e 5 bolinhas), só com `@keyframes` em `transform`, e param com movimento
+  reduzido. As medidas são frações da largura (`cqw`), e o painel ocupa a altura do pai. Por enquanto só na galeria: a
+  ligação no login, no link mágico e no 2FA, escondido abaixo de 1024 px e com a altura da coluna, é da E2.1 (UMR-12).
 - **Cabeçalho de página (E0.3.5):** com `inlineActions`, o `PageHeader` põe a ação na linha do título em qualquer
   largura, com o `label` (o "online" do site) acima dele. Vale para o site e para as listas com um botão só. Sem a
   prop, as ações descem para a linha de baixo no celular (Link, Pixel, Quadro e Equipes, que têm mais de uma).

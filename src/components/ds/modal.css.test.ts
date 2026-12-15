@@ -20,6 +20,18 @@ const load = (path: string) => {
     );
 };
 const modal = load(MODAL);
+
+/** Os valores de um atalho (`padding: a b c d`), sem partir o que está entre parênteses. */
+const splitValues = (value: string) => {
+  const parts = [''];
+  let depth = 0;
+  for (const char of value) {
+    depth += char === '(' ? 1 : char === ')' ? -1 : 0;
+    if (char === ' ' && depth === 0) parts.push('');
+    else parts[parts.length - 1] += char;
+  }
+  return parts.filter(Boolean);
+};
 const progress = load(PROGRESS);
 const legacy = load(LEGACY);
 
@@ -53,6 +65,12 @@ describe('moldura', () => {
     expect(modal('.popup')['max-width']).toBe('100%');
   });
 
+  it('no celular, com controle no cabeçalho, o título fica na altura do ×', () => {
+    const title = modal('.panel:not([data-shape="center"]) .header:has(> .headerAction) > .title');
+    expect(title['align-items']).toBe('center');
+    expect(title['min-height']).toBe('calc(var(--spacing) * 8)');
+  });
+
   it('os modais ainda não trocados têm a mesma moldura e o mesmo fundo', () => {
     const frame = legacy(':where([data-slot="modal"] [data-slot="dialog"])');
     for (const name of ['background-color', 'border', 'border-radius', 'box-shadow']) {
@@ -65,13 +83,6 @@ describe('moldura', () => {
 
   it('o modal com foco não ganha o contorno do navegador', () => {
     expect(legacy(':where([data-slot="modal"])').outline).toBe('none');
-  });
-
-  it('"Excluir rejeição" não cobre as abas do filtro', () => {
-    const rule = legacy(
-      ':where([data-slot="modal-body"] > .absolute:has([data-slot="checkbox-field"]))',
-    );
-    expect(rule).toEqual({ position: 'static', 'align-self': 'flex-end' });
   });
 
   it('modals.css vem depois do tema e tem especificidade zero', () => {
@@ -113,6 +124,24 @@ describe('cabeçalho, corpo e rodapé', () => {
     });
   });
 
+  // E0.6.11: com padding físico, nos idiomas da direita para a esquerda o título ficava longe da
+  // borda, e o espaço do × do lado errado.
+  it('usa lados lógicos: o espaço do × fica do lado dele em qualquer idioma', () => {
+    expect(modal('.header')).toMatchObject({
+      'padding-block': 'calc(var(--spacing) * 4)',
+      'padding-inline': 'var(--modal-inset) calc(var(--spacing) * 16)',
+    });
+    for (const { selector, declarations } of parseCssRules(readSource(MODAL))) {
+      for (const [name, value] of Object.entries(declarations)) {
+        expect(name, selector).not.toMatch(/left|right/);
+        if (/^(padding|margin|inset)$/.test(name)) {
+          const [, inlineEnd = '', , inlineStart = inlineEnd] = splitValues(value);
+          expect(inlineStart, `${selector} ${name}`).toBe(inlineEnd);
+        }
+      }
+    }
+  });
+
   it('o botão à esquerda empurra os outros para a direita', () => {
     expect(modal('.footerStart')['margin-inline-end']).toBe('auto');
   });
@@ -137,6 +166,14 @@ describe('celular', () => {
       'background-color': 'var(--zen-border-strong)',
       'pointer-events': 'none',
     });
+  });
+
+  // E0.6.11: no quadro, o × da tela cheia com margem de 16 fica 6 px mais perto da borda.
+  it('na tela cheia com margem de 16, o × fica no lugar do quadro', () => {
+    expect(modal('.close')['inset-inline-end']).toBe('calc(var(--spacing) * 4)');
+    expect(modal('.panel[data-compact] .close')['inset-inline-end']).toBe(
+      'calc(var(--modal-inset) - var(--spacing) * 1.5)',
+    );
   });
 
   it('tela cheia ocupa a tela, sem canto nem sombra', () => {

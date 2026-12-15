@@ -27,8 +27,9 @@ import type { PropertyDataSource } from '@/components/hooks/queries/usePropertyF
 import { ListTable } from '@/components/metrics/ListTable';
 import { MetricsBar, useMetricsBarJoined } from '@/components/metrics/MetricsBar';
 import { renderDateLabels } from '@/lib/charts';
-import { getChartColor, getThemeColors } from '@/lib/colors';
+import { getThemeColors } from '@/lib/colors';
 import { formatDate, generateTimeSeries } from '@/lib/date';
+import { getSliceColor } from '@/lib/slices';
 import type { EventDataDateSeriesPoint, PropertyFilter } from '@/lib/types';
 
 type DateChartUnit = 'day' | 'week' | 'month' | 'year';
@@ -219,7 +220,7 @@ export function PropertyDateChart({
       {} as Record<number, number>,
     );
 
-    return weekdayOrder.map(day => {
+    return weekdayOrder.map((day, index) => {
       const referenceDate = new Date(2026, 0, 4 + day);
       const count = weekdayTotals[day] ?? 0;
 
@@ -227,9 +228,10 @@ export function PropertyDateChart({
         label: format(referenceDate, 'EEEE', { locale: dateLocale }),
         count,
         percent: total ? 100 * (count / total) : 0,
+        color: getSliceColor(theme, index),
       };
     });
-  }, [dateLocale, exactDateRows, total]);
+  }, [dateLocale, exactDateRows, theme, total]);
 
   const topDateByDay = useMemo(() => {
     if (!exactDateRows.length || total === 0) return null;
@@ -251,25 +253,6 @@ export function PropertyDateChart({
     () => [...weekdayTableData].sort((a, b) => b.count - a.count)[0],
     [weekdayTableData],
   );
-  const weekdayLabels = useMemo(
-    () => weekdayTableData.map(({ label }) => label),
-    [weekdayTableData],
-  );
-
-  const weekdayPieChartData = useMemo(() => {
-    if (!weekdayTableData.length) return null;
-    return {
-      labels: weekdayLabels,
-      datasets: [
-        {
-          data: weekdayTableData.map(({ count }) => count),
-          backgroundColor: weekdayLabels.map((_, index) => getChartColor(theme, index)),
-          borderWidth: 0,
-        },
-      ],
-    };
-  }, [theme, weekdayLabels, weekdayTableData]);
-
   return (
     <Column gap="4">
       <LoadingPanel
@@ -339,7 +322,7 @@ export function PropertyDateChart({
       >
         <Grid columns={{ base: '1fr', md: '1fr 1fr' }} gap padding="2" alignItems="start">
           <ListTable title={propertyName} metric={t(labels.count)} data={weekdayTableData} />
-          {weekdayPieChartData && <PieChart type="doughnut" chartData={weekdayPieChartData} />}
+          <PieChart data={weekdayTableData} showLegend={false} />
         </Grid>
       </LoadingPanel>
     </Column>

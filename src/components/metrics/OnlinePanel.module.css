@@ -1,0 +1,216 @@
+/* Painel "Online agora" (E0.6.10), conforme a L4.3. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  padding: calc(var(--spacing) * 4);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface);
+  container-type: inline-size;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 3);
+  padding-inline: calc(var(--spacing) * 2);
+}
+
+.heading {
+  display: grid;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-s);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  line-height: var(--ds-text-heading-s--line-height);
+  overflow-wrap: anywhere;
+}
+
+.summary {
+  margin: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+}
+
+/* O resto rola por dentro, e o cabeçalho fica. */
+.list {
+  display: grid;
+  gap: calc(var(--spacing) * 3);
+  min-height: 0;
+  margin-top: calc(var(--spacing) * 6);
+  overflow-y: auto;
+}
+
+.group {
+  display: grid;
+  gap: var(--spacing);
+}
+
+.city {
+  margin: 0;
+  padding: 0 calc(var(--spacing) * 2);
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-caption);
+  font-weight: 600;
+  line-height: var(--ds-text-caption--line-height);
+}
+
+.visitors {
+  display: grid;
+  gap: var(--spacing);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.visitor {
+  border-radius: var(--zen-radius);
+  corner-shape: var(--ds-corner-shape);
+}
+
+.visitorButton {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  width: 100%;
+  min-height: calc(var(--spacing) * 13.5);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3) calc(var(--spacing) * 2)
+    calc(var(--spacing) * 2);
+  border: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.visitorButton:hover,
+.visitor[data-open] {
+  background-color: var(--zen-interactive-bg);
+}
+
+.visitor[data-open] .visitorButton:hover {
+  background-color: transparent;
+}
+
+.visitorButton:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}
+
+.visitorText {
+  display: grid;
+  gap: calc(var(--spacing) * 0.5);
+  flex: 1;
+  min-width: 0;
+}
+
+.path {
+  color: var(--zen-fg);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body--line-height);
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  overflow: hidden;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.elapsed {
+  flex-shrink: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+  white-space: nowrap;
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  color: var(--zen-fg-muted);
+}
+
+/* A linha do tempo começa na coluna do texto: avatar de 28 + 12 de vão. */
+.details {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing);
+  padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 3) calc(var(--spacing) * 3)
+    calc(var(--spacing) * 12);
+}
+
+.timeline {
+  display: grid;
+  gap: calc(var(--spacing) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  min-width: 0;
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+.eventTime {
+  flex-shrink: 0;
+  color: var(--ds-fg-subtle);
+  font-family: var(--zen-font-family-mono);
+  font-size: var(--ds-text-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.eventDot {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 2);
+  border: 2px solid var(--zen-primary);
+  border-radius: 50%;
+}
+
+.eventDot[data-type="event"] {
+  background-color: var(--zen-primary);
+}
+
+.eventLabel {
+  flex-shrink: 0;
+  color: var(--zen-fg-muted);
+}
+
+.eventValue {
+  min-width: 0;
+  color: var(--zen-fg);
+  overflow-wrap: anywhere;
+}
+
+/* No celular a linha do tempo não mostra a hora. */
+@container (max-width: 400px) {
+  .eventTime {
+    display: none;
+  }
+}

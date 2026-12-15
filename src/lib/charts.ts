@@ -1,6 +1,11 @@
 import { formatDate } from '@/lib/date';
 import { formatLongNumber } from '@/lib/format';
 
+// Medidas do quadro da L4.1. O canvas não lê as variáveis do CSS: o texto é o `caption` (12/16).
+export const TICK_FONT = { size: 12, lineHeight: '16px' };
+export const TICK_PADDING = 8;
+export const BAR_RADIUS = 4;
+
 export function renderNumberLabels(label: string) {
   return +label > 1000 ? formatLongNumber(+label) : label;
 }

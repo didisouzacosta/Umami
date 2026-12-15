@@ -55,7 +55,6 @@ describe('menus.css', () => {
   });
 
   it('nenhum menu passa do espaço livre da tela, nem com altura no `style`', () => {
-    // O `FieldFilters` e o `PropertyFilters` (E0.6) põem `maxHeight: calc(100vh - 2rem)` no menu.
     expect(styleOf(MENU)['max-height']).toBe(
       'min(var(--menu-max-height, 100dvh), var(--available-height, 100dvh)) !important',
     );

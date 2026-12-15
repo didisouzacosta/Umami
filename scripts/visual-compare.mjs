@@ -3,8 +3,8 @@
 // largura × tema precisa de 95% ou mais de pixels iguais. Suítes:
 //   - magic-link: login e Magic Link (UMI-4.5), em design/umi-4-magic-link/;
 //   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/;
-//   - componentes: a galeria (/galeria) contra os quadros da L1 à L4, em design/. Mostra
-//     também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
+//   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
+//     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
 //   pnpm dev                                    # em outro terminal
 //   node scripts/visual-compare.mjs [--url http://localhost:3000] [--suite usuarios] [--only users]
@@ -235,6 +235,7 @@ const L3_MODAL = { dir: 'l3-sobreposicoes', image: 'l3-2-modal-confirmacao', sca
 const L3_MENU = { dir: 'l3-sobreposicoes', image: 'l3-3-menu-tooltip-gaveta' };
 const L4_FILTERS = { dir: 'l4-componentes-analytics', image: 'l4-2-periodo-filtros' };
 const L4_MAP = { dir: 'l4-componentes-analytics', image: 'l4-3-mapa-metricas-online' };
+const L4_CHARTS = { dir: 'l4-componentes-analytics', image: 'l4-1-paleta-graficos' };
 const L4_FILTERS_PHONE = { ...L4_FILTERS, image: 'l4-2-periodo-filtros-375', scale: 2 };
 
 // Cada bloco da galeria (`data-gallery`) e onde ele fica no quadro do layout, sem a borda tracejada que
@@ -348,6 +349,14 @@ const COMPONENTS = {
   },
   'chips-de-filtro': { ...L4_FILTERS, x: 73, y: 1640, darkY: 1632, width: 1298, height: 66 },
   'chips-de-filtro-no-celular': { ...L4_FILTERS_PHONE, x: 911, y: 147, width: 341, height: 144 },
+  'modal-de-filtros': { ...L4_FILTERS, x: 320, y: 1925, darkY: 1917, width: 800, height: 621 },
+  'modal-de-filtros-no-celular': {
+    ...L4_FILTERS_PHONE,
+    x: 471,
+    y: 82,
+    width: 375,
+    height: 812,
+  },
   alerta: {
     dir: 'l3-sobreposicoes',
     image: 'l3-1-alerta-toast',
@@ -447,6 +456,61 @@ const COMPONENTS = {
     height: 24,
   },
   'mapa-carregando': { ...L4_MAP, x: 849, y: 1637, darkY: 1635, width: 408, height: 170 },
+  // Online agora (E0.6.10): o mapa neutro com o tooltip do Brasil, o painel, os marcadores e as linhas.
+  'mapa-online': { ...L4_MAP, x: 73, y: 2151, darkY: 2149, width: 728, height: 413 },
+  'painel-online': { ...L4_MAP, x: 849, y: 2151, darkY: 2149, width: 520, height: 664 },
+  'marcador-online': { ...L4_MAP, x: 86, y: 2889, darkX: 85, darkY: 2887, width: 140, height: 28 },
+  'linha-de-visitante-online': {
+    ...L4_MAP,
+    x: 795,
+    y: 2890,
+    darkX: 794,
+    darkY: 2887,
+    width: 488,
+    height: 178,
+  },
+  'mapa-online-no-celular': {
+    ...L4_MAP,
+    image: 'l4-3-mapa-metricas-online-375',
+    scale: 2,
+    x: 1075,
+    y: 168,
+    width: 311,
+    height: 202,
+  },
+  'painel-online-no-celular': {
+    ...L4_MAP,
+    image: 'l4-3-mapa-metricas-online-375',
+    scale: 2,
+    x: 1058,
+    y: 404,
+    width: 341,
+    height: 681,
+  },
+  rosca: { ...L4_CHARTS, x: 73, y: 1542, width: 382, height: 140 },
+  'barras-horizontais': { ...L4_CHARTS, x: 529, y: 1556, width: 300, height: 144 },
+  minigrafico: { ...L4_CHARTS, x: 1229, y: 1553, width: 88, height: 24 },
+  'minigrafico-em-queda': { ...L4_CHARTS, x: 1242, y: 1601, width: 88, height: 24 },
+  'minigrafico-carregando': { ...L4_CHARTS, x: 1223, y: 1650, width: 88, height: 24 },
+  'trafego-semanal': { ...L4_MAP, x: 73, y: 3431, darkY: 3423, width: 416, height: 128 },
+  // No celular vale a L8.1: os sete dias e a largura toda do cartão.
+  'trafego-semanal-no-celular': {
+    dir: 'l8-painel-do-site',
+    image: 'l8-1-visao-geral-dados-375',
+    scale: 2,
+    x: 33,
+    y: 3610,
+    width: 309,
+    height: 142,
+  },
+  'trafego-semanal-carregando': {
+    ...L4_MAP,
+    x: 513,
+    y: 3431,
+    darkY: 3423,
+    width: 416,
+    height: 128,
+  },
   'grafico-principal': {
     dir: 'l4-componentes-analytics',
     image: 'l4-1-paleta-graficos',
@@ -482,7 +546,38 @@ const COMPONENTS = {
     width: 343,
     height: 36,
   },
+  calendario: { ...L4_FILTERS, x: 73, y: 950, darkY: 942, width: 252, height: 268 },
+  'periodo-personalizado': { ...L4_FILTERS, x: 374, y: 916, darkY: 908, width: 600, height: 518 },
+  'periodo-personalizado-no-celular': {
+    ...L4_FILTERS_PHONE,
+    x: 48,
+    y: 82,
+    width: 375,
+    height: 812,
+    isPhone: true,
+  },
+  // Painel de autenticação (L6): o quadro do componente e o painel no login de 1440.
+  'painel-de-autenticacao': {
+    dir: 'l6-autenticacao',
+    image: 'l6-painel',
+    scale: 2,
+    x: 0,
+    y: 0,
+    width: 792,
+    height: 964,
+  },
+  'painel-de-autenticacao-na-tela': {
+    dir: 'l6-autenticacao',
+    image: 'l6-1-login-1440',
+    scale: 2,
+    x: 0,
+    y: 0,
+    width: 728,
+    height: 900,
+  },
 };
+// Largura da janela dos blocos com `isPhone`, para valer a forma do celular.
+const PHONE_WINDOW = 480;
 // Cada componente do bloco, para achar o pior.
 const CELLS = ':scope > * > :not(form), :scope form > *';
 const FRAME_BORDER = 2;
@@ -518,12 +613,15 @@ const FORCED_FIELD_STATES = [
   ['[data-state="focus"] :is([data-slot="checkbox"], [data-slot="switch"])', 'focus-visible'],
   ['[data-state="hover"] [data-slot="tag"]', 'hover'],
   ['[data-state="hover"] [data-slot="filter-chip-remove"]', 'hover'],
+  ['[data-slot="filter-field"][title="Cidade"]', 'hover'],
   ['[data-state="hover"] > [role="button"]', 'hover'],
   ['[data-state="focus"] > [role="button"]', 'focus-visible'],
   ['[data-state="hover"] > a', 'hover'],
   ['[data-state="hover"] > button[aria-pressed]', 'hover'],
   ['[data-state="hover"][data-list-row] > * > :last-child > *', 'hover'],
   ['[data-list] > * > :last-child > :nth-child(2)', 'hover'],
+  ['[data-gallery="trafego-semanal"] [aria-label^="Terça-feira · 14h"]', 'hover'],
+  ['[data-state="hover"] [data-day="2026-12-08"] > button', 'hover'],
   ['[data-state="hover"] [data-slot="tabs-trigger"]', 'hover'],
   ['[data-state="focus"] [data-slot="tabs-trigger"]', 'focus-visible'],
   ['[data-state="hover"] [data-slot="toggle-group-item"]:not([data-pressed])', 'hover'],
@@ -559,14 +657,17 @@ async function forceStates(page) {
 const scaled = (box, scale) =>
   Object.fromEntries(Object.entries(box).map(([key, value]) => [key, value * scale]));
 
-async function compareComponents(browser, theme, scale) {
+async function compareComponents(browser, theme, scale, isPhone = false) {
   const components = Object.entries(COMPONENTS).filter(
-    ([name, component]) => (component.scale ?? 1) === scale && (!only || only.includes(name)),
+    ([name, component]) =>
+      (component.scale ?? 1) === scale &&
+      (component.isPhone ?? false) === isPhone &&
+      (!only || only.includes(name)),
   );
   if (!components.length) return [];
 
   const context = await browser.newContext({
-    viewport: { width: 1440, height: 11000 / scale },
+    viewport: { width: isPhone ? PHONE_WINDOW : 1440, height: 11000 / scale },
     deviceScaleFactor: scale,
     colorScheme: theme,
     reducedMotion: 'reduce',
@@ -756,6 +857,7 @@ async function main() {
     if (!onlySuite || onlySuite === 'componentes') {
       for (const theme of THEMES) {
         for (const scale of [1, 2]) rows.push(...(await compareComponents(browser, theme, scale)));
+        rows.push(...(await compareComponents(browser, theme, 2, true)));
       }
     }
 

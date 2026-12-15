@@ -1,0 +1,66 @@
+/* Tráfego semanal (E0.6.3), conforme a L4.3 e, no cartão estreito, a L8.1. */
+.root {
+  container-type: inline-size;
+}
+
+.grid {
+  --weekly-gap: var(--spacing);
+  --weekly-cell: calc(var(--spacing) * 3);
+
+  display: grid;
+  grid-template-columns:
+    minmax(calc(var(--spacing) * 8), max-content)
+    repeat(24, minmax(0, var(--weekly-cell)));
+  gap: var(--weekly-gap);
+  color: var(--ds-fg-subtle);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+  white-space: nowrap;
+}
+
+.day {
+  grid-column: 1;
+  line-height: var(--weekly-cell);
+}
+
+.cell {
+  position: relative;
+  height: var(--weekly-cell);
+  border-radius: var(--radius-sm);
+  corner-shape: var(--ds-corner-shape);
+  background-color: color-mix(
+    in srgb,
+    var(--zen-primary) var(--weekly-share),
+    var(--zen-interactive-bg)
+  );
+}
+
+/* O anel fica por fora, concêntrico: 4 da célula mais 2. */
+.cell:hover:not([data-level="0"]) {
+  z-index: 1;
+  outline: 2px solid var(--zen-fg);
+}
+
+.cell:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--zen-focus-ring);
+}
+
+/* Onde as 24 colunas de 12 px não cabem, a grade ocupa a largura toda. */
+@container (max-width: 415px) {
+  .grid {
+    --weekly-gap: calc(var(--spacing) * 0.5);
+    --weekly-cell: calc(var(--spacing) * 4);
+
+    grid-template-columns:
+      minmax(calc(var(--spacing) * 7), max-content)
+      repeat(24, minmax(0, 1fr));
+  }
+}
+
+/* Num quadro muito estreito, uma hora sim e outra não. */
+@container (max-width: 279px) {
+  .hour:nth-child(even) {
+    visibility: hidden;
+  }
+}

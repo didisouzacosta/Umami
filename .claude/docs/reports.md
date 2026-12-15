@@ -27,6 +27,7 @@ API em `src/app/api/websites/[websiteId]/{breakdown,goals,funnels,journeys,reten
 
 - **Goals e Funnels:** as definições são salvas por site. "Add" fica escondido em share. Editar e excluir ficam no menu do card (`SavedDefinitionEditButton`). O criador mantém acesso enquanto puder ver o site; editar exige poder editar o site (`permissions/report.ts`).
 - **Funil:** pelo menos 2 passos; janela > 0 (padrão 60 min); ordem estrita opcional; cada passo é página **ou** evento, com filtros de event data.
+- **Retenção:** escolher mês ou ano no `MonthSelect` cai sempre no mês escolhido (antes, a partir do dia 29, a escolha podia pular para o mês seguinte).
 - **Journeys:** de 2 a 7 passos (padrão 3); início e fim opcionais; a visão All/Views/Events muda o tipo de passo.
 - **Retention:** sempre o mês inteiro do `MonthFilter`, sem o filtro de período comum.
 - **Breakdown:** campo inicial `path`; a consulta só roda com ≥ 1 campo; download em CSV.

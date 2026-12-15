@@ -20,6 +20,7 @@ import { Eye, User } from '@/components/icons';
 import { FilterButtons } from '@/components/input/FilterButtons';
 import { Lightning } from '@/components/svg';
 import { OS_NAMES } from '@/lib/constants';
+import { getActiveSessions } from '@/lib/online';
 
 const TYPE_ALL = 'all';
 const TYPE_PAGEVIEW = 'pageview';
@@ -27,7 +28,6 @@ const TYPE_SESSION = 'session';
 const TYPE_EVENT = 'event';
 const MAX_LIST_HEIGHT = 500;
 const ROW_HEIGHT = 50;
-const ACTIVE_THRESHOLD_MINUTES = 5;
 
 const icons = {
   [TYPE_PAGEVIEW]: <Eye />,
@@ -47,43 +47,10 @@ export function RealtimeLog({ data }: { data: any }) {
   const { updateParams } = useNavigation();
   const { isPhone } = useMobile();
 
-  const activeSessions = useMemo(() => {
-    const active = new Set<string>();
-
-    if (!data?.events) {
-      return active;
-    }
-
-    const now = data.timestamp;
-    const threshold = ACTIVE_THRESHOLD_MINUTES * 60 * 1000;
-    const latestBySession = new Map<string, number>();
-
-    for (const event of data.events) {
-      if (!event?.sessionId || !event?.createdAt) {
-        continue;
-      }
-
-      const time = new Date(event.createdAt).getTime();
-
-      if (Number.isNaN(time)) {
-        continue;
-      }
-
-      const prev = latestBySession.get(event.sessionId);
-
-      if (prev === undefined || time > prev) {
-        latestBySession.set(event.sessionId, time);
-      }
-    }
-
-    for (const [sessionId, time] of latestBySession) {
-      if (now - time <= threshold) {
-        active.add(sessionId);
-      }
-    }
-
-    return active;
-  }, [data]);
+  const activeSessions = useMemo(
+    () => getActiveSessions(data?.events, data?.timestamp),
+    [data],
+  );
 
   const buttons = [
     {

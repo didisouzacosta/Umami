@@ -50,6 +50,15 @@
   background-color: var(--ds-accent-subtle);
 }
 
+/* O ponto fica a 8 px do nome; o resto da linha, a 12. */
+.dot {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 2);
+  margin-inline-end: calc(var(--spacing) * -1);
+  border-radius: 50%;
+}
+
 .label {
   flex: 1;
   min-width: 0;

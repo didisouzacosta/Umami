@@ -517,6 +517,41 @@
   gap: calc(var(--spacing) * 4);
 }
 
+/* Rosca, barras, minigráfico e tráfego semanal: a L4.1, a L4.3 e, no celular, a L8.1. */
+.donut {
+  width: calc(var(--spacing) * 95.5);
+}
+
+.donutLimits {
+  display: grid;
+  max-width: calc(var(--spacing) * 160);
+  gap: calc(var(--spacing) * 6);
+}
+
+.narrow {
+  width: calc(var(--spacing) * 70);
+}
+
+.bars {
+  width: calc(var(--spacing) * 75);
+}
+
+.weekly {
+  position: relative;
+  width: calc(var(--spacing) * 104);
+}
+
+.weeklyPhone {
+  width: calc(var(--spacing) * 77.25);
+}
+
+.weeklyTooltip {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--spacing) * 8.5);
+  left: calc(var(--spacing) * 70.5);
+}
+
 /* Quadro da L3.3: três colunas de itens, sem o painel em volta. */
 .menuItems {
   display: grid;
@@ -770,6 +805,16 @@
   gap: calc(var(--spacing) * 3);
 }
 
+.calendarDay {
+  width: max-content;
+}
+
+/* A tela do quadro, de 812 px, com a borda dele. */
+.periodScreen {
+  height: calc(var(--spacing) * 203);
+  box-shadow: 0 0 0 1px var(--zen-border);
+}
+
 /* Chips de filtro (L4.2): as ações terminam 4 px antes da dica, que fica parada como no quadro. */
 .filterChips {
   position: relative;
@@ -802,4 +847,85 @@
 
 .filterChipsPhone > div > :last-child {
   align-self: flex-end;
+}
+
+/* Modal de filtros (L4.2). No celular, ocupa a tela de 375 × 812. */
+.filterModal {
+  display: flex;
+  width: calc(var(--spacing) * 200);
+  max-height: calc(var(--spacing) * 155.25);
+}
+
+.filterModalPhone {
+  display: flex;
+  width: calc(var(--spacing) * 93.75);
+  height: calc(var(--spacing) * 203);
+}
+
+/* Online agora (E0.6.10): o painel em 520 px, como no quadro da L4.3. */
+.onlinePanel {
+  width: calc(var(--spacing) * 130);
+}
+
+.onlineMarkers {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+}
+
+.onlineRows {
+  width: calc(var(--spacing) * 122);
+  gap: calc(var(--spacing) * 2);
+}
+
+.onlineLive {
+  display: grid;
+  gap: calc(var(--spacing) * 4);
+}
+
+.onlineLiveBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--spacing) * 130);
+  align-items: start;
+  gap: calc(var(--spacing) * 12);
+  max-width: calc(var(--spacing) * 324);
+}
+
+@media (max-width: 1023px) {
+  .onlineLiveBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* No celular, o painel e o mapa no cartão de 375 (341 px; o mapa, 311, como o mapa-compacto). */
+.onlinePhone {
+  width: calc(var(--spacing) * 85.25);
+}
+
+.onlinePhoneMap {
+  width: calc(var(--spacing) * 77.75);
+}
+
+/* Painel de autenticação (L6): 696 × 868, o tamanho dele na tela de 1440. */
+.authFrame {
+  width: max-content;
+  padding: calc(var(--spacing) * 12);
+  background-color: var(--ds-canvas);
+}
+
+.authScreen {
+  width: max-content;
+  padding: calc(var(--spacing) * 4);
+  background-color: var(--zen-surface);
+}
+
+.authPanel {
+  width: calc(var(--spacing) * 174);
+  height: calc(var(--spacing) * 217);
+}
+
+/* Na janela de 1024 × 768: 488 × 736. */
+.authPanelNarrow {
+  width: calc(var(--spacing) * 122);
+  height: calc(var(--spacing) * 184);
 }

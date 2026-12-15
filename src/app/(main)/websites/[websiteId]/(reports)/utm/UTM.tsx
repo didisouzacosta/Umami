@@ -4,8 +4,8 @@ import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { Panel } from '@/components/common/Panel';
 import { useMessages, useUTMMetricsQuery } from '@/components/hooks';
 import { ListTable } from '@/components/metrics/ListTable';
-import { getChartColor } from '@/lib/colors';
 import { UTM_PARAMS } from '@/lib/constants';
+import { getSliceColor, MAX_UTM_SLICES } from '@/lib/slices';
 
 export interface UTMProps {
   websiteId: string;
@@ -31,19 +31,15 @@ function UTMDimension({ websiteId, startDate, endDate, param }: UTMProps & { par
     error,
     isLoading,
   } = useUTMMetricsQuery({ websiteId, startDate, endDate, type: param });
-  const chartData = {
-    labels: items.map(({ utm }) => utm),
-    datasets: [
-      {
-        data: items.map(({ views }) => views),
-        backgroundColor: items.map((_, index) => getChartColor(theme, index)),
-        borderWidth: 0,
-      },
-    ],
-  };
   const total = items.reduce((sum, { views }) => {
     return +sum + +views;
   }, 0);
+  const rows = items.map(({ utm, views }, index) => ({
+    label: utm,
+    count: views,
+    percent: (views / total) * 100,
+    color: getSliceColor(theme, index, MAX_UTM_SLICES),
+  }));
 
   return (
     <LoadingPanel data={items} isLoading={isLoading} error={error} minHeight="300px">
@@ -53,17 +49,10 @@ function UTMDimension({ websiteId, startDate, endDate, param }: UTMProps & { par
             <Heading>
               <Text transform="capitalize">{param.replace(/^utm_/, '')}</Text>
             </Heading>
-            <ListTable
-              metric={t(labels.views)}
-              data={items.map(({ utm, views }) => ({
-                label: utm,
-                count: views,
-                percent: (views / total) * 100,
-              }))}
-            />
+            <ListTable metric={t(labels.views)} data={rows} />
           </Column>
           <Column>
-            <PieChart type="doughnut" chartData={chartData} />
+            <PieChart data={rows} limit={MAX_UTM_SLICES} showLegend={false} />
           </Column>
         </Grid>
       </Panel>

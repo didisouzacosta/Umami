@@ -5,6 +5,11 @@
 import { ThemeButton } from '@umami/react-zen';
 import type { ReactNode } from 'react';
 import {
+  PainelDeAutenticacaoEstreitoSection,
+  PainelDeAutenticacaoNaTelaSection,
+  PainelDeAutenticacaoSection,
+} from './autenticacao';
+import {
   AlertaSection,
   AvisoDeAtualizacaoSection,
   ToastNaTelaSection,
@@ -31,8 +36,25 @@ import {
   ConfirmacaoNoCelularSection,
   ConfirmacaoSection,
 } from './confirmacoes';
+import {
+  BarrasHorizontaisSection,
+  MinigraficoCarregandoSection,
+  MinigraficoSection,
+  RoscaLimitesSection,
+  RoscaSection,
+  TrafegoSemanalCarregandoSection,
+  TrafegoSemanalNoCelularSection,
+  TrafegoSemanalSection,
+} from './distribuicao';
 import { ErroSection, EstadosVaziosSection, SkeletonSection } from './estados';
-import { ChipsLongosSection, ChipsNoCelularSection, ChipsSection } from './filtros';
+import {
+  ChipsLongosSection,
+  ChipsNoCelularSection,
+  ChipsSection,
+  ModalDeFiltrosCheioSection,
+  ModalDeFiltrosNoCelularSection,
+  ModalDeFiltrosSection,
+} from './filtros';
 import styles from './galeria.module.css';
 import {
   ComparacaoSection,
@@ -78,7 +100,24 @@ import {
   PainelInferiorNaTelaSection,
   PainelInferiorSection,
 } from './modais';
-import { PeriodoCompactoSection, PeriodoNaTelaSection, PeriodoSection } from './periodo';
+import {
+  EventosDaLinhaDoTempoSection,
+  LinhaDeVisitanteSection,
+  MapaOnlineNoCelularSection,
+  MapaOnlineSection,
+  MarcadorOnlineSection,
+  OnlineAoVivoSection,
+  PainelOnlineNoCelularSection,
+  PainelOnlineSection,
+} from './online';
+import {
+  CalendarioSection,
+  PeriodoCompactoSection,
+  PeriodoNaTelaSection,
+  PeriodoPersonalizadoNoCelularSection,
+  PeriodoPersonalizadoSection,
+  PeriodoSection,
+} from './periodo';
 import { CheckboxSection, SegmentadoSection, SegmentoSection, SwitchSection } from './selecao';
 import {
   CartaoDeLinhaSection,
@@ -342,8 +381,44 @@ export function Galeria() {
       <Section id="chips-de-filtro-longos" title="Chips com texto longo e Excluir rejeição">
         <ChipsLongosSection />
       </Section>
+      <Section id="modal-de-filtros" title="Modal de filtros">
+        <ModalDeFiltrosSection />
+      </Section>
+      <Section id="modal-de-filtros-no-celular" title="Modal de filtros no celular">
+        <ModalDeFiltrosNoCelularSection />
+      </Section>
+      <Section id="modal-de-filtros-cheio" title="Modal com muitos filtros">
+        <ModalDeFiltrosCheioSection />
+      </Section>
       <Section id="series" title="Treze séries, texto longo e tema ao vivo">
         <SeriesSection />
+      </Section>
+      <Section id="rosca" title="Rosca">
+        <RoscaSection />
+      </Section>
+      <Section id="rosca-limites" title="Rosca com muitos itens, uma fatia e a lista ao lado">
+        <RoscaLimitesSection />
+      </Section>
+      <Section id="barras-horizontais" title="Barras horizontais">
+        <BarrasHorizontaisSection />
+      </Section>
+      <Section id="minigrafico" title="Minigráfico">
+        <MinigraficoSection />
+      </Section>
+      <Section id="minigrafico-em-queda" title="Minigráfico em queda">
+        <MinigraficoSection falling />
+      </Section>
+      <Section id="minigrafico-carregando" title="Minigráfico carregando">
+        <MinigraficoCarregandoSection />
+      </Section>
+      <Section id="trafego-semanal" title="Tráfego semanal">
+        <TrafegoSemanalSection />
+      </Section>
+      <Section id="trafego-semanal-no-celular" title="Tráfego semanal no celular">
+        <TrafegoSemanalNoCelularSection />
+      </Section>
+      <Section id="trafego-semanal-carregando" title="Tráfego semanal carregando">
+        <TrafegoSemanalCarregandoSection />
       </Section>
       <Section id="mapa" title="Mapa de pontos">
         <MapaSection />
@@ -357,6 +432,36 @@ export function Galeria() {
       <Section id="mapa-ao-vivo" title="Mapa com ponteiro, toque e sem dados">
         <MapaAoVivoSection />
       </Section>
+      <Section id="mapa-online" title="Mapa no modo Online agora">
+        <MapaOnlineSection />
+      </Section>
+      <Section id="painel-online" title="Painel Online agora">
+        <PainelOnlineSection />
+      </Section>
+      <Section id="marcador-online" title="Marcador online: P, M, G e hover">
+        <MarcadorOnlineSection />
+      </Section>
+      <Section
+        id="linha-de-visitante-online"
+        title="Linha de visitante online: padrão, hover e aberta"
+      >
+        <LinhaDeVisitanteSection />
+      </Section>
+      <Section id="evento-na-linha-do-tempo" title="Evento na linha do tempo">
+        <EventosDaLinhaDoTempoSection />
+      </Section>
+      <Section id="mapa-online-no-celular" title="Mapa no modo Online agora no celular">
+        <MapaOnlineNoCelularSection />
+      </Section>
+      <Section id="painel-online-no-celular" title="Painel Online agora no celular">
+        <PainelOnlineNoCelularSection />
+      </Section>
+      <Section
+        id="online-ao-vivo"
+        title="Online agora: marcador filtra, visitante abre, ninguém online"
+      >
+        <OnlineAoVivoSection />
+      </Section>
       <Section id="periodo" title="Seletor de período">
         <PeriodoSection />
       </Section>
@@ -365,6 +470,24 @@ export function Galeria() {
       </Section>
       <Section id="periodo-na-tela" title="Seletor de período na tela">
         <PeriodoNaTelaSection />
+      </Section>
+      <Section id="calendario" title="Calendário">
+        <CalendarioSection />
+      </Section>
+      <Section id="periodo-personalizado" title="Período personalizado">
+        <PeriodoPersonalizadoSection />
+      </Section>
+      <Section id="periodo-personalizado-no-celular" title="Período personalizado no celular">
+        <PeriodoPersonalizadoNoCelularSection />
+      </Section>
+      <Section id="painel-de-autenticacao" title="Painel de autenticação">
+        <PainelDeAutenticacaoSection />
+      </Section>
+      <Section id="painel-de-autenticacao-na-tela" title="Painel de autenticação na tela de 1440">
+        <PainelDeAutenticacaoNaTelaSection />
+      </Section>
+      <Section id="painel-de-autenticacao-estreito" title="Painel de autenticação na tela de 1024">
+        <PainelDeAutenticacaoEstreitoSection />
       </Section>
     </main>
   );

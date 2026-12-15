@@ -1,6 +1,7 @@
 import { Column, DatePicker, FormField, Text, TextField } from '@umami/react-zen';
 import { startOfDay } from 'date-fns';
 import { useMemo, useState } from 'react';
+import { useCalendarLocale } from '@/components/ds/Calendar';
 import { ModalForm } from '@/components/ds/ModalForm';
 import { useLocale, useMessages, useTimezone, useUpdateQuery } from '@/components/hooks';
 
@@ -25,6 +26,7 @@ export function AnnotationEditForm({
 }) {
   const { t, labels, messages, getErrorMessage } = useMessages();
   const { locale } = useLocale();
+  const calendarLocale = useCalendarLocale();
   const { toUtc, fromUtc } = useTimezone();
 
   const initialDate = useMemo(
@@ -73,6 +75,7 @@ export function AnnotationEditForm({
               label={t(labels.date)}
               value={date}
               locale={locale}
+              calendarProps={calendarLocale}
               onChange={value => {
                 if (value) {
                   setDate(value);

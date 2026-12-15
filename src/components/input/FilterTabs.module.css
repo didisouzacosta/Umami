@@ -1,0 +1,83 @@
+/* Corpo do modal de filtros (E0.6.8), conforme a L4.2. */
+
+/*
+ * A altura é a do quadro, e o modal encolhe com a janela. Só as colunas rolam: as abas, o cabeçalho
+ * e o rodapé ficam parados. As abas sobem 8 px para ficar a 8 do título.
+ */
+.body.body {
+  margin-block-start: calc(var(--spacing) * -3);
+  overflow: hidden;
+}
+
+/* Sem abas (filtro de propriedade), o conteúdo fica onde o modal o põe. */
+.bodyWithoutTabs.bodyWithoutTabs {
+  overflow: hidden;
+}
+
+.tabs {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+  min-height: 0;
+}
+
+.panel {
+  display: flex;
+  flex: 0 1 calc(var(--spacing) * 104);
+  flex-direction: column;
+  min-height: 0;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+/* Segmentos e coortes: a lista rola, com os itens como os campos da outra aba. */
+.list {
+  flex: 1 1 auto;
+  align-content: start;
+  gap: 0;
+  min-height: 0;
+  padding-block: calc(var(--spacing) / 2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.list [data-slot="list-item"] {
+  min-height: calc(var(--spacing) * 8);
+  padding: calc(var(--spacing) * 1.75) calc(var(--spacing) * 2);
+  border-radius: var(--radius-md);
+  corner-shape: var(--ds-corner-shape);
+  font-weight: var(--ds-text-body-s--font-weight);
+}
+
+.list [data-slot="list-item"]:hover,
+.list [data-slot="list-item"][data-selected] {
+  background-color: var(--zen-interactive-bg);
+}
+
+/* ---- Celular: o corpo inteiro rola ---- */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+}
+
+[data-shape="fullscreen"] > .body.body {
+  margin-block-start: calc(var(--spacing) * -1);
+  overflow-y: auto;
+}
+
+[data-shape="fullscreen"] > .bodyWithoutTabs.bodyWithoutTabs {
+  overflow-y: auto;
+}
+
+[data-shape="fullscreen"] .panel {
+  flex: none;
+}
+
+[data-shape="fullscreen"] .list {
+  overflow-y: visible;
+}
