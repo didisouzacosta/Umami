@@ -1,8 +1,10 @@
 'use client';
-import { Button, Column, Row } from '@umami/react-zen';
+import { Button } from '@umami/react-zen';
 import { useState } from 'react';
-import { useMessages, useMobile } from '@/components/hooks';
+import { ModalFooter } from '@/components/ds/Modal';
+import { useMessages } from '@/components/hooks';
 import type { PropertyDataSource } from '@/components/hooks/queries/usePropertyFieldsQuery';
+import styles from '@/components/input/FilterTabs.module.css';
 import type { PropertyFilter } from '@/lib/types';
 import { PropertyFilters } from './PropertyFilters';
 
@@ -24,12 +26,11 @@ export function PropertyFilterEditForm({
   onClose: () => void;
 }) {
   const { t, labels } = useMessages();
-  const { isMobile } = useMobile();
   const [filters, setFilters] = useState<PropertyFilter[]>(value);
 
   return (
-    <Column width={isMobile ? 'auto' : '800px'} gap="6">
-      <Column minHeight="400px">
+    <>
+      <div className={styles.panel}>
         <PropertyFilters
           source={source}
           websiteId={websiteId}
@@ -38,22 +39,25 @@ export function PropertyFilterEditForm({
           value={filters}
           onChange={setFilters}
         />
-      </Column>
-      <Row alignItems="center" justifyContent="space-between" gap>
-        <Button onPress={() => setFilters([])}>{t(labels.reset)}</Button>
-        <Row gap>
-          <Button onPress={onClose}>{t(labels.cancel)}</Button>
-          <Button
-            variant="primary"
-            onPress={() => {
-              onApply(filters);
-              onClose();
-            }}
-          >
-            {t(labels.apply)}
+      </div>
+      <ModalFooter
+        start={
+          <Button variant="quiet" onPress={() => setFilters([])}>
+            {t(labels.reset)}
           </Button>
-        </Row>
-      </Row>
-    </Column>
+        }
+      >
+        <Button onPress={onClose}>{t(labels.cancel)}</Button>
+        <Button
+          variant="primary"
+          onPress={() => {
+            onApply(filters);
+            onClose();
+          }}
+        >
+          {t(labels.apply)}
+        </Button>
+      </ModalFooter>
+    </>
   );
 }

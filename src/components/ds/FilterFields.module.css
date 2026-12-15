@@ -1,0 +1,235 @@
+/* Editor de filtros (E0.6.8), conforme a L4.2. A forma segue a largura dele, e não a da janela. */
+.root {
+  container-type: inline-size;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.layout {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* ---- Campos ---- */
+
+/* 180 do item e 12 de recuo, com a borda. No formulário, a lista não passa da altura do modal. */
+.fields {
+  box-sizing: border-box;
+  width: calc(var(--spacing) * 48);
+  max-height: calc(var(--spacing) * 104);
+  padding-inline-end: calc(var(--spacing) * 3);
+  border-inline-end: 1px solid var(--zen-border);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.group:not(:first-child) {
+  margin-block-start: calc(var(--spacing) * 3);
+}
+
+.groupTitle {
+  padding: var(--spacing) calc(var(--spacing) * 2);
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-overline);
+  font-weight: var(--ds-text-overline--font-weight);
+  letter-spacing: var(--ds-text-overline--letter-spacing);
+  line-height: var(--ds-text-overline--line-height);
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.field {
+  display: block;
+  width: 100%;
+  min-height: calc(var(--spacing) * 8);
+  padding: calc(var(--spacing) * 1.75) calc(var(--spacing) * 2);
+  border-radius: var(--radius-md);
+  corner-shape: var(--ds-corner-shape);
+  outline: none;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.field:hover {
+  background-color: var(--zen-interactive-bg);
+}
+
+/* Por dentro: a lista rola e cortaria o anel. */
+.field:focus-visible {
+  box-shadow: inset 0 0 0 calc(var(--spacing) / 2) var(--zen-focus-ring);
+}
+
+/* ---- Linhas ---- */
+
+/* Os 4 px em volta guardam o halo de foco dos campos, que a rolagem cortaria. */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+  min-width: 0;
+  min-height: 0;
+  margin: calc(var(--spacing) * -1);
+  margin-inline-start: 0;
+  padding: var(--spacing);
+  padding-inline-start: calc(var(--spacing) * 6);
+  outline: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.rows > * {
+  flex-shrink: 0;
+}
+
+.empty {
+  display: grid;
+  flex-grow: 1;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+}
+
+.toolbar[data-empty] {
+  display: none;
+}
+
+.add {
+  display: none;
+  flex-shrink: 0;
+}
+
+.match {
+  flex-direction: row;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  min-width: 0;
+}
+
+.match > label {
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  font-weight: var(--ds-text-body-s--font-weight);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+.match > button {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 38);
+}
+
+.matchPrefix {
+  display: none;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  min-width: 0;
+  /* A linha nova para acima do rodapé do modal. */
+  scroll-margin-block-end: calc(var(--spacing) * 24);
+}
+
+.name {
+  overflow: hidden;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-s);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  letter-spacing: var(--ds-text-heading-s--letter-spacing);
+  line-height: var(--ds-text-heading-s--line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--spacing) * 50)) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+}
+
+.control {
+  min-width: 0;
+}
+
+/* ---- Sem largura para as duas colunas ---- */
+
+@container (width < 560px) {
+  .layout {
+    display: block;
+  }
+
+  .fields {
+    display: none;
+  }
+
+  .rows {
+    gap: calc(var(--spacing) * 6);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .toolbar,
+  .toolbar[data-empty] {
+    display: flex;
+  }
+
+  .add {
+    display: block;
+  }
+
+  .match {
+    flex: 1;
+  }
+
+  /* O rótulo vai para dentro do campo; para o leitor de tela, continua fora. */
+  .match > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .match > button {
+    flex-shrink: 1;
+    width: 100%;
+  }
+
+  .matchPrefix {
+    display: inline;
+  }
+
+  .controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .controls > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* O valor de várias escolhas é um botão, de 13 px: no celular, fica com os 16 dos outros campos. */
+@media (width < 768px) {
+  .control > [data-field] {
+    font-size: var(--text-base);
+  }
+}

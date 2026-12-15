@@ -848,3 +848,16 @@
 .filterChipsPhone > div > :last-child {
   align-self: flex-end;
 }
+
+/* Modal de filtros (L4.2). No celular, ocupa a tela de 375 × 812. */
+.filterModal {
+  display: flex;
+  width: calc(var(--spacing) * 200);
+  max-height: calc(var(--spacing) * 155.25);
+}
+
+.filterModalPhone {
+  display: flex;
+  width: calc(var(--spacing) * 93.75);
+  height: calc(var(--spacing) * 203);
+}

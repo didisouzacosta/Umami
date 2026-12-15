@@ -349,6 +349,14 @@ const COMPONENTS = {
   },
   'chips-de-filtro': { ...L4_FILTERS, x: 73, y: 1640, darkY: 1632, width: 1298, height: 66 },
   'chips-de-filtro-no-celular': { ...L4_FILTERS_PHONE, x: 911, y: 147, width: 341, height: 144 },
+  'modal-de-filtros': { ...L4_FILTERS, x: 320, y: 1925, darkY: 1917, width: 800, height: 621 },
+  'modal-de-filtros-no-celular': {
+    ...L4_FILTERS_PHONE,
+    x: 471,
+    y: 82,
+    width: 375,
+    height: 812,
+  },
   alerta: {
     dir: 'l3-sobreposicoes',
     image: 'l3-1-alerta-toast',
@@ -555,6 +563,7 @@ const FORCED_FIELD_STATES = [
   ['[data-state="focus"] :is([data-slot="checkbox"], [data-slot="switch"])', 'focus-visible'],
   ['[data-state="hover"] [data-slot="tag"]', 'hover'],
   ['[data-state="hover"] [data-slot="filter-chip-remove"]', 'hover'],
+  ['[data-slot="filter-field"][title="Cidade"]', 'hover'],
   ['[data-state="hover"] > [role="button"]', 'hover'],
   ['[data-state="focus"] > [role="button"]', 'focus-visible'],
   ['[data-state="hover"] > a', 'hover'],

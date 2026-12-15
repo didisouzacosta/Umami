@@ -1,19 +1,10 @@
-import {
-  Button,
-  Column,
-  Grid,
-  Icon,
-  Label,
-  ListItem,
-  Loading,
-  Select,
-  TextField,
-} from '@umami/react-zen';
+import { ListItem, Loading, Select, TextField } from '@umami/react-zen';
 import { useEffect, useState } from 'react';
 import { Empty } from '@/components/common/Empty';
 import { MultiSelect, MultiSelectItem } from '@/components/common/MultiSelect';
-import { useFilters, useFormat, useWebsiteValuesQuery } from '@/components/hooks';
-import { X } from '@/components/icons';
+import { FilterRow } from '@/components/ds/FilterFields';
+import { useFilters, useFormat, useMessages, useWebsiteValuesQuery } from '@/components/hooks';
+import { getSelectedValues } from '@/lib/filter-editor';
 import { isSearchOperator } from '@/lib/params';
 
 export interface FilterRecordProps {
@@ -29,12 +20,6 @@ export interface FilterRecordProps {
   onChange?: (name: string, value: string) => void;
 }
 
-function getSelectedValues(value: string | string[], operator: string) {
-  if (Array.isArray(value)) return value;
-  if (!value) return [];
-  return isSearchOperator(operator) ? [value] : value.split(',');
-}
-
 export function FilterRecord({
   websiteId,
   type,
@@ -47,7 +32,10 @@ export function FilterRecord({
   onRemove,
   onChange,
 }: FilterRecordProps) {
+  const { t, labels } = useMessages();
   const { fields, operators } = useFilters();
+  // O segundo filtro do mesmo campo vem da URL como `path1`, com o campo em `type`.
+  const label = (fields.find(f => f.name === name) ?? fields.find(f => f.name === type))?.label;
   const isSearch = isSearchOperator(operator);
   const [selected, setSelected] = useState<string[]>(() => getSelectedValues(value, operator));
   const [search, setSearch] = useState('');
@@ -84,54 +72,48 @@ export function FilterRecord({
   };
 
   return (
-    <Column gap="2">
-      <Label>{fields.find(f => f.name === name)?.label}</Label>
-      <Grid columns="1fr auto" gap>
-        <Grid columns={{ base: '1fr', md: '200px 1fr' }} gap>
-          <Select value={operator} onChange={handleSelectOperator}>
-            {operators
-              .filter(({ type }) => type === 'string')
-              .map(({ name, label }: any) => (
-                <ListItem key={name} id={name}>
-                  {label}
-                </ListItem>
-              ))}
-          </Select>
-          {isSearch && (
-            <TextField
-              value={selected[0] || ''}
-              defaultValue={selected[0] || ''}
-              onChange={handleSelectValue}
-            />
-          )}
-          {!isSearch && (
-            <MultiSelect
-              value={selected}
-              onChange={handleMultiSelectValue}
-              searchValue={search}
-              onSearch={handleSearch}
-              renderValue={values =>
-                values.length > 0 ? values.map(v => formatValue(v, type)).join(', ') : undefined
-              }
-              renderEmptyState={() => (isLoading ? <Loading icon="dots" /> : <Empty />)}
-              allowSearch
-            >
-              {items.map(({ value }) => (
-                <MultiSelectItem key={value} value={value}>
-                  {formatValue(value, type)}
-                </MultiSelectItem>
-              ))}
-            </MultiSelect>
-          )}
-        </Grid>
-        <Column justifyContent="flex-start">
-          <Button onPress={() => onRemove?.(name)}>
-            <Icon>
-              <X />
-            </Icon>
-          </Button>
-        </Column>
-      </Grid>
-    </Column>
+    <FilterRow
+      label={label}
+      onRemove={() => onRemove?.(name)}
+      operator={
+        <Select
+          value={operator}
+          onChange={handleSelectOperator}
+          buttonProps={{ 'aria-label': label }}
+        >
+          {operators
+            .filter(({ type }) => type === 'string')
+            .map(({ name, label }: any) => (
+              <ListItem key={name} id={name}>
+                {label}
+              </ListItem>
+            ))}
+        </Select>
+      }
+      value={
+        isSearch ? (
+          <TextField aria-label={label} value={selected[0] || ''} onChange={handleSelectValue} />
+        ) : (
+          <MultiSelect
+            value={selected}
+            onChange={handleMultiSelectValue}
+            searchValue={search}
+            onSearch={handleSearch}
+            placeholder={t(labels.select)}
+            renderValue={values =>
+              values.length > 0 ? values.map(v => formatValue(v, type)).join(', ') : undefined
+            }
+            renderEmptyState={() => (isLoading ? <Loading icon="dots" /> : <Empty />)}
+            allowSearch
+          >
+            {items.map(({ value }) => (
+              <MultiSelectItem key={value} value={value}>
+                {formatValue(value, type)}
+              </MultiSelectItem>
+            ))}
+          </MultiSelect>
+        )
+      }
+    />
   );
 }

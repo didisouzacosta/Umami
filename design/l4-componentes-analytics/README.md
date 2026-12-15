@@ -96,6 +96,17 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
   - no rodapé, Redefinir, Cancelar e Aplicar;
   - componente novo "Linha de filtro";
   - no celular, tela cheia com o botão + e o operador e o valor empilhados; as abas viram um Select de largura toda.
+  - **No código (E0.6.8, UMR-160):**
+    - a coluna de campos e as linhas são o `FilterFields` e o `FilterRow`, em `components/ds/FilterFields.tsx`. Eles
+      servem ao modal de filtros, ao filtro de propriedade e aos formulários de segmento e de coorte;
+    - as abas são o `FilterTabs` (`components/input/FilterTabs.tsx`). No celular, viram um Select, que some
+      quando há uma aba só (link e pixel);
+    - as abas e os campos de cada tela, e o que o Aplicar põe na URL, são funções de `src/lib/filter-editor.ts`;
+    - a forma segue a largura do editor (`@container`), e não a da janela. Abaixo de 560 px, entram o + e o
+      "Correspondência: …";
+    - no desktop, cada coluna rola sozinha, com até 416 px. No celular, rola o corpo todo. Nos dois casos, o
+      cabeçalho e o rodapé ficam parados;
+    - o "Aba: sem fundo próprio" do quadro escuro não foi copiado: a aba fica sem fundo, como no claro.
 - **No código (E0.6.5, UMR-157):**
   - o grupo unido é o `PeriodGroup` e a comparação é o `PeriodCompare`, em `src/components/input/WebsiteDateFilter.tsx`;
     o visual está em `src/components/input/DateFilter.module.css`;

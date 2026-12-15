@@ -42,7 +42,14 @@ import {
   TrafegoSemanalSection,
 } from './distribuicao';
 import { ErroSection, EstadosVaziosSection, SkeletonSection } from './estados';
-import { ChipsLongosSection, ChipsNoCelularSection, ChipsSection } from './filtros';
+import {
+  ChipsLongosSection,
+  ChipsNoCelularSection,
+  ChipsSection,
+  ModalDeFiltrosCheioSection,
+  ModalDeFiltrosNoCelularSection,
+  ModalDeFiltrosSection,
+} from './filtros';
 import styles from './galeria.module.css';
 import {
   ComparacaoSection,
@@ -358,6 +365,15 @@ export function Galeria() {
       </Section>
       <Section id="chips-de-filtro-longos" title="Chips com texto longo e Excluir rejeição">
         <ChipsLongosSection />
+      </Section>
+      <Section id="modal-de-filtros" title="Modal de filtros">
+        <ModalDeFiltrosSection />
+      </Section>
+      <Section id="modal-de-filtros-no-celular" title="Modal de filtros no celular">
+        <ModalDeFiltrosNoCelularSection />
+      </Section>
+      <Section id="modal-de-filtros-cheio" title="Modal com muitos filtros">
+        <ModalDeFiltrosCheioSection />
       </Section>
       <Section id="series" title="Treze séries, texto longo e tema ao vivo">
         <SeriesSection />
