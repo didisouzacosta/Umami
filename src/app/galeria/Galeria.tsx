@@ -88,7 +88,14 @@ import {
   PainelInferiorNaTelaSection,
   PainelInferiorSection,
 } from './modais';
-import { PeriodoCompactoSection, PeriodoNaTelaSection, PeriodoSection } from './periodo';
+import {
+  CalendarioSection,
+  PeriodoCompactoSection,
+  PeriodoNaTelaSection,
+  PeriodoPersonalizadoNoCelularSection,
+  PeriodoPersonalizadoSection,
+  PeriodoSection,
+} from './periodo';
 import { CheckboxSection, SegmentadoSection, SegmentoSection, SwitchSection } from './selecao';
 import {
   CartaoDeLinhaSection,
@@ -402,6 +409,15 @@ export function Galeria() {
       </Section>
       <Section id="periodo-na-tela" title="Seletor de período na tela">
         <PeriodoNaTelaSection />
+      </Section>
+      <Section id="calendario" title="Calendário">
+        <CalendarioSection />
+      </Section>
+      <Section id="periodo-personalizado" title="Período personalizado">
+        <PeriodoPersonalizadoSection />
+      </Section>
+      <Section id="periodo-personalizado-no-celular" title="Período personalizado no celular">
+        <PeriodoPersonalizadoNoCelularSection />
       </Section>
     </main>
   );

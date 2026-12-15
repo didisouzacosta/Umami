@@ -636,3 +636,215 @@
   top: calc(var(--active-tab-top) + var(--active-tab-height) - 2px);
   bottom: auto;
 }
+
+/* ---- Calendário (E0.6.6; L4.2) ----
+ *
+ * O `data-slot` é do zen e as classes `rdp-*`, do react-day-picker. A faixa do intervalo é da célula
+ * (`gridcell`) e o dia é o botão dentro dela, que também tem a classe `rdp-day`.
+ * Quem usa muda o tamanho do dia em `--cell-size`.
+ */
+
+:where([data-slot="calendar"]) {
+  --cell-size: calc(var(--spacing) * 9);
+}
+
+:where([data-slot="calendar"] .rdp-month) {
+  gap: calc(var(--spacing) * 3);
+  min-width: 0;
+}
+
+:where([data-slot="calendar"] .rdp-month_grid) {
+  width: 100%;
+}
+
+:where([data-slot="calendar"] .rdp-month_caption) {
+  height: calc(var(--spacing) * 8);
+  padding-inline: calc(var(--spacing) * 8);
+}
+
+:where([data-slot="calendar"] .rdp-caption_label) {
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-s);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  line-height: var(--ds-text-heading-s--line-height);
+}
+
+:where([data-slot="calendar"] .rdp-nav button) {
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  border-radius: var(--radius-md);
+  corner-shape: var(--ds-corner-shape);
+}
+
+:where([data-slot="calendar"] .rdp-nav button svg) {
+  width: calc(var(--spacing) * 4.5);
+  height: calc(var(--spacing) * 4.5);
+  stroke-width: 2.25;
+}
+
+:where([data-slot="calendar"] .rdp-nav button:focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}
+
+:where([data-slot="calendar"] .rdp-weekday) {
+  min-width: 0;
+  color: var(--ds-fg-subtle);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+}
+
+:where([data-slot="calendar"] .rdp-week) {
+  margin-block-start: var(--spacing);
+}
+
+:where([data-slot="calendar"] .rdp-week:first-child) {
+  margin-block-start: calc(var(--spacing) * 3);
+}
+
+:where([data-slot="calendar"] [role="gridcell"]) {
+  flex: 1 1 auto;
+  width: var(--cell-size);
+  min-width: 0;
+  height: var(--cell-size);
+  aspect-ratio: auto;
+  border-radius: 0;
+  corner-shape: var(--ds-corner-shape);
+  background-color: transparent;
+  opacity: 1;
+}
+
+:where([data-slot="calendar"] .rdp-range_middle) {
+  background-color: var(--ds-accent-subtle);
+}
+
+:where([data-slot="calendar"] [data-slot="calendar-day-button"]) {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: var(--zen-radius);
+  corner-shape: var(--ds-corner-shape);
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-body);
+  font-variant-numeric: normal;
+}
+
+/* O futuro fica apagado, mas pode ser escolhido até o limite de datas. */
+:where([data-slot="calendar"] :is(.rdp-future, .rdp-outside) [data-slot="calendar-day-button"]) {
+  color: var(--ds-fg-subtle);
+}
+
+:where([data-slot="calendar"] [data-slot="calendar-day-button"]:hover) {
+  background-color: var(--zen-interactive-bg);
+}
+
+:where([data-slot="calendar"] [data-slot="calendar-day-button"]:active) {
+  background-color: var(--zen-interactive-bg-hover);
+}
+
+:where(
+  [data-slot="calendar"] [data-slot="calendar-day-button"]:is(:disabled, [aria-disabled="true"])
+) {
+  background-color: transparent;
+  color: var(--ds-fg-subtle);
+  opacity: 1;
+}
+
+:where([data-slot="calendar"] [data-slot="calendar-day-button"][data-range-middle="true"]) {
+  color: var(--ds-accent-text);
+}
+
+:where([data-slot="calendar"] [data-slot="calendar-day-button"][data-range-middle="true"]:hover) {
+  background-color: color-mix(in srgb, var(--zen-primary) 12%, transparent);
+}
+
+:where([data-slot="calendar"] [role="gridcell"][data-today] > [data-slot="calendar-day-button"]) {
+  box-shadow: inset 0 0 0 1px var(--zen-primary);
+  color: var(--ds-accent-text);
+  font-weight: 600;
+}
+
+:where(
+  [data-slot="calendar"]
+    [data-slot="calendar-day-button"]:is(
+      [data-selected-single="true"],
+      [data-range-start="true"],
+      [data-range-end="true"]
+    )
+) {
+  background-color: var(--zen-primary);
+  box-shadow: none;
+  color: var(--zen-primary-fg);
+  font-weight: 600;
+}
+
+:where(
+  [data-slot="calendar"]
+    [data-slot="calendar-day-button"]:is(
+      [data-selected-single="true"],
+      [data-range-start="true"],
+      [data-range-end="true"]
+    ):hover
+) {
+  background-color: var(--ds-accent-hover);
+}
+
+/* O começo e o fim encostam na faixa; nas pontas da semana e do mês, tudo arredonda. */
+:where(
+  [data-slot="calendar"]
+    [data-slot="calendar-day-button"][data-range-start="true"]:not([data-range-end="true"])
+) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+:where(
+  [data-slot="calendar"]
+    [data-slot="calendar-day-button"][data-range-end="true"]:not([data-range-start="true"])
+) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+:where(
+  [data-slot="calendar"] :is([role="gridcell"]:first-child, [data-hidden] + [role="gridcell"]),
+  [data-slot="calendar"]
+    :is([role="gridcell"]:first-child, [data-hidden] + [role="gridcell"])
+    > [data-slot="calendar-day-button"]
+) {
+  border-start-start-radius: var(--zen-radius);
+  border-end-start-radius: var(--zen-radius);
+}
+
+:where(
+  [data-slot="calendar"] :is([role="gridcell"]:last-child, [role="gridcell"]:has(+ [data-hidden])),
+  [data-slot="calendar"]
+    :is([role="gridcell"]:last-child, [role="gridcell"]:has(+ [data-hidden]))
+    > [data-slot="calendar-day-button"]
+) {
+  border-start-end-radius: var(--zen-radius);
+  border-end-end-radius: var(--zen-radius);
+}
+
+/* Por dentro, para não cobrir o vizinho; sobre o accent, o anel padrão, por fora. */
+:where([data-slot="calendar"] [data-slot="calendar-day-button"]:focus-visible) {
+  z-index: 11;
+  box-shadow: inset 0 0 0 2px var(--zen-focus-ring);
+}
+
+:where(
+  [data-slot="calendar"]
+    [data-slot="calendar-day-button"]:is(
+      [data-selected-single="true"],
+      [data-range-start="true"],
+      [data-range-end="true"]
+    ):focus-visible
+) {
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}

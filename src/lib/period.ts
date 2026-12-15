@@ -97,3 +97,11 @@ export function getPeriodParams(
 export function getShiftParams(offset: string | number | undefined, step: number) {
   return { offset: Number(offset ?? 0) + step };
 }
+
+/**
+ * A data no mês ou no ano escolhido, sempre no dia 1: manter o dia 31 num mês mais curto, ou 29 de
+ * fevereiro num ano comum, cairia no mês seguinte.
+ */
+export function changeMonth(date: Date, { month, year }: { month?: number; year?: number }) {
+  return new Date(year ?? date.getFullYear(), month ?? date.getMonth(), 1);
+}
