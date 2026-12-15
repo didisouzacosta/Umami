@@ -17,6 +17,11 @@
   min-height: calc(100dvh - var(--ds-layout-topbar));
 }
 
+/* No lugar do app inteiro (ErrorBoundary): a janela toda. */
+.screen {
+  min-height: 100dvh;
+}
+
 .icon {
   display: grid;
   place-content: center;

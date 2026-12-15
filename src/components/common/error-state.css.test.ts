@@ -38,6 +38,10 @@ describe('estado de erro', () => {
     });
   });
 
+  it('no lugar do app inteiro (ErrorBoundary): ocupa a janela toda', () => {
+    expect(rule('.screen')).toMatchObject({ 'min-height': '100dvh' });
+  });
+
   it('ícone de alerta num quadrado de 48 com o fundo e a cor do erro', () => {
     expect(rule('.icon')).toMatchObject({
       width: S(12),

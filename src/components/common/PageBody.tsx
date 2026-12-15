@@ -1,8 +1,7 @@
 'use client';
 import { Column, type ColumnProps, cn, Loading } from '@umami/react-zen';
 import type { ReactNode } from 'react';
-import { Alert } from '@/components/ds/Alert';
-import { useMessages } from '@/components/hooks';
+import { ErrorState } from './ErrorState';
 import styles from './PageBody.module.css';
 
 export function PageBody({
@@ -19,10 +18,9 @@ export function PageBody({
   isLoading?: boolean;
   children?: ReactNode;
 } & ColumnProps) {
-  const { t, messages } = useMessages();
-
+  // Sem botão: o PageBody não sabe como tentar de novo.
   if (error) {
-    return <Alert variant="error" title={t(messages.error)} />;
+    return <ErrorState fill="page" heading="h2" />;
   }
 
   if (isLoading) {
