@@ -1,4 +1,5 @@
 import { Button, Row, Toast, useToast } from '@umami/react-zen';
+import noticeStyles from '@/app/(main)/UpdateNotice.module.css';
 import { Alert } from '@/components/ds/Alert';
 import styles from './galeria.module.css';
 
@@ -81,5 +82,29 @@ export function ToastNaTelaSection() {
         Abrir mensagem longa
       </Button>
     </Row>
+  );
+}
+
+// L5.3 "Aviso de nova versão": no app, fixo a 16 do topo, centralizado, com a sombra de sobreposição.
+export function AvisoDeVersaoSection() {
+  return (
+    <div className={styles.versionStage}>
+      <div className={styles.notice}>
+        <Alert
+          className={noticeStyles.alert}
+          title="Uma nova versão v3.1.0 do Umami está disponível!"
+          actions={
+            <>
+              <Button variant="outline" size="sm">
+                Ver mais
+              </Button>
+              <Button variant="quiet" size="sm">
+                Fechar
+              </Button>
+            </>
+          }
+        />
+      </div>
+    </div>
   );
 }
