@@ -12,6 +12,7 @@ import {
 import {
   AlertaSection,
   AvisoDeAtualizacaoSection,
+  AvisoDeVersaoSection,
   ToastNaTelaSection,
   ToastSection,
 } from './avisos';
@@ -336,6 +337,9 @@ export function Galeria() {
       </Section>
       <Section id="aviso-de-atualizacao" title="Aviso de atualização">
         <AvisoDeAtualizacaoSection />
+      </Section>
+      <Section id="aviso-de-versao" title="Aviso de nova versão">
+        <AvisoDeVersaoSection />
       </Section>
       <Section id="toast" title="Toast">
         <ToastSection />

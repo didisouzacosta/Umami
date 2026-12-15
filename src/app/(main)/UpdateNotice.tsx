@@ -6,6 +6,8 @@ import { useMessages } from '@/components/hooks';
 import { REPO_URL, VERSION_CHECK } from '@/lib/constants';
 import { setItem } from '@/lib/storage';
 import { checkVersion, useVersion } from '@/store/version';
+import styles from './UpdateNotice.module.css';
+import { shouldShowUpdateNotice } from './update-notice';
 
 export function UpdateNotice({ user, config }) {
   const { t, labels, messages } = useMessages();
@@ -13,14 +15,15 @@ export function UpdateNotice({ user, config }) {
   const pathname = usePathname();
   const [dismissed, setDismissed] = useState(checked);
 
-  const allowUpdate =
-    process.env.NODE_ENV === 'production' &&
-    user?.isAdmin &&
-    !config?.updatesDisabled &&
-    !config?.privateMode &&
-    !pathname.includes('/share/') &&
-    !process.env.cloudMode &&
-    !dismissed;
+  const allowUpdate = shouldShowUpdateNotice({
+    nodeEnv: process.env.NODE_ENV,
+    isAdmin: user?.isAdmin,
+    updatesDisabled: config?.updatesDisabled,
+    privateMode: config?.privateMode,
+    pathname,
+    cloudMode: process.env.cloudMode,
+    dismissed,
+  });
 
   const updateCheck = useCallback(() => {
     setItem(VERSION_CHECK, { version: latest, time: Date.now() });
@@ -60,6 +63,7 @@ export function UpdateNotice({ user, config }) {
     >
       <Row width="100%" maxWidth="600px" pointerEvents="auto">
         <Alert
+          className={styles.alert}
           title={t(messages.newVersionAvailable, { version: `v${latest}` })}
           actions={
             <>

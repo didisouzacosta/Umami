@@ -1,0 +1,4 @@
+/* Aviso de nova versão (E1.4.4): o Alerta Info da L3.1 com a sombra de sobreposição da L5.3. */
+.alert {
+  box-shadow: var(--ds-shadow-overlay);
+}
