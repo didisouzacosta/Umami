@@ -24,6 +24,9 @@ Todas as telas ficam em `app/(main)/websites/[websiteId]/` e usam o layout `Webs
 - As datas do período usam o fuso da preferência, como os gráficos, e não o do navegador (regras em `src/lib/period.ts`).
 - "Limpar tudo", na barra de filtros, tira só os filtros (campos, propriedades, segmento, coorte, correspondência e "Excluir rejeição") e volta à primeira página. Período, unidade, comparação e o resto da URL ficam.
 - "Excluir rejeição" tem chip próprio, removível, que sozinho já mostra a barra de filtros.
+- Na rosca, a partir da 13ª fatia (9ª no UTM) os itens são somados em "Outros"; a soma é igual ao total e a lista ao lado continua com todos os itens.
+- O período personalizado grava `range:início:fim`, como antes; o calendário segue o idioma do painel.
+- O editor de filtros grava na URL o mesmo que antes ao aplicar. "Redefinir" não desmarca "Excluir rejeição", como já era.
 - A variação (`ChangeLabel`) só aparece com comparação e fora de "All time". Algumas métricas invertem a cor (`reverseColors`, ex.: bounce).
 - Ao trocar período ou filtro, métricas e listas mantêm os números anteriores até os novos chegarem, com a barra de "atualizando"; o gráfico mostra o skeleton. Outro site, link ou pixel nunca mostra dados do anterior, e a busca que falha mostra o erro.
 - O filtro de bounce só existe no overview. Os filtros de propriedade de evento, só em `/events`.
