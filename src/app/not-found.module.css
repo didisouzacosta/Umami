@@ -1,0 +1,46 @@
+/* Página não encontrada (E1.4.3), conforme a L5.3: tela inteira, fora do shell. */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 4);
+  min-height: 100dvh;
+  padding: calc(var(--spacing) * 6);
+  background-color: var(--ds-canvas);
+  text-align: center;
+}
+
+/* A marca como na sidebar. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-m);
+  font-weight: var(--ds-text-heading-m--font-weight);
+  line-height: var(--ds-text-heading-m--line-height);
+}
+
+.text {
+  display: grid;
+  gap: var(--spacing);
+  overflow-wrap: anywhere;
+}
+
+.code {
+  margin: 0;
+  color: var(--ds-fg-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+}
+
+.title {
+  margin: 0;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-l);
+  font-weight: var(--ds-text-heading-l--font-weight);
+  letter-spacing: var(--ds-text-heading-l--letter-spacing);
+  line-height: var(--ds-text-heading-l--line-height);
+}
