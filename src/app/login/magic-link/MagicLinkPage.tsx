@@ -1,22 +1,16 @@
 'use client';
-import {
-  Button,
-  Column,
-  Form,
-  FormButtons,
-  FormSubmitButton,
-  Heading,
-  Text,
-} from '@umami/react-zen';
+import { Button, Form, FormSubmitButton } from '@umami/react-zen';
 import { useRouter } from 'next/navigation';
 import { useEffect, useReducer } from 'react';
+import { Alert } from '@/components/ds/Alert';
 import { useMessages, useUpdateQuery } from '@/components/hooks';
+import { AlertTriangle, LogIn } from '@/components/icons';
 import { magicLinkMessages } from '@/components/messages';
 import { setClientAuthToken } from '@/lib/client';
 import { TOKEN_TTL_MINUTES } from '@/lib/magic-link/ttl';
 import { consumeReturnUrl } from '@/lib/return-url';
 import { setUser } from '@/store/app';
-import { LOGIN_CONTENT_WIDTH, LoginHeader } from '../LoginHeader';
+import { AuthHeader, AuthStack } from '../AuthLayout';
 import { LoginPageWrapper } from '../LoginPage';
 import {
   completeSignIn,
@@ -63,39 +57,40 @@ export function MagicLinkPage() {
 
   return (
     <LoginPageWrapper>
-      <Column justifyContent="center" alignItems="center" gap="6">
-        <LoginHeader />
-        {state.status === 'invalid' ? (
-          <Column gap="4" style={{ width: LOGIN_CONTENT_WIDTH }}>
-            <Heading size="xl">{t(magicLinkMessages.invalidTitle)}</Heading>
-            <Text>{t(magicLinkMessages.invalidDescription, { minutes: TOKEN_TTL_MINUTES })}</Text>
-            <Button variant="primary" onPress={() => router.push('/login')}>
-              {t(magicLinkMessages.requestNewLink)}
-            </Button>
-          </Column>
-        ) : (
-          <Column gap="4" style={{ width: LOGIN_CONTENT_WIDTH }}>
-            <Heading size="xl">{t(magicLinkMessages.signInTitle)}</Heading>
-            <Text>{t(magicLinkMessages.signInDescription)}</Text>
-            <Form
-              onSubmit={handleSubmit}
-              error={state.status === 'error' ? t(messages.error) : undefined}
+      {state.status === 'invalid' ? (
+        <AuthStack>
+          <AuthHeader
+            focusOnMount
+            icon={<AlertTriangle />}
+            title={t(magicLinkMessages.invalidTitle)}
+            description={t(magicLinkMessages.invalidDescription, { minutes: TOKEN_TTL_MINUTES })}
+          />
+          <Button variant="primary" onPress={() => router.push('/login')}>
+            {t(magicLinkMessages.requestNewLink)}
+          </Button>
+        </AuthStack>
+      ) : (
+        <AuthStack>
+          <AuthHeader
+            icon={<LogIn />}
+            title={t(magicLinkMessages.signInTitle)}
+            description={t(magicLinkMessages.signInDescription)}
+          />
+          {state.status === 'error' && (
+            <Alert variant="error" role="alert" title={t(messages.error)} />
+          )}
+          <Form onSubmit={handleSubmit}>
+            <FormSubmitButton
+              data-test="button-submit"
+              variant="primary"
+              isDisabled={state.status !== 'ready' && state.status !== 'error'}
+              isLoading={state.status === 'sending'}
             >
-              <FormButtons>
-                <FormSubmitButton
-                  data-test="button-submit"
-                  variant="primary"
-                  style={{ flex: 1 }}
-                  isDisabled={state.status !== 'ready' && state.status !== 'error'}
-                  isLoading={state.status === 'sending'}
-                >
-                  {t(labels.login)}
-                </FormSubmitButton>
-              </FormButtons>
-            </Form>
-          </Column>
-        )}
-      </Column>
+              {t(labels.login)}
+            </FormSubmitButton>
+          </Form>
+        </AuthStack>
+      )}
     </LoginPageWrapper>
   );
 }

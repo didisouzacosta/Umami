@@ -57,7 +57,7 @@ export function AuthHeader({ title, description, icon, focusOnMount }: AuthHeade
   }, [focusOnMount]);
 
   return (
-    <header className={styles.header}>
+    <div className={styles.header}>
       {icon && (
         <span className={styles.icon} aria-hidden="true">
           {icon}
@@ -67,6 +67,6 @@ export function AuthHeader({ title, description, icon, focusOnMount }: AuthHeade
         {title}
       </h1>
       {description && <p className={styles.description}>{description}</p>}
-    </header>
+    </div>
   );
 }
