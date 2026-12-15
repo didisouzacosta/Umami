@@ -1,0 +1,15 @@
+/* Os 6 dígitos do 2FA (E1.3.1), como na L5.3 e na L6.3: caixas de 44 × 52, vazias. */
+
+.digit {
+  width: calc(var(--spacing) * 11);
+  height: calc(var(--spacing) * 13);
+}
+
+.digit input {
+  padding: 0;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-l);
+  font-weight: var(--ds-text-heading-l--font-weight);
+  line-height: var(--ds-text-heading-l--line-height);
+  text-align: center;
+}
