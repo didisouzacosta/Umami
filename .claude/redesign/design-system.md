@@ -546,6 +546,46 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   direita e, no celular, na linha de baixo. Ao remover um chip, o foco vai para a lista.
 - **Limpar filtros (E0.6.7):** `updateParams(clearFilterParams(query))`, de `src/lib/params.ts`, nunca `replaceParams()`:
   tira só os filtros e a página. Período, unidade, comparação e o resto da URL ficam.
+- **Rosca (E0.6.3):** `components/charts/PieChart.tsx` recebe os itens em `data`, não os dados do Chart.js. Recorte de 70%
+  e 2 px entre as fatias; com uma fatia só, o círculo fecha sem vão. Depois do limite (`MAX_SLICES` = 12;
+  `MAX_UTM_SLICES` = 8 no UTM), os itens viram "Outros", em `border-strong`, somados ao `otherTotal` (o que a lista não
+  trouxe): `groupSlices`, em `src/lib/slices.ts`, e a soma é igual ao total. A legenda é uma lista com ponto, nome, valor
+  e porcentagem, e o clique esconde a fatia.
+- **Rosca com lista ao lado (E0.6.3):** no UTM, `BoardUTM`, `BoardEventProperties` e propriedades, a rosca usa
+  `showLegend={false}`: a `ListTable` (com `color` por linha) ganha o ponto da cor, de `getSliceColor`, e o valor de
+  "Outros" aparece embaixo da rosca.
+- **Barras horizontais (E0.6.3):** `components/charts/DistributionBarChart.tsx`, sempre deitado. Barra de 16 px, raio 4 e
+  vão de 8, sem grade, com os eixos da E0.6.2 (`TICK_FONT`, `TICK_PADDING` e `BAR_RADIUS`, de `src/lib/charts.ts`). A
+  altura vem da quantidade de linhas (`getHorizontalBarsHeight`). O nome ocupa até 40% da largura, com reticências
+  (`fitLabel`); o nome inteiro fica no tooltip.
+- **Minigráfico (E0.6.3):** `WebsiteSparkline`, 88 × 24, linha de 2 px em `chart-1` e área de 10%; pontos de
+  `getSparkline` (`src/lib/sparkline.ts`). Carregando, uma cápsula `subtle`.
+- **Tráfego semanal (E0.6.3):** `WeeklyGrid` (`components/metrics/WeeklyTraffic.tsx`), deitada: horas nas colunas, dias
+  nas linhas, semana começando no dia do idioma. Célula de 12 px, raio 4 e vão de 4, em 6 níveis de `border` até o
+  accent; qualquer visita já sobe um nível (`getWeeklyLevel`, `src/lib/weekly-traffic.ts`). Hover com anel e o
+  `ChartTooltipCard`; o teclado chega a todas as células, e a célula sem visita não abre tooltip. Quem manda é a largura
+  do cartão: até 415 px, colunas fluidas e vão de 2. O skeleton é o `WeeklySkeleton`, do tamanho da grade. A hora segue
+  o formato de 12 ou 24 h do idioma ou da preferência.
+- **Calendário (E0.6.6):** `components/ds/Calendar` embrulha o do react-zen e já recebe o idioma do painel (nome do mês,
+  dias da semana, primeiro dia e sentido da escrita); "hoje" segue o fuso da preferência. Visual na seção "Calendário"
+  de `controls.css`: dia de 36 px com raio 8 (44 px de altura no celular), selecionado em accent, intervalo em
+  `accent-subtle` arredondado nas pontas da semana e do mês, hoje com anel, futuros apagados e sem dias de outros meses.
+- **Período personalizado (E0.6.6):** `ds/Modal` M com `fillPhone`: título, troca "Apenas um dia / Período", dois meses e
+  o resumo com o número de dias, no plural do idioma. No celular, tela toda, um mês e rodapé fixo. Regras em
+  `lib/custom-period.ts`; o valor gravado continua `range:início:fim`.
+- **Seletor de mês (E0.6.6):** escolher mês ou ano cai sempre no dia 1 do mês escolhido (`changeMonth`, em
+  `lib/period.ts`).
+- **Modal de filtros (E0.6.8):** `ds/Modal` G com "Excluir rejeição" no cabeçalho (`headerAction`) e, no rodapé,
+  Redefinir à esquerda (`ModalFooter start`), Cancelar e Aplicar à direita. No celular, tela cheia (`fillPhone`), e, com
+  controle no cabeçalho, o título fica na altura do ×. As abas e os campos de cada tela, e o que o Aplicar põe na URL,
+  são funções de `src/lib/filter-editor.ts`.
+- **Campos do filtro (E0.6.8):** `components/ds/FilterFields.tsx`. `FilterFields`: coluna de 180 px, grupos em overline,
+  itens de 32 px com hover e foco por dentro, que são botões (o teclado também adiciona). `FilterRow`: nome, operador de
+  200 px, valor e remover, com rótulo para o leitor de tela e foco devolvido à lista. A forma segue a largura do editor
+  (`@container`): abaixo de 560 px entram o "+" e o "Correspondência: …", e operador e valor empilham. `FilterTabs`: as
+  abas da L2 no desktop e um Select de largura toda no celular, que some com uma aba só. No desktop cada coluna rola
+  sozinha, até 416 px; no celular rola o corpo, e cabeçalho e rodapé ficam parados. As mesmas peças servem ao filtro de
+  propriedade e aos formulários de segmento e de coorte. "Salvar segmento" usa o `Modal` do ds.
 - **Cabeçalho de página (E0.3.5):** com `inlineActions`, o `PageHeader` põe a ação na linha do título em qualquer
   largura, com o `label` (o "online" do site) acima dele. Vale para o site e para as listas com um botão só. Sem a
   prop, as ações descem para a linha de baixo no celular (Link, Pixel, Quadro e Equipes, que têm mais de uma).
