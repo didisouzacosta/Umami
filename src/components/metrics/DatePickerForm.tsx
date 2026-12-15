@@ -1,136 +1,125 @@
-import { Button, Calendar, Column, Row, ToggleGroup, ToggleGroupItem } from '@umami/react-zen';
-import {
-  endOfDay,
-  isAfter,
-  isBefore,
-  isSameDay,
-  isValid,
-  min,
-  startOfDay,
-  subMonths,
-} from 'date-fns';
+import { Button, ToggleGroup, ToggleGroupItem } from '@umami/react-zen';
+import { toZonedTime } from 'date-fns-tz';
 import { useState } from 'react';
-import { useMessages } from '@/components/hooks';
-
-const FILTER_DAY = 'filter-day';
-const FILTER_RANGE = 'filter-range';
+import { Calendar } from '@/components/ds/Calendar';
+import { ModalFooter } from '@/components/ds/Modal';
+import { useLocale, useMessages, useMobile, useTimezone } from '@/components/hooks';
+import {
+  canApplyPeriod,
+  getCalendarMonth,
+  getDayCountLabel,
+  getInitialSelection,
+  getPeriodDays,
+  getPeriodValue,
+  getSelectedPeriod,
+  getSelectionLabel,
+  type PeriodMode,
+} from '@/lib/custom-period';
+import styles from './DatePickerForm.module.css';
 
 export function DatePickerForm({
-  startDate: defaultStartDate,
-  endDate: defaultEndDate,
+  startDate,
+  endDate,
   minDate,
   maxDate,
+  today: fixedToday,
   onChange,
   onClose,
 }: {
-  startDate: Date;
-  endDate: Date;
+  startDate?: Date;
+  endDate?: Date;
   minDate?: Date;
   maxDate?: Date;
+  /** Só a galeria fixa o dia de hoje. */
+  today?: Date;
   onChange: (value: string) => void;
   onClose: () => void;
 }) {
-  const [selected, setSelected] = useState<any>([
-    isValid(defaultStartDate) &&
-    isValid(defaultEndDate) &&
-    isSameDay(defaultStartDate, defaultEndDate)
-      ? FILTER_DAY
-      : FILTER_RANGE,
-  ]);
-  const [date, setDate] = useState(isValid(defaultStartDate) ? defaultStartDate : new Date());
-  const [startDate, setStartDate] = useState(
-    isValid(defaultStartDate) ? defaultStartDate : new Date(),
-  );
-  const [endDate, setEndDate] = useState(isValid(defaultEndDate) ? defaultEndDate : new Date());
   const { t, labels } = useMessages();
-  const rangeEndDate = endDate ?? startDate;
-
-  const isInvalidDate = !date || !isValid(date);
-  const isInvalidRange =
-    !startDate ||
-    !rangeEndDate ||
-    !isValid(startDate) ||
-    !isValid(rangeEndDate) ||
-    isAfter(startDate, rangeEndDate);
-
-  const disabled = selected.includes(FILTER_DAY)
-    ? isInvalidDate ||
-      Boolean(minDate && isBefore(startOfDay(date), startOfDay(minDate))) ||
-      Boolean(maxDate && isAfter(startOfDay(date), startOfDay(maxDate)))
-    : isInvalidRange ||
-      Boolean(minDate && isBefore(startOfDay(startDate), startOfDay(minDate))) ||
-      Boolean(maxDate && isAfter(startOfDay(rangeEndDate), startOfDay(maxDate)));
+  const { locale } = useLocale();
+  const { timezone } = useTimezone();
+  const { isPhone } = useMobile();
+  const [today] = useState(() => fixedToday ?? toZonedTime(new Date(), timezone));
+  const [selection, setSelection] = useState(() => getInitialSelection(startDate, endDate, today));
+  const { mode } = selection;
+  const period = getSelectedPeriod(selection);
+  const canApply = canApplyPeriod(selection, { minDate, maxDate });
+  const months = isPhone ? 1 : 2;
 
   const handleSave = () => {
-    if (disabled) {
-      return;
-    }
+    const value = getPeriodValue(selection);
 
-    if (selected.includes(FILTER_DAY)) {
-      if (!isValid(date)) {
-        return;
-      }
-      onChange(`range:${startOfDay(date).getTime()}:${endOfDay(date).getTime()}`);
-    } else {
-      if (!isValid(startDate) || !isValid(rangeEndDate)) {
-        return;
-      }
-      onChange(`range:${startOfDay(startDate).getTime()}:${endOfDay(rangeEndDate).getTime()}`);
+    if (canApply && value) {
+      onChange(value);
     }
   };
 
   return (
-    <Column gap>
-      <Row justifyContent="center">
-        <ToggleGroup
-          value={selected}
-          onChange={value => {
-            if (value.length) {
-              setSelected(value);
-            }
+    <div className={styles.form}>
+      <ToggleGroup
+        className={styles.modes}
+        aria-label={t(labels.customRange)}
+        value={[mode]}
+        onChange={([next]) => {
+          // Clicar no que já está escolhido devolve uma lista vazia.
+          if (next) {
+            setSelection({ ...selection, mode: next as PeriodMode });
+          }
+        }}
+      >
+        <ToggleGroupItem id="day">{t(labels.singleDay)}</ToggleGroupItem>
+        <ToggleGroupItem id="range">{t(labels.dateRange)}</ToggleGroupItem>
+      </ToggleGroup>
+      {mode === 'day' ? (
+        <Calendar
+          key="day"
+          className={`${styles.calendar} ${styles.single}`}
+          today={today}
+          value={selection.date}
+          minValue={minDate}
+          maxValue={maxDate}
+          onChange={date => setSelection({ ...selection, date })}
+          required
+        />
+      ) : (
+        <Calendar
+          // Com outro número de meses, volta a abrir no fim do período.
+          key={`range-${months}`}
+          className={styles.calendar}
+          today={today}
+          mode="range"
+          numberOfMonths={months}
+          // react-zen's CalendarProps type drops range-only props
+          {...{ resetOnSelect: true }}
+          selected={{ from: selection.startDate, to: selection.endDate }}
+          defaultValue={getCalendarMonth(selection.endDate, today, months)}
+          minValue={minDate}
+          maxValue={maxDate}
+          onSelect={selected => {
+            const range = selected as { from?: Date; to?: Date } | undefined;
+            setSelection({ ...selection, startDate: range?.from, endDate: range?.to });
           }}
-        >
-          <ToggleGroupItem id={FILTER_DAY}>{t(labels.singleDay)}</ToggleGroupItem>
-          <ToggleGroupItem id={FILTER_RANGE}>{t(labels.dateRange)}</ToggleGroupItem>
-        </ToggleGroup>
-      </Row>
-      <Column>
-        {selected.includes(FILTER_DAY) && (
-          <Calendar
-            value={date}
-            minValue={minDate}
-            maxValue={maxDate}
-            onChange={setDate}
-            required
-          />
+          required
+        />
+      )}
+      <p className={styles.summary} aria-live="polite">
+        {period && (
+          <>
+            <span>{getSelectionLabel(period.startDate, period.endDate, locale)}</span>
+            <span className={styles.days}>
+              {getDayCountLabel(getPeriodDays(period.startDate, period.endDate), locale)}
+            </span>
+          </>
         )}
-        {selected.includes(FILTER_RANGE) && (
-          <Calendar
-            mode="range"
-            numberOfMonths={2}
-            // react-zen's CalendarProps type drops range-only props
-            {...{ resetOnSelect: true }}
-            selected={{ from: startDate, to: endDate }}
-            defaultValue={subMonths(min([rangeEndDate, new Date()]), 1)}
-            showOutsideDays={false}
-            minValue={minDate}
-            maxValue={maxDate}
-            onSelect={selection => {
-              const range = selection as { from?: Date; to?: Date } | undefined;
-              setStartDate(range?.from);
-              setEndDate(range?.to);
-            }}
-            required
-            style={{ margin: '0 auto' }}
-          />
-        )}
-      </Column>
-      <Row justifyContent="end" gap>
-        <Button onPress={onClose}>{t(labels.cancel)}</Button>
-        <Button variant="primary" onPress={handleSave} isDisabled={disabled}>
+      </p>
+      <ModalFooter>
+        <Button variant="outline" onPress={onClose}>
+          {t(labels.cancel)}
+        </Button>
+        <Button variant="primary" onPress={handleSave} isDisabled={!canApply}>
           {t(labels.apply)}
         </Button>
-      </Row>
-    </Column>
+      </ModalFooter>
+    </div>
   );
 }

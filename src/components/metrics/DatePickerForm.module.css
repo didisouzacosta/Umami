@@ -1,0 +1,89 @@
+/* Período personalizado (E0.6.6), conforme a L4.2. O calendário está no controls.css. */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+}
+
+/* 32 px, com 2 de recuo: o raio do segmento (6) é concêntrico com o do grupo (8). */
+.modes {
+  flex-shrink: 0;
+  align-self: flex-start;
+  gap: 0;
+  padding: calc(var(--spacing) * 0.5);
+}
+
+.calendar {
+  width: 100%;
+  margin-block-start: calc(var(--spacing) * 3);
+}
+
+.calendar :global(.rdp-months) {
+  justify-content: space-between;
+}
+
+.calendar :global(.rdp-month) {
+  flex: 0 0 auto;
+  width: calc(var(--cell-size) * 7);
+}
+
+/* Um mês só: fica onde o primeiro dos dois estava, e as setas cabem nele. */
+.calendar.single {
+  width: calc(var(--spacing) * 63);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: calc(var(--spacing) * 2);
+  row-gap: var(--spacing);
+  min-height: var(--ds-text-heading-s--line-height);
+  margin-block: calc(var(--spacing) * 3) 0;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-s);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  line-height: var(--ds-text-heading-s--line-height);
+}
+
+.days {
+  color: var(--ds-fg-subtle);
+  font-size: var(--ds-text-body-s);
+  font-weight: var(--ds-text-body-s--font-weight);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+/* No celular, tudo na largura toda, com o dia de 44 px de altura para o toque. */
+@media (width < 48rem) {
+  .modes {
+    width: 100%;
+  }
+
+  .modes > * {
+    flex: 1 1 0;
+  }
+
+  .calendar,
+  .calendar.single {
+    --cell-size: calc(var(--spacing) * 11);
+
+    width: 100%;
+  }
+
+  .calendar :global(.rdp-month) {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  /* Num celular de 320 px, o dia fica mais estreito do que alto. */
+  .calendar [role="gridcell"] {
+    flex: 1 1 0;
+    width: 0;
+  }
+
+  .summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
