@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   canAddWebsite,
+  canEditWebsite,
   canEditWebsites,
   getSiteInitial,
   getWebsiteListState,
@@ -134,5 +135,61 @@ describe('inicial do ícone do site', () => {
     expect(showSiteInitial({ domain: 'exemplo.com', privateMode: true })).toBe(true);
     expect(showSiteInitial({ domain: '' })).toBe(true);
     expect(showSiteInitial({ domain: 'exemplo.com', failed: true })).toBe(true);
+  });
+});
+
+// O "Editar" do cabeçalho do site (E4.1.1, decisão 10 da UMR-88): só para quem a API deixa editar
+// (`canUpdateWebsite`), com a equipe do site e os membros dela. Nunca no share.
+describe('quem edita o site no cabeçalho', () => {
+  const personal = { userId: user.id };
+  const teamSite = { teamId: TEAM };
+
+  it('o admin edita qualquer site, pessoal ou da equipe, mesmo fora dela', () => {
+    expect(canEditWebsite({ user: admin, website: { userId: 'outra-pessoa' } })).toBe(true);
+    expect(canEditWebsite({ user: admin, website: teamSite, members: [] })).toBe(true);
+    expect(
+      canEditWebsite({ user: { id: 'u-x', role: 'user', isAdmin: true }, website: personal }),
+    ).toBe(true);
+  });
+
+  it('o dono do site pessoal edita; outra pessoa, não', () => {
+    expect(canEditWebsite({ user, website: personal })).toBe(true);
+    expect(canEditWebsite({ user, website: { userId: 'outra-pessoa' } })).toBe(false);
+  });
+
+  it('o view-only global não edita, nem o site dele nem o da equipe', () => {
+    expect(canEditWebsite({ user: viewOnly, website: { userId: viewOnly.id } })).toBe(false);
+    const members = [member(viewOnly.id, 'team-owner')];
+    expect(canEditWebsite({ user: viewOnly, website: teamSite, members })).toBe(false);
+  });
+
+  it('membro, gerente e dono da equipe editam', () => {
+    for (const role of ['team-member', 'team-manager', 'team-owner']) {
+      const members = [member(user.id, role)];
+      expect(canEditWebsite({ user, website: teamSite, members })).toBe(true);
+    }
+  });
+
+  it('o membro só leitura e quem não é da equipe não editam', () => {
+    expect(
+      canEditWebsite({ user, website: teamSite, members: [member(user.id, 'team-view-only')] }),
+    ).toBe(false);
+    expect(
+      canEditWebsite({ user, website: teamSite, members: [member('outra-pessoa', 'team-owner')] }),
+    ).toBe(false);
+  });
+
+  it('enquanto os membros da equipe carregam, o lápis não aparece', () => {
+    expect(canEditWebsite({ user, website: teamSite })).toBe(false);
+  });
+
+  it('sem login ou sem site, ninguém edita', () => {
+    expect(canEditWebsite({ user: undefined, website: personal })).toBe(false);
+    expect(canEditWebsite({ user, website: undefined })).toBe(false);
+  });
+
+  it('no share, nunca, nem para o admin', () => {
+    expect(canEditWebsite({ user: admin, website: personal, isShare: true })).toBe(false);
+    expect(canEditWebsite({ user, website: personal, isShare: true })).toBe(false);
   });
 });

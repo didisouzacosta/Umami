@@ -29,6 +29,31 @@ export function canAddWebsite(input: WebsitePermissionInput) {
   return canEditWebsites(input) && input.user.role !== ROLES.viewOnly;
 }
 
+/**
+ * Quem vê o "Editar" no cabeçalho do site (E4.1.1): o espelho de `canUpdateWebsite`, que é quem barra de
+ * verdade. O admin edita tudo; o view-only global, nada (nem como membro da equipe, ao contrário do lápis
+ * da lista). Site pessoal: só o dono. Site da equipe: o membro que não é só leitura, o mesmo critério de
+ * `canEditWebsites`, que fica falso enquanto os membros carregam. No share, nunca.
+ */
+export function canEditWebsite({
+  user,
+  website,
+  members,
+  isShare,
+}: {
+  user?: { id: string; role: string; isAdmin?: boolean };
+  website?: { userId?: string | null; teamId?: string | null };
+  members?: { userId: string; role: string }[];
+  isShare?: boolean;
+}) {
+  if (isShare || !user || !website) return false;
+  if (user.isAdmin || user.role === ROLES.admin) return true;
+  if (user.role === ROLES.viewOnly) return false;
+  if (website.teamId) return canEditWebsites({ user, teamId: website.teamId, members });
+
+  return !!website.userId && website.userId === user.id;
+}
+
 export type WebsiteListState = 'loading' | 'error' | 'rows' | 'empty' | 'no-results';
 
 /**

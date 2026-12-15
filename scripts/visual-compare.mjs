@@ -13,6 +13,8 @@
 //     L7.3, os diálogos de transferir, redefinir e excluir (E3.5.2) e os do link, formulário e
 //     exclusão (E3.4.2), contra a L7.3,
 //     em design/l7-sites/ (escala 2);
+//   - painel: o cabeçalho do painel do site (E4.1.1), no share do Tempo real, contra a L8 em
+//     design/l8-painel-do-site/ (escala 2);
 //   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
 //     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
@@ -1101,7 +1103,68 @@ async function compareTwoFactor(browser) {
   return rows;
 }
 
+// E4.1.1: o cabeçalho do painel do site (ícone, "N online", nome e domínio) contra a L8
+// (`l8-3-tempo-real-dados`, a tela sem controles). A rota `/websites/{id}` busca o site no banco (no
+// servidor), então a captura vem do share do Tempo real, que é só cliente: o mesmo `WebsiteHeader`, sem
+// lápis e sem link. Compara a faixa da identidade (até 600 px, antes da coluna do lápis): na captura, a
+// caixa do cabeçalho; no quadro, a mesma caixa a partir do ícone e do topo do "online".
+const PANEL_SITE = SITES[0];
+const PANEL_SHARE = {
+  shareId: '00000000-0000-4000-8000-000000000301',
+  slug: 'loja-exemplo',
+  shareType: 1,
+  websiteId: PANEL_SITE.id,
+  parameters: { realtime: true },
+  token: 'visual-compare-share-token',
+};
+const HEADER_FRAME = { 375: { x: 16, y: 80 }, 768: { x: 24, y: 88 }, 1440: { x: 264, y: 88 } };
+
+function panelApi(path, method) {
+  if (path === `/api/share/${PANEL_SHARE.slug}`) return PANEL_SHARE;
+  if (path === `/api/websites/${PANEL_SITE.id}/active`) return { visitors: 12 };
+  return sitesApi({})(path, method);
+}
+
+const PANEL_SCREENS = {
+  'cabecalho-identidade': {
+    image: 'l8-3-tempo-real-dados',
+    path: `/share/${PANEL_SHARE.slug}/realtime`,
+    // O conteúdo do Tempo real fica carregando: só o cabeçalho entra na comparação.
+    waitUntil: 'domcontentloaded',
+    ready: async page => {
+      await page.getByRole('heading', { name: PANEL_SITE.name }).waitFor();
+      await page.getByText('12 online').waitFor();
+    },
+    crop: async page => {
+      const box = await page.locator('header:has(h2)').first().boundingBox();
+      const width = Math.min(Math.floor(box.width) - 52, 600);
+      const height = Math.ceil(box.height);
+      const frame = HEADER_FRAME[page.viewportSize().width];
+      return {
+        actual: { x: Math.round(box.x), y: Math.round(box.y), width, height },
+        expected: { ...frame, width, height },
+      };
+    },
+  },
+};
+
 const SUITES = {
+  painel: {
+    designDir: join(root, 'design', 'l8-painel-do-site'),
+    scale: 2,
+    screens: PANEL_SCREENS,
+    auth: null,
+    routes: page =>
+      Promise.all([
+        page.route('**/icons.duckduckgo.com/**', route => route.abort()),
+        page.route('**/api/**', route => {
+          const request = route.request();
+          const path = new URL(request.url()).pathname;
+          if (path.startsWith('/api/realtime/')) return never();
+          return json(200, panelApi(path, request.method()))(route);
+        }),
+      ]),
+  },
   sites: {
     designDir: join(root, 'design', 'l7-sites'),
     scale: 2,

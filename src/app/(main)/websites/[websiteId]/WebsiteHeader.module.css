@@ -1,0 +1,74 @@
+/*
+ * Cabeçalho do painel do site (E4.1.1, L8): ícone de 40 à esquerda, 12 até os textos (online, nome e
+ * domínio empilhados) e o lápis à direita, os três centralizados na altura do bloco. A distância até o
+ * conteúdo vem do PageBody do layout.
+ */
+.header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: calc(var(--spacing) * 3);
+  min-width: 0;
+}
+
+.identity {
+  display: grid;
+  min-width: 0;
+}
+
+/* "N online" em cima do nome; some com ninguém online, como hoje. */
+.online {
+  display: flex;
+  justify-self: start;
+  margin-bottom: calc(var(--spacing) * 1);
+}
+
+.online:empty {
+  display: none;
+}
+
+/* Nome comprido quebra a linha: nada é cortado no celular. */
+.name {
+  margin: 0;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-xl);
+  line-height: var(--ds-text-heading-xl--line-height);
+  font-weight: var(--ds-text-heading-xl--font-weight);
+  letter-spacing: var(--ds-text-heading-xl--letter-spacing);
+  overflow-wrap: anywhere;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: color 150ms;
+}
+
+.link:hover {
+  color: var(--ds-accent-text);
+}
+
+.link:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--zen-focus-offset),
+    0 0 0 4px var(--zen-focus-ring);
+}
+
+/* Domínio comprido ganha reticências, com o endereço inteiro no `title`. */
+.domain {
+  margin: 0;
+  overflow: hidden;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body--line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 12 da grade mais 4: o lápis fica a 16 do texto mais comprido. */
+.actions {
+  display: flex;
+  margin-inline-start: calc(var(--spacing) * 1);
+}
