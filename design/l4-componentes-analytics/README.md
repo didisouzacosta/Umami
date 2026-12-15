@@ -108,7 +108,17 @@ aprovada pelo dono é o painel **Online agora** (L4.3), que só lê dados que j�
   - no celular, o grupo ocupa a linha toda. O fuso some quando não cabe, e o rótulo nunca é cortado: ele quebra
     entre as datas;
   - a lista abre a 8 px do grupo, com 240 px. Abaixo de 1024 px, ela ocupa a tela toda;
-  - o modal de período personalizado fica para a E0.6.6 (UMR-158), e os chips para a E0.6.7 em diante.
+  - o modal de período personalizado é a E0.6.6 (UMR-158), e os chips são da E0.6.7 em diante.
+- **No código (E0.6.6, UMR-158):**
+  - o modal é o `ds/Modal` M com `fillPhone`, aberto pelo `DateFilter`; o conteúdo é o
+    `src/components/metrics/DatePickerForm.tsx`;
+  - o calendário continua o do zen. `src/components/ds/Calendar.tsx` passa a ele o idioma, o sentido da escrita e o
+    dia de hoje no fuso da preferência; o visual está no fim do `src/app/controls.css` e vale também para os
+    calendários das notas e do filtro de propriedade, que ainda abrem em inglês;
+  - a seleção, a validação do Aplicar, o valor gravado e os textos são funções de `src/lib/custom-period.ts`;
+  - os dias futuros ficam apagados, mas ainda podem ser escolhidos: o limite de datas não mudou;
+  - em "Apenas um dia", o mês fica no lugar do primeiro dos dois;
+  - na retenção, trocar o mês ou o ano usa `changeMonth` (`src/lib/period.ts`), que cai sempre no mês escolhido.
 
 ## L4.3 · Mapa, métricas e online
 

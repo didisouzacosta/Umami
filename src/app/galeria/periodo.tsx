@@ -1,9 +1,12 @@
 import { List, ListItem, ListSeparator } from '@umami/react-zen';
 import { Fragment, useState } from 'react';
+import { Calendar } from '@/components/ds/Calendar';
+import { ModalCloseButton, ModalPanel } from '@/components/ds/Modal';
 import { DateFilter } from '@/components/input/DateFilter';
 import listStyles from '@/components/input/DateFilter.module.css';
 import { MonthSelect } from '@/components/input/MonthSelect';
 import { PeriodCompare, PeriodGroup } from '@/components/input/WebsiteDateFilter';
+import { DatePickerForm } from '@/components/metrics/DatePickerForm';
 import { getDateRangeValue } from '@/lib/date';
 import { getPeriodArrows } from '@/lib/period';
 import styles from './galeria.module.css';
@@ -125,6 +128,58 @@ export function PeriodoNaTelaSection() {
         <DateFilter value="30day" onChange={() => {}} />
         <DateFilter value={INTERVALO} onChange={() => {}} />
       </div>
+    </div>
+  );
+}
+
+// No quadro, hoje é 11 de dezembro de 2026 e os dias seguintes ficam apagados.
+const HOJE = new Date(2026, 11, 11);
+
+export function CalendarioSection() {
+  return (
+    <div data-state="hover" className={styles.calendarDay}>
+      <Calendar
+        today={HOJE}
+        value={new Date(2026, 11, 4)}
+        maxValue={new Date(2027, 5, 11)}
+        onChange={() => {}}
+      />
+    </div>
+  );
+}
+
+function PeriodoPersonalizado({ isPhone }: { isPhone?: boolean }) {
+  return (
+    <ModalPanel
+      heading={<h2>Período personalizado</h2>}
+      closeButton={<ModalCloseButton />}
+      shape={isPhone ? 'fullscreen' : 'center'}
+      isCompact={isPhone}
+    >
+      <DatePickerForm
+        today={HOJE}
+        startDate={new Date(2026, 10, 24)}
+        endDate={new Date(2026, 11, 9)}
+        onChange={() => {}}
+        onClose={() => {}}
+      />
+    </ModalPanel>
+  );
+}
+
+export function PeriodoPersonalizadoSection() {
+  return (
+    <div className={styles.modalM}>
+      <PeriodoPersonalizado />
+    </div>
+  );
+}
+
+// Num monitor, o formulário continua com dois meses: a forma do celular só aparece numa tela estreita.
+export function PeriodoPersonalizadoNoCelularSection() {
+  return (
+    <div className={`${styles.modalPhone} ${styles.periodScreen}`}>
+      <PeriodoPersonalizado isPhone />
     </div>
   );
 }

@@ -1,15 +1,7 @@
-import {
-  Dialog,
-  Icon,
-  ListItem,
-  ListSeparator,
-  Modal,
-  Select,
-  type SelectProps,
-} from '@umami/react-zen';
+import { Icon, ListItem, ListSeparator, Select, type SelectProps } from '@umami/react-zen';
 import { Fragment, type Key, useState } from 'react';
-import { ControlledDialog } from '@/components/common/ControlledDialog';
-import { useLocale, useMessages, useMobile } from '@/components/hooks';
+import { Modal } from '@/components/ds/Modal';
+import { useLocale, useMessages, useMobile, useTimezone } from '@/components/hooks';
 import { Calendar } from '@/components/icons';
 import { DatePickerForm } from '@/components/metrics/DatePickerForm';
 import { getMaxSelectableDate, parseDateRange } from '@/lib/date';
@@ -47,6 +39,7 @@ export function DateFilter({
   const { locale } = useLocale();
   const [showPicker, setShowPicker] = useState(false);
   const { startDate, endDate } = parseDateRange(value) || {};
+  const { timezone: userTimezone } = useTimezone();
   const { isMobile } = useMobile();
 
   const options = [
@@ -142,6 +135,9 @@ export function DateFilter({
 
   const selectedValue = value.endsWith(':all') ? 'all' : value;
 
+  // O calendário abre no período do painel: os dias do fuso da preferência, e não do navegador.
+  const picked = parseDateRange(value, undefined, locale, userTimezone);
+
   const [side, align] = String(placement).split(' ');
 
   return (
@@ -188,22 +184,24 @@ export function DateFilter({
           );
         })}
       </Select>
-      {showPicker && (
-        <ControlledDialog>
-          <Modal isOpen={true}>
-            <Dialog>
-              <DatePickerForm
-                startDate={startDate}
-                endDate={endDate}
-                minDate={new Date(2000, 0, 1)}
-                maxDate={getMaxSelectableDate()}
-                onChange={handlePickerChange}
-                onClose={() => setShowPicker(false)}
-              />
-            </Dialog>
-          </Modal>
-        </ControlledDialog>
-      )}
+      <Modal
+        title={t(labels.customRange)}
+        size="M"
+        fillPhone
+        isOpen={showPicker}
+        onOpenChange={setShowPicker}
+      >
+        {({ close }) => (
+          <DatePickerForm
+            startDate={picked?.startDate}
+            endDate={picked?.endDate}
+            minDate={new Date(2000, 0, 1)}
+            maxDate={getMaxSelectableDate()}
+            onChange={handlePickerChange}
+            onClose={close}
+          />
+        )}
+      </Modal>
     </>
   );
 }

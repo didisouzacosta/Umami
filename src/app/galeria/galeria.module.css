@@ -770,6 +770,16 @@
   gap: calc(var(--spacing) * 3);
 }
 
+.calendarDay {
+  width: max-content;
+}
+
+/* A tela do quadro, de 812 px, com a borda dele. */
+.periodScreen {
+  height: calc(var(--spacing) * 203);
+  box-shadow: 0 0 0 1px var(--zen-border);
+}
+
 /* Chips de filtro (L4.2): as ações terminam 4 px antes da dica, que fica parada como no quadro. */
 .filterChips {
   position: relative;
