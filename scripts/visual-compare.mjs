@@ -7,7 +7,8 @@
 //   - dois-fatores: configurar o 2FA e os códigos de reserva (E1.3), recortando o painel do modal: o
 //     exigido contra a prancha da L5.3 e o opcional contra a L11.1;
 //   - sites: a lista de sites, em tabela (E3.1.1) e em cartões (E3.1.2), e o modal "Adicionar site"
-//     (E3.1.3), contra a L7.1 em design/l7-sites/ (escala 2);
+//     (E3.1.3), contra a L7.1, e a moldura das configurações do site (E3.2.1), contra a L7.2, em
+//     design/l7-sites/ (escala 2);
 //   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
 //     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
@@ -359,6 +360,12 @@ function sitesApi({ websites = SITES, role = 'admin' }) {
     if (path === `/api/users/${LOGIN.id}/websites`) {
       return paged(websites.map(({ values, total, ...site }) => site));
     }
+    // Configurações do site (E3.2.1): o site da lista, sem time.
+    const site = websites?.find(({ id }) => path === `/api/websites/${id}`);
+    if (site) {
+      const { values, total, ...website } = site;
+      return { ...website, userId: LOGIN.id, teamId: null, replayConfig: null };
+    }
     if (path === '/api/websites/charts') {
       return {
         data: Object.fromEntries(websites.map(({ id, values, total }) => [id, { values, total }])),
@@ -472,6 +479,23 @@ const SITES_SCREENS = {
     },
     ready: page => page.getByRole('dialog').getByRole('button', { name: 'Copiar' }).waitFor(),
     blur: true,
+  },
+};
+
+// E3.2.1: a moldura das configurações do site. A comparação vai do topo até a borda de cima do
+// primeiro cartão (barra, breadcrumb, cabeçalho e a largura da coluna): os cartões são da E3.2.2,
+// E3.3, E3.4 e E3.5.
+SITES_SCREENS.configuracoes = {
+  image: 'l7-2-configuracoes-desligado',
+  // A mesma página de `/websites/{id}/settings`, cujo layout busca o site no banco (no servidor).
+  path: `/settings/websites/${SITES[0].id}`,
+  ready: async page => {
+    await page.getByRole('heading', { name: 'Loja Exemplo' }).waitFor();
+    await page.locator('[data-slot="panel"]').first().waitFor();
+  },
+  crop: async page => {
+    const box = await page.locator('[data-slot="panel"]').first().boundingBox();
+    return { height: Math.ceil(box.y) + 2 };
   },
 };
 
@@ -1300,9 +1324,16 @@ async function compareComponents(browser, theme, scale, isPhone = false) {
   return rows;
 }
 
-function compare(actualPath, expectedPath, diffPath) {
-  const actual = PNG.sync.read(readFileSync(actualPath));
-  const expected = PNG.sync.read(readFileSync(expectedPath));
+// `crop`: compara só a faixa de cima, com essa altura (em px da imagem), da captura e do quadro.
+function compare(actualPath, expectedPath, diffPath, crop) {
+  const top = image => cropPng(image, { x: 0, y: 0, width: image.width, height: crop.height });
+  let actual = PNG.sync.read(readFileSync(actualPath));
+  let expected = PNG.sync.read(readFileSync(expectedPath));
+
+  if (crop) {
+    actual = top(actual);
+    expected = top(expected);
+  }
 
   if (actual.width !== expected.width || actual.height !== expected.height) {
     throw new Error(
@@ -1381,10 +1412,11 @@ async function capture(browser, suite, name, screen, viewport, theme) {
   await page.waitForTimeout(400);
 
   const file = join(outDir, `${name}-${viewport.width}-${theme}.png`);
+  const crop = await screen.crop?.(page);
   await page.screenshot({ path: file, animations: 'disabled', caret: 'hide' });
   await context.close();
 
-  return file;
+  return { file, crop: crop && { ...crop, height: crop.height * (suite.scale ?? 1) } };
 }
 
 async function main() {
@@ -1420,9 +1452,10 @@ async function main() {
               : key;
             const actual = await capture(browser, suite, name, screen, viewport, theme);
             const score = compare(
-              actual,
+              actual.file,
               join(suite.designDir, `${image}.png`),
               join(outDir, `${key}-diff.png`),
+              actual.crop,
             );
 
             rows.push({ key: `${suiteName}/${key}`, score });

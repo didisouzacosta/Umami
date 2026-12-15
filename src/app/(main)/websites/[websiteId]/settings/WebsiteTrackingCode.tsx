@@ -1,4 +1,5 @@
 import { Column, Label, Text, TextField } from '@umami/react-zen';
+import { Panel } from '@/components/common/Panel';
 import { useConfig, useMessages } from '@/components/hooks';
 import { getTrackingCode } from '@/lib/tracking-code';
 
@@ -30,17 +31,19 @@ export function WebsiteTrackingCode({
   const code = useTrackingCode(websiteId, hostUrl);
 
   return (
-    <Column gap>
-      {showHeader && <Label>{t(labels.trackingCode)}</Label>}
-      <Text color="muted">{t(messages.trackingCode)}</Text>
-      <TextField
-        value={code}
-        isReadOnly
-        allowCopy
-        asTextArea
-        resize="none"
-        className="code-textarea"
-      />
-    </Column>
+    <Panel>
+      <Column gap>
+        {showHeader && <Label>{t(labels.trackingCode)}</Label>}
+        <Text color="muted">{t(messages.trackingCode)}</Text>
+        <TextField
+          value={code}
+          isReadOnly
+          allowCopy
+          asTextArea
+          resize="none"
+          className="code-textarea"
+        />
+      </Column>
+    </Panel>
   );
 }

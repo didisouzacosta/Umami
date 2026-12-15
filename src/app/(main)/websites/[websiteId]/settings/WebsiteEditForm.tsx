@@ -1,4 +1,5 @@
 import { Form, FormButtons, FormField, FormSubmitButton, TextField } from '@umami/react-zen';
+import { Panel } from '@/components/common/Panel';
 import { useMessages, useUpdateQuery, useWebsite } from '@/components/hooks';
 import { DOMAIN_REGEX } from '@/lib/constants';
 
@@ -20,37 +21,39 @@ export function WebsiteEditForm({ websiteId, onSave }: { websiteId: string; onSa
   };
 
   return (
-    <Form onSubmit={handleSubmit} error={getErrorMessage(error)} values={website}>
-      <FormField name="id" label={t(labels.websiteId)}>
-        <TextField data-test="text-field-websiteId" value={website?.id} isReadOnly allowCopy />
-      </FormField>
-      <FormField
-        label={t(labels.name)}
-        data-test="input-name"
-        name="name"
-        rules={{ required: t(labels.required) }}
-      >
-        <TextField />
-      </FormField>
-      <FormField
-        label={t(labels.domain)}
-        data-test="input-domain"
-        name="domain"
-        rules={{
-          required: t(labels.required),
-          pattern: {
-            value: DOMAIN_REGEX,
-            message: t(messages.invalidDomain),
-          },
-        }}
-      >
-        <TextField />
-      </FormField>
-      <FormButtons>
-        <FormSubmitButton data-test="button-submit" variant="primary">
-          {t(labels.save)}
-        </FormSubmitButton>
-      </FormButtons>
-    </Form>
+    <Panel>
+      <Form onSubmit={handleSubmit} error={getErrorMessage(error)} values={website}>
+        <FormField name="id" label={t(labels.websiteId)}>
+          <TextField data-test="text-field-websiteId" value={website?.id} isReadOnly allowCopy />
+        </FormField>
+        <FormField
+          label={t(labels.name)}
+          data-test="input-name"
+          name="name"
+          rules={{ required: t(labels.required) }}
+        >
+          <TextField />
+        </FormField>
+        <FormField
+          label={t(labels.domain)}
+          data-test="input-domain"
+          name="domain"
+          rules={{
+            required: t(labels.required),
+            pattern: {
+              value: DOMAIN_REGEX,
+              message: t(messages.invalidDomain),
+            },
+          }}
+        >
+          <TextField />
+        </FormField>
+        <FormButtons>
+          <FormSubmitButton data-test="button-submit" variant="primary">
+            {t(labels.save)}
+          </FormSubmitButton>
+        </FormButtons>
+      </Form>
+    </Panel>
   );
 }

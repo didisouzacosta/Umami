@@ -13,6 +13,7 @@ import {
   UserPlus,
   Video,
 } from '@/components/icons';
+import { isWebsiteSettingsPath } from '@/components/shell/breadcrumb';
 import { Funnel, Gauge, Lightning, Magnet, Money, Network, Path, Target } from '@/components/svg';
 import { useConfig } from './useConfig';
 import { useMessages } from './useMessages';
@@ -31,6 +32,12 @@ export const WEBSITE_NAV_RESET_PARAMS = {
 
 /** Item ativo: pelo fim do caminho; Erros continua ativo no detalhe de um erro. */
 export function getWebsiteNavSelectedKey(items: { id: string; path: string }[], pathname: string) {
+  // Configurações do site: nenhum item. Em `/settings/websites/{id}` e `/admin/websites/{id}`, o fim
+  // do caminho é o mesmo da visão geral.
+  if (isWebsiteSettingsPath(pathname)) {
+    return undefined;
+  }
+
   return items.find(
     ({ path }) =>
       path &&
