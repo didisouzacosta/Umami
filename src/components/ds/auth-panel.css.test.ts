@@ -37,8 +37,9 @@ describe('moldura', () => {
     });
   });
 
-  it('marca: logo e "umami" em heading-l, na cor do texto', () => {
+  it('marca: logo e "umami" em heading-l, na cor do texto, ocupando 32 px', () => {
     expect(rule('.brand')).toMatchObject({
+      'padding-block-end': 'var(--spacing)',
       color: 'var(--zen-fg)',
       'font-size': 'var(--ds-text-heading-l)',
       'line-height': 'var(--ds-text-heading-l--line-height)',
@@ -46,9 +47,11 @@ describe('moldura', () => {
     });
   });
 
-  it('frase em display, por cima do desenho', () => {
+  it('frase em display, a 40 px da marca, por cima do desenho e sem passar da borda', () => {
     expect(rule('.phrase')).toMatchObject({
       position: 'relative',
+      'margin-top': 'calc(var(--spacing) * 10)',
+      'overflow-wrap': 'break-word',
       color: 'var(--zen-fg)',
       'font-size': 'var(--ds-text-display)',
       'line-height': 'var(--ds-text-display--line-height)',

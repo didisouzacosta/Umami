@@ -80,12 +80,13 @@
   }
 }
 
-/* Marca e frase ficam por cima do desenho. */
+/* Marca e frase ficam por cima do desenho. A marca ocupa 32 px: a linha de 28 e 4 embaixo. */
 .brand {
   position: relative;
   display: flex;
   align-items: center;
   gap: calc(var(--spacing) * 2);
+  padding-block-end: var(--spacing);
   color: var(--zen-fg);
   font-size: var(--ds-text-heading-l);
   line-height: var(--ds-text-heading-l--line-height);
@@ -98,10 +99,11 @@
   height: auto;
 }
 
-/* 112 px do topo do painel, como no quadro: 40 de recuo, 28 da marca e 44 até a frase. */
+/* 112 px do topo do painel, como no quadro: 40 de recuo, 32 da marca e 40 até a frase. */
 .phrase {
   position: relative;
-  margin-top: calc(var(--spacing) * 11);
+  margin-top: calc(var(--spacing) * 10);
+  overflow-wrap: break-word;
   color: var(--zen-fg);
   font-size: var(--ds-text-display);
   line-height: var(--ds-text-display--line-height);
