@@ -4,7 +4,7 @@
 
 | URL | Arquivo | O que faz |
 |---|---|---|
-| `/websites` | `websites/WebsitesPage.tsx`, `WebsitesDataTable`, `WebsitesTable`, `WebsiteSparkline` | Lista os sites do usuário ou do time: busca, paginação, colunas Nome (favicon), Domínio, Visitantes 7d (sparkline), Criado e editar. Botão "Add website" (modal) |
+| `/websites` | `websites/WebsitesPage.tsx`, `WebsitesDataTable`, `WebsitesTable`, `WebsiteSparkline` | Lista os sites do usuário ou do time: busca, paginação, colunas Nome (`SiteIcon`), Domínio, Visitantes (7 dias) com o total ao lado do minigráfico, Criado e editar. Botão "Adicionar site" (modal). Visual da L7.1 desde a E3.1.1 (UMR-190) |
 | `/websites/{id}/settings` | `settings/websites/[websiteId]/WebsiteSettingsPage.tsx` | Coluna de 800 px com o painel de edição (ID com copiar, nome, domínio), o tracking code, as configurações de replay e heatmap, os shares (`WebsiteShareForm`, `SharesTable`) e Dados (Transferir, Resetar, Excluir) |
 | `/settings/websites/{id}` e `/admin/websites/{id}` | o mesmo `WebsiteSettingsPage` | Mesmas configurações (no admin, Transferir fica escondido) |
 
@@ -13,7 +13,11 @@ O cabeçalho de todo `/websites/{id}/*` é o `WebsiteHeader`: título com favico
 ## Regras
 
 - O domínio é validado por `DOMAIN_REGEX` (aceita hostname de rótulo único) e mostrado com punycode decodificado.
-- "Add website" só para quem não é view-only (global, e no time ≠ `team-view-only`).
+- "Adicionar site" só para quem não é view-only (global, e no time ≠ `team-view-only`). As regras estão em `src/lib/websites.ts`: `canAddWebsite` e `canEditWebsites` (iguais às de antes) e `getWebsiteListState` (estado da lista). Caso herdado e mantido: num time, quem é view-only global e membro comum vê o lápis, mas não vê "Adicionar site". A checagem de papel no time usa a lista paginada de membros (defeito conhecido, UMI-47).
+- Toda lista abre em tabela a partir de 768 px; abaixo disso, só cartões. A escolha guardada continua valendo (`getDisplayMode` em `src/lib/table-cards.ts`, regra global do `DataGrid`).
+- O botão "Adicionar site" fica no cabeçalho em todos os estados, menos no vazio inicial (sem busca e sem nenhum site): ali o próprio vazio traz o botão, com "Adicione seu primeiro site" e a frase do código de rastreamento. Sem permissão, não aparece botão nenhum. `/settings/websites` mantém o vazio genérico. Busca sem resultado mostra só "Nenhum resultado encontrado.".
+- `SiteIcon` (`src/components/ds`) mostra o favicon; quando a imagem falha, no `privateMode` ou sem hostname, mostra a inicial do nome.
+- O total ao lado do minigráfico (`WebsiteSparkline` com `showTotal`) só aparece na lista de sites; links e pixels ficam como estão até a E6.
 - O Website ID é só leitura, com copiar. O tracking code usa `TRACKER_SCRIPT_NAME` (o primeiro nome) e `BASE_PATH`.
 - Transferir: no contexto pessoal, para quem é dono ou manager de um time; no contexto de time, para o dono do time. Fica escondido no admin.
 - Resetar e Excluir pedem a palavra digitada (`RESET` / `DELETE`). Depois de excluir, vai para `/websites`.
@@ -24,4 +28,4 @@ O cabeçalho de todo `/websites/{id}/*` é o `WebsiteHeader`: título com favico
 
 ## Testes existentes
 
-- Unitário: `SharesTable.test.tsx`.
+- Unitários: `SharesTable.test.tsx`, `lib/websites.test.ts` (permissões e estado da lista), `lib/table-cards.test.ts` (`getDisplayMode`) e os testes de CSS do `SiteIcon`.
