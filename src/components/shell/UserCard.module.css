@@ -1,0 +1,83 @@
+/*
+ * Cartão do usuário (L5.2): no rodapé da sidebar e da gaveta, com o avatar de iniciais, o nome, a função
+ * e o ⇅. Padrão sem fundo; hover e aberto com o fundo subtle. Recolhida, só o avatar num quadrado de 40.
+ */
+.card {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: calc(var(--spacing) * 2);
+  border: 0;
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background: none;
+  color: var(--zen-fg);
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 150ms;
+}
+
+.card:hover,
+.card[aria-expanded="true"] {
+  background: var(--zen-interactive-bg);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--zen-focus-ring);
+  outline-offset: -2px;
+}
+
+.card[data-collapsed] {
+  width: calc(var(--spacing) * 10);
+  padding: calc(var(--spacing) * 1);
+  justify-content: center;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 0.5);
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  font-size: var(--ds-text-heading-s);
+  line-height: var(--ds-text-heading-s--line-height);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.role {
+  overflow: hidden;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--zen-fg-muted);
+}
+
+/* O menu aberto tem a largura do cartão (a sidebar recolhida fica no mínimo do menu). */
+.menu {
+  width: var(--anchor-width);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
