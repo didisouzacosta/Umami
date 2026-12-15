@@ -54,3 +54,11 @@ export function getTransferState({
 
   return isTeamOwner ? 'enabled' : 'disabled-team';
 }
+
+/**
+ * Para onde vai o site no Transferir (E3.5.2): o de equipe vai para a conta da pessoa (`user`), sem
+ * escolher nada; o pessoal vai para a equipe escolhida (`team`). Decide a mensagem e o select.
+ */
+export function getTransferTarget(website?: { teamId?: string | null }): 'user' | 'team' {
+  return website?.teamId ? 'user' : 'team';
+}

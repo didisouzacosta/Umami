@@ -7,7 +7,7 @@ import {
   useUserTeamsQuery,
   useWebsite,
 } from '@/components/hooks';
-import { getTransferTeams, type TransferTeam } from '@/lib/website-transfer';
+import { getTransferTarget, getTransferTeams, type TransferTeam } from '@/lib/website-transfer';
 
 export function WebsiteTransferForm({
   websiteId,
@@ -23,7 +23,7 @@ export function WebsiteTransferForm({
   const { t, labels, messages, getErrorMessage } = useMessages();
   const { mutateAsync, error } = useUpdateQuery(`/websites/${websiteId}/transfer`);
   const { data: teams, isLoading } = useUserTeamsQuery(user.id);
-  const isTeamWebsite = !!website?.teamId;
+  const isTeamWebsite = getTransferTarget(website) === 'user';
 
   const items = getTransferTeams<TransferTeam & { name: string }>({
     teams: teams?.data,
@@ -58,10 +58,12 @@ export function WebsiteTransferForm({
       isSubmitDisabled={form => !isTeamWebsite && !form.watch('teamId')}
       defaultValues={{ teamId: '' }}
     >
-      <Text>
-        {t(isTeamWebsite ? messages.transferTeamWebsiteToUser : messages.transferUserWebsiteToTeam)}
+      <Text color="muted">
+        {isTeamWebsite
+          ? t(messages.transferTeamWebsiteToUser)
+          : t(messages.transferWebsiteToTeam, { name: website?.name })}
       </Text>
-      <FormField name="teamId">
+      <FormField name="teamId" label={isTeamWebsite ? undefined : t(labels.team)}>
         {!isTeamWebsite && (
           <Select>
             {items.map(({ id, name }) => {
