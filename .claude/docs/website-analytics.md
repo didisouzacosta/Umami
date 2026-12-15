@@ -34,6 +34,8 @@ Todas as telas ficam em `app/(main)/websites/[websiteId]/` e usam o layout `Webs
 - O modal da sessão abre por `?session=` e fecha com `router.replace` sem rolar a página. Clicar fora fecha.
 - Excluir sessão: só no Postgres (é o caso do fork), só para quem pode excluir o site (`canDelete`), nunca em share.
 - O `ActiveUsers` do cabeçalho leva ao Realtime (sem link em share).
+- "Quem está online" é a sessão com evento nos últimos 5 minutos. A regra fica em uma só função, em `src/lib/online.ts` (`getActiveSessions` e `getOnlineVisitors`), usada pelo `RealtimeLog` e pelo painel Online agora.
+- `getRealtimeActivity` traz `city` e `region` nas duas bases (Postgres e ClickHouse); a rota só os devolve a quem tem acesso próprio (ver `sharing.md`).
 - Os números animados (`MetricCard`, `ListTable`) respeitam reduced-motion (`hooks/useReducedMotion.ts`). Os gráficos do Chart.js ainda não conferem `prefers-reduced-motion`; o ajuste fica para a E0.6 (UMR-6).
 
 ## Testes existentes
