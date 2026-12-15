@@ -3,6 +3,8 @@
 // largura × tema precisa de 95% ou mais de pixels iguais. Suítes:
 //   - magic-link: login e Magic Link (E2.1), contra a L6 em design/l6-autenticacao/ (escala 2);
 //   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/;
+//   - dois-fatores: configurar o 2FA e os códigos de reserva (E1.3), recortando o painel do modal: o
+//     exigido contra a prancha da L5.3 e o opcional contra a L11.1;
 //   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
 //     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
@@ -238,6 +240,208 @@ const USERS_SCREENS = {
     blur: true,
   },
 };
+
+// E1.3: o modal de configurar o 2FA e o dos códigos de reserva. Compara só o painel do modal, porque
+// a página por baixo é de outras tarefas: o exigido contra a prancha da L5.3 (escala 1, painel em
+// 421 × 1735) e o opcional contra a L11.1 (escala 2; em 375 o modal ocupa a tela, e vale a tela toda).
+// Os quadros da L11 já têm os textos novos da E7.3: a suíte troca só essas chaves no pt-BR.
+// PNG transparente de 1 × 1: o fundo rebaixado do QR aparece, como no quadro.
+const TWO_FACTOR_QR =
+  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+const TWO_FACTOR_SECRET = 'JBSWY3DPEHPK3PXP';
+const BACKUP_CODES = Array.from({ length: 10 }, (_, index) => {
+  const part = String(index + 1).padStart(16, '0');
+  return `${part}-${part}`;
+});
+const L11_TWO_FACTOR_TEXTS = {
+  label: {
+    'two-factor-success-title': 'Autenticação de dois fatores ativada',
+    'two-factor-save-backup-codes': 'Guarde os códigos de reserva',
+    'two-factor-saved-codes': 'Guardei os meus códigos de reserva',
+  },
+  message: {
+    'two-factor-setup-description':
+      'Cada vez que você entrar, além do link de acesso, use um aplicativo autenticador para gerar um código único.',
+    'two-factor-backup-description':
+      'Se você perder o acesso ao aplicativo autenticador, use um destes códigos para entrar. Cada um funciona uma vez, e eles não aparecem de novo.',
+  },
+};
+
+function twoFactorApi(status) {
+  return (path, method) => {
+    if (path === '/api/auth/verify') return LOGIN;
+    if (path === '/api/me') return { user: LOGIN, authType: 'session' };
+    if (path === '/api/2fa/status') return status;
+    if (path === '/api/2fa/setup/initiate') {
+      return { qrCodeDataUrl: TWO_FACTOR_QR, manualKey: TWO_FACTOR_SECRET };
+    }
+    if (path === '/api/2fa/setup/confirm') return { backupCodes: BACKUP_CODES };
+    if (method === 'GET') return paged([]);
+    return { ok: true };
+  };
+}
+
+const REQUIRED_STATUS = {
+  isEnabled: false,
+  isRequired: true,
+  isConfigured: true,
+  requiredReason: 'global',
+};
+const OPTIONAL_STATUS = {
+  isEnabled: false,
+  isRequired: false,
+  isConfigured: true,
+  requiredReason: null,
+};
+
+// Dois dígitos, com o foco no terceiro, como nos quadros.
+async function typeTwoDigits(page) {
+  const dialog = page.getByRole('dialog');
+  await dialog.getByText(TWO_FACTOR_SECRET.slice(0, 4)).waitFor();
+  await dialog.locator('input').first().click();
+  await page.keyboard.type('48');
+}
+
+const TWO_FACTOR_SCREENS = {
+  exigido: {
+    status: REQUIRED_STATUS,
+    path: '/websites',
+    act: typeTwoDigits,
+    // A prancha desenha "Confirmar" habilitado com 2 dígitos, mas a regra dela mesma (e o código)
+    // só o habilita com os 6: o botão fica fora da conta.
+    mask: ['[data-slot="modal-footer"] button'],
+    board: { dir: 'l5-shell', image: 'l5-3-estados', x: 421, y: 1735 },
+    viewports: [{ width: 1440, height: 900 }],
+    scale: 1,
+  },
+  opcional: {
+    status: OPTIONAL_STATUS,
+    path: '/settings/security',
+    texts: L11_TWO_FACTOR_TEXTS,
+    act: async page => {
+      await page.getByRole('switch').first().click();
+      await typeTwoDigits(page);
+    },
+    image: { dir: 'l11-configuracoes-admin-compartilhamento', image: 'l11-1-ativar-2fa' },
+  },
+};
+
+async function compareTwoFactor(browser) {
+  const rows = [];
+
+  for (const [name, screen] of Object.entries(TWO_FACTOR_SCREENS)) {
+    if (only && !only.includes(name)) continue;
+    const scale = screen.scale ?? 2;
+
+    for (const viewport of screen.viewports ?? VIEWPORTS) {
+      for (const theme of THEMES) {
+        const key = `${name}-${viewport.width}-${theme}`;
+        const context = await browser.newContext({
+          viewport,
+          deviceScaleFactor: scale,
+          colorScheme: theme,
+          locale: 'pt-BR',
+          reducedMotion: 'reduce',
+        });
+        await context.addInitScript(themeValue => {
+          localStorage.setItem('umami.theme', JSON.stringify(themeValue));
+          localStorage.setItem('umami.locale', JSON.stringify('pt-BR'));
+          localStorage.setItem('umami.auth', JSON.stringify('visual-compare-token'));
+        }, theme);
+
+        const page = await context.newPage();
+        const api = twoFactorApi(screen.status);
+        await page.route('**/api/**', route => {
+          const request = route.request();
+          return json(200, api(new URL(request.url()).pathname, request.method()))(route);
+        });
+        if (screen.texts) {
+          await page.route('**/intl/messages/pt-BR.json', async route => {
+            const response = await route.fetch();
+            const messages = await response.json();
+            const body = Object.fromEntries(
+              Object.entries(messages).map(([group, values]) => [
+                group,
+                { ...values, ...screen.texts[group] },
+              ]),
+            );
+            await route.fulfill({ response, body: JSON.stringify(body) });
+          });
+        }
+
+        await page.goto(`${baseUrl}${screen.path}`, { waitUntil: 'networkidle' });
+        await page.addStyleTag({ content: 'nextjs-portal { display: none !important; }' });
+        await page.evaluate(() => document.fonts.ready);
+        await screen.act(page);
+        await page.mouse.move(0, 0);
+        await page.waitForTimeout(400);
+
+        const file = join(outDir, `dois-fatores-${key}.png`);
+        await page.screenshot({ path: file, animations: 'disabled', caret: 'hide' });
+        const box = await page.locator('[data-slot="modal-panel"]').boundingBox();
+        const masks = [];
+        for (const selector of screen.mask ?? []) {
+          masks.push(await page.locator(selector).boundingBox());
+        }
+        await context.close();
+
+        const actual = PNG.sync.read(readFileSync(file));
+        const frame = screen.board ?? screen.image;
+        const expected = PNG.sync.read(
+          readFileSync(
+            join(
+              root,
+              'design',
+              frame.dir,
+              screen.board
+                ? `${frame.image}-${THEME_SUFFIX[theme]}.png`
+                : `${frame.image}-${viewport.width}-${THEME_SUFFIX[theme]}.png`,
+            ),
+          ),
+        );
+
+        // O painel, com a borda; em 375 ele é a tela.
+        const panel = {
+          x: Math.round(box.x * scale),
+          y: Math.round(box.y * scale),
+          width: Math.round(box.width * scale),
+          height: Math.round(box.height * scale),
+        };
+        const fullScreen = viewport.width < 768;
+        const actualArea = fullScreen
+          ? { x: 0, y: 0, width: actual.width, height: actual.height }
+          : panel;
+        const expectedArea = screen.board
+          ? { ...panel, x: screen.board.x * scale, y: screen.board.y * scale }
+          : actualArea;
+        // Recorta a menor altura dos dois: o que sobra de um lado conta como diferença.
+        const height = Math.min(actualArea.height, expected.height - expectedArea.y);
+        const crop = area => ({ ...area, height });
+        const actualCrop = cropPng(actual, crop(actualArea));
+        const expectedCrop = cropPng(expected, crop(expectedArea));
+        // A máscara copia o quadro por cima da captura, no mesmo lugar do painel.
+        for (const mask of masks) {
+          const x = Math.round(mask.x * scale) - actualArea.x;
+          const y = Math.round(mask.y * scale) - actualArea.y;
+          const width = Math.min(Math.round(mask.width * scale), actualCrop.width - x);
+          const maskHeight = Math.min(Math.round(mask.height * scale), height - y);
+          PNG.bitblt(expectedCrop, actualCrop, x, y, width, maskHeight, x, y);
+        }
+        const diff = new PNG({ width: actualArea.width, height });
+        const score = similarity(actualCrop, expectedCrop, diff) * (height / actualArea.height);
+        writeFileSync(join(outDir, `dois-fatores-${key}-diff.png`), PNG.sync.write(diff));
+        writeFileSync(join(outDir, `dois-fatores-${key}-layout.png`), PNG.sync.write(expectedCrop));
+
+        rows.push({ key: `dois-fatores/${key}`, score });
+        console.log(
+          `${score >= THRESHOLD ? 'ok  ' : 'FAIL'} dois-fatores/${key} ${score.toFixed(2)}%`,
+        );
+      }
+    }
+  }
+
+  return rows;
+}
 
 const SUITES = {
   'magic-link': {
@@ -903,6 +1107,10 @@ async function main() {
         for (const scale of [1, 2]) rows.push(...(await compareComponents(browser, theme, scale)));
         rows.push(...(await compareComponents(browser, theme, 2, true)));
       }
+    }
+
+    if (!onlySuite || onlySuite === 'dois-fatores') {
+      rows.push(...(await compareTwoFactor(browser)));
     }
 
     for (const [suiteName, suite] of Object.entries(SUITES)) {
