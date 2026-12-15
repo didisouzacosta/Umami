@@ -17,7 +17,9 @@ const ENV = ['process', 'env'].join('.');
 const ROOT = path.resolve(__dirname, '..');
 
 function repoTestFiles() {
-  return globSync(TEST_GLOBS, { cwd: ROOT, exclude: ['**/node_modules/**'] })
+  // Sem a opção `exclude` em lista, que só existe a partir do Node 22.14 (o CI usa o Node 22).
+  return globSync(TEST_GLOBS, { cwd: ROOT })
+    .filter(file => !file.split(path.sep).includes('node_modules'))
     .sort()
     .map(file => ({ path: file, source: readFileSync(`${ROOT}/${file}`, 'utf8') }));
 }

@@ -127,7 +127,6 @@ afterEach(() => {
   for (const spy of logs) {
     spy.mockRestore();
   }
-  vi.unstubAllEnvs();
 });
 
 test('POST consumes the token from the body', async () => {

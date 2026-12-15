@@ -4,11 +4,19 @@
 //
 // Um arquivo entra nesta lista só quando é do upstream (não editamos) e:
 // - é incompatível com o contexto de VM; ou
-// - altera `process.env` direto, sem `vi.stubEnv`, e vazaria para os outros arquivos do worker.
+// - altera `process.env` direto, sem `vi.stubEnv`. O cloudflare/vitest-setup.ts restaura o ambiente
+//   no fim de cada arquivo, então isso já não vaza entre arquivos; esses ficam no `forks` por
+//   precaução (o valor trocado vale até o fim do próprio arquivo e o pool atual é o que o upstream
+//   testa). Movê-los para o `vmThreads` é uma decisão à parte.
 // Teste nosso não entra: ele altera o ambiente com `vi.stubEnv` (o `unstubEnvs` desfaz sozinho).
 //
 // A guarda em vitest-forks.test.ts falha quando um arquivo fora da lista altera `process.env`
 // direto ou quando um nome da lista não existe mais. Importada pelo vitest.config.ts.
+// Limitações da guarda (é uma busca por texto, linha a linha):
+// - não pega alteração em mais de uma linha, por alias (`const env = process.env; env.X = '1'`)
+//   nem pelo `Reflect.set`;
+// - acusa o padrão também dentro de strings e comentários. Para citá-lo num teste, monte o
+//   `process.env` em partes, como faz o vitest-forks.test.ts.
 
 export const FORKS_POOL_FILES = [
   // Incompatíveis com o contexto de VM.
