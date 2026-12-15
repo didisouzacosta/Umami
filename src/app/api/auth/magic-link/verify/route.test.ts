@@ -91,7 +91,7 @@ beforeEach(() => {
     }
   }
   mocks.redis.enabled = false;
-  delete process.env.CLOUD_MODE;
+  vi.stubEnv('CLOUD_MODE', undefined);
 
   mocks.consumeMagicLink.mockResolvedValue({
     id: 'user-1',
@@ -127,6 +127,7 @@ afterEach(() => {
   for (const spy of logs) {
     spy.mockRestore();
   }
+  vi.unstubAllEnvs();
 });
 
 test('POST consumes the token from the body', async () => {
@@ -297,13 +298,9 @@ test('POST does not restrict the session when 2FA cannot be configured', async (
 });
 
 test('POST skips the 2FA checks in cloud mode, like the login did', async () => {
-  process.env.CLOUD_MODE = '1';
+  vi.stubEnv('CLOUD_MODE', '1');
 
-  try {
-    await post({ token: TOKEN });
-  } finally {
-    delete process.env.CLOUD_MODE;
-  }
+  await post({ token: TOKEN });
 
   expect(mocks.findTwoFactorAuth).not.toHaveBeenCalled();
   expect(mocks.getTwoFactorRequiredReason).not.toHaveBeenCalled();
