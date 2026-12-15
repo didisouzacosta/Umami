@@ -459,6 +459,7 @@
     "two-factor-verify": "Tasdiqlash",
     "two-factor-login": "Ikki faktorli autentifikatsiya",
     "two-factor-digit": "Raqam {n}",
+    "two-factor-use-app": "Ilova kodidan foydalanish",
     "api-keys": "API kalitlari",
     "api-key": "API kaliti",
     "create-api-key": "API kaliti yaratish",

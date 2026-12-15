@@ -459,6 +459,7 @@
     "two-factor-verify": "ตรวจสอบ",
     "two-factor-login": "การรับรองความถูกต้องด้วยสองปัจจัย",
     "two-factor-digit": "หลักที่ {n}",
+    "two-factor-use-app": "ใช้รหัสจากแอป",
     "api-keys": "คีย์ API",
     "api-key": "คีย์ API",
     "create-api-key": "สร้างคีย์ API",

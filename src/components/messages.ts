@@ -475,6 +475,7 @@ export const labels: Record<string, string> = {
   twoFactorVerify: 'label.two-factor-verify',
   twoFactorLogin: 'label.two-factor-login',
   twoFactorDigit: 'label.two-factor-digit',
+  twoFactorUseApp: 'label.two-factor-use-app',
   apiKeys: 'label.api-keys',
   apiKey: 'label.api-key',
   createApiKey: 'label.create-api-key',

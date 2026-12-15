@@ -459,6 +459,7 @@
     "two-factor-verify": "Bekreft",
     "two-factor-login": "To-faktor autentisering",
     "two-factor-digit": "Siffer {n}",
+    "two-factor-use-app": "Bruk kode fra appen",
     "api-keys": "API-nøkler",
     "api-key": "API-nøkkel",
     "create-api-key": "Opprett API-nøkkel",

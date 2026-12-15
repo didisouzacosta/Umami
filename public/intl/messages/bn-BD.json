@@ -459,6 +459,7 @@
     "two-factor-verify": "যাচাই করুন",
     "two-factor-login": "দ্বি-ফ্যাক্টর প্রমাণীকরণ",
     "two-factor-digit": "অঙ্ক {n}",
+    "two-factor-use-app": "অ্যাপের কোড ব্যবহার করুন",
     "api-keys": "API কী-সমূহ",
     "api-key": "API কী",
     "create-api-key": "API কী তৈরি করুন",

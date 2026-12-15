@@ -459,6 +459,7 @@
     "two-factor-verify": "Təsdiqlə",
     "two-factor-login": "İkifaktorlu doğrulama",
     "two-factor-digit": "Rəqəm {n}",
+    "two-factor-use-app": "Autentifikator tətbiqinin kodundan istifadə et",
     "api-keys": "API açarları",
     "api-key": "API açarı",
     "create-api-key": "API açarı yarat",

@@ -459,6 +459,7 @@
     "two-factor-verify": "検証する",
     "two-factor-login": "二要素認証",
     "two-factor-digit": "{n} 桁目",
+    "two-factor-use-app": "認証アプリのコードを使用",
     "api-keys": "APIキー",
     "api-key": "APIキー",
     "create-api-key": "APIキーを作成",

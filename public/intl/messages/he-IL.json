@@ -459,6 +459,7 @@
     "two-factor-verify": "אמת",
     "two-factor-login": "אימות דו-גורמי",
     "two-factor-digit": "ספרה {n}",
+    "two-factor-use-app": "שימוש בקוד מהאפליקציה",
     "api-keys": "מפתחות API",
     "api-key": "מפתח API",
     "create-api-key": "יצירת מפתח API",

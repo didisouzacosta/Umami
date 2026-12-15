@@ -459,6 +459,7 @@
     "two-factor-verify": "Підтвердити",
     "two-factor-login": "Двофакторна аутентифікація",
     "two-factor-digit": "Цифра {n}",
+    "two-factor-use-app": "Використати код із застосунку",
     "api-keys": "API-ключі",
     "api-key": "API-ключ",
     "create-api-key": "Створити API-ключ",

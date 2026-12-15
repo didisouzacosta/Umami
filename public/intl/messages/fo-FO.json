@@ -459,6 +459,7 @@
     "two-factor-verify": "Staðfest",
     "two-factor-login": "Tvífaktor sannroynd",
     "two-factor-digit": "Tal {n}",
+    "two-factor-use-app": "Brúka kotu úr appini",
     "api-keys": "API-lyklar",
     "api-key": "API-lykil",
     "create-api-key": "Stovna API-lykil",

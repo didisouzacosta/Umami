@@ -459,6 +459,7 @@
     "two-factor-verify": "Ověřte",
     "two-factor-login": "Dvoufaktorová autentizace",
     "two-factor-digit": "Číslice {n}",
+    "two-factor-use-app": "Použít kód z aplikace",
     "api-keys": "API klíče",
     "api-key": "API klíč",
     "create-api-key": "Vytvořit API klíč",

@@ -459,6 +459,7 @@
     "two-factor-verify": "验证",
     "two-factor-login": "双因素身份验证",
     "two-factor-digit": "第 {n} 位",
+    "two-factor-use-app": "使用验证器应用代码",
     "api-keys": "API 密钥",
     "api-key": "API 密钥",
     "create-api-key": "创建 API 密钥",

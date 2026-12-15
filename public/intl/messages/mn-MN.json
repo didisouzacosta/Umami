@@ -459,6 +459,7 @@
     "two-factor-verify": "Баталгаажуулах",
     "two-factor-login": "Хоёр хүчин зүйлийн баталгаажуулалт",
     "two-factor-digit": "Цифр {n}",
+    "two-factor-use-app": "Аппын код ашиглах",
     "api-keys": "API түлхүүрүүд",
     "api-key": "API түлхүүр",
     "create-api-key": "API түлхүүр үүсгэх",

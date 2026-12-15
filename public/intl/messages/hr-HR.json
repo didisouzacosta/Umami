@@ -459,6 +459,7 @@
     "two-factor-verify": "Potvrdi",
     "two-factor-login": "Dvofaktorska autentifikacija",
     "two-factor-digit": "Znamenka {n}",
+    "two-factor-use-app": "Upotrijebite kôd iz aplikacije",
     "api-keys": "API ključevi",
     "api-key": "API ključ",
     "create-api-key": "Kreiraj API ključ",

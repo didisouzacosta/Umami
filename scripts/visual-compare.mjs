@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Comparação visual local (fora do CI) das telas com o layout aprovado em design/. Cada tela ×
 // largura × tema precisa de 95% ou mais de pixels iguais. Suítes:
-//   - magic-link: login e Magic Link (E2.1), contra a L6 em design/l6-autenticacao/ (escala 2);
+//   - magic-link: login, Magic Link (E2.1) e 2FA (E2.2), contra a L6 em design/l6-autenticacao/
+//     (escala 2);
 //   - usuarios: usuários, perfil e segurança sem senha (UMI-4.6), em design/umi-4-6-usuarios/;
 //   - dois-fatores: configurar o 2FA e os códigos de reserva (E1.3), recortando o painel do modal: o
 //     exigido contra a prancha da L5.3 e o opcional contra a L11.1;
@@ -65,6 +66,20 @@ async function submitEmail(page) {
 async function clickSignIn(page) {
   await page.getByRole('button', { name: 'Entrar' }).click();
 }
+
+// 2FA (E2.2.2): o partial token plantado no sessionStorage antes de abrir a página, como o link mágico
+// deixa. Os códigos digitados são os dos quadros.
+const TWO_FACTOR_PATH = '/login/two-factor';
+const TWO_FACTOR_SESSION = { 'umami.partial-token': 'visual-compare-partial-token' };
+const VERIFY_2FA = '/api/2fa/verify';
+
+async function typeCode(page, code) {
+  await page.getByLabel('Dígito 1').click();
+  await page.keyboard.type(code);
+}
+
+// O bloqueio termina às 14:32 do fuso do navegador, como no quadro, num dia que nunca chega.
+const LOCKED_UNTIL = '2099-01-01T14:32:00';
 
 // Cada tela: a rota, a resposta simulada da API e como chegar ao estado.
 const MAGIC_LINK_SCREENS = {
@@ -141,6 +156,65 @@ const MAGIC_LINK_SCREENS = {
     api: { '/api/auth/magic-link/verify': json(500, { error: { message: 'error', status: 500 } }) },
     act: clickSignIn,
     ready: page => page.getByText('Ocorreu um erro.').waitFor(),
+    blur: true,
+  },
+  // Dois dígitos, com o foco no terceiro.
+  '2fa-code': {
+    image: 'l6-3-2fa-codigo',
+    path: TWO_FACTOR_PATH,
+    session: TWO_FACTOR_SESSION,
+    act: page => typeCode(page, '48'),
+    ready: page => page.getByLabel('Dígito 3').and(page.locator(':focus')).waitFor(),
+  },
+  '2fa-backup': {
+    image: 'l6-3-2fa-reserva',
+    path: TWO_FACTOR_PATH,
+    session: TWO_FACTOR_SESSION,
+    act: page => page.getByRole('button', { name: 'Usar código de reserva' }).click(),
+    ready: page => page.getByLabel('Código de reserva').and(page.locator(':focus')).waitFor(),
+  },
+  '2fa-verifying': {
+    image: 'l6-3-2fa-verificando',
+    path: TWO_FACTOR_PATH,
+    session: TWO_FACTOR_SESSION,
+    api: { [VERIFY_2FA]: never },
+    act: page => typeCode(page, '482913'),
+    ready: page => page.locator('[aria-busy="true"]').waitFor(),
+    blur: true,
+  },
+  '2fa-error': {
+    image: 'l6-3-2fa-erro',
+    path: TWO_FACTOR_PATH,
+    session: TWO_FACTOR_SESSION,
+    api: {
+      [VERIFY_2FA]: json(400, {
+        error: {
+          message: 'Invalid verification code',
+          code: 'two-factor-error-invalid-code',
+          status: 400,
+        },
+      }),
+    },
+    act: page => typeCode(page, '482913'),
+    // O texto de erro da tela; o anunciador de rotas do Next também tem role="alert".
+    ready: page => page.locator('p[role="alert"]').waitFor(),
+    blur: true,
+  },
+  '2fa-locked': {
+    image: 'l6-3-2fa-bloqueado',
+    path: TWO_FACTOR_PATH,
+    session: TWO_FACTOR_SESSION,
+    api: {
+      [VERIFY_2FA]: json(429, {
+        error: {
+          message: 'Too many failed attempts',
+          code: 'two-factor-error-too-many-attempts',
+          lockedUntil: LOCKED_UNTIL,
+        },
+      }),
+    },
+    act: page => typeCode(page, '482913'),
+    ready: page => page.getByText('Tente de novo às 14:32.').waitFor(),
     blur: true,
   },
 };
@@ -1181,6 +1255,13 @@ async function capture(browser, suite, name, screen, viewport, theme) {
     },
     [theme, suite.auth],
   );
+
+  // O que a tela anterior deixou no sessionStorage, como o partial token do 2FA.
+  if (screen.session) {
+    await context.addInitScript(values => {
+      for (const [key, value] of Object.entries(values)) sessionStorage.setItem(key, value);
+    }, screen.session);
+  }
 
   const page = await context.newPage();
 

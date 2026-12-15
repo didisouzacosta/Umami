@@ -459,6 +459,7 @@
     "two-factor-verify": "Vahvista",
     "two-factor-login": "Kaksivaiheinen todennus",
     "two-factor-digit": "Numero {n}",
+    "two-factor-use-app": "Käytä sovelluksen koodia",
     "api-keys": "API-avaimet",
     "api-key": "API-avain",
     "create-api-key": "Luo API-avain",

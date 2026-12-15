@@ -457,6 +457,7 @@
     "two-factor-verify": "تأیید کنید",
     "two-factor-login": "احراز هویت دو مرحله ای",
     "two-factor-digit": "رقم {n}",
+    "two-factor-use-app": "استفاده از کد برنامه احراز هویت",
     "api-keys": "کلیدهای API",
     "api-key": "کلید API",
     "create-api-key": "ایجاد کلید API",

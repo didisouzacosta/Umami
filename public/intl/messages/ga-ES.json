@@ -459,6 +459,7 @@
     "two-factor-verify": "Verificar",
     "two-factor-login": "Autenticación de dous factores",
     "two-factor-digit": "Díxito {n}",
+    "two-factor-use-app": "Usar o código da aplicación",
     "api-keys": "Chaves de API",
     "api-key": "Chave de API",
     "create-api-key": "Crear chave de API",

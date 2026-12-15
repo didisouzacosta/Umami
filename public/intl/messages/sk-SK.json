@@ -459,6 +459,7 @@
     "two-factor-verify": "Overiť",
     "two-factor-login": "Dvojfaktorové overenie",
     "two-factor-digit": "Číslica {n}",
+    "two-factor-use-app": "Použiť kód z aplikácie",
     "api-keys": "API kľúče",
     "api-key": "API kľúč",
     "create-api-key": "Vytvoriť API kľúč",

@@ -459,6 +459,7 @@
     "two-factor-verify": "சரிபார்க்கவும்",
     "two-factor-login": "இரண்டு காரணி அங்கீகாரம்",
     "two-factor-digit": "இலக்கம் {n}",
+    "two-factor-use-app": "செயலியின் குறியீட்டைப் பயன்படுத்தவும்",
     "api-keys": "API விசைகள்",
     "api-key": "API விசை",
     "create-api-key": "API விசையை உருவாக்கு",

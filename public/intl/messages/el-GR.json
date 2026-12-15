@@ -459,6 +459,7 @@
     "two-factor-verify": "Επαλήθευση",
     "two-factor-login": "Έλεγχος ταυτότητας δύο παραγόντων",
     "two-factor-digit": "Ψηφίο {n}",
+    "two-factor-use-app": "Χρήση κωδικού από την εφαρμογή",
     "api-keys": "Κλειδιά API",
     "api-key": "Κλειδί API",
     "create-api-key": "Δημιουργία κλειδιού API",
