@@ -2,7 +2,7 @@
 // `WebsiteData` e do `WebsiteTransferForm` sem mudar o comportamento.
 import { describe, expect, it } from 'vitest';
 import { ROLES } from '@/lib/constants';
-import { getTransferState, getTransferTeams } from '@/lib/website-transfer';
+import { getTransferState, getTransferTarget, getTransferTeams } from '@/lib/website-transfer';
 
 const ME = 'user-me';
 const OTHER = 'user-other';
@@ -112,5 +112,21 @@ describe('getTransferTeams', () => {
   it('sem equipes, ou ainda carregando: lista vazia', () => {
     expect(getTransferTeams({ teams: [], userId: ME })).toEqual([]);
     expect(getTransferTeams({ teams: undefined, userId: ME })).toEqual([]);
+  });
+});
+
+describe('getTransferTarget', () => {
+  it('site de equipe vai para a conta da pessoa, sem escolher equipe', () => {
+    expect(getTransferTarget({ teamId: 'team-1' })).toBe('user');
+  });
+
+  it('site pessoal vai para uma equipe escolhida', () => {
+    expect(getTransferTarget({ teamId: null })).toBe('team');
+    expect(getTransferTarget({ teamId: undefined })).toBe('team');
+    expect(getTransferTarget({ teamId: '' })).toBe('team');
+  });
+
+  it('enquanto o site carrega, fica como pessoal (o envio só manda a equipe se houver userId)', () => {
+    expect(getTransferTarget(undefined)).toBe('team');
   });
 });

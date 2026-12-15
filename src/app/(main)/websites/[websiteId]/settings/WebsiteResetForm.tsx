@@ -1,5 +1,5 @@
 import { ConfirmationForm } from '@/components/ds/Confirmation';
-import { useMessages, useUpdateQuery } from '@/components/hooks';
+import { useMessages, useUpdateQuery, useWebsite } from '@/components/hooks';
 
 const CONFIRM_VALUE = 'RESET';
 
@@ -12,7 +12,8 @@ export function WebsiteResetForm({
   onSave?: () => void;
   onClose?: () => void;
 }) {
-  const { t, labels } = useMessages();
+  const { t, labels, messages } = useMessages();
+  const website = useWebsite();
   const { mutateAsync, isPending, error } = useUpdateQuery(`/websites/${websiteId}/reset`);
 
   const handleConfirm = async () => {
@@ -26,7 +27,9 @@ export function WebsiteResetForm({
 
   return (
     <ConfirmationForm
+      message={t(messages.resetWebsiteConfirm, { name: website?.name })}
       confirmationValue={CONFIRM_VALUE}
+      fieldLabel={t(labels.typeToConfirm, { confirmation: CONFIRM_VALUE })}
       onConfirm={handleConfirm}
       onClose={onClose}
       isLoading={isPending}
