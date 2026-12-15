@@ -7,7 +7,7 @@
 | `/` | `app/page.tsx` | Só redireciona: sem token vai para `/login`; com o último time vai para `/teams/{id}/websites`; senão para `/websites` |
 | `/login` | `app/login/LoginPage.tsx`, `LoginForm.tsx` | Pede só o e-mail e chama `POST /api/auth/magic-link` com `{ email, locale }`. A API responde sempre 200, então a tela seguinte é sempre "Confira seu e-mail", com "Enviar de novo" e "Usar outro e-mail" |
 | `/login/magic-link` | `app/login/magic-link/MagicLinkPage.tsx` | Página do link do e-mail. Tira o token da URL na hora e só o gasta no botão "Entrar" (`POST /api/auth/magic-link/verify`). Segue para `/login/two-factor` ou abre a sessão. Link inválido, expirado ou usado: tela com "Pedir novo link" |
-| `/login/two-factor` | `app/login/two-factor/LoginTwoFactorPage.tsx` | Código TOTP de 6 dígitos ou código de backup (`POST /api/2fa/verify`) |
+| `/login/two-factor` | `app/login/two-factor/LoginTwoFactorPage.tsx` | Código TOTP de 6 dígitos ou código de reserva (`POST /api/2fa/verify`); lógica em `two-factor-flow.ts` |
 | `/logout` | `app/logout/LogoutPage.tsx` | Chama `POST /api/auth/logout`, apaga o token e vai para `/login` |
 | `/sso` | `app/sso/SSOPage.tsx` | Recebe `?token=&url=` e redireciona. **Não funciona no fork** (precisa de Redis) |
 
@@ -122,6 +122,20 @@ A autenticação é só por **Magic Link, sem senha**. As decisões estão na UM
   - O foco vai ao título de "Confira seu e-mail" e de "Link inválido".
   - O 2FA já usa a moldura nova e fica todo centralizado; o resto do conteúdo dele muda na E2.2.
   - Saíram o `LoginHeader` e o `LOGIN_CONTENT_WIDTH`.
+- **E2.2 (feita, PRs 127 e 131):** `/login/two-factor` no visual da L6.3, com a função igual.
+  - A lógica está em `app/login/two-factor/two-factor-flow.ts`, em funções puras:
+    - `takePartialToken` lê e apaga o partial token;
+    - `buildVerifyRequest` monta o corpo com o código ou o código de reserva;
+    - `readVerifyError` lê o erro: bloqueio com `lockedUntil` válido, a chave do erro, ou `message.error` para código desconhecido e 429 sem código;
+    - `formatLockTime` dá a hora sem segundos (`timeStyle: 'short'`);
+    - `isLockOver` diz se o bloqueio acabou;
+    - `twoFactorReducer` e `canSubmit` cuidam do estado da tela.
+  - Cinco estados: código, reserva, verificando, erro e bloqueado. O reducer ignora a troca de modo enquanto verifica.
+  - O erro fica abaixo do campo, em `role="alert"`, com `aria-invalid`. Digitar apaga o erro; um código recusado limpa as caixas e devolve o foco à primeira.
+  - O bloqueio aparece num `Alert` de aviso com `role="alert"` ("Muitas tentativas. Tente de novo às {time}."). Campo e "Verificar" ficam desabilitados até a hora, e a tela desbloqueia sozinha.
+  - Em pt-BR, "backup" virou "reserva" só no login; os modais de Configurações mudam na E7.3. A chave `label.two-factor-use-app` ("Usar código do aplicativo") entrou nos 54 idiomas.
+  - O teste com banco real e app autenticador ainda não foi feito: o `.env` local não tem `TWO_FACTOR_ENCRYPTION_KEY`. A tela foi conferida com o `/api/2fa/verify` simulado.
+- **E2.3.1 (feita, PR 126):** o filtro do `/sso` e a ordem do logout viraram funções puras com testes (ver "Regras"). A tela de carregamento comum vem na E2.3.2 (UMR-189).
 
 ## Regras
 
@@ -145,5 +159,5 @@ A autenticação é só por **Magic Link, sem senha**. As decisões estão na UM
 
 - Não há e2e: a suíte `tests/e2e` saiu na UMI-4.7. As telas de login são conferidas pela comparação visual (`scripts/visual-compare.mjs`).
 - API (`tests/api`): `auth.spec.ts` (410 do login antigo, pedido do link, verify de uso único, token vencido, primeiro acesso), `account.spec.ts` (`/api/me/sessions/revoke`), `two-factor.spec.ts` (verify com TOTP devolve o partial token) e `users.spec.ts` (criar e editar com e-mail). Entram por Magic Link plantado no banco (`tests/api/helpers/auth.ts`).
-- Unitários: `app/login/magic-link-flow.test.ts` (pedido do link, token da URL, resposta do verify, abertura da sessão, estados da página), `app/sso/sso-redirect.test.ts` (destinos aceitos e recusados), `app/logout/logout-flow.test.ts` (ordem do logout, falha da API, `basePath`), `components/common/otp-input.css.test.ts` e `OtpInput.test.tsx`. Saíram `PasswordChangeRequiredModal.test.tsx`, `PasswordEditForm.test.tsx` e `LoginTwoFactorPage.test.tsx` (E2.2.1: quebrou com o rótulo no i18n; a lógica da tela ganha testes na E2.2.2).
+- Unitários: `app/login/magic-link-flow.test.ts` (pedido do link, token da URL, resposta do verify, abertura da sessão, estados da página), `app/sso/sso-redirect.test.ts` (destinos aceitos e recusados), `app/logout/logout-flow.test.ts` (ordem do logout, falha da API, `basePath`), `app/login/two-factor/two-factor-flow.test.ts` (partial token, corpo do verify, erros, bloqueio, reducer), `two-factor-layout.test.ts`, `components/common/otp-input.css.test.ts` e `OtpInput.test.tsx`. Saíram `PasswordChangeRequiredModal.test.tsx`, `PasswordEditForm.test.tsx` e `LoginTwoFactorPage.test.tsx` (E2.2.1: quebrou com o rótulo no i18n; a lógica da tela ganha testes na E2.2.2).
 - Unitários de rota (UMI-4.6): `api/me/sessions/revoke/route.test.ts`, `api/users/route.test.ts`, `api/users/[userId]/route.test.ts`, `api/2fa/disable/route.test.ts` (só com TOTP) e `randomPasswordHash` em `lib/password.test.ts`. Os de usuários e 2FA rodam o schema zod da rota (o mock do `parseRequest` chama `schema.safeParse`). Saiu `api/me/password/route.test.ts`.

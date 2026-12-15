@@ -81,3 +81,14 @@ como mensagens novas.
   `l7-1-{tabela,carregando,vazio,vazio-sem-permissao,busca-sem-resultado}`. A coluna Nome usa 1fr abaixo de 1024 e 2fr
   acima; a do gráfico tem 176 px e a de criação, 136 px. O esqueleto de cartões em 375 ainda é o genérico (93,85% no
   escuro); o do cartão de site vem com a E3.1.2 (UMR-191). Os outros pares ficaram entre 96,54% e 99,74%.
+- **E3.1.2 · Cartão de site (UMR-191):** `WebsiteCard` segue `l7-1-cartoes` e o "Cartão de site" dos componentes:
+  `SiteIcon` de 32, minigráfico de 88 × 24 e hover com `--zen-border-strong`. A grade (`ds/CardGrid.module.css`) tem
+  1 coluna, 2 a partir de 616 px e 3 a partir de 932 px de contêiner. O `SiteCardSkeleton` levou o
+  `l7-1-carregando-375` escuro de 93,85% a 99,85%. Na comparação, a linha de ordenação fica escondida, porque os
+  quadros não a mostram. Ficaram de fora: a busca usa 16 px no celular (o quadro usa 14), o PageBody usa 24 de topo
+  em 768 (o quadro usa 32), e o date-fns escreve "cerca de 1 ano" onde o quadro diz "1 ano".
+- **E3.1.3 · Modal "Adicionar site" (UMR-192):** `WebsiteAddButton` segue
+  `l7-1-adicionar{,-dominio-invalido,-salvando,-codigo}`. O formulário é P (400) e o código é M (600); em 375 os dois
+  viram painel inferior, com os botões lado a lado. `CodeBlock` (`components/ds`): cabeçalho de 32 com a linguagem
+  em caption `fg-subtle`, corpo mono 12/16 sobre `subtle`, borda e raio de cartão, quebra de linha em qualquer
+  ponto, e uma ação opcional para o copiar da L12. Pares entre 95,82% e 99,08%.

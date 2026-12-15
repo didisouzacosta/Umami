@@ -18,7 +18,9 @@ O cabeçalho de todo `/websites/{id}/*` é o `WebsiteHeader`: título com favico
 - O botão "Adicionar site" fica no cabeçalho em todos os estados, menos no vazio inicial (sem busca e sem nenhum site): ali o próprio vazio traz o botão, com "Adicione seu primeiro site" e a frase do código de rastreamento. Sem permissão, não aparece botão nenhum. `/settings/websites` mantém o vazio genérico. Busca sem resultado mostra só "Nenhum resultado encontrado.".
 - `SiteIcon` (`src/components/ds`) mostra o favicon; quando a imagem falha, no `privateMode` ou sem hostname, mostra a inicial do nome.
 - O total ao lado do minigráfico (`WebsiteSparkline` com `showTotal`) só aparece na lista de sites; links e pixels ficam como estão até a E6.
-- O Website ID é só leitura, com copiar. O tracking code usa `TRACKER_SCRIPT_NAME` (o primeiro nome) e `BASE_PATH`.
+- Depois de salvar, o modal "Adicionar site" mostra o código de rastreamento para todo mundo, sem toast (E3.1.3, UMR-192, mudança de função aprovada na L7): "<Nome> foi adicionado. Cole este código no `<head>`…", o `CodeBlock`, "Fechar" e "Copiar". "Copiar" vira "Copiado" por 2 s. A lista atualiza (`touch('websites')` e `onSave`) quando o modal fecha, e não ao salvar: no estado vazio, o botão é o do "Adicione seu primeiro site", e atualizar antes tirava o modal da tela.
+- Em cartões (abaixo de 768, ou por escolha), cada site é um `WebsiteCard` (E3.1.2, UMR-191): `SiteIcon`, nome e domínio, lápis (com `aria-label`), "N visitantes em 7 dias" com plural e milhar no idioma, "Criado há …" e o minigráfico. A `DataTable` do ds recebe `renderCard`, e o `DataGrid` recebe `cardSkeleton`. A grade (`CardGrid`, por container query) tem 1, 2 e 3 colunas, e o último item sozinho ocupa a linha toda. `/settings/websites` e admin › usuário › Sites herdam o cartão.
+- O Website ID é só leitura, com copiar. O tracking code usa `TRACKER_SCRIPT_NAME` (o primeiro nome) e `BASE_PATH`. O script vem de `getTrackingCode` (`src/lib/tracking-code.ts`) pelo hook `useTrackingCode`, o mesmo do modal "Adicionar site".
 - Transferir: no contexto pessoal, para quem é dono ou manager de um time; no contexto de time, para o dono do time. Fica escondido no admin.
 - Resetar e Excluir pedem a palavra digitada (`RESET` / `DELETE`). Depois de excluir, vai para `/websites`.
 - Replay: será removido na UMI-43; no layout novo só há mapas de calor.
@@ -28,4 +30,4 @@ O cabeçalho de todo `/websites/{id}/*` é o `WebsiteHeader`: título com favico
 
 ## Testes existentes
 
-- Unitários: `SharesTable.test.tsx`, `lib/websites.test.ts` (permissões e estado da lista), `lib/table-cards.test.ts` (`getDisplayMode`) e os testes de CSS do `SiteIcon`.
+- Unitários: `SharesTable.test.tsx`, `lib/websites.test.ts` (permissões e estado da lista), `lib/table-cards.test.ts` (`getDisplayMode`), `lib/website-card.test.ts` (textos do cartão), `lib/tracking-code.test.ts` (`getTrackingCode`) e os testes de CSS do `SiteIcon`, do `CodeBlock` e do cartão (`websites/website-card.css.test.ts`).

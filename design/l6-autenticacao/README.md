@@ -35,6 +35,11 @@ falsos, e nenhum texto revela se um e-mail tem conta.
   8 px). O raio do cartão é o token novo `--ds-radius-auth-card` (16 px), e a borda fica dentro do recuo,
   como no quadro. O carregando do login continua o `Loading` do zen até a E2.3. O 2FA já está na moldura,
   com o conteúdo antigo (só saíram o logo repetido e a largura mínima de 300 px) até a E2.2.
+- **No código (E2.2.2, UMR-188):** o 2FA segue `l6-3-2fa-{codigo,reserva,verificando,erro,bloqueado}` com
+  `AuthHeader` (ícone `ShieldCheck`), `AuthStack` e `AuthActions`. O rótulo "Código do aplicativo" (body-s,
+  `fg-muted`) dá nome ao grupo das seis caixas, que ficam com 52 px também no celular. O erro fica em caption
+  `--zen-status-error` abaixo do campo, e o bloqueio num `Alert` de aviso. A suíte `magic-link` do
+  `visual-compare.mjs` tem as cinco telas (partial token plantado e verify simulado): 84 pares, mínimo 99,56%.
 
 ## Componentes novos
 
