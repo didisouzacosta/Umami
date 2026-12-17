@@ -122,6 +122,16 @@ describe('PageHeader', () => {
     expect(pick(HEADER, '.texts')).toMatchObject({ display: 'flex', gap: S(1) });
   });
 
+  it('wrapDescription (L12): a descrição inteira em body, quebrando linha, sem o limite de 600', () => {
+    expect(pick(HEADER, '.descriptionWrap')).toEqual({
+      'max-width': 'none',
+      'font-size': 'var(--ds-text-body)',
+      'line-height': 'var(--ds-text-body--line-height)',
+      'white-space': 'normal',
+      'overflow-wrap': 'anywhere',
+    });
+  });
+
   it('celular: identidade e ações empilhadas, 16 entre elas', () => {
     expect(pick(HEADER, '.header')).toMatchObject({
       display: 'grid',

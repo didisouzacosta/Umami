@@ -51,11 +51,13 @@
   white-space: nowrap;
 }
 
-/* Descrição longa, que precisa aparecer inteira (MCP): quebra em linhas e ocupa a largura do cabeçalho. */
-.wrap {
+/* Conexões (L12): o texto inteiro em body, quebrando linha, na largura do conteúdo. */
+.descriptionWrap {
   max-width: none;
-  overflow: visible;
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body--line-height);
   white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .headerActions {

@@ -47,7 +47,7 @@ export function PageHeader({
   const descriptionElement = (className?: string) =>
     description && (
       <p
-        className={[styles.description, className, wrapDescription && styles.wrap]
+        className={[styles.description, className, wrapDescription && styles.descriptionWrap]
           .filter(Boolean)
           .join(' ')}
         title={typeof description === 'string' && !wrapDescription ? description : undefined}
