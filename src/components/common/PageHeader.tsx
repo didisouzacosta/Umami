@@ -11,6 +11,7 @@ export function PageHeader({
   icon,
   titleHref,
   inlineActions,
+  wrapDescription,
   children,
 }: {
   title: string;
@@ -21,6 +22,8 @@ export function PageHeader({
   titleHref?: string;
   /** Ação na linha do título em qualquer largura, com o `label` acima. Sem `titleSuffix` e `description`. */
   inlineActions?: boolean;
+  /** A descrição inteira, quebrando linha, em vez de uma linha cortada em 600 px (L12). */
+  wrapDescription?: boolean;
   allowEdit?: boolean;
   className?: string;
   children?: ReactNode;
@@ -68,7 +71,12 @@ export function PageHeader({
           {titleSuffix && <span className={styles.suffix}>{titleSuffix}</span>}
         </div>
         {description && (
-          <p className={styles.description} title={description}>
+          <p
+            className={[styles.description, wrapDescription && styles.descriptionWrap]
+              .filter(Boolean)
+              .join(' ')}
+            title={wrapDescription ? undefined : description}
+          >
             {description}
           </p>
         )}
