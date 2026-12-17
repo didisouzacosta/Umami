@@ -51,6 +51,15 @@
   white-space: nowrap;
 }
 
+/* Conexões (L12): o texto inteiro em body, quebrando linha, na largura do conteúdo. */
+.descriptionWrap {
+  max-width: none;
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body--line-height);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .headerActions {
   display: flex;
   flex-wrap: wrap;

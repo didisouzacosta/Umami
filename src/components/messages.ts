@@ -623,3 +623,27 @@ export const magicLinkMessages = {
   invalidDescription: 'magicLink.invalid-description',
   requestNewLink: 'magicLink.request-new-link',
 } as const;
+
+// Página API das Conexões (UMI-36). As descrições das rotas vêm de `API_COMMON_ROUTES`.
+export const connectionsApiMessages = {
+  description: 'connectionsApi.description',
+  baseUrlTitle: 'connectionsApi.base-url-title',
+  baseUrlDescription: 'connectionsApi.base-url-description',
+  authTitle: 'connectionsApi.auth-title',
+  authDescription: 'connectionsApi.auth-description',
+  createKey: 'connectionsApi.create-key',
+  accessNoteLead: 'connectionsApi.access-note-lead',
+  accessNoteDescription: 'connectionsApi.access-note-description',
+  blockedTitle: 'connectionsApi.blocked-title',
+  blockedDescription: 'connectionsApi.blocked-description',
+  firstRequestTitle: 'connectionsApi.first-request-title',
+  firstRequestDescription: 'connectionsApi.first-request-description',
+  terminal: 'connectionsApi.terminal',
+  response: 'connectionsApi.response',
+  commonRoutesTitle: 'connectionsApi.common-routes-title',
+  commonRoutesDescription: 'connectionsApi.common-routes-description',
+  resourcesTitle: 'connectionsApi.resources-title',
+  resourcesDescription: 'connectionsApi.resources-description',
+  downloadOpenApi: 'connectionsApi.download-openapi',
+  officialDocs: 'connectionsApi.official-docs',
+} as const;
