@@ -82,7 +82,7 @@ flowchart LR
 | Postgres | Onde ficam sites, usuários e eventos | Fora da Cloudflare (qualquer Postgres 12+ acessível pela internet) |
 | Rate limit | Login (Magic Link e 2FA): 10 por minuto por IP. Coleta: 300 eventos por minuto por IP (aproximado) | `ratelimits` no `wrangler.jsonc`, `cloudflare/worker.ts`, `cloudflare/rate-limit.ts` |
 | E-mail | Manda o Magic Link (não há senha): Mailer compartilhado (`MAILER`) ou Cloudflare Email Service (`EMAIL` + `MAIL_FROM`) | `src/lib/mail`, [CLOUDFLARE.md](CLOUDFLARE.md) |
-| Cloudflare Access | Tranca o painel e a API; deixa só os caminhos de coleta abertos | Painel da Cloudflare (Zero Trust), veja [Segurança](#segurança) |
+| Cloudflare Access | Tranca o painel e a API; deixa abertos só os caminhos de coleta (e o `/mcp`, se o MCP estiver ligado) | Painel da Cloudflare (Zero Trust), veja [Segurança](#segurança) |
 
 ## Como funciona
 
@@ -205,6 +205,10 @@ admin que as migrations criam nasce sem e-mail, e quem o libera é o segredo `AD
      para todos. O caminho mais específico vence, então sites e apps continuam mandando eventos.
      Só abra também `/recorder.js` e `/api/record` (gravação de sessão) ou `/p` e `/q` (pixel e
      link) se for usar esses recursos.
+   - **Umami · MCP** (opcional, só se você ligar o `MCP_ENABLED=1` para conectar IAs como o Claude):
+     só o caminho `/mcp`, sem curinga, política *Bypass* para todos. Quem protege o `/mcp` é a chave
+     de API: sem ela a rota responde 401. O resto do `/api` continua atrás do Access; uma integração
+     fora do navegador usa a chave de API e um *service token* do Access.
 4. **Desligue o `workers.dev`** (senão o painel continua aberto por lá, sem Access): Settings →
    Domains & Routes → workers.dev → Disable. Na sua cópia, ponha `"workers_dev": false` e o domínio em
    `routes` no `wrangler.jsonc` (modelo em `wrangler.adriano.jsonc`), para o próximo deploy não ligar de novo.
@@ -240,14 +244,20 @@ O que ligar na Cloudflare (tudo cabe no plano grátis; é o que roda em `analyti
 1. **Cloudflare Access** como em [Depois do deploy](#depois-do-deploy-obrigatório), com o painel em
    sessão de 24 h, cookie preso ao aparelho (*binding cookie*) e SameSite `Lax`.
 2. **Regra de rate limiting da zona** (Security → WAF → Rate limiting rules) para `/api/send` e
-   `/api/batch` do seu host: 300 pedidos em 10 s por IP, ação *Block* por 10 s. É o teto firme, na
-   borda, antes do Worker. O plano grátis tem **uma** regra: se ela já existe para outro serviço,
-   junte as duas condições com `or` na mesma regra.
-3. **Regra personalizada do WAF** (Security → WAF → Custom rules): no seu host, `/api/send` e
+   `/api/batch` do seu host (e `/mcp`, se o MCP estiver ligado): 300 pedidos em 10 s por IP, ação
+   *Block* por 10 s. É o teto firme, na borda, antes do Worker. O plano grátis tem **uma** regra: se
+   ela já existe para outro serviço, junte as duas condições com `or` na mesma regra.
+3. **Regras personalizadas do WAF** (Security → WAF → Custom rules): no seu host, `/api/send` e
    `/api/batch` só aceitam `POST` e `OPTIONS` (o preflight do CORS); o resto é bloqueado.
    ```text
    (http.host eq "analytics.suaempresa.com.br" and http.request.uri.path in {"/api/send" "/api/batch"}
     and not http.request.method in {"POST" "OPTIONS"})
+   ```
+   Com o MCP ligado, uma segunda regra deixa o `/mcp` só com os métodos que a rota atende (os
+   clientes MCP abrem o canal do servidor com `GET`):
+   ```text
+   (http.host eq "analytics.suaempresa.com.br" and http.request.uri.path eq "/mcp"
+    and not http.request.method in {"GET" "POST" "DELETE" "OPTIONS"})
    ```
 4. **Cabeçalhos de segurança** (Rules → Transform Rules → Response headers), só no seu host:
    `Strict-Transport-Security: max-age=31536000`, `X-Content-Type-Options: nosniff` e
