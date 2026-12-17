@@ -16,7 +16,8 @@
 //   - painel: o cabeçalho do painel do site (E4.1.1), no share do Tempo real, contra a L8 em
 //     design/l8-painel-do-site/ (escala 2);
 //   - conexoes: a sidebar de Configurações com o grupo Conexões (UMI-33), contra a L12.1 em
-//     design/l12-conexoes/ (escala 2);
+//     design/l12-conexoes/ (escala 2), e a página SDKs (UMI-35), contra a L12.2 (1x em 1440 e 768,
+//     2x em 375);
 //   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
 //     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
@@ -1238,6 +1239,47 @@ CONNECTIONS_SCREENS['l12-3-api-sem-nota'] = {
     });
     if (!changed) throw new Error('l12-3-api-sem-nota: a nota do Access não foi achada');
   },
+};
+
+// Os quadros das páginas da L12 saem em 1x em 1440 e 768, e em 2x em 375.
+const L12_PAGE_SCALE = viewport => (viewport.width === 375 ? 2 : 1);
+
+// UMI-35: a página SDKs (L12.2), com um site só, o do quadro. O script e os exemplos levam o endereço
+// do `next dev`; o quadro, o de exemplo. Só esse texto é trocado, para a quebra de linha ser a mesma.
+const SDKS_SITE = {
+  id: 'a1b2c3d4-0000-4000-8000-000000000000',
+  name: 'exemplo.com.br',
+  domain: 'exemplo.com.br',
+  createdAt: CREATED,
+};
+
+CONNECTIONS_SCREENS['l12-2-sdks'] = {
+  path: '/settings/connections/sdks',
+  image: 'l12-2-sdks',
+  scale: L12_PAGE_SCALE,
+  // A janela tem a altura do quadro: a captura é só da janela.
+  viewports: [
+    { width: 375, height: 2562 },
+    { width: 768, height: 2030 },
+    { width: 1440, height: 2030 },
+  ],
+  api: {
+    '/api/users/*/websites*': json(200, paged([SDKS_SITE])),
+    [`/api/websites/${SDKS_SITE.id}`]: json(200, SDKS_SITE),
+  },
+  act: async page => {
+    const codes = page.locator('[data-slot="code-block"] code');
+    await codes.first().waitFor();
+    await codes.evaluateAll((elements, origin) => {
+      for (const element of elements) {
+        element.textContent = element.textContent.replaceAll(
+          origin,
+          'https://analytics.exemplo.com.br',
+        );
+      }
+    }, new URL(baseUrl).origin);
+  },
+  ready: page => page.getByText('exemplo.com.br', { exact: true }).first().waitFor(),
 };
 
 const SUITES = {
