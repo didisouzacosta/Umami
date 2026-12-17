@@ -67,6 +67,12 @@ describe('valor', () => {
       'text-overflow': 'clip',
     });
   });
+
+  it('abaixo de 768 px, as linhas quebradas têm 20 de altura (L12.1 · MCP · 375)', () => {
+    expect(phone('.value')).toMatchObject({
+      'line-height': 'var(--ds-text-body--line-height)',
+    });
+  });
 });
 
 it('o rótulo em cima, como o dos campos', () => {
