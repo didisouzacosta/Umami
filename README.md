@@ -27,6 +27,7 @@
 - [Segurança](#segurança)
 - [Integrar: site (web)](#integrar-site-web)
 - [Integrar: app (iOS, Android e outros)](#integrar-app-ios-android-e-outros)
+- [Integrar: IA (MCP)](#integrar-ia-mcp)
 - [Prompts para a IA](#prompts-para-a-ia)
 - [Operação: atualizar, backup e custo](#operação-atualizar-backup-e-custo)
 - [Mais de uma instalação (pessoal e empresa)](#mais-de-uma-instalação-pessoal-e-empresa)
@@ -283,7 +284,8 @@ No próprio Umami e no banco:
 
 ## Integrar: site (web)
 
-Cole no `<head>` de todas as páginas (troque o domínio e o Website ID):
+O jeito mais curto: em **Configurações → Conexões → SDKs**, escolha o site e copie o código, já com
+o Website ID e o endereço do seu Umami. Na mão, cole no `<head>` de todas as páginas (troque o domínio e o Website ID):
 
 ```html
 <script
@@ -305,6 +307,8 @@ Cole no `<head>` de todas as páginas (troque o domínio e o Website ID):
 ## Integrar: app (iOS, Android e outros)
 
 Não há SDK oficial para iOS ou Android: o app manda um `POST` para `/api/send`, o mesmo que o script faz.
+Em **Configurações → Conexões → SDKs** há os exemplos prontos em Swift, Kotlin e Node.js, com o ID do
+site escolhido. O formato do pedido:
 
 ```http
 POST https://analytics.suaempresa.com.br/api/send
@@ -337,6 +341,22 @@ User-Agent: SeuApp/1.4.0 (iPhone; iOS 26.1)
 - A localização sai do IP do aparelho pela Cloudflare. Evento mandado do seu servidor (com `ip` no
   payload) fica sem localização (veja [Limites conhecidos](#limites-conhecidos)).
 - Do servidor (Node), dá para usar o [`@umami/node`](https://www.npmjs.com/package/@umami/node).
+
+## Integrar: IA (MCP)
+
+O Umami tem um servidor [MCP](https://modelcontextprotocol.io) em `/mcp`: uma IA (Claude, Claude Code,
+Cursor, VS Code e outras) consulta seus sites, métricas e relatórios conversando, só para leitura e com
+as permissões de quem criou a chave.
+
+1. Ligue com `MCP_ENABLED=1` nas `vars` do seu `wrangler.<nome>.jsonc` (sem ela, o `/mcp` responde 404).
+2. No Cloudflare Access, crie a aplicação **Umami · MCP** e as regras do `/mcp` (veja
+   [Depois do deploy](#depois-do-deploy-obrigatório) e [Segurança](#segurança)). Quem protege o `/mcp` é a chave
+   de API.
+3. Em **Configurações → Conexões → MCP**, gere uma chave e siga a aba do seu cliente. Cursor e VS Code
+   instalam com um clique.
+
+Para chamar a API de um script, veja **Configurações → Conexões → API**: o endereço base, o `curl` de
+exemplo e o `openapi.json`. Fora do navegador, o `/api` pede também um *service token* do Access.
 
 ## Prompts para a IA
 

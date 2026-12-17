@@ -144,7 +144,7 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 
 **Layout (L11, UMR-91):** quadros, textos e as mudanças de função aprovadas em [`design/l11-configuracoes-admin-compartilhamento/`](../../design/l11-configuracoes-admin-compartilhamento/README.md). A L11.1 vale para a E7.1 à E7.4, a L11.2 para a E7.5 e a E7.6, e a L11.3 para a E7.6 (no admin) e a E7.7 à E7.11. Na interface, *team* é "equipe". Não há senha: a troca de senha saiu na UMI-4.6.
 
-**Conexões (funcionalidade nova).** O grupo Conexões da sidebar de Configurações tem Chaves de API (E7.4, que muda de grupo e vem primeiro, com a mesma URL), MCP, SDKs e API. As três páginas novas foram desenhadas na L12 (UMR-108; quadros em [`design/l12-conexoes/`](../../design/l12-conexoes/README.md)) e são implementadas na UMI-30, não numa tarefa `E*`:
+**Conexões (funcionalidade nova).** O grupo Conexões da sidebar de Configurações tem Chaves de API (E7.4, que muda de grupo e vem primeiro, com a mesma URL), MCP, SDKs e API. As três páginas novas foram desenhadas na L12 (UMR-108; quadros em [`design/l12-conexoes/`](../../design/l12-conexoes/README.md)) e foram implementadas na UMI-30 (subtarefas UMI-31 a 37 e UMI-56; PRs 152 a 158 na `develop`, 2026-12-17), não numa tarefa `E*`:
 
 | Layout | Tarefa | URL | Doc |
 |---|---|---|---|
