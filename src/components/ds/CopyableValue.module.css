@@ -41,9 +41,10 @@
   text-overflow: ellipsis;
 }
 
-/* No celular, quebra em qualquer ponto e aparece inteiro. */
+/* No celular, quebra em qualquer ponto e aparece inteiro, em linhas de 20 (L12.1 · MCP · 375). */
 @media (width < 768px) {
   .value {
+    line-height: var(--ds-text-body--line-height);
     white-space: normal;
     overflow-wrap: anywhere;
     text-overflow: clip;

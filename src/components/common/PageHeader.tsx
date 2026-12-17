@@ -16,14 +16,18 @@ export function PageHeader({
 }: {
   title: string;
   titleSuffix?: ReactNode;
-  description?: string;
+  /** Texto, ou texto com um link (como o "O que é MCP?"). O `title` de dica só vale para texto. */
+  description?: ReactNode;
+  /** A descrição quebra em linhas em vez de cortar com reticências, até a largura do cabeçalho. */
+  wrapDescription?: boolean;
   label?: ReactNode;
   icon?: ReactNode;
   titleHref?: string;
-  /** Ação na linha do título em qualquer largura, com o `label` acima. Sem `titleSuffix` e `description`. */
+  /**
+   * Ação na linha do título em qualquer largura, com o `label` acima e a `description`, se houver, embaixo
+   * em toda a largura. Sem `titleSuffix`.
+   */
   inlineActions?: boolean;
-  /** A descrição inteira, quebrando linha, em vez de uma linha cortada em 600 px (L12). */
-  wrapDescription?: boolean;
   allowEdit?: boolean;
   className?: string;
   children?: ReactNode;
@@ -40,6 +44,18 @@ export function PageHeader({
     </h2>
   );
 
+  const descriptionElement = (className?: string) =>
+    description && (
+      <p
+        className={[styles.description, className, wrapDescription && styles.descriptionWrap]
+          .filter(Boolean)
+          .join(' ')}
+        title={typeof description === 'string' && !wrapDescription ? description : undefined}
+      >
+        {description}
+      </p>
+    );
+
   if (inlineActions) {
     return (
       <div className={styles.inline}>
@@ -53,6 +69,7 @@ export function PageHeader({
         {label && <div className={styles.label}>{label}</div>}
         {heading}
         <div className={styles.actions}>{children}</div>
+        {descriptionElement(styles.inlineDescription)}
       </div>
     );
   }
@@ -70,16 +87,7 @@ export function PageHeader({
           {heading}
           {titleSuffix && <span className={styles.suffix}>{titleSuffix}</span>}
         </div>
-        {description && (
-          <p
-            className={[styles.description, wrapDescription && styles.descriptionWrap]
-              .filter(Boolean)
-              .join(' ')}
-            title={wrapDescription ? undefined : description}
-          >
-            {description}
-          </p>
-        )}
+        {descriptionElement()}
       </div>
       <div className={styles.headerActions}>{children}</div>
     </div>

@@ -6,6 +6,8 @@ import { useLocale } from '@/components/hooks';
 export interface LinkButtonProps extends ButtonProps {
   href: string;
   target?: string;
+  /** Para link externo com `target="_blank"`: `noopener noreferrer`. */
+  rel?: string;
   scroll?: boolean;
   variant?: any;
   prefetch?: boolean;
@@ -18,6 +20,7 @@ export function LinkButton({
   variant,
   scroll = true,
   target,
+  rel,
   prefetch,
   children,
   asAnchor,
@@ -26,11 +29,11 @@ export function LinkButton({
   const { dir } = useLocale();
 
   const linkElement = asAnchor ? (
-    <a href={href} target={target}>
+    <a href={href} target={target} rel={rel}>
       {children}
     </a>
   ) : (
-    <Link href={href} dir={dir} scroll={scroll} target={target} prefetch={prefetch}>
+    <Link href={href} dir={dir} scroll={scroll} target={target} rel={rel} prefetch={prefetch}>
       {children}
     </Link>
   );

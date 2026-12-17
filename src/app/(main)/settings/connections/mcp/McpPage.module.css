@@ -1,0 +1,246 @@
+/* Página MCP (UMI-34), conforme a L12.1: uma coluna de 768, alinhada à esquerda, com 24 entre os cartões. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+  max-width: var(--ds-layout-form);
+}
+
+/*
+ * Os quadros da L12 (MCP, SDKs e API) põem o título 32 abaixo da barra também em 768; o PageBody dá 24
+ * até 1024. A diferença fica só aqui, para seguir o quadro aprovado.
+ */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .page {
+    padding-top: calc(var(--spacing) * 2);
+  }
+}
+
+/* Selo e PageHeader. O PageHeader já dá 24 embaixo; o gap da coluna faz isso aqui. */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 2);
+}
+
+.header > :last-child {
+  align-self: stretch;
+  margin-bottom: 0;
+}
+
+/* Selo e "O que é MCP?": numa linha acima do título no celular; a partir de 768, à direita do título. */
+.phoneRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 4);
+  align-self: stretch;
+}
+
+.aside {
+  display: none;
+}
+
+/*
+ * O PageHeader centra as ações na linha do título (32); no quadro, o selo fica no alto dela, 6 acima do
+ * centro.
+ */
+@media (min-width: 768px) {
+  .phoneRow {
+    display: none;
+  }
+
+  .aside {
+    position: relative;
+    top: calc(var(--spacing) * -1.5);
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 4);
+  }
+}
+
+/* A descrição em 14/20, como nos quadros. */
+.description {
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body--line-height);
+}
+
+/* "O que é MCP?". */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+  color: var(--ds-accent-text);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.text {
+  margin: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+/* Passo 1: a chave que a pessoa já tem. */
+.existingKey {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: calc(var(--spacing) * 2);
+}
+
+/* A chave colada aparece mascarada sem ser um campo de senha (ver McpKeyStep). */
+.maskedKey input {
+  -webkit-text-security: disc;
+}
+
+.existingKey > :first-child {
+  flex: 1 1 calc(var(--spacing) * 60);
+}
+
+/* Passo 2: abas a partir de 768, Select abaixo disso. */
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+  margin-top: calc(var(--spacing) * 2);
+}
+
+.tabList {
+  display: none;
+}
+
+.tabSelect {
+  display: block;
+}
+
+.tabSelect > * {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .tabList {
+    display: block;
+  }
+
+  .tabSelect {
+    display: none;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+  min-width: 0;
+}
+
+/* Os três passos da aba Claude. */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+  margin-top: calc(var(--spacing) * 2);
+}
+
+/* "Configuração" sobre o JSON, no mesmo espaçamento do valor copiável. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  min-width: 0;
+}
+
+.fieldLabel {
+  color: var(--zen-fg);
+  font-size: var(--ds-text-body);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  line-height: var(--ds-text-body--line-height);
+}
+
+/* "O que a IA consegue ver". */
+.toolsHeading {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-m);
+  font-weight: var(--ds-text-heading-m--font-weight);
+  line-height: var(--ds-text-heading-m--line-height);
+  letter-spacing: var(--ds-text-heading-m--letter-spacing);
+}
+
+.subTitle {
+  margin: 0;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-s);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  line-height: var(--ds-text-heading-s--line-height);
+}
+
+/* A lista do TagGroup vem com 4 entre as tags; a L12.1 usa 8. */
+.tags [data-slot="tag-group-list"] {
+  gap: calc(var(--spacing) * 2);
+}
+
+/* A lista completa, recolhida no início (não desenhada): os nomes em mono, por grupo. */
+.toolList summary {
+  width: fit-content;
+  color: var(--ds-accent-text);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.toolList dl {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+  margin: calc(var(--spacing) * 3) 0 0;
+}
+
+.toolList dt {
+  color: var(--zen-fg);
+  font-size: var(--ds-text-body-s);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+.toolList dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing) * 1) calc(var(--spacing) * 3);
+  margin: calc(var(--spacing) * 1) 0 0;
+}
+
+.toolList code {
+  color: var(--zen-fg-muted);
+  font-family: var(--zen-font-family-mono);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+}
+
+.examples {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  margin-top: calc(var(--spacing) * 2);
+}
+
+.example {
+  margin: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body--line-height);
+}

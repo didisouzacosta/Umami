@@ -1158,8 +1158,12 @@ const PANEL_SCREENS = {
 const CONNECTIONS_LOGIN = { ...LOGIN, username: 'Adriano' };
 const SIDEBAR_FRAME = { x: 48, y: 132 };
 
-function connectionsApi(path, method) {
+function connectionsApi(path, method, screen = {}) {
   if (path === '/api/auth/verify') return CONNECTIONS_LOGIN;
+  // UMI-34: "Gerar chave" da página MCP. A chave falsa dos quadros, nunca uma de verdade.
+  if (path === '/api/me/api-keys' && method === 'POST') {
+    return { id: 'mcp-key', name: 'MCP · 17/12/2026', key: screen.mcpKey ?? MCP_KEY };
+  }
   if (path === '/api/me') return { user: CONNECTIONS_LOGIN, authType: 'session' };
   return usersApi(path, method);
 }
@@ -1168,7 +1172,7 @@ const CONNECTIONS_SIDEBAR = {
   path: '/settings/connections/mcp',
   image: (_viewport, theme) => `l12-1-sidebar-${THEME_SUFFIX[theme]}`,
   viewports: [{ width: 1440, height: 900 }],
-  ready: page => page.getByRole('heading', { name: 'MCP' }).waitFor(),
+  ready: page => page.getByRole('heading', { name: 'MCP', exact: true }).waitFor(),
   crop: async page => {
     const box = await page.locator('aside').first().boundingBox();
     const size = { width: Math.round(box.width), height: Math.round(box.height) };
@@ -1185,14 +1189,129 @@ const CONNECTIONS_SIDEBAR = {
 // suíte para as telas novas, use `--only` com elas.
 const BACK_ITEM = 'aside nav > div > div:first-child:has(a[href$="/websites"])';
 
+// UMI-34: a página MCP (L12.1). Os quadros de 1440 e 768 estão em 1x e o de 375 em 2x; o quadro
+// "Estados e abas" (1x) tem os outros estados e abas, comparados cartão a cartão na janela de 1440.
+// O endereço do `next dev` e a data do nome da chave são trocados pelo exemplo dos quadros
+// ("https://analytics.exemplo.com.br" e "MCP · Claude"), para medir o layout e não o dado.
+// O estado `desligado` precisa do servidor sem MCP_ENABLED: rode-o à parte com `--only desligado`;
+// as outras telas, com MCP_ENABLED=1.
+const MCP_PATH = '/settings/connections/mcp';
+const MCP_KEY = `umami_${'x'.repeat(28)}`;
+const MCP_KEY_SHORT = `umami_${'x'.repeat(12)}`;
+const MCP_STATES = (_viewport, theme) => `l12-1-estados-e-abas-${THEME_SUFFIX[theme]}`;
+const MCP_WIDE = [{ width: 1440, height: 1700 }];
+
+async function showMcpExample(page) {
+  await page.evaluate(origin => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      node.nodeValue = node.nodeValue
+        .replaceAll(origin, 'https://analytics.exemplo.com.br')
+        .replace(/MCP · \d{1,2}\/\d{1,2}\/\d{4}/, 'MCP · Claude');
+    }
+  }, new URL(baseUrl).origin);
+}
+
+// Gera a chave (a resposta vem do connectionsApi) e abre a aba, pelo nome, nas abas ou no Select.
+async function generateMcpKey(page, tab) {
+  await page.getByRole('heading', { name: 'Gere uma chave para o MCP' }).waitFor();
+  await page.getByRole('button', { name: 'Gerar chave' }).click();
+  await page.getByText('Ela já está no passo 2.').waitFor();
+  if (tab) await page.getByRole('tab', { name: tab, exact: true }).click();
+  await showMcpExample(page);
+}
+
+const mcpStepCard = (page, name) =>
+  page.locator('[data-slot="panel"]').filter({ has: page.getByRole('heading', { name }) });
+
+// Um cartão do quadro "Estados e abas": na captura, do topo do cartão do passo; no quadro, a caixa em `at`.
+const mcpStateScreen = ({ tab, heading = 'Conecte a sua IA', at, height, mcpKey, act }) => ({
+  path: MCP_PATH,
+  image: MCP_STATES,
+  viewports: MCP_WIDE,
+  scale: 1,
+  mcpKey,
+  act: act ?? (page => generateMcpKey(page, tab)),
+  ready: page => mcpStepCard(page, heading).waitFor(),
+  crop: async page => {
+    const box = await mcpStepCard(page, heading).first().boundingBox();
+    const size = { width: 768, height };
+    return {
+      actual: { x: Math.round(box.x), y: Math.round(box.y), ...size },
+      expected: { ...at, ...size },
+    };
+  },
+});
+
 const CONNECTIONS_SCREENS = {
   sidebar: CONNECTIONS_SIDEBAR,
+  // A página com a chave criada e a aba Claude, nas três larguras.
+  mcp: {
+    path: MCP_PATH,
+    image: 'l12-1-mcp',
+    viewports: [
+      { width: 375, height: 1600 },
+      { width: 768, height: 1293 },
+      { width: 1440, height: 1293 },
+    ],
+    scale: viewport => (viewport.width === 375 ? 2 : 1),
+    act: page => generateMcpKey(page),
+    ready: page => page.getByRole('heading', { name: 'O que a IA consegue ver' }).waitFor(),
+  },
+  'mcp-sem-chave': {
+    ...mcpStateScreen({ at: { x: 73, y: 153 }, height: 302 }),
+    act: page => page.getByRole('button', { name: 'Gerar chave' }).waitFor(),
+    heading: 'Gere uma chave para o MCP',
+    ready: page => mcpStepCard(page, 'Gere uma chave para o MCP').waitFor(),
+    crop: async page => {
+      const box = await mcpStepCard(page, 'Gere uma chave para o MCP').first().boundingBox();
+      const size = { width: 768, height: 302 };
+      return {
+        actual: { x: Math.round(box.x), y: Math.round(box.y), ...size },
+        expected: { x: 73, y: 153, ...size },
+      };
+    },
+  },
+  'mcp-claude-code': mcpStateScreen({
+    tab: 'Claude Code',
+    at: { x: 73, y: 591 },
+    height: 368,
+    mcpKey: MCP_KEY_SHORT,
+  }),
+  'mcp-cursor': mcpStateScreen({ tab: 'Cursor', at: { x: 913, y: 591 }, height: 333 }),
+  'mcp-vs-code': mcpStateScreen({ tab: 'VS Code', at: { x: 73, y: 1095 }, height: 333 }),
+  'mcp-outros': mcpStateScreen({
+    tab: 'Outros',
+    at: { x: 913, y: 1095 },
+    height: 540,
+    mcpKey: MCP_KEY_SHORT,
+  }),
+  // Servidor sem MCP_ENABLED: o cabeçalho e o alerta, alinhados pelo fim do alerta.
+  desligado: {
+    path: MCP_PATH,
+    image: MCP_STATES,
+    viewports: MCP_WIDE,
+    scale: 1,
+    ready: page => page.getByText('O MCP está desligado neste servidor').waitFor(),
+    crop: async page => {
+      const alert = await page
+        .locator('[data-variant="warning"]')
+        .filter({ hasText: 'O MCP está desligado neste servidor' })
+        .boundingBox();
+      const size = { width: 768, height: 150 };
+      const bottom = Math.round(alert.y + alert.height);
+      return {
+        actual: { x: Math.round(alert.x), y: bottom - size.height, ...size },
+        expected: { x: 913, y: 300 - size.height, ...size },
+      };
+    },
+  },
   // Diagnóstico: o resto da sidebar sem o "Voltar".
   'sidebar-sem-voltar': {
     ...CONNECTIONS_SIDEBAR,
     // Confere antes de esconder: se o seletor deixar de achar o "Voltar", a medida não vale.
     act: async page => {
-      await page.getByRole('heading', { name: 'MCP' }).waitFor();
+      await page.getByRole('heading', { name: 'MCP', exact: true }).waitFor();
       if ((await page.locator(BACK_ITEM).count()) !== 1) {
         throw new Error('sidebar-sem-voltar: o seletor do "Voltar" não achou o item');
       }
@@ -1346,10 +1465,10 @@ const SUITES = {
     scale: 2,
     screens: CONNECTIONS_SCREENS,
     auth: 'visual-compare-token',
-    routes: page =>
+    routes: (page, screen) =>
       page.route('**/api/**', route => {
         const request = route.request();
-        const body = connectionsApi(new URL(request.url()).pathname, request.method());
+        const body = connectionsApi(new URL(request.url()).pathname, request.method(), screen);
         return json(200, body)(route);
       }),
   },

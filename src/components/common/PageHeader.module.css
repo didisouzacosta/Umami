@@ -119,6 +119,13 @@
   display: none;
 }
 
+/* A descrição no modo `inlineActions`: embaixo do título e das ações, em toda a largura. */
+.inlineDescription {
+  grid-row: 3;
+  grid-column: 2 / -1;
+  margin-top: calc(var(--spacing) * 1);
+}
+
 @media (min-width: 768px) {
   .header {
     grid-template-columns: minmax(0, 1fr) auto;
