@@ -15,6 +15,8 @@
 //     em design/l7-sites/ (escala 2);
 //   - painel: o cabeçalho do painel do site (E4.1.1), no share do Tempo real, contra a L8 em
 //     design/l8-painel-do-site/ (escala 2);
+//   - conexoes: a sidebar de Configurações com o grupo Conexões (UMI-33), contra a L12.1 em
+//     design/l12-conexoes/ (escala 2);
 //   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
 //     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
@@ -1148,6 +1150,56 @@ const PANEL_SCREENS = {
   },
 };
 
+// UMI-33: a sidebar de Configurações com o grupo Conexões, contra o quadro L12.1 (só a sidebar, sem
+// largura no nome: a sidebar fixa só existe a partir de 1024 px). Na captura, a `aside` inteira; no
+// quadro, o cartão de 240 × 900 a partir de (48, 132). O "Voltar" fica no app (decisão 8 da UMI-30),
+// mesmo sem aparecer no quadro. As UMI-34, 35 e 36 acrescentam aqui as telas MCP, SDKs e API.
+const CONNECTIONS_LOGIN = { ...LOGIN, username: 'Adriano' };
+const SIDEBAR_FRAME = { x: 48, y: 132 };
+
+function connectionsApi(path, method) {
+  if (path === '/api/auth/verify') return CONNECTIONS_LOGIN;
+  if (path === '/api/me') return { user: CONNECTIONS_LOGIN, authType: 'session' };
+  return usersApi(path, method);
+}
+
+const CONNECTIONS_SIDEBAR = {
+  path: '/settings/connections/mcp',
+  image: (_viewport, theme) => `l12-1-sidebar-${THEME_SUFFIX[theme]}`,
+  viewports: [{ width: 1440, height: 900 }],
+  ready: page => page.getByRole('heading', { name: 'MCP' }).waitFor(),
+  crop: async page => {
+    const box = await page.locator('aside').first().boundingBox();
+    const size = { width: Math.round(box.width), height: Math.round(box.height) };
+    return {
+      actual: { x: Math.round(box.x), y: Math.round(box.y), ...size },
+      expected: { ...SIDEBAR_FRAME, ...size },
+    };
+  },
+};
+
+// Falha conhecida: `sidebar-1440-dark` fica abaixo de 95% (91,39% na UMI-33) porque o "Voltar" desloca a
+// lista uma linha para baixo e, no escuro, o destaque do item ativo deslocado pesa mais. É a decisão 8,
+// não um defeito: a `sidebar-sem-voltar` mostra o resto da sidebar (98% nos dois temas). Ao rodar a
+// suíte para as telas novas, use `--only` com elas.
+const BACK_ITEM = 'aside nav > div > div:first-child:has(a[href$="/websites"])';
+
+const CONNECTIONS_SCREENS = {
+  sidebar: CONNECTIONS_SIDEBAR,
+  // Diagnóstico: o resto da sidebar sem o "Voltar".
+  'sidebar-sem-voltar': {
+    ...CONNECTIONS_SIDEBAR,
+    // Confere antes de esconder: se o seletor deixar de achar o "Voltar", a medida não vale.
+    act: async page => {
+      await page.getByRole('heading', { name: 'MCP' }).waitFor();
+      if ((await page.locator(BACK_ITEM).count()) !== 1) {
+        throw new Error('sidebar-sem-voltar: o seletor do "Voltar" não achou o item');
+      }
+      await page.addStyleTag({ content: `${BACK_ITEM} { display: none !important; }` });
+    },
+  },
+};
+
 const SUITES = {
   painel: {
     designDir: join(root, 'design', 'l8-painel-do-site'),
@@ -1204,6 +1256,18 @@ const SUITES = {
       page.route('**/api/**', route => {
         const request = route.request();
         const body = usersApi(new URL(request.url()).pathname, request.method());
+        return json(200, body)(route);
+      }),
+  },
+  conexoes: {
+    designDir: join(root, 'design', 'l12-conexoes'),
+    scale: 2,
+    screens: CONNECTIONS_SCREENS,
+    auth: 'visual-compare-token',
+    routes: page =>
+      page.route('**/api/**', route => {
+        const request = route.request();
+        const body = connectionsApi(new URL(request.url()).pathname, request.method());
         return json(200, body)(route);
       }),
   },

@@ -6,6 +6,7 @@ import { getEntityKind, getPageCrumb } from './breadcrumb';
 import { EntitySelect } from './Crumbs';
 import { MobileDrawer } from './MobileDrawer';
 import {
+  flattenNav,
   getActiveId,
   getAdminNav,
   getMainNav,
@@ -32,7 +33,7 @@ function useActiveLabel() {
           ?.label,
       };
     case 'settings': {
-      const { items } = getSettingsNav(options);
+      const items = flattenNav(getSettingsNav(options));
       return { context, label: find(items, getActiveId(items, pathname, 'contains')) };
     }
     case 'admin': {
