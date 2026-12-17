@@ -27,6 +27,7 @@
 - [Segurança](#segurança)
 - [Integrar: site (web)](#integrar-site-web)
 - [Integrar: app (iOS, Android e outros)](#integrar-app-ios-android-e-outros)
+- [Integrar: IA (MCP)](#integrar-ia-mcp)
 - [Prompts para a IA](#prompts-para-a-ia)
 - [Operação: atualizar, backup e custo](#operação-atualizar-backup-e-custo)
 - [Mais de uma instalação (pessoal e empresa)](#mais-de-uma-instalação-pessoal-e-empresa)
@@ -82,7 +83,7 @@ flowchart LR
 | Postgres | Onde ficam sites, usuários e eventos | Fora da Cloudflare (qualquer Postgres 12+ acessível pela internet) |
 | Rate limit | Login (Magic Link e 2FA): 10 por minuto por IP. Coleta: 300 eventos por minuto por IP (aproximado) | `ratelimits` no `wrangler.jsonc`, `cloudflare/worker.ts`, `cloudflare/rate-limit.ts` |
 | E-mail | Manda o Magic Link (não há senha): Mailer compartilhado (`MAILER`) ou Cloudflare Email Service (`EMAIL` + `MAIL_FROM`) | `src/lib/mail`, [CLOUDFLARE.md](CLOUDFLARE.md) |
-| Cloudflare Access | Tranca o painel e a API; deixa só os caminhos de coleta abertos | Painel da Cloudflare (Zero Trust), veja [Segurança](#segurança) |
+| Cloudflare Access | Tranca o painel e a API; deixa abertos só os caminhos de coleta (e o `/mcp`, se o MCP estiver ligado) | Painel da Cloudflare (Zero Trust), veja [Segurança](#segurança) |
 
 ## Como funciona
 
@@ -205,6 +206,10 @@ admin que as migrations criam nasce sem e-mail, e quem o libera é o segredo `AD
      para todos. O caminho mais específico vence, então sites e apps continuam mandando eventos.
      Só abra também `/recorder.js` e `/api/record` (gravação de sessão) ou `/p` e `/q` (pixel e
      link) se for usar esses recursos.
+   - **Umami · MCP** (opcional, só se você ligar o `MCP_ENABLED=1` para conectar IAs como o Claude):
+     só o caminho `/mcp`, sem curinga, política *Bypass* para todos. Quem protege o `/mcp` é a chave
+     de API: sem ela a rota responde 401. O resto do `/api` continua atrás do Access; uma integração
+     fora do navegador usa a chave de API e um *service token* do Access.
 4. **Desligue o `workers.dev`** (senão o painel continua aberto por lá, sem Access): Settings →
    Domains & Routes → workers.dev → Disable. Na sua cópia, ponha `"workers_dev": false` e o domínio em
    `routes` no `wrangler.jsonc` (modelo em `wrangler.adriano.jsonc`), para o próximo deploy não ligar de novo.
@@ -240,14 +245,20 @@ O que ligar na Cloudflare (tudo cabe no plano grátis; é o que roda em `analyti
 1. **Cloudflare Access** como em [Depois do deploy](#depois-do-deploy-obrigatório), com o painel em
    sessão de 24 h, cookie preso ao aparelho (*binding cookie*) e SameSite `Lax`.
 2. **Regra de rate limiting da zona** (Security → WAF → Rate limiting rules) para `/api/send` e
-   `/api/batch` do seu host: 300 pedidos em 10 s por IP, ação *Block* por 10 s. É o teto firme, na
-   borda, antes do Worker. O plano grátis tem **uma** regra: se ela já existe para outro serviço,
-   junte as duas condições com `or` na mesma regra.
-3. **Regra personalizada do WAF** (Security → WAF → Custom rules): no seu host, `/api/send` e
+   `/api/batch` do seu host (e `/mcp`, se o MCP estiver ligado): 300 pedidos em 10 s por IP, ação
+   *Block* por 10 s. É o teto firme, na borda, antes do Worker. O plano grátis tem **uma** regra: se
+   ela já existe para outro serviço, junte as duas condições com `or` na mesma regra.
+3. **Regras personalizadas do WAF** (Security → WAF → Custom rules): no seu host, `/api/send` e
    `/api/batch` só aceitam `POST` e `OPTIONS` (o preflight do CORS); o resto é bloqueado.
    ```text
    (http.host eq "analytics.suaempresa.com.br" and http.request.uri.path in {"/api/send" "/api/batch"}
     and not http.request.method in {"POST" "OPTIONS"})
+   ```
+   Com o MCP ligado, uma segunda regra deixa o `/mcp` só com os métodos que a rota atende (os
+   clientes MCP abrem o canal do servidor com `GET`):
+   ```text
+   (http.host eq "analytics.suaempresa.com.br" and http.request.uri.path eq "/mcp"
+    and not http.request.method in {"GET" "POST" "DELETE" "OPTIONS"})
    ```
 4. **Cabeçalhos de segurança** (Rules → Transform Rules → Response headers), só no seu host:
    `Strict-Transport-Security: max-age=31536000`, `X-Content-Type-Options: nosniff` e
@@ -273,7 +284,8 @@ No próprio Umami e no banco:
 
 ## Integrar: site (web)
 
-Cole no `<head>` de todas as páginas (troque o domínio e o Website ID):
+O jeito mais curto: em **Configurações → Conexões → SDKs**, escolha o site e copie o código, já com
+o Website ID e o endereço do seu Umami. Na mão, cole no `<head>` de todas as páginas (troque o domínio e o Website ID):
 
 ```html
 <script
@@ -295,6 +307,8 @@ Cole no `<head>` de todas as páginas (troque o domínio e o Website ID):
 ## Integrar: app (iOS, Android e outros)
 
 Não há SDK oficial para iOS ou Android: o app manda um `POST` para `/api/send`, o mesmo que o script faz.
+Em **Configurações → Conexões → SDKs** há os exemplos prontos em Swift, Kotlin e Node.js, com o ID do
+site escolhido. O formato do pedido:
 
 ```http
 POST https://analytics.suaempresa.com.br/api/send
@@ -327,6 +341,22 @@ User-Agent: SeuApp/1.4.0 (iPhone; iOS 26.1)
 - A localização sai do IP do aparelho pela Cloudflare. Evento mandado do seu servidor (com `ip` no
   payload) fica sem localização (veja [Limites conhecidos](#limites-conhecidos)).
 - Do servidor (Node), dá para usar o [`@umami/node`](https://www.npmjs.com/package/@umami/node).
+
+## Integrar: IA (MCP)
+
+O Umami tem um servidor [MCP](https://modelcontextprotocol.io) em `/mcp`: uma IA (Claude, Claude Code,
+Cursor, VS Code e outras) consulta seus sites, métricas e relatórios conversando, só para leitura e com
+as permissões de quem criou a chave.
+
+1. Ligue com `MCP_ENABLED=1` nas `vars` do seu `wrangler.<nome>.jsonc` (sem ela, o `/mcp` responde 404).
+2. No Cloudflare Access, crie a aplicação **Umami · MCP** e as regras do `/mcp` (veja
+   [Depois do deploy](#depois-do-deploy-obrigatório) e [Segurança](#segurança)). Quem protege o `/mcp` é a chave
+   de API.
+3. Em **Configurações → Conexões → MCP**, gere uma chave e siga a aba do seu cliente. Cursor e VS Code
+   instalam com um clique.
+
+Para chamar a API de um script, veja **Configurações → Conexões → API**: o endereço base, o `curl` de
+exemplo e o `openapi.json`. Fora do navegador, o `/api` pede também um *service token* do Access.
 
 ## Prompts para a IA
 

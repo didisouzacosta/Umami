@@ -67,7 +67,10 @@
     "MAILER_PROJECT": "umami",
     // Base of the Magic Link sent by e-mail (src/lib/magic-link). Required in production: the link
     // is built only from it, never from the request's host; without it no link is sent.
-    "APP_URL": "https://analytics.adrianosouzacosta.com.br"
+    "APP_URL": "https://analytics.adrianosouzacosta.com.br",
+    // Liga o servidor MCP em /mcp (src/app/mcp/route.ts); sem ele a rota responde 404. A rota só
+    // aceita chave de API (Bearer umami_…) e tem bypass próprio no Access (CLOUDFLARE.md).
+    "MCP_ENABLED": "1"
   },
   // Secrets, set with `wrangler secret put` or `wrangler deploy --secrets-file`:
   //   DATABASE_URL  any URL with the postgresql scheme and no credentials, such as

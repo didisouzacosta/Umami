@@ -1,11 +1,13 @@
 // Itens da sidebar por contexto (E1.1.2): o que existe hoje vira regra antes da troca do visual.
 import { describe, expect, it } from 'vitest';
 import {
+  flattenNav,
   getActiveId,
   getAdminNav,
   getMainNav,
   getNavContext,
   getSettingsNav,
+  type NavGroup,
   type NavOptions,
 } from './nav';
 
@@ -66,21 +68,63 @@ describe('principal', () => {
 });
 
 describe('configurações', () => {
-  it('um grupo "Configurações" com Preferences, Profile, Teams, Security e API keys', () => {
-    const group = getSettingsNav(options());
-    expect(group.label).toBe('label.settings');
-    expect(ids(group.items)).toEqual(['preferences', 'profile', 'teams', 'security', 'api-keys']);
+  const find = (groups: NavGroup[], id: string) => groups.find(group => group.id === id);
+
+  it('dois grupos: "Configurações" e "Conexões"', () => {
+    const groups = getSettingsNav(options());
+    expect(ids(groups)).toEqual(['settings', 'connections']);
+    expect(groups.map(({ label }) => label)).toEqual(['label.settings', 'label.connections']);
+  });
+
+  it('Configurações: Preferences, Profile, Teams e Security', () => {
+    const group = find(getSettingsNav(options()), 'settings');
+    expect(ids(group?.items ?? [])).toEqual(['preferences', 'profile', 'teams', 'security']);
+  });
+
+  it('Conexões: API keys, MCP, SDKs e API', () => {
+    const group = find(getSettingsNav(options()), 'connections');
+    expect(ids(group?.items ?? [])).toEqual(['api-keys', 'mcp', 'sdks', 'api']);
+    expect(group?.items.map(({ label }) => label)).toEqual([
+      'label.api-keys',
+      'label.mcp',
+      'label.sdks',
+      'label.api',
+    ]);
   });
 
   it('mantém o prefixo do time e a query atual', () => {
-    const group = getSettingsNav(options('t1', '?x=1'));
-    expect(group.items[2].path).toBe('/teams/t1/settings/teams?x=1');
+    const items = flattenNav(getSettingsNav(options('t1', '?x=1')));
+    const path = (id: string) => items.find(item => item.id === id)?.path;
+    expect(path('teams')).toBe('/teams/t1/settings/teams?x=1');
+    expect(path('api-keys')).toBe('/teams/t1/settings/api-keys?x=1');
+    expect(path('mcp')).toBe('/teams/t1/settings/connections/mcp?x=1');
+    expect(path('sdks')).toBe('/teams/t1/settings/connections/sdks?x=1');
+    expect(path('api')).toBe('/teams/t1/settings/connections/api?x=1');
+  });
+
+  it('flattenNav devolve os 8 itens na ordem', () => {
+    expect(ids(flattenNav(getSettingsNav(options())))).toEqual([
+      'preferences',
+      'profile',
+      'teams',
+      'security',
+      'api-keys',
+      'mcp',
+      'sdks',
+      'api',
+    ]);
   });
 
   it('ativo quando o caminho contém o do item, sem a query', () => {
-    const group = getSettingsNav(options('t1', '?x=1'));
-    expect(getActiveId(group.items, '/teams/t1/settings/teams/abc', 'contains')).toBe('teams');
-    expect(getActiveId(group.items, '/teams/t1/settings/security', 'contains')).toBe('security');
+    const items = flattenNav(getSettingsNav(options()));
+    expect(getActiveId(items, '/settings/api-keys', 'contains')).toBe('api-keys');
+    expect(getActiveId(items, '/settings/connections/api', 'contains')).toBe('api');
+    expect(getActiveId(items, '/settings/connections/sdks', 'contains')).toBe('sdks');
+    expect(getActiveId(items, '/settings/security', 'contains')).toBe('security');
+
+    const teamItems = flattenNav(getSettingsNav(options('t1', '?x=1')));
+    expect(getActiveId(teamItems, '/teams/t1/settings/connections/mcp', 'contains')).toBe('mcp');
+    expect(getActiveId(teamItems, '/teams/t1/settings/teams/abc', 'contains')).toBe('teams');
   });
 });
 

@@ -13,6 +13,11 @@
 //     L7.3, os diálogos de transferir, redefinir e excluir (E3.5.2) e os do link, formulário e
 //     exclusão (E3.4.2), contra a L7.3,
 //     em design/l7-sites/ (escala 2);
+//   - painel: o cabeçalho do painel do site (E4.1.1), no share do Tempo real, contra a L8 em
+//     design/l8-painel-do-site/ (escala 2);
+//   - conexoes: a sidebar de Configurações com o grupo Conexões (UMI-33), contra a L12.1 em
+//     design/l12-conexoes/ (escala 2), e a página SDKs (UMI-35), contra a L12.2 (1x em 1440 e 768,
+//     2x em 375);
 //   - componentes: a galeria (/galeria) contra os quadros da L1 à L4 e o painel da L6, em design/.
 //     Mostra também o pior componente do quadro, porque o fundo vazio esconde a diferença de um só.
 //
@@ -1101,7 +1106,318 @@ async function compareTwoFactor(browser) {
   return rows;
 }
 
+// E4.1.1: o cabeçalho do painel do site (ícone, "N online", nome e domínio) contra a L8
+// (`l8-3-tempo-real-dados`, a tela sem controles). A rota `/websites/{id}` busca o site no banco (no
+// servidor), então a captura vem do share do Tempo real, que é só cliente: o mesmo `WebsiteHeader`, sem
+// lápis e sem link. Compara a faixa da identidade (até 600 px, antes da coluna do lápis): na captura, a
+// caixa do cabeçalho; no quadro, a mesma caixa a partir do ícone e do topo do "online".
+const PANEL_SITE = SITES[0];
+const PANEL_SHARE = {
+  shareId: '00000000-0000-4000-8000-000000000301',
+  slug: 'loja-exemplo',
+  shareType: 1,
+  websiteId: PANEL_SITE.id,
+  parameters: { realtime: true },
+  token: 'visual-compare-share-token',
+};
+const HEADER_FRAME = { 375: { x: 16, y: 80 }, 768: { x: 24, y: 88 }, 1440: { x: 264, y: 88 } };
+
+function panelApi(path, method) {
+  if (path === `/api/share/${PANEL_SHARE.slug}`) return PANEL_SHARE;
+  if (path === `/api/websites/${PANEL_SITE.id}/active`) return { visitors: 12 };
+  return sitesApi({})(path, method);
+}
+
+const PANEL_SCREENS = {
+  'cabecalho-identidade': {
+    image: 'l8-3-tempo-real-dados',
+    path: `/share/${PANEL_SHARE.slug}/realtime`,
+    // O conteúdo do Tempo real fica carregando: só o cabeçalho entra na comparação.
+    waitUntil: 'domcontentloaded',
+    ready: async page => {
+      await page.getByRole('heading', { name: PANEL_SITE.name }).waitFor();
+      await page.getByText('12 online').waitFor();
+    },
+    crop: async page => {
+      const box = await page.locator('header:has(h2)').first().boundingBox();
+      const width = Math.min(Math.floor(box.width) - 52, 600);
+      const height = Math.ceil(box.height);
+      const frame = HEADER_FRAME[page.viewportSize().width];
+      return {
+        actual: { x: Math.round(box.x), y: Math.round(box.y), width, height },
+        expected: { ...frame, width, height },
+      };
+    },
+  },
+};
+
+// UMI-33: a sidebar de Configurações com o grupo Conexões, contra o quadro L12.1 (só a sidebar, sem
+// largura no nome: a sidebar fixa só existe a partir de 1024 px). Na captura, a `aside` inteira; no
+// quadro, o cartão de 240 × 900 a partir de (48, 132). O "Voltar" fica no app (decisão 8 da UMI-30),
+// mesmo sem aparecer no quadro. As UMI-34, 35 e 36 acrescentam aqui as telas MCP, SDKs e API.
+const CONNECTIONS_LOGIN = { ...LOGIN, username: 'Adriano' };
+const SIDEBAR_FRAME = { x: 48, y: 132 };
+
+function connectionsApi(path, method, screen = {}) {
+  if (path === '/api/auth/verify') return CONNECTIONS_LOGIN;
+  // UMI-34: "Gerar chave" da página MCP. A chave falsa dos quadros, nunca uma de verdade.
+  if (path === '/api/me/api-keys' && method === 'POST') {
+    return { id: 'mcp-key', name: 'MCP · 17/12/2026', key: screen.mcpKey ?? MCP_KEY };
+  }
+  if (path === '/api/me') return { user: CONNECTIONS_LOGIN, authType: 'session' };
+  return usersApi(path, method);
+}
+
+const CONNECTIONS_SIDEBAR = {
+  path: '/settings/connections/mcp',
+  image: (_viewport, theme) => `l12-1-sidebar-${THEME_SUFFIX[theme]}`,
+  viewports: [{ width: 1440, height: 900 }],
+  ready: page => page.getByRole('heading', { name: 'MCP', exact: true }).waitFor(),
+  crop: async page => {
+    const box = await page.locator('aside').first().boundingBox();
+    const size = { width: Math.round(box.width), height: Math.round(box.height) };
+    return {
+      actual: { x: Math.round(box.x), y: Math.round(box.y), ...size },
+      expected: { ...SIDEBAR_FRAME, ...size },
+    };
+  },
+};
+
+// Falha conhecida: `sidebar-1440-dark` fica abaixo de 95% (91,39% na UMI-33) porque o "Voltar" desloca a
+// lista uma linha para baixo e, no escuro, o destaque do item ativo deslocado pesa mais. É a decisão 8,
+// não um defeito: a `sidebar-sem-voltar` mostra o resto da sidebar (98% nos dois temas). Ao rodar a
+// suíte para as telas novas, use `--only` com elas.
+const BACK_ITEM = 'aside nav > div > div:first-child:has(a[href$="/websites"])';
+
+// UMI-34: a página MCP (L12.1). Os quadros de 1440 e 768 estão em 1x e o de 375 em 2x; o quadro
+// "Estados e abas" (1x) tem os outros estados e abas, comparados cartão a cartão na janela de 1440.
+// O endereço do `next dev` e a data do nome da chave são trocados pelo exemplo dos quadros
+// ("https://analytics.exemplo.com.br" e "MCP · Claude"), para medir o layout e não o dado.
+// O estado `desligado` precisa do servidor sem MCP_ENABLED: rode-o à parte com `--only desligado`;
+// as outras telas, com MCP_ENABLED=1.
+const MCP_PATH = '/settings/connections/mcp';
+const MCP_KEY = `umami_${'x'.repeat(28)}`;
+const MCP_KEY_SHORT = `umami_${'x'.repeat(12)}`;
+const MCP_STATES = (_viewport, theme) => `l12-1-estados-e-abas-${THEME_SUFFIX[theme]}`;
+const MCP_WIDE = [{ width: 1440, height: 1700 }];
+
+async function showMcpExample(page) {
+  await page.evaluate(origin => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      node.nodeValue = node.nodeValue
+        .replaceAll(origin, 'https://analytics.exemplo.com.br')
+        .replace(/MCP · \d{1,2}\/\d{1,2}\/\d{4}/, 'MCP · Claude');
+    }
+  }, new URL(baseUrl).origin);
+}
+
+// Gera a chave (a resposta vem do connectionsApi) e abre a aba, pelo nome, nas abas ou no Select.
+async function generateMcpKey(page, tab) {
+  await page.getByRole('heading', { name: 'Gere uma chave para o MCP' }).waitFor();
+  await page.getByRole('button', { name: 'Gerar chave' }).click();
+  await page.getByText('Ela já está no passo 2.').waitFor();
+  if (tab) await page.getByRole('tab', { name: tab, exact: true }).click();
+  await showMcpExample(page);
+}
+
+const mcpStepCard = (page, name) =>
+  page.locator('[data-slot="panel"]').filter({ has: page.getByRole('heading', { name }) });
+
+// Um cartão do quadro "Estados e abas": na captura, do topo do cartão do passo; no quadro, a caixa em `at`.
+const mcpStateScreen = ({ tab, heading = 'Conecte a sua IA', at, height, mcpKey, act }) => ({
+  path: MCP_PATH,
+  image: MCP_STATES,
+  viewports: MCP_WIDE,
+  scale: 1,
+  mcpKey,
+  act: act ?? (page => generateMcpKey(page, tab)),
+  ready: page => mcpStepCard(page, heading).waitFor(),
+  crop: async page => {
+    const box = await mcpStepCard(page, heading).first().boundingBox();
+    const size = { width: 768, height };
+    return {
+      actual: { x: Math.round(box.x), y: Math.round(box.y), ...size },
+      expected: { ...at, ...size },
+    };
+  },
+});
+
+const CONNECTIONS_SCREENS = {
+  sidebar: CONNECTIONS_SIDEBAR,
+  // A página com a chave criada e a aba Claude, nas três larguras.
+  mcp: {
+    path: MCP_PATH,
+    image: 'l12-1-mcp',
+    viewports: [
+      { width: 375, height: 1600 },
+      { width: 768, height: 1293 },
+      { width: 1440, height: 1293 },
+    ],
+    scale: viewport => (viewport.width === 375 ? 2 : 1),
+    act: page => generateMcpKey(page),
+    ready: page => page.getByRole('heading', { name: 'O que a IA consegue ver' }).waitFor(),
+  },
+  'mcp-sem-chave': {
+    ...mcpStateScreen({ at: { x: 73, y: 153 }, height: 302 }),
+    act: page => page.getByRole('button', { name: 'Gerar chave' }).waitFor(),
+    heading: 'Gere uma chave para o MCP',
+    ready: page => mcpStepCard(page, 'Gere uma chave para o MCP').waitFor(),
+    crop: async page => {
+      const box = await mcpStepCard(page, 'Gere uma chave para o MCP').first().boundingBox();
+      const size = { width: 768, height: 302 };
+      return {
+        actual: { x: Math.round(box.x), y: Math.round(box.y), ...size },
+        expected: { x: 73, y: 153, ...size },
+      };
+    },
+  },
+  'mcp-claude-code': mcpStateScreen({
+    tab: 'Claude Code',
+    at: { x: 73, y: 591 },
+    height: 368,
+    mcpKey: MCP_KEY_SHORT,
+  }),
+  'mcp-cursor': mcpStateScreen({ tab: 'Cursor', at: { x: 913, y: 591 }, height: 333 }),
+  'mcp-vs-code': mcpStateScreen({ tab: 'VS Code', at: { x: 73, y: 1095 }, height: 333 }),
+  'mcp-outros': mcpStateScreen({
+    tab: 'Outros',
+    at: { x: 913, y: 1095 },
+    height: 540,
+    mcpKey: MCP_KEY_SHORT,
+  }),
+  // Servidor sem MCP_ENABLED: o cabeçalho e o alerta, alinhados pelo fim do alerta.
+  desligado: {
+    path: MCP_PATH,
+    image: MCP_STATES,
+    viewports: MCP_WIDE,
+    scale: 1,
+    ready: page => page.getByText('O MCP está desligado neste servidor').waitFor(),
+    crop: async page => {
+      const alert = await page
+        .locator('[data-variant="warning"]')
+        .filter({ hasText: 'O MCP está desligado neste servidor' })
+        .boundingBox();
+      const size = { width: 768, height: 150 };
+      const bottom = Math.round(alert.y + alert.height);
+      return {
+        actual: { x: Math.round(alert.x), y: bottom - size.height, ...size },
+        expected: { x: 913, y: 300 - size.height, ...size },
+      };
+    },
+  },
+  // Diagnóstico: o resto da sidebar sem o "Voltar".
+  'sidebar-sem-voltar': {
+    ...CONNECTIONS_SIDEBAR,
+    // Confere antes de esconder: se o seletor deixar de achar o "Voltar", a medida não vale.
+    act: async page => {
+      await page.getByRole('heading', { name: 'MCP', exact: true }).waitFor();
+      if ((await page.locator(BACK_ITEM).count()) !== 1) {
+        throw new Error('sidebar-sem-voltar: o seletor do "Voltar" não achou o item');
+      }
+      await page.addStyleTag({ content: `${BACK_ITEM} { display: none !important; }` });
+    },
+  },
+  // UMI-36: a página API, contra a L12.3, na altura inteira do quadro. A URL base sai da janela
+  // (localhost), não de analytics.exemplo.com.br, e a nota do Access (decisão 4) não está no quadro.
+  'l12-3-api': {
+    path: '/settings/connections/api',
+    image: (viewport, theme) => `l12-3-api-${viewport.width}-${THEME_SUFFIX[theme]}`,
+    viewports: [
+      { width: 375, height: 2423 },
+      { width: 768, height: 2049 },
+      { width: 1440, height: 2029 },
+    ],
+    // Só o quadro de 375 foi exportado em 2x.
+    scale: viewport => (viewport.width === 375 ? 2 : 1),
+    ready: page => page.getByRole('heading', { name: 'Rotas mais usadas' }).waitFor(),
+  },
+};
+
+// Diagnóstico da UMI-36: a página API sem o que a decisão 4 acrescentou ao quadro (a nota do Access e
+// as duas linhas de cabeçalho do `curl`) e com os textos de exemplo do quadro (domínio e chave).
+CONNECTIONS_SCREENS['l12-3-api-sem-nota'] = {
+  ...CONNECTIONS_SCREENS['l12-3-api'],
+  act: async page => {
+    await page.getByRole('heading', { name: 'Rotas mais usadas' }).waitFor();
+    const changed = await page.evaluate(() => {
+      const note = [...document.querySelectorAll('p')].find(
+        element => element.querySelector('code') && element.textContent.includes('CF-Access'),
+      );
+      note?.remove();
+      for (const code of document.querySelectorAll('pre code, [data-slot="copyable-value"] span[title]')) {
+        code.textContent = code.textContent
+          .replace(
+            /\s*\\\n\s+-H "CF-Access-Client-Id: <id>" \\\n\s+-H "CF-Access-Client-Secret: <secret>"/,
+            '',
+          )
+          .replaceAll(window.location.origin, 'https://analytics.exemplo.com.br')
+          .replaceAll('umami_…', 'umami_xxxxxxxxxxxx');
+      }
+      return !!note;
+    });
+    if (!changed) throw new Error('l12-3-api-sem-nota: a nota do Access não foi achada');
+  },
+};
+
+// Os quadros das páginas da L12 saem em 1x em 1440 e 768, e em 2x em 375.
+const L12_PAGE_SCALE = viewport => (viewport.width === 375 ? 2 : 1);
+
+// UMI-35: a página SDKs (L12.2), com um site só, o do quadro. O script e os exemplos levam o endereço
+// do `next dev`; o quadro, o de exemplo. Só esse texto é trocado, para a quebra de linha ser a mesma.
+const SDKS_SITE = {
+  id: 'a1b2c3d4-0000-4000-8000-000000000000',
+  name: 'exemplo.com.br',
+  domain: 'exemplo.com.br',
+  createdAt: CREATED,
+};
+
+CONNECTIONS_SCREENS['l12-2-sdks'] = {
+  path: '/settings/connections/sdks',
+  image: 'l12-2-sdks',
+  scale: L12_PAGE_SCALE,
+  // A janela tem a altura do quadro: a captura é só da janela.
+  viewports: [
+    { width: 375, height: 2562 },
+    { width: 768, height: 2030 },
+    { width: 1440, height: 2030 },
+  ],
+  api: {
+    '/api/users/*/websites*': json(200, paged([SDKS_SITE])),
+    [`/api/websites/${SDKS_SITE.id}`]: json(200, SDKS_SITE),
+  },
+  act: async page => {
+    const codes = page.locator('[data-slot="code-block"] code');
+    await codes.first().waitFor();
+    await codes.evaluateAll((elements, origin) => {
+      for (const element of elements) {
+        element.textContent = element.textContent.replaceAll(
+          origin,
+          'https://analytics.exemplo.com.br',
+        );
+      }
+    }, new URL(baseUrl).origin);
+  },
+  ready: page => page.getByText('exemplo.com.br', { exact: true }).first().waitFor(),
+};
+
 const SUITES = {
+  painel: {
+    designDir: join(root, 'design', 'l8-painel-do-site'),
+    scale: 2,
+    screens: PANEL_SCREENS,
+    auth: null,
+    routes: page =>
+      Promise.all([
+        page.route('**/icons.duckduckgo.com/**', route => route.abort()),
+        page.route('**/api/**', route => {
+          const request = route.request();
+          const path = new URL(request.url()).pathname;
+          if (path.startsWith('/api/realtime/')) return never();
+          return json(200, panelApi(path, request.method()))(route);
+        }),
+      ]),
+  },
   sites: {
     designDir: join(root, 'design', 'l7-sites'),
     scale: 2,
@@ -1144,6 +1460,18 @@ const SUITES = {
         return json(200, body)(route);
       }),
   },
+  conexoes: {
+    designDir: join(root, 'design', 'l12-conexoes'),
+    scale: 2,
+    screens: CONNECTIONS_SCREENS,
+    auth: 'visual-compare-token',
+    routes: (page, screen) =>
+      page.route('**/api/**', route => {
+        const request = route.request();
+        const body = connectionsApi(new URL(request.url()).pathname, request.method(), screen);
+        return json(200, body)(route);
+      }),
+  },
 };
 
 // Quadros exportados em 2x: as medidas continuam em px da tela.
@@ -1154,6 +1482,7 @@ const L4_MAP = { dir: 'l4-componentes-analytics', image: 'l4-3-mapa-metricas-onl
 const L4_CHARTS = { dir: 'l4-componentes-analytics', image: 'l4-1-paleta-graficos' };
 const L5_PARTS = { dir: 'l5-shell', image: 'l5-2-componentes' };
 const L5_MENUS = { dir: 'l5-shell', image: 'l5-2-barra-e-menus' };
+const L12_PARTS = { dir: 'l12-conexoes', image: 'l12-componentes', scale: 2 };
 // Estados globais da L5.3: cada painel de 636 × 400.
 const L5_STATES = { dir: 'l5-shell', image: 'l5-3-estados', width: 636, height: 400 };
 const L4_FILTERS_PHONE = { ...L4_FILTERS, image: 'l4-2-periodo-filtros-375', scale: 2 };
@@ -1309,6 +1638,10 @@ const COMPONENTS = {
   'tooltip-e-popover': { ...L3_MENU, x: 73, y: 706, width: 888, height: 188 },
   gaveta: { ...L3_MENU, x: 73, y: 1046, width: 375, height: 560 },
   'icones-de-menu': { ...L3_MENU, x: 73, y: 1734, width: 304, height: 16 },
+  // L12: o valor copiável nas duas variantes, dentro da tracejada; o bloco e o passo com 4 px de folga.
+  'valor-copiavel': { ...L12_PARTS, x: 73, y: 152, width: 1048, height: 78 },
+  'bloco-de-codigo': { ...L12_PARTS, x: 69, y: 257, width: 568, height: 127 },
+  'passo-de-conexao': { ...L12_PARTS, x: 69, y: 408, width: 500, height: 52 },
   'cartao-do-usuario': { ...L5_PARTS, x: 685, y: 191, width: 208, height: 210 },
   'menu-do-usuario': { ...L5_MENUS, x: 729, y: 865, width: 424, height: 304 },
   'menu-do-time': { ...L5_MENUS, x: 73, y: 863, width: 280, height: 184 },
@@ -1744,10 +2077,14 @@ function compare(actualPath, expectedPath, diffPath, crop) {
   return 100 * (1 - different / (width * height));
 }
 
+// A escala do quadro: a da tela (um número ou uma função da janela), senão a da suíte.
+const scaleOf = (suite, screen, viewport) =>
+  (typeof screen.scale === 'function' ? screen.scale(viewport) : screen.scale) ?? suite.scale ?? 1;
+
 async function capture(browser, suite, name, screen, viewport, theme) {
   const context = await browser.newContext({
     viewport,
-    deviceScaleFactor: suite.scale ?? 1,
+    deviceScaleFactor: scaleOf(suite, screen, viewport),
     colorScheme: theme,
     locale: 'pt-BR',
     reducedMotion: 'reduce',
@@ -1808,7 +2145,7 @@ async function capture(browser, suite, name, screen, viewport, theme) {
   await page.screenshot({ path: file, animations: 'disabled', caret: 'hide' });
   await context.close();
 
-  const scale = suite.scale ?? 1;
+  const scale = scaleOf(suite, screen, viewport);
   if (crop?.board) {
     const card = { x: Math.round(crop.card.x * scale), y: Math.round(crop.card.y * scale) };
     const shift = crop.shift && { at: crop.shift.at * scale, by: crop.shift.by * scale };

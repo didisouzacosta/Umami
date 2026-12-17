@@ -21,6 +21,13 @@ Rotas, API, queries e estado na URL ficam iguais. Os quadros usam só sites, cam
 2. **"Limpar tudo"** remove só os filtros, e "Excluir rejeição" ganha um chip próprio.
 3. **Linha da sessão:** a linha inteira (ou o cartão) abre o perfil, e não só o avatar.
 4. **Ações sem permissão:** "Editar" e "Adicionar nota" somem para quem não pode usar.
+   - **No código (E4.1.1, UMR-201):** o cabeçalho do painel (ícone, "N online", nome, domínio e lápis) foi comparado com a
+     faixa da identidade da `l8-3-tempo-real-dados`, com 98% a 99,5%.
+     - O "Editar" segue `canEditWebsite`: aparece para o admin, para o dono do site pessoal e para o membro da equipe que
+       não é só leitura. Nunca aparece no share.
+     - A suíte `painel` do `scripts/visual-compare.mjs` captura o cabeçalho pelo share do Tempo real, porque a rota
+       `/websites/{id}` precisa do banco no servidor.
+     - Em 768, o cabeçalho começa em y 80 na tela e em y 88 no quadro. Os 8 px vêm do shell.
 
 ## Regras de todas as telas
 

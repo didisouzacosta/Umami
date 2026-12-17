@@ -6,6 +6,25 @@ Todas as telas ficam em `app/(main)/websites/[websiteId]/` e usam o layout `Webs
 
 `WebsiteControls.tsx`: botão Filter (modal `FilterEditForm` com as abas Fields, Segments, Cohorts, Event properties e Session data), `WebsiteDateFilter` (presets, período customizado em modal, setas, "VS" de comparação) e, conforme a tela, Export (zip), MonthFilter, Compare e o `FilterBar` (chips dos filtros ativos, com salvar como segmento).
 
+### Cabeçalho do site (E4.1.1, UMR-201)
+
+- O `WebsiteHeader` segue a L8 (`WebsiteHeader.module.css`, só tokens):
+  - `SiteIcon` de 40 px, com a inicial quando não há favicon;
+  - "N online" em cima do nome: leva ao Tempo real, fica sem link no share e some com 0;
+  - o nome: leva à visão geral, fica sem link no share e quebra a linha quando é comprido;
+  - o domínio decodificado (`decodePunycodeDomain`) embaixo, com reticências e o endereço inteiro no `title`;
+  - à direita, o "Editar", só com o lápis (`outline`, `size="icon"`), com tooltip e `aria-label`.
+- **Quem vê o "Editar"** (mudança de função aprovada na L8) é definido por `canEditWebsite` (`src/lib/websites.ts`), espelho do `canUpdateWebsite`:
+  - o admin vê em qualquer site;
+  - o view-only global não vê, nem como membro da equipe (o lápis da lista, `canEditWebsites`, mostra nesse caso);
+  - no site pessoal, só o dono vê;
+  - no site da equipe, vê o membro que não é só leitura. Enquanto os membros carregam, o lápis não aparece, e só a 1ª página de membros conta (UMI-47).
+- **Onde nunca aparece:**
+  - no share: o botão nem é montado, e o share não pede login nem a lista de membros;
+  - em `/settings`: o cabeçalho continua sumindo.
+
+  Quem barra de verdade é a API.
+
 ## Telas
 
 | URL (`/websites/{id}` + ...) | Arquivo | O que faz |

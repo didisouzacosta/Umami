@@ -74,9 +74,9 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 
 | Código | Tarefa | URL (`/websites/{id}` + …) | Doc |
 |---|---|---|---|
-| E4.1 · UMR-20 | Cabeçalho do site e controles (subtarefas em série: E4.1.1 · UMR-201, identidade e "Editar"; E4.1.2 · UMR-202, controles no cabeçalho num bloco só, por `getWebsiteControls`; E4.1.3 · UMR-203, "Comparar com" na linha dos filtros, bloqueia a UMR-24. As seções da E4.2 em diante só começam depois do merge da UMR-202) | todas as seções | `website-analytics.md` |
-| E4.2 · UMR-21 | Visão geral: métricas, gráfico, anotações e drill-down | (overview) | `website-analytics.md` |
-| E4.3 · UMR-22 | Visão geral: painéis, mapa, tráfego semanal e visão expandida | (overview) | `website-analytics.md` |
+| E4.1 · UMR-20 | Cabeçalho do site e controles (subtarefas em série: E4.1.1 · UMR-201, feita, PR 150, identidade e "Editar"; E4.1.2 · UMR-202, controles no cabeçalho num bloco só, por `getWebsiteControls`; E4.1.3 · UMR-203, "Comparar com" na linha dos filtros, bloqueia a UMR-24. As seções da E4.2 em diante só começam depois do merge da UMR-202. A exceção é a UMR-208, que mexe só no `WebsiteChart.tsx` e em `src/lib/annotations.ts`) | todas as seções | `website-analytics.md` |
+| E4.2 · UMR-21 | Visão geral: métricas, gráfico, anotações e drill-down (subtarefas: E4.2.1 · UMR-208, nota de dia inteiro no gráfico por hora, que pode rodar junto com a E4.1; E4.2.2 · UMR-209, cartão único de métricas e gráfico, depois da UMR-202; E4.2.3 · UMR-210, lista de notas, permissão e share; E4.2.4 · UMR-211, formulário e exclusão. A E4.2 é dona do `WebsitePage`) | (overview) | `website-analytics.md` |
+| E4.3 · UMR-22 | Visão geral: painéis, mapa, tráfego semanal e visão expandida (subtarefas, todas depois da UMR-202: E4.3.1 · UMR-205, grade de 12 colunas e painéis sem os 570 px; E4.3.2 · UMR-206, "Online agora" no cartão Países, depois da UMR-205; E4.3.3 · UMR-207, visão expandida de site, links e pixels, que pode rodar junto com elas. Roda junto com a E4.2, sem tocar no `WebsitePage`) | (overview) | `website-analytics.md` |
 | E4.4 · UMR-23 | Tempo real | `/realtime` | `website-analytics.md` |
 | E4.5 · UMR-24 | Comparação de períodos | `/compare` | `website-analytics.md` |
 | E4.6 · UMR-25 | Eventos | `/events` | `website-analytics.md` |
@@ -144,7 +144,7 @@ Público: /share/{slug}/… (site, board, link ou pixel)   Erros: 404 e erro de 
 
 **Layout (L11, UMR-91):** quadros, textos e as mudanças de função aprovadas em [`design/l11-configuracoes-admin-compartilhamento/`](../../design/l11-configuracoes-admin-compartilhamento/README.md). A L11.1 vale para a E7.1 à E7.4, a L11.2 para a E7.5 e a E7.6, e a L11.3 para a E7.6 (no admin) e a E7.7 à E7.11. Na interface, *team* é "equipe". Não há senha: a troca de senha saiu na UMI-4.6.
 
-**Conexões (funcionalidade nova).** O grupo Conexões da sidebar de Configurações tem Chaves de API (E7.4, que muda de grupo e vem primeiro, com a mesma URL), MCP, SDKs e API. As três páginas novas foram desenhadas na L12 (UMR-108; quadros em [`design/l12-conexoes/`](../../design/l12-conexoes/README.md)) e são implementadas na UMI-30, não numa tarefa `E*`:
+**Conexões (funcionalidade nova).** O grupo Conexões da sidebar de Configurações tem Chaves de API (E7.4, que muda de grupo e vem primeiro, com a mesma URL), MCP, SDKs e API. As três páginas novas foram desenhadas na L12 (UMR-108; quadros em [`design/l12-conexoes/`](../../design/l12-conexoes/README.md)) e foram implementadas na UMI-30 (subtarefas UMI-31 a 37 e UMI-56; PRs 152 a 158 na `develop`, 2026-12-17), não numa tarefa `E*`:
 
 | Layout | Tarefa | URL | Doc |
 |---|---|---|---|

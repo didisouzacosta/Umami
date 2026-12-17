@@ -1,0 +1,52 @@
+/* Valor copiável (UMI-56), conforme o quadro "L12 · Componentes de conexões". */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  min-width: 0;
+}
+
+.label {
+  color: var(--zen-fg);
+  font-size: var(--ds-text-body);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  line-height: var(--ds-text-body--line-height);
+}
+
+/* 36 de altura, como um campo; o botão de copiar encosta à direita. */
+.box {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  min-width: 0;
+  min-height: calc(var(--spacing) * 9);
+  padding-block: calc(var(--spacing) * 1);
+  padding-inline-start: calc(var(--spacing) * 3);
+  padding-inline-end: calc(var(--spacing) * 1.5);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--zen-radius);
+  corner-shape: var(--ds-corner-shape);
+}
+
+/* Numa linha, cortado com reticências. */
+.value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--zen-fg);
+  font-family: var(--zen-font-family-mono);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* No celular, quebra em qualquer ponto e aparece inteiro, em linhas de 20 (L12.1 · MCP · 375). */
+@media (width < 768px) {
+  .value {
+    line-height: var(--ds-text-body--line-height);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+  }
+}
