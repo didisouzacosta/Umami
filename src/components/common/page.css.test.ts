@@ -122,6 +122,15 @@ describe('PageHeader', () => {
     expect(pick(HEADER, '.texts')).toMatchObject({ display: 'flex', gap: S(1) });
   });
 
+  it('descrição longa (wrapDescription, L12): em body, quebra a linha em vez de cortar', () => {
+    expect(pick(HEADER, '.wrap')).toMatchObject({
+      overflow: 'visible',
+      'white-space': 'normal',
+      'font-size': 'var(--ds-text-body)',
+      'line-height': 'var(--ds-text-body--line-height)',
+    });
+  });
+
   it('celular: identidade e ações empilhadas, 16 entre elas', () => {
     expect(pick(HEADER, '.header')).toMatchObject({
       display: 'grid',

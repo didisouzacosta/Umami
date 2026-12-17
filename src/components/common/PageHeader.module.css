@@ -51,6 +51,14 @@
   white-space: nowrap;
 }
 
+/* Descrição de mais de uma linha (L12): em body, aparece inteira, sem reticências. */
+.wrap {
+  overflow: visible;
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body--line-height);
+  white-space: normal;
+}
+
 .headerActions {
   display: flex;
   flex-wrap: wrap;

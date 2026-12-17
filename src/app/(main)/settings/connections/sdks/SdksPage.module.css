@@ -1,0 +1,194 @@
+/* Página SDKs (UMI-35), conforme a L12.2. */
+
+/* Coluna de 768, à esquerda, como as outras páginas de Conexões; cartões a 24. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+  width: 100%;
+  max-width: var(--ds-layout-form);
+}
+
+/* O cabeçalho da página já termina com 24; os cartões vêm logo abaixo. */
+.page > :first-child {
+  margin-bottom: 0;
+}
+
+.websiteSelect {
+  width: 100%;
+}
+
+/* O seletor do layout é um campo com borda, não o botão transparente da barra. */
+.websiteSelect button {
+  border-color: var(--zen-border);
+  background-color: var(--zen-surface);
+}
+
+/* Cartão da L12.2: título em heading-m, descrição em body-s e o selo à direita. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+  min-width: 0;
+  padding: calc(var(--spacing) * 4);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 4);
+}
+
+.cardTexts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+  min-width: 0;
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-m);
+  font-weight: var(--ds-text-heading-m--font-weight);
+  line-height: var(--ds-text-heading-m--line-height);
+  letter-spacing: var(--ds-text-heading-m--letter-spacing);
+}
+
+.cardDescription {
+  margin: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+.cardBadge {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* Partes de um cartão ("Opções do script", "Eventos"): título, texto e blocos. */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  min-width: 0;
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-s);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  line-height: var(--ds-text-heading-s--line-height);
+  letter-spacing: var(--ds-text-heading-s--letter-spacing);
+}
+
+/* Texto de uma parte do cartão: body-s no celular e body a partir de 768, como no quadro. */
+.text {
+  margin: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+/* Blocos de código seguidos ficam a 8 um do outro. */
+.codes {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  min-width: 0;
+}
+
+/* O botão de copiar encosta na borda do cabeçalho do bloco. */
+.codeAction {
+  display: flex;
+  margin-inline-end: calc(var(--spacing) * -2);
+}
+
+/* Opções do script: no celular, o atributo em cima da explicação. */
+.options {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+}
+
+.option {
+  display: grid;
+  gap: calc(var(--spacing) * 1);
+  padding-block: calc(var(--spacing) * 3);
+  padding-inline: calc(var(--spacing) * 4);
+}
+
+.option + .option {
+  border-top: 1px solid var(--zen-border);
+}
+
+.optionName {
+  margin: 0;
+  color: var(--zen-fg);
+  font-family: var(--zen-font-family-mono);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-text-caption--line-height);
+  overflow-wrap: anywhere;
+}
+
+.optionDescription {
+  margin: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+/* O link da documentação, alinhado com o texto dos blocos. */
+.docsLink {
+  align-self: flex-start;
+}
+
+/* Vazio sem sites: a altura de um cartão. */
+.empty {
+  display: flex;
+  min-height: calc(var(--spacing) * 80);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--ds-radius-card);
+  corner-shape: var(--ds-corner-shape);
+  background-color: var(--zen-surface);
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: calc(var(--spacing) * 6);
+  }
+
+  .websiteSelect {
+    width: calc(var(--spacing) * 58);
+  }
+
+  .text {
+    font-size: var(--ds-text-body);
+    line-height: var(--ds-text-body--line-height);
+  }
+
+  /* As ações do cabeçalho (o seletor) descem até a linha de baixo da descrição, como no quadro. */
+  .page > :first-child > :last-child {
+    align-self: end;
+  }
+
+  .option {
+    grid-template-columns: calc(var(--spacing) * 50) minmax(0, 1fr);
+    column-gap: calc(var(--spacing) * 4);
+  }
+}
