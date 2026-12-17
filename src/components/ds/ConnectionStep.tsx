@@ -23,7 +23,7 @@ export function ConnectionStep({
       <span className={styles.number}>{number}</span>
       <div className={styles.text}>
         <h3 className={styles.title}>{title}</h3>
-        {description && <p className={styles.description}>{description}</p>}
+        {description && <div className={styles.description}>{description}</div>}
       </div>
       {children && <div className={styles.content}>{children}</div>}
     </div>

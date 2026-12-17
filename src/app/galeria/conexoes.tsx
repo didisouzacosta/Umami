@@ -42,9 +42,9 @@ export function ValorCopiavelComRotuloSection() {
     <div className={styles.copyableLabeled}>
       <CopyableValue label="URL do servidor" value={MCP_URL} />
       <CopyableValue
-        label="Chave"
-        value="umami_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-        displayValue="umami_xxxx…"
+        label="ID do site"
+        value="a1b2c3d4-0000-4000-8000-000000000000"
+        displayValue="a1b2c3d4…"
       />
       <CopyableValue
         label="Endereço longo"
