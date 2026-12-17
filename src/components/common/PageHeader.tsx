@@ -22,7 +22,7 @@ export function PageHeader({
   titleHref?: string;
   /** Ação na linha do título em qualquer largura, com o `label` acima. Sem `titleSuffix` e `description`. */
   inlineActions?: boolean;
-  /** A descrição quebra a linha em vez de terminar em reticências (L12). */
+  /** A descrição inteira, quebrando linha, em vez de uma linha cortada em 600 px (L12). */
   wrapDescription?: boolean;
   allowEdit?: boolean;
   className?: string;
@@ -72,7 +72,7 @@ export function PageHeader({
         </div>
         {description && (
           <p
-            className={[styles.description, wrapDescription && styles.wrap]
+            className={[styles.description, wrapDescription && styles.descriptionWrap]
               .filter(Boolean)
               .join(' ')}
             title={wrapDescription ? undefined : description}

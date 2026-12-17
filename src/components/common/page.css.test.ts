@@ -122,12 +122,13 @@ describe('PageHeader', () => {
     expect(pick(HEADER, '.texts')).toMatchObject({ display: 'flex', gap: S(1) });
   });
 
-  it('descrição longa (wrapDescription, L12): em body, quebra a linha em vez de cortar', () => {
-    expect(pick(HEADER, '.wrap')).toMatchObject({
-      overflow: 'visible',
-      'white-space': 'normal',
+  it('wrapDescription (L12): a descrição inteira em body, quebrando linha, sem o limite de 600', () => {
+    expect(pick(HEADER, '.descriptionWrap')).toEqual({
+      'max-width': 'none',
       'font-size': 'var(--ds-text-body)',
       'line-height': 'var(--ds-text-body--line-height)',
+      'white-space': 'normal',
+      'overflow-wrap': 'anywhere',
     });
   });
 

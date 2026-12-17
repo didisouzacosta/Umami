@@ -51,12 +51,13 @@
   white-space: nowrap;
 }
 
-/* Descrição de mais de uma linha (L12): em body, aparece inteira, sem reticências. */
-.wrap {
-  overflow: visible;
+/* Conexões (L12): o texto inteiro em body, quebrando linha, na largura do conteúdo. */
+.descriptionWrap {
+  max-width: none;
   font-size: var(--ds-text-body);
   line-height: var(--ds-text-body--line-height);
   white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .headerActions {

@@ -1199,6 +1199,46 @@ const CONNECTIONS_SCREENS = {
       await page.addStyleTag({ content: `${BACK_ITEM} { display: none !important; }` });
     },
   },
+  // UMI-36: a página API, contra a L12.3, na altura inteira do quadro. A URL base sai da janela
+  // (localhost), não de analytics.exemplo.com.br, e a nota do Access (decisão 4) não está no quadro.
+  'l12-3-api': {
+    path: '/settings/connections/api',
+    image: (viewport, theme) => `l12-3-api-${viewport.width}-${THEME_SUFFIX[theme]}`,
+    viewports: [
+      { width: 375, height: 2423 },
+      { width: 768, height: 2049 },
+      { width: 1440, height: 2029 },
+    ],
+    // Só o quadro de 375 foi exportado em 2x.
+    scale: viewport => (viewport.width === 375 ? 2 : 1),
+    ready: page => page.getByRole('heading', { name: 'Rotas mais usadas' }).waitFor(),
+  },
+};
+
+// Diagnóstico da UMI-36: a página API sem o que a decisão 4 acrescentou ao quadro (a nota do Access e
+// as duas linhas de cabeçalho do `curl`) e com os textos de exemplo do quadro (domínio e chave).
+CONNECTIONS_SCREENS['l12-3-api-sem-nota'] = {
+  ...CONNECTIONS_SCREENS['l12-3-api'],
+  act: async page => {
+    await page.getByRole('heading', { name: 'Rotas mais usadas' }).waitFor();
+    const changed = await page.evaluate(() => {
+      const note = [...document.querySelectorAll('p')].find(
+        element => element.querySelector('code') && element.textContent.includes('CF-Access'),
+      );
+      note?.remove();
+      for (const code of document.querySelectorAll('pre code, [data-slot="copyable-value"] span[title]')) {
+        code.textContent = code.textContent
+          .replace(
+            /\s*\\\n\s+-H "CF-Access-Client-Id: <id>" \\\n\s+-H "CF-Access-Client-Secret: <secret>"/,
+            '',
+          )
+          .replaceAll(window.location.origin, 'https://analytics.exemplo.com.br')
+          .replaceAll('umami_…', 'umami_xxxxxxxxxxxx');
+      }
+      return !!note;
+    });
+    if (!changed) throw new Error('l12-3-api-sem-nota: a nota do Access não foi achada');
+  },
 };
 
 // Os quadros das páginas da L12 saem em 1x em 1440 e 768, e em 2x em 375.
@@ -1918,14 +1958,14 @@ function compare(actualPath, expectedPath, diffPath, crop) {
   return 100 * (1 - different / (width * height));
 }
 
-// Escala da captura: a da tela (número ou função da janela) ou a da suíte.
-const screenScale = (suite, screen, viewport) =>
+// A escala do quadro: a da tela (um número ou uma função da janela), senão a da suíte.
+const scaleOf = (suite, screen, viewport) =>
   (typeof screen.scale === 'function' ? screen.scale(viewport) : screen.scale) ?? suite.scale ?? 1;
 
 async function capture(browser, suite, name, screen, viewport, theme) {
   const context = await browser.newContext({
     viewport,
-    deviceScaleFactor: screenScale(suite, screen, viewport),
+    deviceScaleFactor: scaleOf(suite, screen, viewport),
     colorScheme: theme,
     locale: 'pt-BR',
     reducedMotion: 'reduce',
@@ -1986,7 +2026,7 @@ async function capture(browser, suite, name, screen, viewport, theme) {
   await page.screenshot({ path: file, animations: 'disabled', caret: 'hide' });
   await context.close();
 
-  const scale = screenScale(suite, screen, viewport);
+  const scale = scaleOf(suite, screen, viewport);
   if (crop?.board) {
     const card = { x: Math.round(crop.card.x * scale), y: Math.round(crop.card.y * scale) };
     const shift = crop.shift && { at: crop.shift.at * scale, by: crop.shift.by * scale };

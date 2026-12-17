@@ -1,21 +1,14 @@
 import { hash } from '@/lib/crypto';
 import { getRandomChars } from '@/lib/generate';
+import { API_KEY_BLOCKED_PATHS } from './api-key-paths';
+
+// A lista mora num módulo sem dependências, para a página API (Conexões) ler no navegador.
+export { API_KEY_BLOCKED_PATHS };
 
 export const API_KEY_PREFIX = 'umami_';
 export const API_KEY_LENGTH = 32;
 export const API_KEY_DISPLAY_LENGTH = API_KEY_PREFIX.length + 8;
 export const API_KEY_LAST_USED_INTERVAL = 5 * 60 * 1000;
-
-// Routes that manage account credentials or admin state must not be
-// reachable with an API key. Matched as path prefixes.
-export const API_KEY_BLOCKED_PATHS = [
-  '/api/me/sessions',
-  '/api/me/api-keys',
-  '/api/2fa',
-  '/api/auth',
-  '/api/users',
-  '/api/admin',
-];
 
 export function generateApiKey() {
   return `${API_KEY_PREFIX}${getRandomChars(API_KEY_LENGTH)}`;
