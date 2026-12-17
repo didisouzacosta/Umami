@@ -31,6 +31,12 @@ import {
   VariacaoSection,
 } from './cartoes';
 import {
+  BlocoDeCodigoSection,
+  PassoDeConexaoSection,
+  ValorCopiavelComRotuloSection,
+  ValorCopiavelSection,
+} from './conexoes';
+import {
   ConfirmacaoAbertaSection,
   ConfirmacaoEnviandoSection,
   ConfirmacaoNaTelaSection,
@@ -355,6 +361,18 @@ export function Galeria() {
       </Section>
       <Section id="toast-na-tela" title="Toast na tela">
         <ToastNaTelaSection />
+      </Section>
+      <Section id="valor-copiavel" title="Valor copiável">
+        <ValorCopiavelSection />
+      </Section>
+      <Section id="valor-copiavel-com-rotulo" title="Valor copiável com rótulo">
+        <ValorCopiavelComRotuloSection />
+      </Section>
+      <Section id="bloco-de-codigo" title="Bloco de código">
+        <BlocoDeCodigoSection />
+      </Section>
+      <Section id="passo-de-conexao" title="Passo de conexão">
+        <PassoDeConexaoSection />
       </Section>
       <Section id="itens-de-menu" title="Itens de menu">
         <ItensDeMenuSection />
