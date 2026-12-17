@@ -1,0 +1,4 @@
+/* Com `tone="success"` (L12, "Valor copiável"): o check do copiado na cor de sucesso. */
+.success {
+  color: var(--zen-status-success);
+}

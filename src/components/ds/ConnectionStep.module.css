@@ -1,0 +1,51 @@
+/* Passo de conexão (UMI-56), conforme o quadro "L12 · Componentes de conexões". */
+.step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: calc(var(--spacing) * 3);
+  row-gap: calc(var(--spacing) * 3);
+  align-items: start;
+}
+
+.number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing) * 6);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--ds-accent-subtle);
+  color: var(--ds-accent-text);
+  font-size: var(--ds-text-body);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  line-height: var(--ds-text-body--line-height);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* 20 de linha com 2 em cima e embaixo: centrado no círculo de 24. */
+.title {
+  margin: 0;
+  padding-block: calc(var(--spacing) * 0.5);
+  color: var(--zen-fg);
+  font-size: var(--ds-text-heading-s);
+  font-weight: var(--ds-text-heading-s--font-weight);
+  line-height: var(--ds-text-heading-s--line-height);
+}
+
+.description {
+  margin: 0;
+  color: var(--zen-fg-muted);
+  font-size: var(--ds-text-body-s);
+  line-height: var(--ds-text-body-s--line-height);
+}
+
+/* Botões, abas e blocos do passo: embaixo do texto, alinhados com o título. */
+.content {
+  grid-column: 2;
+  min-width: 0;
+}

@@ -1281,6 +1281,7 @@ const L4_MAP = { dir: 'l4-componentes-analytics', image: 'l4-3-mapa-metricas-onl
 const L4_CHARTS = { dir: 'l4-componentes-analytics', image: 'l4-1-paleta-graficos' };
 const L5_PARTS = { dir: 'l5-shell', image: 'l5-2-componentes' };
 const L5_MENUS = { dir: 'l5-shell', image: 'l5-2-barra-e-menus' };
+const L12_PARTS = { dir: 'l12-conexoes', image: 'l12-componentes', scale: 2 };
 // Estados globais da L5.3: cada painel de 636 × 400.
 const L5_STATES = { dir: 'l5-shell', image: 'l5-3-estados', width: 636, height: 400 };
 const L4_FILTERS_PHONE = { ...L4_FILTERS, image: 'l4-2-periodo-filtros-375', scale: 2 };
@@ -1436,6 +1437,10 @@ const COMPONENTS = {
   'tooltip-e-popover': { ...L3_MENU, x: 73, y: 706, width: 888, height: 188 },
   gaveta: { ...L3_MENU, x: 73, y: 1046, width: 375, height: 560 },
   'icones-de-menu': { ...L3_MENU, x: 73, y: 1734, width: 304, height: 16 },
+  // L12: o valor copiável nas duas variantes, dentro da tracejada; o bloco e o passo com 4 px de folga.
+  'valor-copiavel': { ...L12_PARTS, x: 73, y: 152, width: 1048, height: 78 },
+  'bloco-de-codigo': { ...L12_PARTS, x: 69, y: 257, width: 568, height: 127 },
+  'passo-de-conexao': { ...L12_PARTS, x: 69, y: 408, width: 500, height: 52 },
   'cartao-do-usuario': { ...L5_PARTS, x: 685, y: 191, width: 208, height: 210 },
   'menu-do-usuario': { ...L5_MENUS, x: 729, y: 865, width: 424, height: 304 },
   'menu-do-time': { ...L5_MENUS, x: 73, y: 863, width: 280, height: 184 },
