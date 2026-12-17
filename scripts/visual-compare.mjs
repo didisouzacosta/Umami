@@ -1171,7 +1171,7 @@ const CONNECTIONS_SIDEBAR = {
   path: '/settings/connections/mcp',
   image: (_viewport, theme) => `l12-1-sidebar-${THEME_SUFFIX[theme]}`,
   viewports: [{ width: 1440, height: 900 }],
-  ready: page => page.getByRole('heading', { name: 'MCP' }).waitFor(),
+  ready: page => page.getByRole('heading', { name: 'MCP', exact: true }).waitFor(),
   crop: async page => {
     const box = await page.locator('aside').first().boundingBox();
     const size = { width: Math.round(box.width), height: Math.round(box.height) };
@@ -1310,7 +1310,7 @@ const CONNECTIONS_SCREENS = {
     ...CONNECTIONS_SIDEBAR,
     // Confere antes de esconder: se o seletor deixar de achar o "Voltar", a medida não vale.
     act: async page => {
-      await page.getByRole('heading', { name: 'MCP' }).waitFor();
+      await page.getByRole('heading', { name: 'MCP', exact: true }).waitFor();
       if ((await page.locator(BACK_ITEM).count()) !== 1) {
         throw new Error('sidebar-sem-voltar: o seletor do "Voltar" não achou o item');
       }
