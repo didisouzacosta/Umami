@@ -663,6 +663,24 @@ Aprovada pelo Adriano em 2026-12-11 (`UMR-74`). Página **Fundação** de `desig
   - Erros usam o `Alert` do DS com `role="alert"`. Ícone novo `Mail` no stub.
   - A suíte `magic-link` do `visual-compare` compara com a L6 em escala 2 (menor nota 99,82%). O layout antigo
     `design/umi-4-magic-link/` foi apagado.
+- **Componentes das Conexões (UMI-56, quadro "L12 · Componentes de conexões"):**
+  - **`CopyableValue`** (`src/components/ds/CopyableValue.tsx`): `label?`, `value`, `displayValue?`, `className?`.
+    Valor em mono 12/16 numa linha, com reticências, numa caixa de 36 px com borda e o raio dos campos, e o
+    `CopyButton` (`icon-xs`, `tone="success"`) à direita. Abaixo de 768 px, o valor quebra (`overflow-wrap: anywhere`,
+    linhas de 20 px) e aparece inteiro. Com `label`, a caixa é um `role="group"` nomeado pelo rótulo. O `displayValue`
+    não serve para esconder um valor que só aparece uma vez.
+  - **`ConnectionStep`** (`src/components/ds/ConnectionStep.tsx`): `number`, `title`, `description?`, `children?`,
+    `headingLevel?` (UMI-34), `className?`. Número num círculo de 24 em `accent-subtle` (`accent-text`), 12 até o texto,
+    título 14/20 seminegrito centrado no círculo, descrição 13/18 em `fg-muted` e o conteúdo do passo embaixo, alinhado
+    com o título.
+  - **`CopyButton`** (`src/components/common/CopyButton.tsx`): `tone?: 'neutral' | 'success'` (padrão `neutral`); com
+    `success`, o check do "copiado" fica em `--zen-status-success`. O `CodeBlock` recebe o botão por `action`.
+  - **`PageHeader`:** `wrapDescription` (descrição inteira em body, quebrando a linha; UMI-36), descrição como
+    `ReactNode` e visível também com `inlineActions` (UMI-34). **`LinkButton`:** prop `rel` (UMI-34).
+  - Galeria em `src/app/galeria/conexoes.tsx`; blocos `valor-copiavel`, `bloco-de-codigo` e `passo-de-conexao` no
+    `COMPONENTS` do `visual-compare.mjs` (97,4% a 99%).
+  - Fica para depois: o `Step` do `TwoFactorSetupModal` não virou `ConnectionStep`, e o `CopyButton` não anuncia o
+    "copiado" ao leitor de tela.
 - **Galeria:** `http://localhost:3000/galeria`, com os componentes em todos os estados, na mesma grade dos quadros da L1
   (era da E0.7, foi adiantada). O arquivo é `src/app/galeria/page.dev.tsx`, e a extensão `dev.tsx` só é rota no
   `next dev` (`src/lib/page-extensions.ts`): a galeria não existe no build de produção.

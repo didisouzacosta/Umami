@@ -11,7 +11,50 @@
 | `/settings/teams/{teamId}` | `teams/[teamId]/TeamSettings.tsx` | Time: editar (ID, nome, código de acesso com Regenerate), membros (editar papel, remover), Leave e excluir |
 | `/settings/security` | `security/UserSecurityPage.tsx`, `SignOutEverywhereButton` | Liga ou desliga o 2FA (modais Setup, Success e Disable); desativar pede só o código TOTP. Painel "Sessões" com "Sair de todos os aparelhos". Não há troca de senha (UMI-4.6) |
 | `/settings/api-keys` | `api-keys/ApiKeysPage.tsx`, `ApiKeysTable`, `ApiKeyAddForm` | Criar e excluir chaves de API |
+| `/settings/connections/mcp` | `connections/mcp/McpPage.tsx` | Conexões › MCP: liga o servidor MCP (`/mcp`) a um assistente de IA (UMI-34). Ver [Conexões](#conexões-umi-30) |
+| `/settings/connections/sdks` | `connections/sdks/SdksPage.tsx` | Conexões › SDKs: snippet do site, Node.js e apps (UMI-35) |
+| `/settings/connections/api` | `connections/api/ApiPage.tsx` | Conexões › API: endereço base, autenticação, `curl`, rotas e recursos (UMI-36) |
 | `/settings/websites` | `websites/WebsitesSettingsPage.tsx` | **Órfã:** nada aponta para ela |
+
+## Conexões (UMI-30)
+
+A sidebar de Configurações tem dois grupos (UMI-33): **Configurações** (Preferências, Perfil, Equipes, Segurança) e **Conexões** (Chaves de API, MCP, SDKs, API). Chaves de API é a mesma página e a mesma URL de antes, só mudou de grupo. As três páginas novas seguem a L12 (`design/l12-conexoes/`), somem no `cloudMode` e são comparadas pela suíte `conexoes` do `scripts/visual-compare.mjs` (com `scaleOf`: os quadros da L12 são 1x em 1440 e 768 e 2x em 375). O conteúdo de cada uma sai de funções puras em `src/lib/connections/` (`mcp.ts`, `sdks.ts`, `api.ts`), com testes; os blocos de código não são traduzidos.
+
+### MCP (`/settings/connections/mcp`, UMI-34, L12.1)
+Ensina a ligar o servidor MCP do Umami (`/mcp`) a um assistente de IA.
+- **Estados:** o selo "Ligado" ou "Desligado" vem de `useConfig().mcpEnabled` (`MCP_ENABLED=1`). Desligado: um alerta warning e nenhum passo. "O que é MCP?" leva a modelcontextprotocol.io.
+- **Passo 1 · chave:**
+  - "Gerar chave" cria uma chave de API chamada "MCP · {data}" (data curta no idioma de quem usa) pela rota que já existia (`POST /api/me/api-keys`, a mesma da página Chaves de API) e atualiza a tabela de lá.
+  - "Usar uma chave que já tenho" aceita uma chave começando com `umami_`, num campo mascarado por CSS que não é de senha, para o navegador não oferecer guardá-la.
+  - A chave fica só no estado da página: sair perde a chave. Ela nunca vai para log, toast, URL do app ou armazenamento do navegador.
+- **Passo 2 · cliente:** abas Claude, Claude Code, Cursor, VS Code e Outros (abaixo de 768 px, um `Select`).
+  - Claude: URL e chave para copiar ("Chave de API" no conector personalizado) e o link para os Conectores do claude.ai.
+  - Claude Code: o comando `claude mcp add`.
+  - Cursor e VS Code: instalação em um clique por deep link, com o aviso de que a chave vai dentro do link.
+  - Outros: a URL e o JSON `mcpServers`.
+  - A URL do servidor é a origem atual mais o `BASE_PATH` mais `/mcp`.
+- **"O que a IA consegue ver":** os 10 grupos das 23 ferramentas do `@umami/mcp`, três exemplos de pergunta e a lista completa num bloco recolhível. A lista fica fixa em `src/lib/connections/mcp.ts`, e um teste a confere contra o pacote.
+
+### SDKs (`/settings/connections/sdks`, UMI-35, L12.2)
+- Cabeçalho com o `WebsiteSelect` (`includeTeams` fora de time). O site escolhido fica só no estado da página (não vai para a URL) e começa pelo primeiro site da lista, contando os pessoais e os dos times. O ID dele preenche todos os exemplos.
+- **Site** (selo HTML): o mesmo script das configurações do site (`useTrackingCode`, com o primeiro nome de `TRACKER_SCRIPT_NAME` e o `basePath`), a tabela "Opções do script" (`data-domains`, `data-exclude-search`, `data-tag`) e "Eventos" (`data-umami-event` e `umami.track`).
+- **Node.js** (selo npm): `npm install @umami/node`, o exemplo `umami.init({ websiteId, hostUrl })` + `umami.track` e o link para a documentação no npm. O `hostUrl` é a origem mais o `basePath`, sem barra no fim.
+- **Apps iOS e Android** (selo HTTP): sem SDK oficial. Swift | Kotlin (Swift aberto) com `POST {hostUrl}/api/send` (Kotlin sem biblioteca externa) e o alerta: sem User-Agent de navegador, o Umami trata o pedido como robô e descarta o evento.
+- **Sem sites:** `EmptyPlaceholder` com "Adicionar site" (`WebsiteAddButton`), só para quem pode adicionar (`canAddWebsite`).
+
+### API (`/settings/connections/api`, UMI-36, L12.3)
+- **Endereço base:** `origin + basePath + /api`, copiável.
+- **Autenticação:** o cabeçalho `Authorization: Bearer umami_…` de exemplo, o botão "Criar chave em Chaves de API" (`/settings/api-keys`, mantendo o time) e a nota de que o `/api` fica atrás do Cloudflare Access: fora do navegador, é preciso mandar também um service token nos cabeçalhos `CF-Access-Client-Id` e `CF-Access-Client-Secret` (decisão 4 da UMI-30). Também mostra as rotas que não aceitam chave, lidas de `API_KEY_BLOCKED_PATHS` (`src/lib/api-key-paths.ts`), a mesma lista que o servidor usa.
+- **Primeiro pedido:** o `curl` com os cabeçalhos do Access e o JSON de resposta.
+- **Rotas mais usadas:** 7 rotas, conferidas por teste contra os `route.ts`.
+- **Mais recursos:** o `openapi.json` (gerado no build e servido como arquivo estático atrás do Access), o `@umami/api-client` no npm (publicado, 0.81.0) e a documentação oficial (`umami.is/docs/api`).
+
+### Comparação visual (2026-12-17)
+- MCP: todas as telas com 95% ou mais (menor: "Desligado" escuro, 95,22%).
+- SDKs: 95,16% a 98,35% (menor: 768 escuro).
+- API: claro 95,80% a 98,26%; **escuro abaixo de 95% em 375 (92,57%) e 768 (93,02%)**. A nota do Access explica só uma parte: o resto vem do padding do `PageBody` em 768 (24 contra 32 do quadro) e da altura do `CopyableValue` e do `CodeBlock` no celular (41 contra 50 px).
+- Sidebar (L12.1, 1440): claro 98,23%, escuro **91,39%** por causa do "Voltar" mantido (decisão 8); sem ele, 98,06%.
+- O quadro escreve "Times"; o rótulo pt-BR do app é "Equipes" e ficou.
 
 ## Admin (`app/(main)/admin/`, só admin e fora do Cloud)
 

@@ -158,6 +158,7 @@ A autenticação é só por **Magic Link, sem senha**. As decisões estão na UM
 - Desativar o 2FA pede o código TOTP de 6 dígitos, sem senha.
 - O 2FA exige `TWO_FACTOR_ENCRYPTION_KEY`. Sem ela, a UI mostra "não configurado" e desabilita os switches.
 - O Worker limita `/api/auth/magic-link`, `/api/auth/magic-link/verify` e `/api/2fa/verify` (e o antigo `/api/auth/login`) a 10 por minuto por IP, num balde só (`cloudflare/rate-limit.ts`).
+- `API_KEY_BLOCKED_PATHS` mora em `src/lib/api-key-paths.ts`, um módulo sem nenhum import, para a página Conexões › API ler a lista no navegador (UMI-36). O `src/lib/api-key.ts` reexporta a constante, e o `isApiKeyBlockedPath`, que barra a chave por prefixo, não mudou. Rota nova a bloquear entra em `api-key-paths.ts`.
 - Com `DISABLE_LOGIN` ou `CLOUD_MODE`, `/login`, `/login/magic-link`, `/login/two-factor` e `/logout` não renderizam.
 
 ## Testes existentes
